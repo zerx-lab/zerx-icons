@@ -1,4 +1,4 @@
-// 从图标源生成 README 的配图,写到 docs/assets,浅色与深色各一份。
+// 从图标源生成 README 的配图,写到 docs/assets,浅色与深色各一份;同时更新 README 里的图标数量。
 import { join } from "node:path";
 import { type Icon, loadIcons, stillSvg } from "../compiler/ir.ts";
 import { PALETTE } from "../compiler/paint.ts";
@@ -79,4 +79,10 @@ const assets = join(import.meta.dir, "../docs/assets");
 for (const [name, theme] of Object.entries(THEMES)) {
   for (const [image, draw] of Object.entries({ hero, styles, gallery })) await Bun.write(join(assets, `${image}-${name}.svg`), draw(theme));
 }
-console.log("docs/assets: README 配图已生成");
+for (const name of ["README.md", "README.zh-CN.md"]) {
+  const file = Bun.file(join(import.meta.dir, "..", name));
+  const text = await file.text();
+  const updated = text.replace(/(?<=badge\/(?:icons|图标)-)\d+|(?<=alt="(?:All |全部 )?)\d+(?= (?:icons|个图标))/g, String(icons.length));
+  if (updated !== text) await Bun.write(file, updated);
+}
+console.log("README 的配图与图标数量已更新");
