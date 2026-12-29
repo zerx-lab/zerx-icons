@@ -4,9 +4,23 @@ import { dataFiles } from "./data.ts";
 import icons from "./icons/index.html";
 import home from "./index.html";
 
+const port = Number(process.env["PORT"] ?? 3000);
+// 同一端口可以分别监听 IPv4 与 IPv6 而不报错,localhost 会连到先启动的旧服务,所以先探测。
+const occupied = await Bun.connect({ hostname: "localhost", port, socket: { data() {} } }).then(
+  (socket) => {
+    socket.end();
+    return true;
+  },
+  () => false,
+);
+if (occupied) {
+  console.error(`端口 ${port} 已被占用。先停掉旧的预览(lsof -nP -iTCP:${port} -sTCP:LISTEN),或用 PORT 指定其他端口。`);
+  process.exit(1);
+}
+
 const files = dataFiles(await loadIcons());
 const server = Bun.serve({
-  port: Number(process.env["PORT"] ?? 3000),
+  port,
   development: true,
   routes: {
     "/": home,
