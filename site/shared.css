@@ -281,7 +281,7 @@ svg {
     border: 1px solid var(--ink);
     opacity: calc(var(--spread) * 0.3);
   }
-  /* 24 网格底板,四条关键线在 2 与 22。 */
+  /* 24 网格底板:安全区在 2 与 22,其上叠四种关键线形状。 */
   .plate {
     --grid: color-mix(in oklab, var(--ink) 26%, transparent);
     --grid-faint: color-mix(in oklab, var(--ink) 9%, transparent);
@@ -294,5 +294,13 @@ svg {
       repeating-linear-gradient(to bottom, var(--grid-faint) 0 1px, transparent 1px calc(100% / 24));
     box-shadow: 0 0 0 1px var(--grid);
     opacity: calc(var(--spread) * 3 * var(--shown));
+
+    svg {
+      fill: none;
+      stroke: var(--grid);
+    }
+    svg > * {
+      vector-effect: non-scaling-stroke;
+    }
   }
 }
