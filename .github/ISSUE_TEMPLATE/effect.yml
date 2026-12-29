@@ -1,0 +1,72 @@
+name: 新特效 / New effect
+description: 申请一个新的着色器特效,每个 issue 只写一个。 / Request one new shader effect per issue.
+title: "effect: "
+labels: [effect]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交后会自动检查。通过的需求由机器人实现、评审并合并。
+        Requests are checked automatically. Accepted ones are built, reviewed and merged by a bot.
+  - type: input
+    id: name
+    attributes:
+      label: 名称 / Name
+      description: 英文 kebab-case,说的是画面而不是用途:`dot-ring`,不是 `loading`。 / Describe the look, not the use.
+      placeholder: dot-ring
+    validations:
+      required: true
+  - type: dropdown
+    id: group
+    attributes:
+      label: 分组 / Group
+      description: material 材质,particle 粒子,light 光效。
+      options: [material, particle, light]
+    validations:
+      required: true
+  - type: textarea
+    id: look
+    attributes:
+      label: 画面 / Look
+      description: 静止的一帧里有什么:形状、疏密、明暗,10–600 字。 / What a still frame shows, 10–600 characters.
+      placeholder: 二十四个圆点排成一圈,头部最亮,向尾部逐渐变小变暗。
+    validations:
+      required: true
+  - type: textarea
+    id: motion
+    attributes:
+      label: 运动 / Motion
+      description: 什么在动、方向、快慢,是否首尾相接,10–600 字。 / What moves, direction, speed, loop, 10–600 characters.
+      placeholder: 亮点沿圆周顺时针匀速转动,约 1.2 秒一圈,无缝循环。
+    validations:
+      required: true
+  - type: textarea
+    id: usage
+    attributes:
+      label: 用途 / Usage
+      description: 用在哪里、显示多大,10–600 字。 / Where it is used and at what size, 10–600 characters.
+      placeholder: 按钮和卡片里的加载状态,24 到 64 像素。
+    validations:
+      required: true
+  - type: input
+    id: colors
+    attributes:
+      label: 颜色 / Colors
+      description: 可选,最多三个色系;成品取自项目色板。 / Optional, up to three hues; the palette is fixed.
+      placeholder: violet, sky
+  - type: textarea
+    id: reference
+    attributes:
+      label: 参考 / Reference
+      description: 可选。只用来说明效果,不会抄它的代码。 / Optional. Used for the look only, never copied.
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: 确认 / Confirm
+      options:
+        - label: 我看过现有特效,没有相同的画面。 / I checked the existing effects and found no equal one.
+          required: true
+        - label: 我没有贴入他人的着色器代码。 / I did not paste shader code written by someone else.
+          required: true
+        - label: 我同意成品以 Apache-2.0 发布。 / I agree that the result is released under Apache-2.0.
+          required: true

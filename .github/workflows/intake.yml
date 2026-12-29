@@ -1,0 +1,37 @@
+name: Intake
+on:
+  issues:
+    types: [opened, edited, reopened]
+  schedule:
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    if: github.event_name == 'issues'
+    runs-on: ubuntu-latest
+    concurrency: intake-${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun automation/intake.ts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+
+  # 要求补充后 14 天没有更新的需求
+  stale:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          gh issue list --label needs-info --search "updated:<$(date -d '14 days ago' +%F)" --json number --jq '.[].number' |
+          while read -r number; do
+            gh issue close "$number" --reason "not planned" --comment "14 天没有更新,先关闭。补全后重新打开即可再次检查。 / Closed after 14 days without an update. Reopen it once it is complete."
+          done
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

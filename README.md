@@ -118,6 +118,10 @@ flowchart LR
 
 Draw in `icons/<name>/` and never edit generated files. Before drawing, read the [icon design guide](docs/icon-design.md); before changing the compiler, read the [architecture notes](docs/architecture.md). Both are in Chinese.
 
+## Request an icon
+
+Open an [issue](https://github.com/zerx-lab/zerx-icons/issues/new/choose) with the icon or effect form. Requests that follow the [rules](CONTRIBUTING.md) are drawn, reviewed and merged automatically.
+
 ## License
 
 [Apache License 2.0](LICENSE)

@@ -1,0 +1,23 @@
+name: 问题 / Bug
+description: 图形画错、某个框架里显示不对、编译或文档有误。由维护者处理。 / Wrong drawing, broken package or docs. Handled by a maintainer.
+labels: [bug]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: 图标或包 / Icon or package
+      placeholder: file-video, @zerx-icons/react
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 问题 / Problem
+      description: 实际看到什么,应该是什么;写明尺寸、风格和深浅色,最好附截图。 / Actual and expected result, with size, style and theme.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 环境 / Environment
+      description: 框架与版本、浏览器或系统。 / Framework and version, browser or OS.

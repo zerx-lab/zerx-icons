@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 需求规范 / Request rules
+    url: https://github.com/zerx-lab/zerx-icons/blob/main/CONTRIBUTING.zh-CN.md
+    about: 提交前先读:什么会被接受,之后会发生什么。 / What gets accepted and what happens next.

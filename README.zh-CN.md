@@ -118,6 +118,10 @@ flowchart LR
 
 图形只在 `icons/<name>/` 里修改，不手改生成物。画图标前先读[图标设计规范](docs/icon-design.md)，改编译器前先读[架构与选型](docs/architecture.md)。
 
+## 申请图标
+
+用图标或特效表单提一个 [issue](https://github.com/zerx-lab/zerx-icons/issues/new/choose)。符合[规范](CONTRIBUTING.zh-CN.md)的需求会自动实现、评审并合并。
+
 ## 许可证
 
 [Apache License 2.0](LICENSE)

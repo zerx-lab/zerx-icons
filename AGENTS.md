@@ -18,7 +18,16 @@
 | `bun run pack` | 把 Web 包打成 `dist/<name>.tgz`,供其他项目从本地安装 |
 | `bun run preview` | 启动官网;图标源在启动时读入,改动后需重启 |
 | `bun run build:site` | 构建官网到 `site/dist` |
-| `bun run readme` | 从图标源重新生成 README 配图(`docs/assets`) |
+|`bun run readme`|从图标源重新生成 README 配图(`docs/assets`)与图标数量|
+|`bun run sheet <name…>`|生成评审对照图 `dist/sheet/<name>.png`:四种风格、四个尺寸、深浅色,与基准和同分类图标并排|
+
+## 自动维护
+
+需求规范见 `CONTRIBUTING.zh-CN.md`。流程:issue 表单 → `automation/intake.ts` 检查并打 `accepted` → zero-pc 上 noop 的 `icons-build` 实现并开 PR → `icons-review` 看图评审 → 合并 → Cloudflare Pages 自动部署官网。
+
+- 队列与合并闸门在 zero-pc 的 `~/.noop/data/scripts/icons-flow.ts`,不在本仓库,PR 改不到它。停用:把同机 `~/.noop/data/icons-flow.json` 的 `mode` 改成 `off`;单个 issue 或 PR 打 `no-auto`。
+- 自动合并的 PR 只能新增一个 `icons/<name>/` 或 `effects/<name>/`,其余内容必须与 `bun run build`、`bun run readme` 的输出逐字节一致。因此这两个命令必须确定,且新增图标不得要求手改别的文件。
+- 改表单字段要同时改 `automation/intake.ts`;改 CI 任务名要同时改 main 的必需检查和 noop 的 `icons-flow-rules.ts`。
 
 ## 架构不变量
 

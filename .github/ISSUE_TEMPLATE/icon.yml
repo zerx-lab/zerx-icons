@@ -1,0 +1,63 @@
+name: 新图标 / New icon
+description: 申请一个新图标,每个 issue 只写一个。 / Request one new icon per issue.
+title: "icon: "
+labels: [icon]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交后会自动检查。通过的需求由机器人画图、评审并合并,四种风格和动画都会补齐。
+        Requests are checked automatically. Accepted ones are drawn, reviewed and merged by a bot, in all four styles.
+  - type: input
+    id: name
+    attributes:
+      label: 名称 / Name
+      description: 英文 kebab-case,说的是图形而不是用途:`trash`,不是 `delete`。 / Describe the shape, not the use.
+      placeholder: trash
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 分类 / Category
+      options: [basic, media, image, document, install, system, device, code]
+    validations:
+      required: true
+  - type: textarea
+    id: shape
+    attributes:
+      label: 图形 / Shape
+      description: 画的是什么物件或符号,一两句话,10–600 字。 / One or two sentences, 10–600 characters.
+      placeholder: 一个带盖的垃圾桶,桶身有两条竖线。
+    validations:
+      required: true
+  - type: textarea
+    id: usage
+    attributes:
+      label: 用途 / Usage
+      description: 用在哪里、表示什么,10–600 字。 / Where it is used and what it means, 10–600 characters.
+      placeholder: 文件列表里的删除按钮,也用于回收站入口。
+    validations:
+      required: true
+  - type: input
+    id: files
+    attributes:
+      label: 对应的文件 / Matching files
+      description: 仅文件类型图标填写:扩展名或文件名,用逗号隔开。 / File-type icons only, comma separated.
+      placeholder: blend, blend1
+  - type: textarea
+    id: reference
+    attributes:
+      label: 参考 / Reference
+      description: 可选。只用来说明意思,不会照着描。 / Optional. Used for meaning only, never traced.
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: 确认 / Confirm
+      options:
+        - label: 我在[图标库](https://icons.zerx.dev/icons/)里搜过,没有相同含义的图标。 / I searched the library and found no icon with this meaning.
+          required: true
+        - label: 这不是品牌商标或产品标志。 / This is not a brand or product logo.
+          required: true
+        - label: 我同意成品以 Apache-2.0 发布。 / I agree that the result is released under Apache-2.0.
+          required: true
