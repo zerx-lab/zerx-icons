@@ -122,6 +122,7 @@ export { default as Folder } from "./folder.js";
 export { default as Laptop } from "./laptop.js";
 export { default as MemoryCard } from "./memory-card.js";
 export { default as Phone } from "./phone.js";
+export { default as ProbeBox } from "./probe-box.js";
 export { default as Server } from "./server.js";
 export { default as Tablet } from "./tablet.js";
 export { default as Tv } from "./tv.js";

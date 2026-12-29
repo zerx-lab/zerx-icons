@@ -124,6 +124,7 @@ export declare const Folder: IconComponent;
 export declare const Laptop: IconComponent;
 export declare const MemoryCard: IconComponent;
 export declare const Phone: IconComponent;
+export declare const ProbeBox: IconComponent;
 export declare const Server: IconComponent;
 export declare const Tablet: IconComponent;
 export declare const Tv: IconComponent;
