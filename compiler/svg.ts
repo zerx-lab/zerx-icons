@@ -13,7 +13,7 @@ const SHAPES = new Set(["path", "circle", "ellipse", "line", "polyline", "polygo
 const PAINT_SERVERS = new Set(["linearGradient", "radialGradient", "stop", "clipPath"]);
 const PARTS = new Set(["body", "detail", "glyph"]);
 const ATTRS = new Set([
-  "d", "cx", "cy", "r", "rx", "ry", "x", "y", "width", "height", "x1", "y1", "x2", "y2", "points", "transform",
+  "d", "cx", "cy", "r", "rx", "ry", "x", "y", "width", "height", "x1", "y1", "x2", "y2", "points",
   "fill", "fill-rule", "fill-opacity", "clip-rule", "opacity", "data-part",
   "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin", "stroke-opacity",
 ]);

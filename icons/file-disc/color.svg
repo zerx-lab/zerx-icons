@@ -4,13 +4,13 @@
     <stop offset="1" stop-color="#127E92"/>
   </linearGradient>
   <g data-part="body">
-    <path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0zM10.3 12a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0z" fill="url(#a)" fill-rule="evenodd"/>
+    <path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0zM10.5 12a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0z" fill="url(#a)" fill-rule="evenodd"/>
   </g>
   <g data-part="detail">
     <path d="M9.6 8.4L6.2 3.85a10 10 0 0 1 6.5-1.83L12.2 7.5a4.5 4.5 0 0 0-2.6.9z" fill="#fff" fill-opacity="0.5"/>
     <path d="M14.4 15.6l3.4 4.55a10 10 0 0 1-6.5 1.83l.5-5.48a4.5 4.5 0 0 0 2.6-.9z" fill="#fff" fill-opacity="0.3"/>
   </g>
   <g data-part="glyph">
-    <path d="M7.6 12a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0-8.8 0zM10.3 12a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0z" fill="#E3FBFB" fill-rule="evenodd"/>
+    <path d="M7.5 12a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0zM10.5 12a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0z" fill="#E3FBFB" fill-rule="evenodd"/>
   </g>
 </svg>

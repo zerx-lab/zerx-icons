@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <g data-part="body">
-    <path d="M11.05 3.5a2 2 0 0 1 1.9 0l7 3.8a.9.9 0 0 1 0 1.58l-7 3.8a2 2 0 0 1-1.9 0l-7-3.8a.9.9 0 0 1 0-1.58z" fill="currentColor" fill-opacity="0.2" stroke="none"/>
-    <path d="M11.05 3.5a2 2 0 0 1 1.9 0l7 3.8a.9.9 0 0 1 0 1.58l-7 3.8a2 2 0 0 1-1.9 0l-7-3.8a.9.9 0 0 1 0-1.58z"/>
+    <path d="M11.04 3.24a2.01 2.01 0 0 1 1.91 0l7.05 3.83a0.91 0.91 0 0 1 0 1.59l-7.05 3.83a2.01 2.01 0 0 1-1.91 0l-7.05-3.83a0.91 0.91 0 0 1 0-1.59z" fill="currentColor" fill-opacity="0.2" stroke="none"/>
+    <path d="M11.04 3.24a2.01 2.01 0 0 1 1.91 0l7.05 3.83a0.91 0.91 0 0 1 0 1.59l-7.05 3.83a2.01 2.01 0 0 1-1.91 0l-7.05-3.83a0.91 0.91 0 0 1 0-1.59z"/>
   </g>
   <g data-part="detail">
-    <path d="M3.6 12.6l7.45 4a2 2 0 0 0 1.9 0l7.45-4"/>
+    <path d="M3.54 12.4l7.5 4.03a2.01 2.01 0 0 0 1.91 0l7.5-4.03"/>
   </g>
   <g data-part="glyph">
-    <path d="M3.6 16.9l7.45 4a2 2 0 0 0 1.9 0l7.45-4"/>
+    <path d="M3.54 16.73l7.5 4.03a2.01 2.01 0 0 0 1.91 0l7.5-4.03"/>
   </g>
 </svg>

@@ -2,6 +2,7 @@
 // bun compiler/cli.ts check   重新生成并与仓库内容比对,有差异即失败
 import { join } from "node:path";
 import fluxdown from "../packages/fluxdown/package.json" with { type: "json" };
+import { checkDesign } from "./design.ts";
 import { emitFluxdown } from "./emit/fluxdown.ts";
 import { loadIcons, ROOT } from "./ir.ts";
 
@@ -12,6 +13,11 @@ if (command !== "build" && command !== "check") {
 }
 
 const icons = await loadIcons();
+const problems = icons.flatMap(({ name, svg }) => checkDesign(svg).map((problem) => `${name}/${problem}`));
+if (problems.length > 0) {
+  console.error(`${problems.length} 处不符合设计规范(docs/icon-design.md):\n${problems.join("\n")}`);
+  process.exit(1);
+}
 const files = emitFluxdown(icons, fluxdown.version);
 const stale: string[] = [];
 for (const [path, content] of files) {

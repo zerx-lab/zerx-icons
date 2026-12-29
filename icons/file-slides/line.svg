@@ -6,6 +6,6 @@
     <path d="M12 16v2M8 21l4-3 4 3"/>
   </g>
   <g data-part="glyph">
-    <path d="M8 11.5l2.6-2.6 2.3 2.1L16 7.8"/>
+    <path d="M8 11.5l3-3 2 2 3-3"/>
   </g>
 </svg>

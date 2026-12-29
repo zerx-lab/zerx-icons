@@ -2,6 +2,7 @@
 
 跨框架图标库:一份图标源,编译到 Web、NSH(nsh.dev)、StencilKit(tern 自研)、gpui / gpui-kit。后续支持动态图标与 3D 图标。
 选型依据、各框架限制与路线图见 `docs/architecture.md`;改源格式、IR 或后端前先读它。
+图标的边距、关键线、居中与间隙见 `docs/icon-design.md`;画图标或改图标前先读它。操作流程见 `.omp/rules/icon-design.md`(omp:`rule://icon-design`)。
 
 ## 当前状态
 
@@ -10,8 +11,8 @@
 | 命令 | 作用 |
 |---|---|
 | `bun install` | 安装依赖 |
-| `bun run build` | 校验图标源并生成全部目标 |
-| `bun run check` | 类型检查,并比对生成物是否与源一致 |
+|`bun run build`|校验图标源与设计规范,并生成全部目标|
+|`bun run check`|类型检查、校验设计规范,并比对生成物是否与源一致|
 | `bun run preview` | 启动官网;图标源在启动时读入,改动后需重启 |
 | `bun run build:site` | 构建官网到 `site/dist` |
 
@@ -27,9 +28,11 @@
 ## 图标源规范
 
 - 画布 `viewBox="0 0 24 24"`;`line` 风格线宽 2、圆角端点与连接,颜色只用 `currentColor`。
+- 边距以 2 为模数:外边距 2、线宽 2、内边距 2。外轮廓取关键线尺寸(圆 Ø20、方 18×18、竖 16×20、横 20×16),四种风格重合;主体图形按视觉中心居中。
+- 设计检查不通过时改图形,不放宽阈值、不改 `data-part` 绕过。
 - 风格固定为 `line`、`solid`、`duotone`、`color`。`duotone` 只用 `currentColor` 加不透明度;只有 `color` 可写自有颜色。
 - 允许:`path` `circle` `ellipse` `line` `polyline` `polygon` `rect` `g`;`color` 另允许线性/径向渐变与 `clipPath`。
-- 禁止:`mask` `filter` `pattern` `text` `image` `foreignObject` `use` `style` `script`、`class`、外部引用、渐变中的 `currentColor`。原因:至少一个目标框架画不出或画错。
+- 禁止:`mask` `filter` `pattern` `text` `image` `foreignObject` `use` `style` `script`、`class`、`transform`、外部引用、渐变中的 `currentColor`。原因:至少一个目标框架画不出或画错;`transform` 会让设计检查量错,变换直接写进坐标。
 - 名称用英文 kebab-case,描述图形而非用途(`trash`,不是 `delete`;用途写进 `meta.json` 的 `tags`)。不得以数字开头。
 - 已发布的名称是公共 API:改名须在 `meta.json` 留 `aliases`,删除只在大版本。
 - 引入第三方图形必须在 `meta.json` 记录来源与许可证;许可证不明的不收,品牌商标单独成集。
