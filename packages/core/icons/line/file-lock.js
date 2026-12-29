@@ -1,0 +1,1 @@
+export default {"name":"file-lock","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M8 11h8a3 3 0 0 1 3 3v4a3 3 0 0 1 -3 3h-8a3 3 0 0 1 -3 -3v-4a3 3 0 0 1 3 -3z\"/></g><g><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/></g><g><path d=\"M12 15v2\"/></g></g>","strokeWidth":2};

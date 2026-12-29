@@ -1,0 +1,1 @@
+export default {"name":"file-shader","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z\"/></g><g><path d=\"M15.5 8h4.5M13 12h8M9.5 16h10.5\"/></g></g>","strokeWidth":2};

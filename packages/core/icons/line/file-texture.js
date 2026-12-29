@@ -1,0 +1,1 @@
+export default {"name":"file-texture","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1 -3 3h-10a3 3 0 0 1 -3 -3v-10a3 3 0 0 1 3 -3z\"/></g><g><path d=\"M12 4v16M4 12h16\"/><path d=\"M8 8h.01M16 16h.01\"/></g></g>","strokeWidth":2};

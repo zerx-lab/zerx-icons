@@ -1,0 +1,1 @@
+export default {"name":"file-astronomy","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M5.5 12a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0z\"/></g><g><path d=\"M16.89 6.87A10.05 3 -28 1 1 5.02 13.19\"/></g></g>","strokeWidth":2};

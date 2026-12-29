@@ -1,0 +1,1 @@
+export default {"name":"file-agent","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M8 8h8a3 3 0 0 1 3 3v6a3 3 0 0 1 -3 3h-8a3 3 0 0 1 -3 -3v-6a3 3 0 0 1 3 -3z\"/></g><g><path d=\"M12 8V4M3 14h2M19 14h2\"/></g><g><path d=\"M9.5 13v2M14.5 13v2\"/></g></g>","strokeWidth":2};

@@ -1,0 +1,1 @@
+export default {"name":"file-markdown","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M6 5h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-12a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3z\"/></g><g><path d=\"M7 15V9l2 2.5L11 9v6\"/><path d=\"M16 9v6M14.5 13.5L16 15l1.5-1.5\"/></g></g>","strokeWidth":2};

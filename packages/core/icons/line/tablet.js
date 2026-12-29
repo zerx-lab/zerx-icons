@@ -1,0 +1,1 @@
+export default {"name":"tablet","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M6 4H14a3 3 0 0 1 3 3V17a3 3 0 0 1 -3 3H6a3 3 0 0 1 -3 -3V7a3 3 0 0 1 3 -3z\"/></g><g><path d=\"M9 16h2\"/><path d=\"M21 6v12\"/></g></g>","strokeWidth":2};

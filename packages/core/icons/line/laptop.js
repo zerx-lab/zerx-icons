@@ -1,0 +1,1 @@
+export default {"name":"laptop","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M7 5H17a2 2 0 0 1 2 2V13a2 2 0 0 1 -2 2H7a2 2 0 0 1 -2 -2V7a2 2 0 0 1 2 -2z\"/></g><g><path d=\"M3 19h18\"/></g></g>","strokeWidth":2};

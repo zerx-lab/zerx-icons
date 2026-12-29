@@ -1,0 +1,1 @@
+export default {"name":"file-pipeline","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M8 17c4.5 0 3.5-10 8-10a5 5 0 0 1 0 10c-4.5 0-3.5-10-8-10a5 5 0 0 0 0 10z\"/></g></g>","strokeWidth":2};

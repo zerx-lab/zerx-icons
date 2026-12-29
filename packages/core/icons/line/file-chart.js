@@ -1,0 +1,1 @@
+export default {"name":"file-chart","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M11 5a8 8 0 1 0 8 8h-8z\"/><path d=\"M15 3a6 6 0 0 1 6 6h-6z\"/></g></g>","strokeWidth":2};

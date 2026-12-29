@@ -1,0 +1,1 @@
+export default {"name":"file-midi","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1 -3 3h-10a3 3 0 0 1 -3 -3v-10a3 3 0 0 1 3 -3z\"/></g><g><path d=\"M8.85 4h1v8h-1zM14.15 4h1v8h-1z\" fill=\"currentColor\"/><path d=\"M9.35 12v8M14.65 12v8\"/></g></g>","strokeWidth":2};

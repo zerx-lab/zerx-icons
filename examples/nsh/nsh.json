@@ -1,0 +1,10 @@
+{
+  "name": "Zerx Icons",
+  "id": "dev.zerx.icons.example",
+  "version": "1.0.0",
+  "build": 1,
+  "dependencies": {
+    "nsh-icon": "^0.2",
+    "zerx-icons-nsh": { "path": "../../crates/nsh" }
+  }
+}

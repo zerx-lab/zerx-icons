@@ -1,0 +1,48 @@
+{
+  "name": "@zerx-icons/react",
+  "version": "0.1.0",
+  "description": "Zerx Icons 的 React 组件",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "*.js",
+    "*.d.ts"
+  ],
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./line": {
+      "types": "./line.d.ts",
+      "default": "./line.js"
+    },
+    "./solid": {
+      "types": "./solid.d.ts",
+      "default": "./solid.js"
+    },
+    "./duotone": {
+      "types": "./duotone.d.ts",
+      "default": "./duotone.js"
+    },
+    "./color": {
+      "types": "./color.d.ts",
+      "default": "./color.js"
+    }
+  },
+  "dependencies": {
+    "@zerx-icons/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "@types/react": "*",
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "@types/react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4"
+  }
+}

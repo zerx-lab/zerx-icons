@@ -1,0 +1,30 @@
+{
+  "name": "zerx-icons-example-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@zerx-icons/core": "workspace:*",
+    "@zerx-icons/react": "workspace:*",
+    "@zerx-icons/solid": "workspace:*",
+    "@zerx-icons/svelte": "workspace:*",
+    "@zerx-icons/svg": "workspace:*",
+    "@zerx-icons/vue": "workspace:*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "solid-js": "^1.9.21",
+    "svelte": "^5.63.0",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-solid": "^2.11.17"
+  }
+}

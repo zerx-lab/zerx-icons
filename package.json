@@ -2,10 +2,15 @@
   "name": "zerx-icons",
   "private": true,
   "type": "module",
-  "workspaces": ["packages/*", "site"],
+  "workspaces": [
+    "packages/*",
+    "site",
+    "examples/web"
+  ],
   "scripts": {
     "build": "bun compiler/cli.ts build",
     "check": "tsc --noEmit && bun compiler/cli.ts check",
+    "pack": "bun compiler/pack.ts",
     "preview": "bun run --cwd site dev",
     "build:site": "bun run --cwd site build"
   },

@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "packages": [
+    {
+      "name": "nsh-icon",
+      "version": "0.2.6",
+      "source": "crates.io",
+      "checksum": "sha256-706260762cf2f8160fbbcb63ee2af6ca8396ad118337844c446c7ba31a161004",
+      "dir": "nsh-icon/0.2.6",
+      "module": "nsh-icon"
+    },
+    {
+      "name": "zerx-icons-nsh",
+      "version": "0.1.0",
+      "path": "../../crates/nsh",
+      "module": "zerx-icons-nsh/native",
+      "exports": {
+        "zerx-icons-nsh/color": "tsx/color.ts",
+        "zerx-icons-nsh/duotone": "tsx/duotone.ts",
+        "zerx-icons-nsh/line": "tsx/line.ts",
+        "zerx-icons-nsh/solid": "tsx/solid.ts"
+      },
+      "dependencies": [
+        "nsh-icon"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+export default {"name":"file-api","style":"duotone","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M6 8h12v3a6 6 0 0 1-12 0z\" fill=\"currentColor\" fill-opacity=\"0.2\" stroke=\"none\"/><path d=\"M6 8h12v3a6 6 0 0 1-12 0z\"/></g><g><path d=\"M9 8V3M15 8V3M12 17v4\"/></g></g>","strokeWidth":2};

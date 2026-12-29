@@ -1,18 +1,21 @@
-# zerx-icons
+# Zerx Icons
 
 跨框架图标库:一份图标源,编译到 Web、NSH(nsh.dev)、StencilKit(tern 自研)、gpui / gpui-kit。后续支持动态图标与 3D 图标。
 选型依据、各框架限制与路线图见 `docs/architecture.md`;改源格式、IR 或后端前先读它。
-图标的边距、关键线、居中与间隙见 `docs/icon-design.md`;画图标或改图标前先读它。操作流程见 `.omp/rules/icon-design.md`(omp:`rule://icon-design`)。
+图标的隐喻、容器、配色、边距、居中,以及新风格与动画的规则见 `docs/icon-design.md`;画图标或改图标前先读它。操作流程见 `.omp/rules/icon-design.md`(omp:`rule://icon-design`),新增风格或动画见 `.omp/rules/icon-style-motion.md`。
 
 ## 当前状态
 
-已有:128 个图标(文件类型、下载状态与设备,四种风格)、解析校验与 IR(`compiler/`)、FluxDown 图标包(`packages/fluxdown/`)、官网(`site/`)。Web 框架包、NSH、StencilKit、gpui 后端尚未建立,下文对应的目录和包名是约定。
+已有:128 个图标(文件类型、下载状态与设备,四种风格)、解析校验与 IR(`compiler/`)、FluxDown 图标包(`packages/fluxdown/`)、Web 包(`packages/` 下的 `core`、`react`、`vue`、`svelte`、`solid`、`svg`)、NSH(`crates/nsh/`)、示例(`examples/`)、官网(`site/`)。StencilKit 与 gpui 后端尚未建立,下文对应的目录和包名是约定。
+
+**所有包都没有发布**,仓库也没有公开地址。写安装说明时用本地路径(见 `site/frameworks.ts`),不写 `npm i @zerx-icons/…` 或 `cargo add zerx-icons-nsh`。
 
 | 命令 | 作用 |
 |---|---|
 | `bun install` | 安装依赖 |
 |`bun run build`|校验图标源与设计规范,并生成全部目标|
 |`bun run check`|类型检查、校验设计规范,并比对生成物是否与源一致|
+| `bun run pack` | 把 Web 包打成 `dist/<name>.tgz`,供其他项目从本地安装 |
 | `bun run preview` | 启动官网;图标源在启动时读入,改动后需重启 |
 | `bun run build:site` | 构建官网到 `site/dist` |
 
@@ -30,7 +33,8 @@
 - 画布 `viewBox="0 0 24 24"`;`line` 风格线宽 2、圆角端点与连接,颜色只用 `currentColor`。
 - 边距以 2 为模数:外边距 2、线宽 2、内边距 2。外轮廓取关键线尺寸(圆 Ø20、方 18×18、竖 16×20、横 20×16),四种风格重合;主体图形按视觉中心居中。
 - 设计检查不通过时改图形,不放宽阈值、不改 `data-part` 绕过。
-- 风格固定为 `line`、`solid`、`duotone`、`color`。`duotone` 只用 `currentColor` 加不透明度;只有 `color` 可写自有颜色。
+- 手绘风格固定为 `line`、`solid`、`duotone`、`color`。`duotone` 只用 `currentColor` 加不透明度;只有 `color` 可写自有颜色,且只取 `compiler/paint.ts` 的色板。
+- 像素抖动、粒子之类能算出来的风格由编译器从手绘风格派生,不进 `icons/`。
 - 允许:`path` `circle` `ellipse` `line` `polyline` `polygon` `rect` `g`;`color` 另允许线性/径向渐变与 `clipPath`。
 - 禁止:`mask` `filter` `pattern` `text` `image` `foreignObject` `use` `style` `script`、`class`、`transform`、外部引用、渐变中的 `currentColor`。原因:至少一个目标框架画不出或画错;`transform` 会让设计检查量错,变换直接写进坐标。
 - 名称用英文 kebab-case,描述图形而非用途(`trash`,不是 `delete`;用途写进 `meta.json` 的 `tags`)。不得以数字开头。
@@ -52,7 +56,8 @@
 ## 工程约定
 
 - 编译器与脚本用 TypeScript + Bun;原生适配用 Rust(edition 2024)。不要引入第二套脚本语言。
-- 命名:npm `@zerx-icons/<target>`,crate `zerx-icons-<target>`。
+- 命名:界面与文档里的产品名写 Zerx Icons;标识符用 npm `@zerx-icons/<target>`、crate `zerx-icons-<target>`。
+- 官网展示的安装命令与代码都由 `site/frameworks.ts` 生成。改动后在一个全新项目里照着执行一遍,不能只看页面。
 - 适配包的 API 遵循所在框架习惯;图标名、默认尺寸与无障碍语义在各框架一致:无 `label` 即装饰性,对读屏隐藏;有 `label` 则作为图像朗读。
 - 新增目标框架 = 一个 emitter + 一个适配包 + 一个示例,不改源和其他 emitter。
 - 渲染改动须在真实框架里截图比对。至少覆盖:16px 与 24px、浅色与深色、四种风格。

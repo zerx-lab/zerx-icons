@@ -1,0 +1,1 @@
+export default {"name":"phone","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M9 3H15a3 3 0 0 1 3 3V18a3 3 0 0 1 -3 3H9a3 3 0 0 1 -3 -3V6a3 3 0 0 1 3 -3z\"/></g><g><path d=\"M11 17h2\"/></g></g>","strokeWidth":2};

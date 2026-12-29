@@ -1,0 +1,1 @@
+export default {"name":"file-email","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M6 5h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-12a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3z\"/></g><g><path d=\"M3.9 6.9l6.3 4.8a3 3 0 0 0 3.6 0l6.3-4.8\"/></g></g>","strokeWidth":2};

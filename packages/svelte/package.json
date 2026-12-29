@@ -1,0 +1,41 @@
+{
+  "name": "@zerx-icons/svelte",
+  "version": "0.1.0",
+  "description": "Zerx Icons 的 Svelte 组件",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "*.js",
+    "*.svelte",
+    "*.d.ts"
+  ],
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "svelte": "./index.js",
+      "default": "./index.js"
+    },
+    "./line": {
+      "types": "./line.d.ts",
+      "default": "./line.js"
+    },
+    "./solid": {
+      "types": "./solid.d.ts",
+      "default": "./solid.js"
+    },
+    "./duotone": {
+      "types": "./duotone.d.ts",
+      "default": "./duotone.js"
+    },
+    "./color": {
+      "types": "./color.d.ts",
+      "default": "./color.js"
+    }
+  },
+  "dependencies": {
+    "@zerx-icons/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "svelte": ">=5.20"
+  }
+}

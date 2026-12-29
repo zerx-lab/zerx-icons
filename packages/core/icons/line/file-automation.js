@@ -1,0 +1,1 @@
+export default {"name":"file-automation","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M13 3L5 13.5h6.5L11 21l8-10.5h-6.5z\"/></g></g>","strokeWidth":2};

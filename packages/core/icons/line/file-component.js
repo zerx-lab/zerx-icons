@@ -1,0 +1,1 @@
+export default {"name":"file-component","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M12 3l3 3-3 3-3-3z\"/><path d=\"M6 9l3 3-3 3-3-3z\"/><path d=\"M18 9l3 3-3 3-3-3z\"/><path d=\"M12 15l3 3-3 3-3-3z\"/></g></g>","strokeWidth":2};

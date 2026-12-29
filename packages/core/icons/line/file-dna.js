@@ -1,0 +1,1 @@
+export default {"name":"file-dna","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M7 3c0 4.5 10 4.5 10 9s-10 4.5-10 9\"/><path d=\"M17 3c0 4.5-10 4.5-10 9s10 4.5 10 9\"/></g><g><path d=\"M7 12h10\"/></g></g>","strokeWidth":2};

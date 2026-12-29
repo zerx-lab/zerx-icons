@@ -1,0 +1,1 @@
+export default {"name":"file-font","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M5 10V6a3 3 0 0 1 3-3h5.17a2 2 0 0 1 1.42.59l3.82 3.82A2 2 0 0 1 19 8.83V10\"/></g><g><path d=\"M13 3v4a2 2 0 0 0 2 2h4\"/></g><g><path d=\"M6 21l6-9 6 9M8 18h8\"/></g></g>","strokeWidth":2};

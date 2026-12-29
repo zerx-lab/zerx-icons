@@ -1,0 +1,1 @@
+export default {"name":"file-network","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M21 8H3l5-5M3 16h18l-5 5\"/></g></g>","strokeWidth":2};

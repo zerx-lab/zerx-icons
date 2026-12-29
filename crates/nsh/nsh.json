@@ -1,0 +1,12 @@
+{
+  "nsh": ">=0.7",
+  "exports": {
+    "zerx-icons-nsh/line": "tsx/line.ts",
+    "zerx-icons-nsh/solid": "tsx/solid.ts",
+    "zerx-icons-nsh/duotone": "tsx/duotone.ts",
+    "zerx-icons-nsh/color": "tsx/color.ts"
+  },
+  "dependencies": {
+    "nsh-icon": "^0.2"
+  }
+}

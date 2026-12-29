@@ -1,0 +1,1 @@
+export default {"name":"usb-drive","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M6 10h12v8a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z\"/></g><g><path d=\"M8 10V3h8v7\"/><path d=\"M10 17h4\"/></g></g>","strokeWidth":2};

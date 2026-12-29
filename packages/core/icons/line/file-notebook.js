@@ -1,0 +1,1 @@
+export default {"name":"file-notebook","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M9 3h7a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-7a3 3 0 0 1 -3 -3v-12a3 3 0 0 1 3 -3z\"/></g><g><path d=\"M5 7.5h3M5 12h3M5 16.5h3\"/></g><g><path d=\"M12.4 10v4l3-2z\" fill=\"currentColor\"/></g></g>","strokeWidth":2};

@@ -1,0 +1,1 @@
+export default {"name":"file-gcode","style":"duotone","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M8 3h8v5l-2.5 3h-3L8 8z\" fill=\"currentColor\" fill-opacity=\"0.2\" stroke=\"none\"/><path d=\"M8 3h8v5l-2.5 3h-3L8 8z\"/></g><g><path d=\"M12 11v4a2 2 0 0 1-2 2H6M3 21h18\"/></g></g>","strokeWidth":2};

@@ -1,0 +1,11 @@
+[package]
+name = "zerx-icons-nsh"
+version = "0.1.0"
+edition = "2024"
+description = "Zerx Icons 图标,用于 Native Shell (NSH) 应用"
+keywords = ["nsh", "nshm", "icons", "svg"]
+include = ["/Cargo.toml", "/nsh.json", "/src/**", "/tsx/**"]
+
+[dependencies]
+nsh-core = ">=0.7"
+nsh-icon = "0.2.6"

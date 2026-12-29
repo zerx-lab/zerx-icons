@@ -1,0 +1,1 @@
+export default {"name":"file-readme","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M12 6.5C10.3 5 7.8 4.1 4 4a1 1 0 0 0-1 1v11.5a1 1 0 0 0 1 1c3.6.1 6.2.9 8 2.5 1.8-1.6 4.4-2.4 8-2.5a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1c-3.8.1-6.3 1-8 2.5z\"/></g><g><path d=\"M12 6.5V20\"/></g></g>","strokeWidth":2};

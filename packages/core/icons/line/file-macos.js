@@ -1,0 +1,1 @@
+export default {"name":"file-macos","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M7 4H17a3 3 0 0 1 3 3V17a3 3 0 0 1 -3 3H7a3 3 0 0 1 -3 -3V7a3 3 0 0 1 3 -3z\"/></g><g><path d=\"M8 7.5h.01M12 7.5h.01M16 7.5h.01\"/><path d=\"M4 11h16\"/><path d=\"M8.5 16h7\"/></g></g>","strokeWidth":2};

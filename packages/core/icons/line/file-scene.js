@@ -1,0 +1,1 @@
+export default {"name":"file-scene","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M4 8V7a3 3 0 0 1 3-3h1M16 4h1a3 3 0 0 1 3 3v1M20 16v1a3 3 0 0 1-3 3h-1M8 20H7a3 3 0 0 1-3-3v-1\"/></g><g><path d=\"M12 8l3.46 2v4L12 16l-3.46-2v-4z\"/></g></g>","strokeWidth":2};

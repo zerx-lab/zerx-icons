@@ -30,7 +30,7 @@ flowchart LR
 | 目标 | 接入点 | 单色跟随 | 多色 |
 |---|---|---|---|
 | Web | 内联 `<svg>` 组件 | `currentColor` | 直接支持 |
-| NSH | `nsh_icon::Icon::new(name, data_uri)`,TSX 复用 `<Icon>` | `svg()` 取文字颜色 | 直接支持 |
+| NSH | `nsh_icon::Icon::new(name, data_uri)`,TSX 复用 `<Icon>` | `svg()` 取文字颜色 | 直接支持(已在 macOS 截图确认) |
 | StencilKit | `stencil_icons_build::extend(&[dir], "Icon")` | 按根属性判定 Stroke / Fill | Mixed / Color |
 | gpui | `svg().path()` + `AssetSource` | `text_color` | 必须改用 `img()` |
 | gpui-kit | 实现 `IconNamed`,交给 `Icon` | 同 gpui | 同 gpui |
@@ -41,6 +41,8 @@ flowchart LR
 - `svg()` 把 SVG 转为画布矢量操作:忽略 mask 和 filter,不画 pattern、text、image,渐变里的 `currentColor` 变黑(`nsh-core/src/svg/drawing.rs`)。源规范的禁用清单主要由此而来。
 - `nsh-icon` 已解决 `currentColor`、线宽、无障碍和按需打包。我们只发布一个依赖它的图标集,Rust 关联常量与 TSX 导出常量使用同一份 data URI。
 - 其实测:链接 2 个图标增加 640 B,全量 1818 个增加 1.24 MiB。按需打包因此是硬性要求。
+- 每种风格一个 Rust 类型(`ZerxLine::Folder`)和一个 TSX 入口(`zerx-icons-nsh/line`),图标名与 Web 包一致。默认边长沿用 `nsh-icon` 的 16,Web 是 24。
+- data URI 里的属性用单引号:`nsh-icon` 靠查找 `stroke-width='` 改线宽。
 - TSX 侧没有 `Svg` 元素(0.11 类型声明),所以不能绕开 `nsh-icon` 的 Rust 组件,除非用 `Canvas` + `Path2D`。
 
 ### StencilKit
@@ -73,7 +75,12 @@ stencil_icons_build::extend(&[&dir], "Icon");
 
 ### Web
 
-- 核心包只含图标数据与类型,各框架包是薄组件。先做 `core`、`react`、`vue` 和静态 SVG,其他框架按需加 emitter。
+- `core` 只含图标数据、类型和 `toSvg`,各框架包是薄组件;`svg` 是静态文件。运行时手写在各包的 `index`,随图标变化的清单由 `compiler/emit/web.ts` 生成。
+- 根元素的颜色与描边放在内层 `<g>`,线宽留在 `<svg>` 上,使用者才能改。
+- 渐变 id 由各框架的 `useId` 之类生成:同一图标出现多次时,引用到被隐藏的副本会画不出来。
+- Solid 只支持 1.9:`vite-plugin-solid` 正式版还不支持 Solid 2(2026-12)。组件用 `Dynamic` 而不是 JSX,发布的就是普通 JS。
+- Svelte 的图标是数据,由 `<Icon icon={…}>` 绘制,不必为每个图标生成一个 `.svelte` 文件。
+- 未发布期间用 `bun run pack` 打成 tgz 安装。不能直接装 `packages/` 里的目录:`workspace:*` 在外面解析不到,软链还会带进第二份 React。
 - 每个图标一个 ES 模块,`sideEffects: false`。
 
 ## 文件类型图标的图形语言
@@ -96,7 +103,7 @@ compiler/           解析、校验、IR、emitters(TypeScript + Bun)
 packages/<target>/  npm 包
 crates/<target>/    Rust crate
 examples/<target>/  每个目标一个可运行示例,兼作截图比对
-site/               官网:首页与「全部图标」
+site/               官网:首页、图标与文档
 docs/
 ```
 
@@ -121,7 +128,15 @@ IR 只描述"哪个部件的哪个属性如何随时间变化",由各后端用�
 - gpui 的 `PathBuilder` 有 `dash_array`,但偏移固定为 0,所以描边进度必须自行计算。求值器做成不依赖框架的 crate `zerx-icons-motion`。
 - gpui 上整体旋转之类的动画只需 `with_transformation`,不必逐帧重建路径。
 - 首版不做路径变形:各框架要求不一,且需要源路径段数一致。
+- 每种含义对应哪个动作、幅度与时长,见 [图标设计规范](icon-design.md#动画)。
 - StencilKit 内置的图标组件把整个图标录制为一份绘制,不能单独驱动部件,动态图标需要另一条渲染路径。
+
+## 派生风格
+
+像素抖动(`dither`)与粒子(`particle`)由编译器在解析之后、emitter 之前算出,作为普通风格写进 IR。emitter 不知道哪些风格是派生的,各框架无需改动。参数见 [图标设计规范](icon-design.md#新增风格)。
+
+- 输出只含 `path`(抖动)或 `circle`(粒子),每个 `data-part` 一组。
+- 体积是 `line` 的十倍以上,各风格因此必须能单独引入。
 
 ## 3D 图标
 
@@ -141,10 +156,11 @@ IR 只描述"哪个部件的哪个属性如何随时间变化",由各后端用�
 
 1. **静态闭环**:源格式与校验器、IR、约 20 个覆盖四种风格的图标,打通 Web、NSH、StencilKit、gpui 四个后端及示例。先用这批图标暴露框架差异,再扩充数量。
 2. **规模化**:更多图标与 Web 框架、预览站点、别名与弃用流程、发布流程。
-3. **动态图标**:`motion.json` 与求值器,先用 5 个图标验证四个后端表现一致。
-4. **3D 图标**:离线渲染管线与位图分发,之后再做实时渲染。
+3. **派生风格**:`dither` 与 `particle`,一次覆盖全部图标。
+4. **动态图标**:`motion.json` 与求值器,先用 5 个图标验证四个后端表现一致。
+5. **3D 图标**:离线渲染管线与位图分发,之后再做实时渲染。
 
-第 1 步就在 SVG 里保留 `data-part`,第 3 步不必返工源文件。
+第 1 步就在 SVG 里保留 `data-part`,第 3、4 步不必返工源文件。
 
 ## 待定
 

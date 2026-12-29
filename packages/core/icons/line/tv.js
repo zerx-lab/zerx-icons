@@ -1,0 +1,1 @@
+export default {"name":"tv","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M6 8H18a3 3 0 0 1 3 3V17a3 3 0 0 1 -3 3H6a3 3 0 0 1 -3 -3V11a3 3 0 0 1 3 -3z\"/></g><g><path d=\"M8 4l4 4 4-4\"/><path d=\"M17 12h.01M17 16h.01\"/></g></g>","strokeWidth":2};

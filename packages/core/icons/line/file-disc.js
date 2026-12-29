@@ -1,0 +1,1 @@
+export default {"name":"file-disc","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0z\"/></g><g><path d=\"M6.5 12A5.5 5.5 0 0 1 12 6.5\"/></g><g><path d=\"M10 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0z\"/></g></g>","strokeWidth":2};

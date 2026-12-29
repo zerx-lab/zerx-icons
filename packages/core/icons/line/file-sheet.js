@@ -1,0 +1,1 @@
+export default {"name":"file-sheet","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-10a3 3 0 0 1-3-3v-10a3 3 0 0 1 3-3z\"/></g><g><path d=\"M4 10h16\"/></g><g><path d=\"M10 10v10M4 15h16\"/></g></g>","strokeWidth":2};

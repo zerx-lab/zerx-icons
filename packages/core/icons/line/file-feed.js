@@ -1,0 +1,1 @@
+export default {"name":"file-feed","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1 -3 3h-10a3 3 0 0 1 -3 -3v-10a3 3 0 0 1 3 -3z\"/></g><g><path d=\"M8 16h.01M8 12a4 4 0 0 1 4 4M8 8a8 8 0 0 1 8 8\"/></g></g>","strokeWidth":2};

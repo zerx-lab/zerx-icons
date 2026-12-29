@@ -1,0 +1,1 @@
+export default {"name":"file-license","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M12 3v18M8 21h8M5.5 7c2.6 0 4.4-.8 6.5-2 2.1 1.2 3.9 2 6.5 2\"/></g><g><path d=\"M5.5 7L3 13.5a2.5 2.5 0 0 0 5 0zM18.5 7L16 13.5a2.5 2.5 0 0 0 5 0z\"/></g></g>","strokeWidth":2};

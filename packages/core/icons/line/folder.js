@@ -1,0 +1,1 @@
+export default {"name":"folder","style":"line","body":"<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g><path d=\"M3 17V7a3 3 0 0 1 3-3h2.93a3 3 0 0 1 2.12.88l1.24 1.24a3 3 0 0 0 2.12.88H18a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z\"/></g><g><path d=\"M3 11h18\"/></g></g>","strokeWidth":2};
