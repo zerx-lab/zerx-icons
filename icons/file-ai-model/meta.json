@@ -4,6 +4,7 @@
     "en": "AI model"
   },
   "category": "code",
+  "multicolor": true,
   "tags": ["weights", "llm", "neural", "checkpoint", "权重", "大模型", "神经网络"],
   "match": {
     "extensions": ["caffemodel", "ckpt", "engine", "ggml", "gguf", "keras", "llamafile", "lora", "mar", "mlmodel", "mlmodelc", "mlpackage", "nemo", "om", "onnx", "params", "pb", "pdparams", "pt", "pth", "rknn", "safetensors", "tflite", "weights"]

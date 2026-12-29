@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
   <linearGradient id="a" x1="12" y1="3" x2="12" y2="21" gradientUnits="userSpaceOnUse">
-    <stop stop-color="#23577A"/>
-    <stop offset="1" stop-color="#0E2740"/>
+    <stop stop-color="#024D79"/>
+    <stop offset="1" stop-color="#0B3555"/>
   </linearGradient>
   <linearGradient id="b" x1="4" y1="12" x2="20" y2="12" gradientUnits="userSpaceOnUse">
-    <stop stop-color="#5CF2D6"/>
-    <stop offset="1" stop-color="#5AB8FF"/>
+    <stop stop-color="#99E6BE"/>
+    <stop offset="1" stop-color="#39B2E8"/>
   </linearGradient>
   <g data-part="body">
     <path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4v-10a4 4 0 0 1 4 -4z" fill="url(#a)"/>
   </g>
   <g data-part="detail">
-    <path d="M6 6h1M17 6h1M6 18h1M17 18h1" fill="none" stroke="#fff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.35"/>
+    <path d="M6 6h1M17 6h1M6 18h1M17 18h1" fill="none" stroke="#FFF" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.4"/>
   </g>
   <g data-part="glyph">
     <path d="M6 12h1.5l2-4 4 8 2-4H18" fill="none" stroke="url(#b)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>

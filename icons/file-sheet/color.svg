@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
   <linearGradient id="a" x1="12" y1="3" x2="12" y2="21" gradientUnits="userSpaceOnUse">
-    <stop stop-color="#4FD08B"/>
-    <stop offset="1" stop-color="#138A4E"/>
+    <stop stop-color="#5CD79D"/>
+    <stop offset="1" stop-color="#008E5A"/>
   </linearGradient>
   <g data-part="body">
     <path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-10a4 4 0 0 1-4-4v-10a4 4 0 0 1 4-4z" fill="url(#a)"/>
   </g>
   <g data-part="detail">
-    <path d="M7 3h10a4 4 0 0 1 4 4v2H3V7a4 4 0 0 1 4-4z" fill="#CFF5DF"/>
-    <path d="M9 9h12v6H9z" fill="#fff" fill-opacity="0.22"/>
+    <path d="M7 3h10a4 4 0 0 1 4 4v2H3V7a4 4 0 0 1 4-4z" fill="#CBF1DB"/>
+    <path d="M9 9h12v6H9z" fill="#FFF" fill-opacity="0.2"/>
   </g>
   <g data-part="glyph">
-    <path d="M3 15h18M9 9v12" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round" stroke-opacity="0.92"/>
+    <path d="M3 15h18M9 9v12" fill="none" stroke="#FFF" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round"/>
   </g>
 </svg>

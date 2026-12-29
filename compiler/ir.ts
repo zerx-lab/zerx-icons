@@ -16,6 +16,8 @@ const lowercase = z.string().regex(/^[^\s/A-Z]+$/, "必须是非空的小写名�
 const Meta = z.strictObject({
   title: z.strictObject({ zh: z.string().min(1), en: z.string().min(1) }),
   category: z.enum(CATEGORIES),
+  /** 题材本身多彩(调色板、光谱),彩色版可超过 3 个色系。 */
+  multicolor: z.literal(true).optional(),
   tags: z.array(z.string().min(1)),
   aliases: z.array(z.string()).optional(),
   /** 该图标对应哪些文件;`default` 是全部落空时的图标。 */

@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
   <linearGradient id="a" x1="12" y1="4" x2="12" y2="22" gradientUnits="userSpaceOnUse">
-    <stop stop-color="#5CB6FF"/>
-    <stop offset="1" stop-color="#2F6FEA"/>
+    <stop stop-color="#64A6FF"/>
+    <stop offset="1" stop-color="#1B6FED"/>
   </linearGradient>
   <linearGradient id="b" x1="12" y1="2" x2="12" y2="10" gradientUnits="userSpaceOnUse">
-    <stop stop-color="#FFB35C"/>
-    <stop offset="1" stop-color="#F27A32"/>
+    <stop stop-color="#FFA268"/>
+    <stop offset="1" stop-color="#F97D25"/>
   </linearGradient>
   <clipPath id="c">
     <path d="M11 4a9 9 0 1 0 9 9 1 1 0 0 0-1-1h-7V5a1 1 0 0 0-1-1z"/>
@@ -15,6 +15,6 @@
     <path d="M15 3a6 6 0 0 1 6 6h-6z" fill="url(#b)" stroke="url(#b)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g data-part="detail">
-    <g clip-path="url(#c)"><path d="M11 13L2 18V0h10v13z" fill="#7C5CF0"/></g>
+    <g clip-path="url(#c)"><path d="M11 13L2 18V0h10v13z" fill="#7259EB"/></g>
   </g>
 </svg>

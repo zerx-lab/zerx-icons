@@ -4,6 +4,7 @@
     "en": "Astronomy"
   },
   "category": "image",
+  "multicolor": true,
   "tags": ["fits", "telescope", "planet", "space", "天体", "望远镜", "行星"],
   "match": {
     "extensions": ["fit", "fits", "fts", "xisf"]

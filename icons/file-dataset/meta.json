@@ -4,6 +4,7 @@
     "en": "Dataset"
   },
   "category": "system",
+  "multicolor": true,
   "tags": ["parquet", "numpy", "matrix", "tensor", "heatmap", "矩阵", "张量", "列存"],
   "match": {
     "extensions": ["arff", "arrow", "avro", "cbor", "cdf", "dta", "feather", "grb", "grib", "grib2", "h5", "hdf5", "ipc", "joblib", "lance", "libsvm", "mat", "msgpack", "mtx", "n3", "netcdf", "npy", "npz", "nq", "nt", "orc", "parquet", "pickle", "pkl", "por", "rdata", "rds", "root", "sas7bdat", "tfrecord", "trig", "ttl", "vtk", "vtu", "zarr", "zsav"]

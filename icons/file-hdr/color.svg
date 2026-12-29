@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
   <linearGradient id="a" x1="12" y1="7" x2="12" y2="17" gradientUnits="userSpaceOnUse">
-    <stop stop-color="#FFD95A"/>
-    <stop offset="1" stop-color="#FF9A2E"/>
+    <stop stop-color="#FACD46"/>
+    <stop offset="1" stop-color="#F7AB22"/>
   </linearGradient>
   <g data-part="body">
-    <path d="M17.66 17.66L18.36 18.36M6.34 17.66L5.64 18.36M6.34 6.34L5.64 5.64M17.66 6.34L18.36 5.64" fill="none" stroke="#FFB84D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M20 12L21 12M12 20L12 21M4 12L3 12M12 4L12 3" fill="none" stroke="#FF8A3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M17.66 17.66L18.36 18.36M6.34 17.66L5.64 18.36M6.34 6.34L5.64 5.64M17.66 6.34L18.36 5.64" fill="none" stroke="#F7AB22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M20 12L21 12M12 20L12 21M4 12L3 12M12 4L12 3" fill="none" stroke="#F97D25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0z" fill="url(#a)"/>
   </g>
   <g data-part="detail">
-    <path d="M12 7a5 5 0 0 0 0 10z" fill="#F0702A" fill-opacity="0.75"/>
+    <path d="M12 7a5 5 0 0 0 0 10z" fill="#F97D25" fill-opacity="0.8"/>
   </g>
 </svg>

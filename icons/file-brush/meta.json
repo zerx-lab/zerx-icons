@@ -4,6 +4,7 @@
     "en": "Brush"
   },
   "category": "image",
+  "multicolor": true,
   "tags": ["photoshop", "procreate", "paint", "preset", "画笔", "预设"],
   "match": {
     "extensions": ["abr", "brush", "brushset", "gih", "kpp", "procreate", "sut"]

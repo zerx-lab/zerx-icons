@@ -4,6 +4,7 @@
     "en": "macOS app"
   },
   "category": "install",
+  "multicolor": true,
   "tags": ["mac", "apple", "osx", "dock", "程序", "软件", "苹果电脑"],
   "match": {
     "extensions": ["app", "mpkg", "osx", "pkg"]

@@ -4,6 +4,7 @@
     "en": "Mind map"
   },
   "category": "document",
+  "multicolor": true,
   "tags": ["xmind", "outline", "brainstorm", "tree", "脑图", "大纲", "头脑风暴"],
   "match": {
     "extensions": ["emmx", "itmz", "km", "mindmap", "mindnode", "mmap", "opml", "opx", "smmx", "xmind"]

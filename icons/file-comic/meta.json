@@ -4,6 +4,7 @@
     "en": "Comic"
   },
   "category": "document",
+  "multicolor": true,
   "tags": ["manga", "panel", "webtoon", "条漫", "分格"],
   "match": {
     "extensions": ["cb7", "cba", "cbr", "cbt", "cbz"]

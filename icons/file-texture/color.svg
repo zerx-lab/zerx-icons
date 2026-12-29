@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
   <linearGradient id="a" x1="12" y1="3" x2="12" y2="21" gradientUnits="userSpaceOnUse">
-    <stop stop-color="#FFE4F1"/>
-    <stop offset="1" stop-color="#E9D5FF"/>
+    <stop stop-color="#FFDBE9"/>
+    <stop offset="1" stop-color="#F1DEFF"/>
   </linearGradient>
   <linearGradient id="b" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
-    <stop stop-color="#F062A6"/>
-    <stop offset="1" stop-color="#7C3AED"/>
+    <stop stop-color="#FB6AA8"/>
+    <stop offset="1" stop-color="#7259EB"/>
   </linearGradient>
   <clipPath id="c">
     <path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4v-10a4 4 0 0 1 4 -4z"/>

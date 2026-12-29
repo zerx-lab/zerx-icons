@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
   <linearGradient id="a" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse">
-    <stop stop-color="#FF7A6E"/>
-    <stop offset="1" stop-color="#D5303B"/>
+    <stop stop-color="#FE726A"/>
+    <stop offset="1" stop-color="#D62B31"/>
   </linearGradient>
   <g data-part="body">
     <path d="M13.17 2H8a4 4 0 0 0-4 4v12a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4V8.83a2 2 0 0 0-.59-1.42l-4.82-4.82A2 2 0 0 0 13.17 2z" fill="url(#a)"/>
   </g>
   <g data-part="detail">
-    <path d="M13.17 2H13v4.5A2.5 2.5 0 0 0 15.5 9H20v-.17a2 2 0 0 0-.59-1.42l-4.82-4.82A2 2 0 0 0 13.17 2z" fill="#FFC9C2"/>
+    <path d="M13.17 2H13v4.5A2.5 2.5 0 0 0 15.5 9H20v-.17a2 2 0 0 0-.59-1.42l-4.82-4.82A2 2 0 0 0 13.17 2z" fill="#FFC1BA"/>
   </g>
   <g data-part="glyph">
-    <path d="M6.65 17.3v-5h.95a1.4 1.4 0 0 1 0 2.8h-.95M11 12.3v5a2.4 2.5 0 0 0 0-5zM15.5 17.3v-5h1.85M15.5 14.8h1.45" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M6.65 17.3v-5h.95a1.4 1.4 0 0 1 0 2.8h-.95M11 12.3v5a2.4 2.5 0 0 0 0-5zM15.5 17.3v-5h1.85M15.5 14.8h1.45" fill="none" stroke="#FFF" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>

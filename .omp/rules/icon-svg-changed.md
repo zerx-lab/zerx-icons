@@ -20,4 +20,5 @@ condition:
 - 同一图标的 `line`、`solid`、`duotone`、`color` 已同步,外轮廓重合。
 - 全部改完后运行 `bun run build` 和 `bun run check`。
 - 在 16px 与 24px、浅色与深色下看过四种风格。
-- 检查不通过时改图形,不放宽阈值,不改 `data-part` 绕过。
+- `color` 的颜色、不透明度、线宽都取自 `compiler/paint.ts`,渐变上浅下深。
+- 检查不通过时改图形,不放宽阈值,不改 `data-part` 或写 `multicolor` 绕过。

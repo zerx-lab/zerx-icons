@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
   <linearGradient id="a" x1="12" y1="3" x2="12" y2="21" gradientUnits="userSpaceOnUse">
-    <stop stop-color="#35C288"/>
-    <stop offset="1" stop-color="#0E7A55"/>
+    <stop stop-color="#05C380"/>
+    <stop offset="1" stop-color="#007348"/>
   </linearGradient>
   <g data-part="body">
     <path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4v-10a4 4 0 0 1 4 -4z" fill="url(#a)"/>
   </g>
   <g data-part="detail">
-    <path d="M9 4v5M20 8h-5M4 16h5M15 15v5" fill="none" stroke="#FFD369" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M7 10a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM13 14a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM13.6 8a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0zM7.6 16a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z" fill="#FFD369"/>
-    <path d="M8.2 10a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0zM14.2 14a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0z" fill="#0B5F43"/>
+    <path d="M9 4v5M20 8h-5M4 16h5M15 15v5" fill="none" stroke="#FFC970" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M7 10a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM13 14a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM13.6 8a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0zM7.6 16a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z" fill="#FFC970"/>
+    <path d="M8.2 10a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0zM14.2 14a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0z" fill="#005835"/>
   </g>
 </svg>

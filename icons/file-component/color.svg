@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
   <linearGradient id="a" x1="12" y1="2" x2="12" y2="10" gradientUnits="userSpaceOnUse">
-    <stop stop-color="#5CC8FF"/>
-    <stop offset="1" stop-color="#2F8DF0"/>
+    <stop stop-color="#8EBFFE"/>
+    <stop offset="1" stop-color="#378AFF"/>
   </linearGradient>
   <linearGradient id="b" x1="12" y1="8" x2="12" y2="16" gradientUnits="userSpaceOnUse">
-    <stop stop-color="#7F9BFF"/>
-    <stop offset="1" stop-color="#4C62E6"/>
+    <stop stop-color="#64A6FF"/>
+    <stop offset="1" stop-color="#1B6FED"/>
   </linearGradient>
   <linearGradient id="c" x1="12" y1="8" x2="12" y2="16" gradientUnits="userSpaceOnUse">
-    <stop stop-color="#B08CFF"/>
-    <stop offset="1" stop-color="#7A4FE8"/>
+    <stop stop-color="#9F93FF"/>
+    <stop offset="1" stop-color="#7259EB"/>
   </linearGradient>
   <linearGradient id="d" x1="12" y1="14" x2="12" y2="22" gradientUnits="userSpaceOnUse">
-    <stop stop-color="#FF8FC4"/>
-    <stop offset="1" stop-color="#E9529A"/>
+    <stop stop-color="#FF96C1"/>
+    <stop offset="1" stop-color="#E64A8E"/>
   </linearGradient>
   <g data-part="body">
     <path d="M12 3l3 3-3 3-3-3z" fill="url(#a)" stroke="url(#a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
