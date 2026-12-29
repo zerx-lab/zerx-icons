@@ -75,6 +75,13 @@ const zh = {
   copied: "已复制",
   copyFailed: "复制失败",
   close: "关闭",
+  badges: "状态徽标",
+  badgeTone: "徽标颜色",
+  badgeMono: "单色徽标",
+  badgeColor: "彩色徽标",
+  noBadge: "无徽标",
+  motion: "悬停动画",
+  play: "播放动画",
 
   docsTitle: "文档 · Zerx Icons",
   contents: "目录",
@@ -98,7 +105,7 @@ const zh = {
   strokeOption: "线宽，用于线性与双色。",
   otherOptions: "其他",
   otherOptionsText: "React、Vue、Svelte 与 Solid 传给 <svg> 元素，包括 class、style 与事件。",
-  nshSize: "{web}，NSH 为 {nsh}",
+  nshSize: "{web}，NSH 为 {nsh}，gpui-kit 与文字同高",
   frameworks: "框架",
   installHeading: "安装",
   usage: "使用",
@@ -111,6 +118,7 @@ const zh = {
   svgNote: "静态文件，用于 <img>、CSS 或设计工具。单色风格在 <img> 里显示为黑色。",
   nshNote: "NSH 0.7 及以上，由 nsh-icon 的 Icon 绘制。单色风格跟随文字颜色。",
   "nsh-rustNote": "每种风格一个类型，图标是关联常量。用到的图标才进二进制。",
+  "gpui-kitNote": "gpui-kit 1.1 及以上。单色风格也可以交给 Icon 与 Button::icon()，用到的图标先在启动时登记到 ZerxAssets。使用 gpui-fast 时，安装命令加上 --no-default-features --features gpui-fast。",
 } satisfies Record<Style | `${Style}Note` | Category, string> & Partial<Record<Hue, string>> & Record<string, string>;
 
 export type MessageKey = keyof typeof zh;
@@ -186,6 +194,13 @@ const en: Record<MessageKey, string> = {
   copied: "Copied",
   copyFailed: "Copy failed",
   close: "Close",
+  badges: "Status badge",
+  badgeTone: "Badge color",
+  badgeMono: "Mono badges",
+  badgeColor: "Color badges",
+  noBadge: "No badge",
+  motion: "Hover motion",
+  play: "Play motion",
 
   docsTitle: "Docs · Zerx Icons",
   contents: "Contents",
@@ -209,7 +224,7 @@ const en: Record<MessageKey, string> = {
   strokeOption: "Stroke width, for line and duotone.",
   otherOptions: "Others",
   otherOptionsText: "React, Vue, Svelte and Solid pass them to the <svg> element, including class, style and events.",
-  nshSize: "{web}, or {nsh} in NSH",
+  nshSize: "{web}, {nsh} in NSH, or the text size in gpui-kit",
   frameworks: "Frameworks",
   installHeading: "Install",
   usage: "Use",
@@ -222,6 +237,7 @@ const en: Record<MessageKey, string> = {
   svgNote: "Static files for <img>, CSS or design tools. Single-color styles are black in an <img>.",
   nshNote: "NSH 0.7 or later, drawn by Icon from nsh-icon. Single-color styles follow the text color.",
   "nsh-rustNote": "One type per style, with icons as associated constants. Only the icons you use are in the binary.",
+  "gpui-kitNote": "gpui-kit 1.1 or later. Single-color styles also work in Icon and Button::icon(), once the icons you use are listed in ZerxAssets at startup. With gpui-fast, add --no-default-features --features gpui-fast to the install command.",
 };
 
 export const MESSAGES: Record<Language, Record<MessageKey, string>> = { zh, en };

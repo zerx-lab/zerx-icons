@@ -1,0 +1,1 @@
+{ "action": "blink", "still": ["solid"], "parts": { "eyes": { "opacity": 0.4 } } }

@@ -4,14 +4,22 @@
   "description": "Zerx Icons 图标数据,每个图标一个 ES 模块",
   "license": "Apache-2.0",
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": ["*.css"],
   "files": [
     "index.js",
     "index.d.ts",
     "icon.d.ts",
+    "motion.css",
+    "badges.js",
+    "badges.d.ts",
     "icons"
   ],
   "exports": {
+    "./motion.css": "./motion.css",
+    "./badges": {
+      "types": "./badges.d.ts",
+      "default": "./badges.js"
+    },
     ".": {
       "types": "./index.d.ts",
       "default": "./index.js"

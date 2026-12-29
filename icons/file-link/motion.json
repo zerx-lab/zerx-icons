@@ -1,0 +1,1 @@
+{ "action": "hold", "parts": { "left": { "translate": [-0.75, 0] }, "right": { "translate": [0.75, 0] } } }

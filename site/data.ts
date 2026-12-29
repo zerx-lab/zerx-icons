@@ -1,6 +1,7 @@
 // 「全部图标」页的数据:一份只含文字的索引,加上按风格切片的 SVG。
 // 索引一次取完,用来搜索;SVG 只取看得见的那几片,图标再多首屏也不变重。
 import type { Icon, IconMeta } from "../compiler/ir.ts";
+import { webSvg } from "../compiler/emit/web.ts";
 import { CATEGORIES } from "../compiler/ir.ts";
 import { serializeSvg, STYLES, type Style } from "../compiler/svg.ts";
 
@@ -23,6 +24,8 @@ export type Entry = [
   tags: string[],
   /** 对应的扩展名(带点)与文件名。 */
   files: string[],
+  /** 能否叠状态徽标。 */
+  badge: boolean,
 ];
 
 export interface CatalogIndex {
@@ -44,8 +47,7 @@ export function ordered(icons: readonly Icon[]): Icon[] {
 }
 
 export function markup(icon: Icon, style: Style): string | null {
-  const node = icon.svg[style];
-  return node ? serializeSvg(node, "zx-", true) : null;
+  return icon.svg[style] ? serializeSvg(webSvg(icon, style).moving, "zx-", true) : null;
 }
 
 /** 取自彩色版第一条渐变:浅色主题用深端,深色主题用浅端。 */
@@ -61,7 +63,7 @@ export function dataFiles(source: readonly Icon[]): Map<string, string> {
     const { name, meta, svg } = icon;
     const styles = STYLES.reduce((mask, style, bit) => (svg[style] ? mask | (1 << bit) : mask), 0);
     const files = [...(meta.match.extensions ?? []).map((extension) => `.${extension}`), ...(meta.match.fileNames ?? [])];
-    return [name, meta.title.zh, meta.title.en, CATEGORIES.indexOf(meta.category), styles, ...accents(icon), meta.tags, files];
+    return [name, meta.title.zh, meta.title.en, CATEGORIES.indexOf(meta.category), styles, ...accents(icon), meta.tags, files, meta.badge ?? true];
   });
   const chunks = STYLES.flatMap((style) =>
     Array.from({ length: Math.ceil(icons.length / CHUNK_SIZE) }, (_, n): [string, string] => {

@@ -1,4 +1,5 @@
 <script setup>
+import { Plus } from "@zerx-icons/vue/badges";
 import { FileImage as ColorImage, Folder as ColorFolder } from "@zerx-icons/vue/color";
 import { FileImage as DuotoneImage } from "@zerx-icons/vue/duotone";
 import { Folder } from "@zerx-icons/vue/line";
@@ -13,4 +14,5 @@ import { FileImage as SolidImage } from "@zerx-icons/vue/solid";
   <DuotoneImage />
   <ColorImage />
   <ColorFolder :size="32" label="文件夹" />
+  <SolidImage :size="32" :badge="Plus" badge-tone="color" />
 </template>

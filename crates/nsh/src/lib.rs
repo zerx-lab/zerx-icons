@@ -22,20 +22,65 @@
 //! ```
 //!
 //! 每个图标都是常量,应用只包含用到的那些。
+//!
+//! # 动画与徽标
+//!
+//! 悬停动画和右下角的状态徽标用 [`motion_icon`],图标取自 `Zerx<风格>Motion`:
+//!
+//! ```
+//! use nsh_core::prelude::*;
+//! use zerx_icons_nsh::{BadgeTone, ZerxBadge, ZerxLine, ZerxLineMotion, motion_icon};
+//!
+//! #[component]
+//! fn Actions() -> impl IntoElement {
+//!     let hover = signal(false);
+//!     view()
+//!         // 跟随鼠标。
+//!         .child(motion_icon().icon(ZerxLineMotion::Folder).badge(ZerxBadge::Plus).label("新建文件夹"))
+//!         // 由外层决定:整行悬停时播放。
+//!         .child(
+//!             view()
+//!                 .on_mouse_enter(move |_: &MouseEvent| hover.set(true))
+//!                 .on_mouse_leave(move |_: &MouseEvent| hover.set(false))
+//!                 .child(motion_icon().icon(ZerxLineMotion::FileCheck).hover(Some(hover.get()))),
+//!         )
+//!         // 静态图标也能叠徽标。
+//!         .child(motion_icon().icon(ZerxLine::File.data_uri()).size(24.0).badge(ZerxBadge::Check).badge_tone(BadgeTone::Color))
+//! }
+//! ```
+//!
+//! TSX:
+//!
+//! ```tsx
+//! import { MotionIcon } from "zerx-icons-nsh/motion";
+//! import { Plus } from "zerx-icons-nsh/badges";
+//! import { Folder } from "zerx-icons-nsh/motion/line";
+//!
+//! <MotionIcon icon={Folder} badge={Plus} size={24} class="text-foreground" />
+//! ```
 
+mod badges;
 mod color;
 mod duotone;
 mod line;
+mod motion;
 mod solid;
 
 use nsh_core::prelude::*;
 
+pub use badges::ZerxBadge;
 pub use color::ZerxColor;
 pub use duotone::ZerxDuotone;
 pub use line::ZerxLine;
+pub use motion::{
+    BadgeTone, MotionIcon, MotionIconElement, MotionIconProps, ZerxColorMotion, ZerxDuotoneMotion, ZerxLineMotion,
+    ZerxSolidMotion, motion_icon,
+};
 pub use nsh_icon::{Icon, icon, icon_set, labeled_icon};
 pub use solid::ZerxSolid;
 
-/// 图标以 TSX 源码导出(见 `nsh.json`);这个入口不注册任何东西,只让本 crate 成为 nshm。
-#[native_module("zerx-icons-nsh/native")]
-fn native(_registry: &mut Registry) {}
+/// 静态图标以 TSX 源码导出(见 `nsh.json`);这里注册 TSX 的 `<MotionIcon>`。
+#[native_module("zerx-icons-nsh/motion")]
+fn native(registry: &mut Registry) {
+    registry.register::<MotionIcon>();
+}

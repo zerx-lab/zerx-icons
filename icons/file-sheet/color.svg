@@ -10,7 +10,10 @@
     <path d="M7 3h10a4 4 0 0 1 4 4v2H3V7a4 4 0 0 1 4-4z" fill="#CBF1DB"/>
     <path d="M9 9h12v6H9z" fill="#FFF" fill-opacity="0.2"/>
   </g>
-  <g data-part="glyph">
-    <path d="M3 15h18M9 9v12" fill="none" stroke="#FFF" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  <g data-part="glyph" data-move="column">
+    <path d="M9 9v12" fill="none" stroke="#FFF" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round"/>
+  </g>
+  <g data-part="glyph" data-move="row">
+    <path d="M3 15h18" fill="none" stroke="#FFF" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round"/>
   </g>
 </svg>

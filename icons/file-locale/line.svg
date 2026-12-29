@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <g data-part="body">
+  <g data-part="body" data-move="source">
     <path d="M3 6h9.5M7.5 3v1.5M11 6c-.8 3.6-3.6 6.6-7.5 8.2M5.3 9.6c.9 1.8 2.6 3.4 4.7 4.4"/>
   </g>
-  <g data-part="detail">
+  <g data-part="detail" data-move="target">
     <path d="M12 21l4.5-9.5L21 21M13.7 17.5h5.6"/>
   </g>
 </svg>

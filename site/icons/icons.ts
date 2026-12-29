@@ -2,7 +2,8 @@ import { type Hue, PALETTE, STEPS } from "../../compiler/paint.ts";
 import type { Style } from "../../compiler/svg.ts";
 import { copyWith, frameworkCode } from "../code.ts";
 import type { CatalogIndex, Chunk, Entry } from "../data.ts";
-import { drawing, exported, fillStack } from "../drawing.ts";
+import { BADGES } from "../badges.ts" with { type: "macro" };
+import { type Badge, drawing, exported, fillStack, withBadge } from "../drawing.ts";
 import { caption, create, element, formatted, language, radio, reducedMotion, start, STYLE_ORDER, text, TINTS, tint, trackDrag } from "../shared.ts";
 
 const DEFAULT_SIZE = 40;
@@ -61,6 +62,11 @@ let selected = -1;
 let opened = false;
 /** 详情里可以单独换风格,不影响网格。 */
 let detailStyle: Style = "color";
+const badges: Badge[] = BADGES();
+let badge: Badge | undefined;
+let badgeTone: "mono" | "color" = "color";
+/** 选中的徽标;不适合叠徽标的图标没有。 */
+const shownBadge = () => (catalog.icons[selected]?.[9] ? badge : undefined);
 
 function readAddress() {
   const params = new URLSearchParams(location.search);
@@ -73,6 +79,8 @@ function readAddress() {
   const named = indexByName.get(location.hash.slice(1));
   opened = named !== undefined;
   if (named !== undefined) selected = named;
+  badge = badges.find(({ name }) => name === params.get("badge"));
+  badgeTone = params.get("tone") === "mono" ? "mono" : "color";
   detailStyle = state.style;
 }
 function address() {
@@ -83,6 +91,10 @@ function address() {
   if (style !== "color") params.set("style", style);
   if (state.tint) params.set("tint", state.tint);
   if (state.size !== DEFAULT_SIZE) params.set("size", String(state.size));
+  if (opened && badge) {
+    params.set("badge", badge.name);
+    if (badgeTone === "mono") params.set("tone", badgeTone);
+  }
   const search = params.size > 0 ? `?${params}` : "";
   return `${location.pathname}${search}${opened ? `#${catalog.icons[selected]?.[0]}` : ""}`;
 }
@@ -368,6 +380,39 @@ for (const hue of [undefined, ...TINTS]) {
   choice.style.setProperty("--swatch", tint(hue));
   element("tints").append(choice);
 }
+for (const tone of ["mono", "color"] as const) {
+  element("badge-tones").append(
+    radio("badge-tone", tone, () => {
+      badgeTone = tone;
+      renderDetail();
+      writeAddress();
+    }, caption(tone === "mono" ? "badgeMono" : "badgeColor")),
+  );
+}
+const badgeNames = [undefined, ...badges].map((choice) => {
+  const name = create("span", "sr-only");
+  element("badges").append(
+    radio("badge", choice?.name ?? "", () => {
+      badge = choice;
+      renderDetail();
+      writeAddress();
+    }, create("span", "picture"), name),
+  );
+  return { name, choice };
+});
+const motionInput = element<HTMLInputElement>("motion");
+motionInput.addEventListener("change", () => renderUsage());
+let playTimer = 0;
+element("play").addEventListener("click", () => {
+  const preview = element("preview");
+  window.clearTimeout(playTimer);
+  preview.removeAttribute("data-zx-play");
+  // 取消进行中的动画与退回过渡并重排,连续点击才会从静止姿态重新播。
+  for (const animation of preview.getAnimations({ subtree: true })) animation.cancel();
+  void preview.offsetWidth;
+  preview.setAttribute("data-zx-play", "");
+  playTimer = window.setTimeout(() => preview.removeAttribute("data-zx-play"), 1100);
+});
 let previewSize = 24;
 for (const size of [16, 24, 32, 48]) {
   element("sizes").append(
@@ -517,13 +562,25 @@ window.addEventListener("popstate", () => {
 const tintHex = () => (state.tint && detailStyle !== "color" ? PALETTE[state.tint][STEPS.indexOf(600)] : undefined);
 function exportedDetail() {
   const svg = markup(selected, detailStyle);
-  return svg && exported(svg).replaceAll("currentColor", tintHex() ?? "currentColor");
+  return svg && exported(withBadge(svg, detailStyle, shownBadge(), badgeTone)).replaceAll("currentColor", tintHex() ?? "currentColor");
 }
 
 const renderUsage = frameworkCode(element("usage"), ({ usage }) => {
   const name = catalog.icons[selected]?.[0];
   const color = tintHex();
-  return name ? usage({ name, style: detailStyle, size: previewSize, ...(color && { color }) }) : "";
+  const mark = shownBadge();
+  const ownTone = detailStyle === "color" ? "color" : "mono";
+  return name
+    ? usage({
+        name,
+        style: detailStyle,
+        size: previewSize,
+        motion: motionInput.checked,
+        ...(color && { color }),
+        ...(mark && { badge: mark.name }),
+        ...(mark && badgeTone !== ownTone && { badgeTone }),
+      })
+    : "";
 });
 
 /** 详情里的四种风格来自四个切片;加载途中换了图标就作废。 */
@@ -545,6 +602,10 @@ async function renderDetail() {
       .map(([key, values]) => create("div", "", create("dt", "", text(key)), create("dd", "", values.join(", ")))),
   );
   for (const input of element("variants").querySelectorAll("input")) input.checked = input.value === detailStyle;
+  for (const input of element("badges").querySelectorAll("input")) input.checked = input.value === (badge?.name ?? "");
+  for (const input of element("badge-tones").querySelectorAll("input")) input.checked = input.value === badgeTone;
+  for (const { name, choice } of badgeNames) name.textContent = choice?.title[language] ?? text("noBadge");
+  element("badge-options").hidden = !entry[9];
   renderUsage();
   await Promise.all(available.map((style) => load(icon, style))).catch(() => {});
   if (icon !== selected) return;
@@ -554,8 +615,13 @@ async function renderDetail() {
     label.hidden = !svg;
     if (svg) label.querySelector(".picture")?.replaceChildren(drawing(svg));
   }
-  const svg = markup(icon, detailStyle);
-  if (!svg) return;
+  const plain = markup(icon, detailStyle);
+  if (!plain) return;
+  for (const label of element("badges").querySelectorAll("label")) {
+    const choice = badges.find(({ name }) => name === label.querySelector("input")?.value);
+    label.querySelector(".picture")?.replaceChildren(drawing(withBadge(plain, detailStyle, choice, badgeTone)));
+  }
+  const svg = withBadge(plain, detailStyle, shownBadge(), badgeTone);
   fillStack(element("stack"), svg);
   for (const label of element("sizes").querySelectorAll("label")) {
     const small = drawing(svg);

@@ -28,8 +28,23 @@ export function copyWith(button: HTMLElement, content: () => string | undefined)
   });
 }
 
+const TOKENS = /(?<string>"[^"]*"|`[^`]*`)|(?<keyword>\b(?:import|export|from|use|const|let|script|template|setup)\b)|(?<number>\b0x[\da-f]+\b|\b\d+(?:\.\d+)?\b)|(?<name>\b[A-Z]\w*\b)/g;
+
+/** 四种语言共用一条规则,只分字符串、关键字、数字与类型名;文本内容不变,复制不受影响。 */
+function highlight(target: HTMLElement, code: string) {
+  const nodes: (string | HTMLElement)[] = [];
+  let end = 0;
+  for (const match of code.matchAll(TOKENS)) {
+    const [kind] = Object.entries(match.groups ?? {}).find(([, value]) => value !== undefined) ?? [];
+    nodes.push(code.slice(end, match.index), create("span", `token-${kind}`, match[0]));
+    end = match.index + match[0].length;
+  }
+  target.replaceChildren(...nodes, code.slice(end));
+}
+
 export function codeBlock(code = "") {
-  const content = create("code", "", code);
+  const content = create("code");
+  highlight(content, code);
   const scroller = create("pre", "", content);
   // 代码会横向滚动,键盘用户也要能滚。
   scroller.tabIndex = 0;
@@ -49,7 +64,7 @@ export function frameworkCode(container: HTMLElement, code: (framework: Framewor
   let current = FRAMEWORKS.find(({ id }) => id === saved) ?? FRAMEWORKS[0];
   const { node, content } = codeBlock();
   const render = () => {
-    content.textContent = code(current);
+    highlight(content, code(current));
   };
   const group = `framework-${groups++}`;
   const choices = create("fieldset", "choices frameworks", create("legend", "sr-only", caption("framework")));

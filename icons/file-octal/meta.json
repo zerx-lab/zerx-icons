@@ -4,6 +4,7 @@
     "en": "Octal"
   },
   "category": "system",
+  "badge": false,
   "tags": ["base 8", "radix", "number", "进制", "数字"],
   "match": {}
 }

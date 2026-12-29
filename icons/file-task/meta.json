@@ -4,6 +4,7 @@
     "en": "Task list"
   },
   "category": "document",
+  "badge": false,
   "tags": ["todo", "checklist", "taskpaper", "任务", "清单"],
   "match": {
     "extensions": ["taskpaper", "todo"],

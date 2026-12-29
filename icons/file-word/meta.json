@@ -4,6 +4,7 @@
     "en": "Word document"
   },
   "category": "document",
+  "badge": false,
   "tags": ["word", "writer", "文稿"],
   "match": {
     "extensions": ["abw", "doc", "docm", "docx", "docxf", "dot", "dotm", "dotx", "fodt", "gdoc", "hwp", "hwpx", "lwp", "odt", "ott", "pages", "rtf", "sxw", "uot", "wpd", "wps", "wpt"]

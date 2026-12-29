@@ -5,8 +5,14 @@
   </g>
   <g data-part="detail">
     <path d="M9 12h10M20 5h-4a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h4"/>
+  </g>
+  <g data-part="detail" data-move="node-1">
     <path d="M19 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z" fill="currentColor"/>
+  </g>
+  <g data-part="detail" data-move="node-2">
     <path d="M19 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z" fill="currentColor"/>
+  </g>
+  <g data-part="detail" data-move="node-3">
     <path d="M19 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z" fill="currentColor"/>
   </g>
 </svg>

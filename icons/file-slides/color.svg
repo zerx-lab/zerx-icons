@@ -9,8 +9,7 @@
   <g data-part="body">
     <path d="M6 2h12a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-12a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4z" fill="url(#a)"/>
   </g>
-  <g data-part="glyph">
-    <path d="M11.5 6a4 4 0 1 0 4 4h-4z" fill="#FFF"/>
-    <path d="M13 5v3.5h3.5A3.5 3.5 0 0 0 13 5z" fill="#FFF" fill-opacity="0.6"/>
+  <g data-part="glyph" data-move="chart">
+    <path d="M8 11.5l3-3 2 2 3-3" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>

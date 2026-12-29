@@ -5,6 +5,9 @@
   </g>
   <g data-part="detail">
     <path d="M3 11h18"/>
-    <path d="M7 15h3M17 15h.01"/>
+    <path d="M7 15h3"/>
+  </g>
+  <g data-part="detail" data-move="light">
+    <path d="M17 15h.01"/>
   </g>
 </svg>

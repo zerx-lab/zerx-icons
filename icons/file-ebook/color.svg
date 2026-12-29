@@ -9,7 +9,7 @@
   <g data-part="detail">
     <path d="M7.75 16.5H20V20H7.75a1.75 1.75 0 0 1 0-3.5z" fill="#FFF2E8"/>
   </g>
-  <g data-part="glyph">
+  <g data-part="glyph" data-move="bookmark">
     <path d="M9.5 2h5v8.3a.6.6 0 0 1-.98.46L12 9.5l-1.52 1.26a.6.6 0 0 1-.98-.46z" fill="#FBE5A3"/>
   </g>
 </svg>

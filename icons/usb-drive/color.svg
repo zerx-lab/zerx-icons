@@ -7,12 +7,16 @@
     <stop stop-color="#E0E7F2"/>
     <stop offset="1" stop-color="#96A5C1"/>
   </linearGradient>
+  <g data-part="body" data-move="plug">
+    <path d="M8 2h8a1 1 0 0 1 1 1v8H7V3a1 1 0 0 1 1-1z" fill="url(#b)"/>
+  </g>
   <g data-part="body">
-    <path d="M8 2h8a1 1 0 0 1 1 1v7H7V3a1 1 0 0 1 1-1z" fill="url(#b)"/>
     <path d="M6 9h12a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-8a1 1 0 0 1 1-1z" fill="url(#a)"/>
   </g>
-  <g data-part="detail">
+  <g data-part="detail" data-move="plug">
     <path d="M9.4 4H10.6a0.4 0.4 0 0 1 0.4 0.4V5.6a0.4 0.4 0 0 1 -0.4 0.4H9.4a0.4 0.4 0 0 1 -0.4 -0.4V4.4a0.4 0.4 0 0 1 0.4 -0.4zM13.4 4H14.6a0.4 0.4 0 0 1 0.4 0.4V5.6a0.4 0.4 0 0 1 -0.4 0.4H13.4a0.4 0.4 0 0 1 -0.4 -0.4V4.4a0.4 0.4 0 0 1 0.4 -0.4z" fill="#677897"/>
+  </g>
+  <g data-part="detail">
     <path d="M10 17h4" fill="none" stroke="#CBF1DB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>

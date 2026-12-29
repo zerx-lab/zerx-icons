@@ -12,6 +12,8 @@
   </g>
   <g data-part="detail">
     <path d="M6.5 7.5h11a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5h-11a1.5 1.5 0 0 1-1.5-1.5v-5a1.5 1.5 0 0 1 1.5-1.5z" fill="#FFF"/>
+  </g>
+  <g data-part="detail" data-move="front">
     <path d="M5.5 10h13A3.5 3.5 0 0 1 22 13.5V17a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4v-3.5A3.5 3.5 0 0 1 5.5 10z" fill="url(#b)"/>
     <path d="M7 17h3" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.8"/>
   </g>

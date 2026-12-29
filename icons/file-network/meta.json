@@ -4,6 +4,7 @@
     "en": "Network capture"
   },
   "category": "system",
+  "badge": false,
   "tags": ["pcap", "wireshark", "traffic", "packet", "har", "流量", "抓包"],
   "match": {
     "extensions": ["cap", "har", "pcap", "pcapng", "saz", "wacz", "warc"]

@@ -3,12 +3,15 @@
     <stop stop-color="#05C380"/>
     <stop offset="1" stop-color="#007348"/>
   </linearGradient>
-  <g data-part="body">
-    <path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4v-10a4 4 0 0 1 4 -4z" fill="url(#a)"/>
+  <path data-part="body" d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4v-10a4 4 0 0 1 4 -4z" fill="url(#a)"/>
+  <g data-part="detail" data-move="trace-1">
+    <path d="M9 4v5M20 8h-5" fill="none" stroke="#FFC970" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M7 10a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM13.6 8a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z" fill="#FFC970"/>
+    <path d="M8.2 10a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0z" fill="#005835"/>
   </g>
-  <g data-part="detail">
-    <path d="M9 4v5M20 8h-5M4 16h5M15 15v5" fill="none" stroke="#FFC970" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M7 10a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM13 14a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM13.6 8a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0zM7.6 16a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z" fill="#FFC970"/>
-    <path d="M8.2 10a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0zM14.2 14a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0z" fill="#005835"/>
+  <g data-part="detail" data-move="trace-2">
+    <path d="M15 15v5M4 16h5" fill="none" stroke="#FFC970" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M13 14a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM7.6 16a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z" fill="#FFC970"/>
+    <path d="M14.2 14a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0z" fill="#005835"/>
   </g>
 </svg>

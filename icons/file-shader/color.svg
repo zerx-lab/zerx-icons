@@ -13,5 +13,9 @@
   <g data-part="detail">
     <g clip-path="url(#b)"><path d="M22 6C21 15 14 21 5 20l4 5h16V6z" fill="#433498" fill-opacity="0.4"/></g>
     <path d="M6.2 9.6C7 7.4 8.6 6 10.6 5.6c.9-.2 1.4.9.6 1.4-1.4.8-2.4 1.8-3 3.3-.4 1-2.3.4-2-.7z" fill="#FFF" fill-opacity="0.8"/>
+    <g clip-path="url(#b)"><path d="M18.5 8H24M19.5 12H24M18.5 16H24" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+  <g data-part="detail" data-move="stripes">
+    <path d="M15.5 8h3M13 12h6.5M9.5 16h9" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>

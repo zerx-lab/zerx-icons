@@ -6,7 +6,7 @@
   <g data-part="detail">
     <path d="M10 3h4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1z"/>
   </g>
-  <g data-part="glyph">
+  <g data-part="glyph" data-move="check">
     <path d="M9.3 14.2l2 2 3.6-3.9"/>
   </g>
 </svg>

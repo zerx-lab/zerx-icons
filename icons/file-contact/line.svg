@@ -2,9 +2,11 @@
   <g data-part="body">
     <path d="M6 5h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3z"/>
   </g>
-  <g data-part="glyph">
+  <g data-part="glyph" data-move="avatar">
     <path d="M9.65 9.6L9.46 10.06L9 10.25L8.54 10.06L8.35 9.6L8.54 9.14L9 8.95L9.46 9.14z" fill="currentColor"/>
     <path d="M7.2 15.2c0-1 .8-1.5 1.8-1.5s1.8.5 1.8 1.5z" fill="currentColor"/>
+  </g>
+  <g data-part="glyph">
     <path d="M15 10h2M15 14h2"/>
   </g>
 </svg>

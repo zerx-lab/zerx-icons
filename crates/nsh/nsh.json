@@ -1,10 +1,15 @@
 {
-  "nsh": ">=0.7",
+  "nsh": ">=0.11",
   "exports": {
     "zerx-icons-nsh/line": "tsx/line.ts",
     "zerx-icons-nsh/solid": "tsx/solid.ts",
     "zerx-icons-nsh/duotone": "tsx/duotone.ts",
-    "zerx-icons-nsh/color": "tsx/color.ts"
+    "zerx-icons-nsh/color": "tsx/color.ts",
+    "zerx-icons-nsh/motion/line": "tsx/motion/line.ts",
+    "zerx-icons-nsh/motion/solid": "tsx/motion/solid.ts",
+    "zerx-icons-nsh/motion/duotone": "tsx/motion/duotone.ts",
+    "zerx-icons-nsh/motion/color": "tsx/motion/color.ts",
+    "zerx-icons-nsh/badges": "tsx/badges.ts"
   },
   "dependencies": {
     "nsh-icon": "^0.2"

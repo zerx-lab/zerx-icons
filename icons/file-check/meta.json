@@ -4,6 +4,7 @@
     "en": "Completed download"
   },
   "category": "basic",
+  "badge": false,
   "tags": ["done", "complete", "finished", "success", "downloaded", "完成", "成功", "对勾"],
   "match": {}
 }

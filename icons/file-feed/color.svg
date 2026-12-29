@@ -6,7 +6,13 @@
   <g data-part="body">
     <path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4v-10a4 4 0 0 1 4 -4z" fill="url(#a)"/>
   </g>
-  <g data-part="glyph">
-    <path d="M8 16h.01M8 12a4 4 0 0 1 4 4M8 8a8 8 0 0 1 8 8" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g data-part="glyph" data-move="dot">
+    <path d="M8 16h.01" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g data-part="glyph" data-move="wave-1">
+    <path d="M8 12a4 4 0 0 1 4 4" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g data-part="glyph" data-move="wave-2">
+    <path d="M8 8a8 8 0 0 1 8 8" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>

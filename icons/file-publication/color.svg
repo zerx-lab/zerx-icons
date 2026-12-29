@@ -9,8 +9,8 @@
   <g data-part="detail">
     <path d="M4 9h3v8.5a3.5 3.5 0 0 1-1.6 3A3.5 3.5 0 0 1 2 17.5V11a2 2 0 0 1 2-2z" fill="#AB185A"/>
   </g>
-  <g data-part="glyph">
-    <path d="M11.5 8h5v2h-5z" fill="#FFF" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g data-part="glyph" data-move="lines">
+    <path d="M11.5 8h5v2h-5z" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M11.5 15.5h5" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.8"/>
   </g>
 </svg>

@@ -7,11 +7,13 @@
     <stop stop-color="#FFC970"/>
     <stop offset="1" stop-color="#F7AB22"/>
   </linearGradient>
-  <g data-part="body">
+  <g data-part="body" data-move="clapper">
     <path d="M4 11V7.6a1 1 0 0 1 .76-.97L18.8 3.03A1 1 0 0 1 20 4V7z" fill="url(#b)" stroke="url(#b)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g data-part="body">
     <path d="M3 11h18v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="url(#a)"/>
   </g>
-  <g data-part="detail">
+  <g data-part="detail" data-move="clapper">
     <path d="M7.4 4.95l2.5-.63 1.5 4.8-2.5.63zM13.4 3.42l2.5-.63 1.5 4.8-2.5.63z" fill="#3D4961"/>
   </g>
   <g data-part="glyph">

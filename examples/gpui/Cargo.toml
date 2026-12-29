@@ -1,0 +1,18 @@
+[package]
+name = "zerx-icons-gpui-example"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+gpui-kit = "1.1.0"
+zerx-icons-gpui = { path = "../../crates/gpui", features = ["kit"] }
+
+[dev-dependencies]
+gpui-kit = { version = "1.1.0", features = ["test-support"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+# 无窗口截图,写到 target/screenshots:cargo test --test screenshot
+[[test]]
+name = "screenshot"
+harness = false

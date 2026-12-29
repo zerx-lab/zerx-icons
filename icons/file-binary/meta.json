@@ -4,6 +4,7 @@
     "en": "Binary"
   },
   "category": "system",
+  "badge": false,
   "tags": ["bytecode", "object", "wasm", "compiled", "字节码", "编译产物"],
   "match": {
     "extensions": ["axf", "beam", "class", "dat", "dex", "dsym", "elc", "elf", "gch", "hi", "ilk", "luac", "o", "odex", "pch", "pyc", "pyo", "rlib", "rmeta", "smali", "swiftmodule", "wasm", "wat"]

@@ -1,0 +1,1 @@
+{ "action": "blink", "still": ["solid"], "parts": { "days": { "opacity": 0.4 } } }

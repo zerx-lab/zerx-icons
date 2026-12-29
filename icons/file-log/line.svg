@@ -1,12 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <g data-part="body">
-    <path d="M3 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z" fill="currentColor"/>
-    <path d="M3 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z" fill="currentColor"/>
-    <path d="M3 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z" fill="currentColor"/>
-  </g>
-  <g data-part="detail">
-    <path d="M10 5h11"/>
-    <path d="M10 12h7"/>
-    <path d="M10 19h9"/>
-  </g>
+  <path data-part="body" data-move="row-1" d="M3 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z" fill="currentColor"/>
+  <path data-part="detail" data-move="row-1" d="M10 5h11"/>
+  <path data-part="body" data-move="row-2" d="M3 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z" fill="currentColor"/>
+  <path data-part="detail" data-move="row-2" d="M10 12h7"/>
+  <path data-part="body" data-move="row-3" d="M3 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z" fill="currentColor"/>
+  <path data-part="detail" data-move="row-3" d="M10 19h9"/>
 </svg>

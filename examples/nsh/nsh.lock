@@ -13,11 +13,16 @@
       "name": "zerx-icons-nsh",
       "version": "0.1.0",
       "path": "../../crates/nsh",
-      "module": "zerx-icons-nsh/native",
+      "module": "zerx-icons-nsh/motion",
       "exports": {
+        "zerx-icons-nsh/badges": "tsx/badges.ts",
         "zerx-icons-nsh/color": "tsx/color.ts",
         "zerx-icons-nsh/duotone": "tsx/duotone.ts",
         "zerx-icons-nsh/line": "tsx/line.ts",
+        "zerx-icons-nsh/motion/color": "tsx/motion/color.ts",
+        "zerx-icons-nsh/motion/duotone": "tsx/motion/duotone.ts",
+        "zerx-icons-nsh/motion/line": "tsx/motion/line.ts",
+        "zerx-icons-nsh/motion/solid": "tsx/motion/solid.ts",
         "zerx-icons-nsh/solid": "tsx/solid.ts"
       },
       "dependencies": [

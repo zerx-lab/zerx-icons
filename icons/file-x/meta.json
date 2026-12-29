@@ -4,6 +4,7 @@
     "en": "Failed download"
   },
   "category": "basic",
+  "badge": false,
   "tags": ["failed", "error", "broken", "cancelled", "失败", "错误", "取消", "损坏"],
   "match": {}
 }

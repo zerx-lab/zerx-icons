@@ -4,6 +4,7 @@
     "en": "Hexadecimal"
   },
   "category": "system",
+  "badge": false,
   "tags": ["base 16", "radix", "number", "hexdump", "进制", "数字"],
   "match": {}
 }

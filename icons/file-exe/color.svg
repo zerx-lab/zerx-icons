@@ -7,11 +7,9 @@
     <stop stop-color="#96A5C1"/>
     <stop offset="1" stop-color="#52607D"/>
   </linearGradient>
-  <g data-part="body">
-    <path d="M9 3h8a4 4 0 0 1 4 4v8a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" fill="url(#b)"/>
-    <path d="M7 7H13a4 4 0 0 1 4 4V17a4 4 0 0 1 -4 4H7a4 4 0 0 1 -4 -4V11a4 4 0 0 1 4 -4z" fill="url(#a)"/>
-  </g>
-  <g data-part="detail">
+  <path data-part="body" data-move="back" d="M9 3h8a4 4 0 0 1 4 4v8a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" fill="url(#b)"/>
+  <path data-part="body" data-move="front" d="M7 7H13a4 4 0 0 1 4 4V17a4 4 0 0 1 -4 4H7a4 4 0 0 1 -4 -4V11a4 4 0 0 1 4 -4z" fill="url(#a)"/>
+  <g data-part="detail" data-move="front">
     <path d="M7 7h6a4 4 0 0 1 4 4v1H3v-1a4 4 0 0 1 4-4z" fill="#D5E9FF"/>
     <path d="M8.1 9.5a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0zM10.6 9.5a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0z" fill="#7E8EAC"/>
     <path d="M13.1 9.5a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0z" fill="#F14947"/>

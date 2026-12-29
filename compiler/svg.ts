@@ -14,7 +14,7 @@ const PAINT_SERVERS = new Set(["linearGradient", "radialGradient", "stop", "clip
 const PARTS = new Set(["body", "detail", "glyph"]);
 const ATTRS = new Set([
   "d", "cx", "cy", "r", "rx", "ry", "x", "y", "width", "height", "x1", "y1", "x2", "y2", "points",
-  "fill", "fill-rule", "fill-opacity", "clip-rule", "opacity", "data-part",
+  "fill", "fill-rule", "fill-opacity", "clip-rule", "opacity", "data-part", "data-move",
   "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin", "stroke-opacity",
 ]);
 const COLOR_ATTRS = new Set([
@@ -69,6 +69,7 @@ export function validateSvg(root: SvgNode, style: Style): string[] {
         ids.add(value);
       }
       if (name === "data-part" && !PARTS.has(value)) problems.push(`未知部件 ${value}`);
+      if (name === "data-move" && !/^[a-z]+(-[a-z0-9]+)*$/.test(value)) problems.push(`data-move="${value}" 必须是 kebab-case`);
       if (style === "line" && name === "stroke-width" && value !== "2") problems.push("line 的线宽必须是 2");
       if (name === "fill" || name === "stroke") {
         const monochrome = value === "currentColor" || value === "none";
@@ -90,12 +91,12 @@ export function validateSvg(root: SvgNode, style: Style): string[] {
 
 /**
  * 紧凑输出。`idPrefix` 让多个图标内联进同一文档时 id 不冲突;
- * `parts` 保留 `data-part`,静态目标不需要它。
+ * `parts` 保留 `data-part` 与 `data-move`,静态目标不需要它们。
  */
 export function serializeSvg(node: SvgNode, idPrefix: string, parts = false): string {
   let attrs = "";
   for (const [name, value] of Object.entries(node.attrs)) {
-    if (name === "data-part" && !parts) continue;
+    if ((name === "data-part" || name === "data-move") && !parts) continue;
     const scoped = name === "id" ? idPrefix + value : value.replace(/^url\(#/, `url(#${idPrefix}`);
     attrs += ` ${name}="${scoped}"`;
   }

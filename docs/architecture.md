@@ -32,8 +32,8 @@ flowchart LR
 | Web | 内联 `<svg>` 组件 | `currentColor` | 直接支持 |
 | NSH | `nsh_icon::Icon::new(name, data_uri)`,TSX 复用 `<Icon>` | `svg()` 取文字颜色 | 直接支持(已在 macOS 截图确认) |
 | StencilKit | `stencil_icons_build::extend(&[dir], "Icon")` | 按根属性判定 Stroke / Fill | Mixed / Color |
-| gpui | `svg().path()` + `AssetSource` | `text_color` | 必须改用 `img()` |
-| gpui-kit | 实现 `IconNamed`,交给 `Icon` | 同 gpui | 同 gpui |
+| gpui | `ZerxIcon` 元素 | 文字颜色 | 直接支持(已在 macOS 离屏截图确认) |
+| gpui-kit | 单色实现 `IconNamed`,交给 `Icon`;其余用 `ZerxIcon` | 同 gpui | 同 gpui |
 | FluxDown | `fluxdown.icon-pack` v2 JSON,每种风格一份 | `mode: "mask"` | `mode: "color"` |
 
 ### NSH
@@ -61,10 +61,14 @@ stencil_icons_build::extend(&[&dir], "Icon");
 
 ### gpui 与 gpui-kit
 
-- `svg()` 只把图形当作单色蒙版。`line`、`solid`、`duotone`(靠不透明度)可用,`color` 必须走 `img()`。
-- 不要在每帧用 `Svg::data`:它每次构造都会复制字节并计算哈希。走 `path` + `AssetSource`,由 gpui 按路径缓存。
-- `AssetSource` 需要路径表。沿用 gpui-kit `icon_assets!` 的做法,用宏列出要嵌入的图标,并支持回退到应用原有的资源源。路径统一以 `zerx/` 开头。
-- 存在 `gpui` 与 `gpui-fast` 两套引擎,用互斥 feature 选择。`IconNamed` 放在可选的 `kit` feature,纯 gpui 使用者不引入 gpui-kit。
+两者共用 `crates/gpui`(`zerx-icons-gpui`)。
+
+- `svg()` 只把图形当作单色蒙版,`img()` 不能变换,且按 SVG 自身尺寸的两倍栅格化,放大会糊。所以 `color`、徽标与动画由 `ZerxIcon` 按设备像素栅格化整张 SVG(`App::svg_renderer`),渐变、裁剪与叠放都和源一致。静止的单色图标仍走引擎的蒙版,与 `Icon` 画法相同。
+- 栅格结果按图标、颜色与尺寸缓存,最多 256 张;动画的帧不进缓存,换帧时释放上一张。
+- 不要在每帧用 `Svg::data`:它每次构造都会复制字节并计算哈希。`ZerxIcon` 用常量路径直接调 `Window::paint_svg`,只在第一次绘制时读 SVG。
+- gpui-kit 的 `Icon` 只认路径,用到的图标要列在 `ZerxAssets::new(&[…])`,其余路径回退到应用原有的资源源。常量自带路径与内容,不需要宏。路径统一以 `zerx/` 开头。
+- 引擎用 feature 选择,名称同 gpui-kit:默认 `gpui-pre`(官方 `gpui`),或 `gpui-fast`;都开时用后者。`IconNamed` 放在可选的 `kit` feature,只依赖 `gpui-kit-assets` 里的 trait,不带它的图标。
+- `gpui-fast` 的库名也是 `gpui`,`Cargo.toml` 里要写 `package = "gpui-fast"` 才能以 `gpui_fast` 引入。
 - 使用 gpui-kit 的 fork 时须用 `[patch.crates-io]` 统一来源,否则 `IconNamed` 是两个不同的 trait。
 
 ### FluxDown
@@ -120,13 +124,13 @@ IR 只描述"哪个部件的哪个属性如何随时间变化",由各后端用�
 
 | 目标 | 实现 | 描边进度 |
 |---|---|---|
-| Web | CSS keyframes;需要受控时用 Web Animations API | `pathLength="1"` + `stroke-dashoffset` |
+| Web | `motion.css`:CSS transition 与 keyframes,`data-zx-play` 可受控播放 | `pathLength="1"` + `stroke-dashoffset` |
 | StencilKit | 内联 `<svg>` 子元素 + `@keyframes`(推断) | `stroke-dashoffset` 可动画 |
-| NSH | `Canvas` + 动画值,由平台逐帧重绘 | `lineDashOffset` 接受动画值 |
-| gpui | Rust 求值器 + `paint_path` 逐帧绘制 | 由求值器截断路径 |
+| NSH | `MotionIcon`:图层叠放,每层的变换与不透明度绑定动画值;`hover` 可受控,省略则跟随鼠标 | `Canvas` 描边,虚线偏移绑定动画值 |
+| gpui | `ZerxIcon::animated`:Rust 求值器(`crates/gpui/src/motion.rs`)逐帧改写部件的 `transform`、`opacity`,再栅格化整张 SVG | `stroke-dashoffset`,由栅格器处理 |
 
-- gpui 的 `PathBuilder` 有 `dash_array`,但偏移固定为 0,所以描边进度必须自行计算。求值器做成不依赖框架的 crate `zerx-icons-motion`。
-- gpui 上整体旋转之类的动画只需 `with_transformation`,不必逐帧重建路径。
+- gpui 不逐层叠放:`with_transformation` 只对单色蒙版有效,`paint_path` 画不了裁剪,边缘也与静止图不同。逐帧栅格化只发生在正在播放的图标上。
+- `solid` 的部件互相重叠,半透明的文字色会在重叠处叠深。编译器把它们合并成一条路径(`compiler/merge.ts`,IR 的 `rest`):静态产物只用它,会动的产物静止时画它、播放时换成部件。播放期间与 `line` 的描边交叉处仍会叠深,要淡化图标应设 `opacity`,不用半透明的颜色。gpui 例外:透明度乘在整张图上,不会叠深。
 - 首版不做路径变形:各框架要求不一,且需要源路径段数一致。
 - 每种含义对应哪个动作、幅度与时长,见 [图标设计规范](icon-design.md#动画)。
 - StencilKit 内置的图标组件把整个图标录制为一份绘制,不能单独驱动部件,动态图标需要另一条渲染路径。
@@ -157,7 +161,7 @@ IR 只描述"哪个部件的哪个属性如何随时间变化",由各后端用�
 1. **静态闭环**:源格式与校验器、IR、约 20 个覆盖四种风格的图标,打通 Web、NSH、StencilKit、gpui 四个后端及示例。先用这批图标暴露框架差异,再扩充数量。
 2. **规模化**:更多图标与 Web 框架、预览站点、别名与弃用流程、发布流程。
 3. **派生风格**:`dither` 与 `particle`,一次覆盖全部图标。
-4. **动态图标**:`motion.json` 与求值器,先用 5 个图标验证四个后端表现一致。
+4. **动态图标**:Web、NSH 与 gpui 已覆盖全部图标;StencilKit 随它的后端实现。
 5. **3D 图标**:离线渲染管线与位图分发,之后再做实时渲染。
 
 第 1 步就在 SVG 里保留 `data-part`,第 3、4 步不必返工源文件。

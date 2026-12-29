@@ -4,6 +4,7 @@
     "en": "Android app"
   },
   "category": "install",
+  "badge": false,
   "tags": ["phone", "mobile", "手机", "安卓"],
   "match": {
     "extensions": ["aab", "apex", "apk", "apkm", "apks", "obb", "wgt", "xapk"],

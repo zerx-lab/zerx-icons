@@ -5,8 +5,8 @@
   <g data-part="detail">
     <path d="M7 10v7.5a2.5 2.5 0 0 1-1.5 2.3"/>
   </g>
-  <g data-part="glyph">
-    <path d="M11 8h6v2h-6z" fill="currentColor"/>
+  <g data-part="glyph" data-move="lines">
+    <path d="M11 8h6v2h-6z"/>
     <path d="M11 15.5h6"/>
   </g>
 </svg>

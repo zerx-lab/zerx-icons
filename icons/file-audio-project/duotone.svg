@@ -4,7 +4,7 @@
     <path d="M5.64 19.66a9 9 0 1 1 12.72 0"/>
     <path d="M8 13.3a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z"/>
   </g>
-  <g data-part="detail">
+  <g data-part="detail" data-move="pointer">
     <path d="M12 13.3l2.83-2.83"/>
   </g>
 </svg>

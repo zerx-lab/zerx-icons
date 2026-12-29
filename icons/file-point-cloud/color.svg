@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-  <g data-part="body">
+  <g data-part="body" data-move="core">
     <path d="M10.1 12a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0z" fill="#8874FE"/>
     <path d="M14.4 14.25a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0z" fill="#8874FE"/>
     <path d="M10.5 16.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0z" fill="#8874FE"/>
@@ -7,6 +7,8 @@
     <path d="M6.6 9.75a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0z" fill="#64A6FF"/>
     <path d="M10.5 7.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0z" fill="#378AFF"/>
     <path d="M14.4 9.75a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0z" fill="#8874FE"/>
+  </g>
+  <g data-part="body" data-move="halo">
     <path d="M20 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z" fill="#B060EE"/>
     <path d="M18.79 16.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z" fill="#FB6AA8"/>
     <path d="M15.5 19.79a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z" fill="#FB6AA8"/>

@@ -4,6 +4,7 @@
     "en": "Checksum"
   },
   "category": "system",
+  "badge": false,
   "tags": ["hash", "verify", "哈希", "校验"],
   "match": {
     "extensions": ["b3", "blake2", "blake3", "crc", "crc32", "hash", "md2", "md4", "md5", "par2", "sfv", "sha", "sha1", "sha224", "sha256", "sha3", "sha384", "sha512", "xxh"],

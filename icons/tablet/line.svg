@@ -4,6 +4,8 @@
   </g>
   <g data-part="detail">
     <path d="M9 16h2"/>
+  </g>
+  <g data-part="detail" data-move="pen">
     <path d="M21 6v12"/>
   </g>
 </svg>

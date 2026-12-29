@@ -4,10 +4,10 @@ import { defineComponent, h, useId } from "vue";
 export function createIcon(name, icon) {
   return defineComponent({
     name,
-    props: { size: [Number, String], label: String, strokeWidth: [Number, String] },
+    props: { size: [Number, String], label: String, strokeWidth: [Number, String], badge: Object, badgeTone: String },
     setup(props) {
-      const innerHTML = body(icon, useId());
-      return () => h("svg", { ...attributes(icon, props), innerHTML });
+      const id = useId();
+      return () => h("svg", { ...attributes(icon, props), innerHTML: body(icon, id, props) });
     },
   });
 }

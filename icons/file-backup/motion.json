@@ -1,0 +1,1 @@
+{ "action": "spin", "still": ["solid"], "parts": { "hands": { "rotate": -360, "origin": [11.1, 12.7] } } }

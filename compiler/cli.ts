@@ -3,11 +3,14 @@
 import { readdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import fluxdown from "../packages/fluxdown/package.json" with { type: "json" };
+import { BADGES } from "./badges.ts";
 import { checkDesign } from "./design.ts";
 import { emitFluxdown } from "./emit/fluxdown.ts";
+import { emitGpui } from "./emit/gpui.ts";
 import { emitNsh } from "./emit/nsh.ts";
 import { emitWeb } from "./emit/web.ts";
 import { loadIcons, ROOT } from "./ir.ts";
+import { checkMotion } from "./motion.ts";
 import { checkPaint } from "./paint.ts";
 
 const command = process.argv[2];
@@ -17,15 +20,16 @@ if (command !== "build" && command !== "check") {
 }
 
 const icons = await loadIcons();
-const problems = icons.flatMap(({ name, meta, svg }) => [
+const problems = icons.flatMap(({ name, meta, svg, motion }) => [
   ...checkDesign(svg).map((problem) => `${name}/${problem}`),
+  ...checkMotion(svg, motion).map((problem) => `${name}/${problem}`),
   ...(svg.color ? checkPaint(svg.color, meta.multicolor ?? false).map((problem) => `${name}/color: ${problem}`) : []),
 ]);
 if (problems.length > 0) {
   console.error(`${problems.length} 处不符合设计规范(docs/icon-design.md):\n${problems.join("\n")}`);
   process.exit(1);
 }
-const files = new Map([...emitFluxdown(icons, fluxdown.version), ...emitWeb(icons), ...emitNsh(icons)]);
+const files = new Map([...emitFluxdown(icons, fluxdown.version), ...emitWeb(icons, BADGES), ...emitNsh(icons), ...emitGpui(icons, BADGES)]);
 /** 每个图标一个文件的目录:图标改名或删除后,旧文件要清掉。 */
 const PER_ICON = ["packages/core/icons", "packages/svg/icons"];
 const stale: string[] = [];

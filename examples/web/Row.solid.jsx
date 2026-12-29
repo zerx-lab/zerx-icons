@@ -1,3 +1,4 @@
+import { Plus } from "@zerx-icons/solid/badges";
 import { FileImage as ColorImage, Folder as ColorFolder } from "@zerx-icons/solid/color";
 import { FileImage as DuotoneImage } from "@zerx-icons/solid/duotone";
 import { Folder } from "@zerx-icons/solid/line";
@@ -13,6 +14,7 @@ export default function Row() {
       <DuotoneImage />
       <ColorImage />
       <ColorFolder size={32} label="文件夹" />
+      <SolidImage size={32} badge={Plus} badgeTone="color" />
     </>
   );
 }

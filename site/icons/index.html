@@ -57,9 +57,10 @@
     <dialog id="dialog" closedby="any" aria-labelledby="title">
       <div class="detail" id="detail">
         <div class="preview field" id="preview">
-          <div class="stage" id="stage">
+          <div class="stage" id="stage" data-zx-trigger>
             <div class="stack" id="stack" aria-hidden="true"></div>
           </div>
+          <button type="button" class="text-button play" id="play" data-i18n="play"></button>
           <fieldset class="sizes" id="sizes">
             <legend class="sr-only" data-i18n="size"></legend>
           </fieldset>
@@ -73,11 +74,20 @@
           <fieldset class="variants" id="variants">
             <legend class="sr-only" data-i18n="styles"></legend>
           </fieldset>
+          <div class="badge-options" id="badge-options">
+            <fieldset class="choices" id="badge-tones">
+              <legend class="sr-only" data-i18n="badgeTone"></legend>
+            </fieldset>
+            <fieldset class="badges" id="badges">
+              <legend class="sr-only" data-i18n="badges"></legend>
+            </fieldset>
+          </div>
           <div class="actions">
             <button type="button" class="button primary" id="copy-svg" data-i18n="copySvg"></button>
             <a class="button" id="download" data-i18n="download"></a>
             <button type="button" class="button" id="copy-name" data-i18n="copyName"></button>
           </div>
+          <label class="motion"><input type="checkbox" id="motion" checked /> <span data-i18n="motion"></span></label>
           <div id="usage"></div>
           <dl id="facts"></dl>
         </div>

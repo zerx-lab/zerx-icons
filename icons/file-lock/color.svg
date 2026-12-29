@@ -7,13 +7,7 @@
     <stop stop-color="#CAD3E4"/>
     <stop offset="1" stop-color="#96A5C1"/>
   </linearGradient>
-  <g data-part="body">
-    <path d="M8 10h8a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4v-4a4 4 0 0 1 4 -4z" fill="url(#a)"/>
-  </g>
-  <g data-part="detail">
-    <path d="M7 10V7a5 5 0 0 1 10 0v3h-2V7a3 3 0 0 0-6 0v3z" fill="url(#b)"/>
-  </g>
-  <g data-part="glyph">
-    <path d="M12 15v2" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
+  <path data-part="detail" data-move="shackle" d="M7 12V7a5 5 0 0 1 10 0v5h-2V7a3 3 0 0 0-6 0v5z" fill="url(#b)"/>
+  <path data-part="body" d="M8 10h8a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4v-4a4 4 0 0 1 4 -4z" fill="url(#a)"/>
+  <path data-part="glyph" d="M12 15v2" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

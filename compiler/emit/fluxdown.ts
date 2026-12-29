@@ -1,6 +1,6 @@
 // FluxDown 文件图标包(`fluxdown.icon-pack` v2),每种风格一份。
 // 格式定义:FluxDown 仓库 web/src/lib/icon-pack/pack.ts 与 crates/icon_pack。
-import { type Icon, matchTables } from "../ir.ts";
+import { type Icon, matchTables, stillSvg } from "../ir.ts";
 import { serializeSvg, STYLES } from "../svg.ts";
 
 /** FluxDown 会把与内置 Lucide 同名的单色图标(`file`、`folder` 等)换成自己的图形,前缀用来避开。 */
@@ -14,8 +14,9 @@ export function emitFluxdown(icons: readonly Icon[], version: string): Map<strin
   const matched = icons.filter(({ meta }) => Object.keys(meta.match).length > 0);
   const files = new Map<string, string>();
   for (const style of STYLES) {
-    const entries = matched.map(({ name, svg }) => {
-      const node = svg[style];
+    const entries = matched.map((icon) => {
+      const { name } = icon;
+      const node = stillSvg(icon, style);
       if (!node) throw new Error(`fluxdown: ${name} 缺少 ${style} 风格`);
       return [PREFIX + name, { mode: style === "color" ? "color" : "mask", svg: serializeSvg(node, `${PREFIX}${name}-`) }] as const;
     });

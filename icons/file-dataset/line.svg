@@ -4,6 +4,8 @@
   </g>
   <g data-part="detail">
     <path d="M4 9.33h16M4 14.67h16M9.33 4v16M14.67 4v16"/>
+  </g>
+  <g data-part="detail" data-move="cell">
     <path d="M9.33 9.33h5.34v5.34H9.33z" fill="currentColor"/>
   </g>
 </svg>

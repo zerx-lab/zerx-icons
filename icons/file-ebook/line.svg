@@ -5,7 +5,7 @@
   <g data-part="detail">
     <path d="M5 18.5A2.5 2.5 0 0 1 7.5 16H19"/>
   </g>
-  <g data-part="glyph">
+  <g data-part="glyph" data-move="bookmark">
     <path d="M9.5 3v6l2.5-2 2.5 2V3"/>
   </g>
 </svg>

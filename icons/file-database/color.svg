@@ -4,9 +4,9 @@
     <stop offset="1" stop-color="#02679A"/>
   </linearGradient>
   <g data-part="body">
-    <path d="M4 6.1v11.7C4 20.2 7.6 22 12 22s8-1.8 8-4.2V6.1z" fill="url(#a)"/>
+    <path d="M4 5.7v12.1C4 20.2 7.6 22 12 22s8-1.8 8-4.2V5.7z" fill="url(#a)"/>
   </g>
-  <g data-part="detail">
+  <g data-part="detail" data-move="top">
     <path d="M12 2c4.4 0 8 1.8 8 4.1s-3.6 4.1-8 4.1-8-1.8-8-4.1S7.6 2 12 2z" fill="#D5E9FF"/>
   </g>
   <g data-part="detail">

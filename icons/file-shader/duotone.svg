@@ -3,7 +3,10 @@
     <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z" fill="currentColor" fill-opacity="0.2" stroke="none"/>
     <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z"/>
   </g>
+  <g data-part="detail" data-move="stripes">
+    <path d="M15.5 8h3M13 12h6.5M9.5 16h9"/>
+  </g>
   <g data-part="detail">
-    <path d="M15.5 8h4.5M13 12h8M9.5 16h10.5"/>
+    <path d="M18.5 8H20M19.5 12H21M18.5 16H20"/>
   </g>
 </svg>

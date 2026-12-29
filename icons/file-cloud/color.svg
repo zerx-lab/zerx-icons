@@ -4,13 +4,11 @@
     <stop offset="1" stop-color="#378AFF"/>
   </linearGradient>
   <g data-part="body">
-    <path d="M12 14v6M5 20h14" fill="none" stroke="#B0BDD4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M12 14v6M7 20h10" fill="none" stroke="#B0BDD4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M17.5 14H8.5A5.5 5.5 0 1 1 13.79 7H17.5a3.5 3.5 0 0 1 0 7z" fill="url(#a)" stroke="url(#a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <g data-part="detail">
-    <path d="M3 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z" fill="#08BDB1"/>
-    <path d="M10 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z" fill="#8874FE"/>
-    <path d="M17 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z" fill="#F97D25"/>
-    <path d="M5.6 8.6A3 3 0 0 1 8.5 6" fill="none" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6"/>
-  </g>
+  <path data-part="detail" data-move="node-1" d="M3 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z" fill="#08BDB1"/>
+  <path data-part="detail" data-move="node-2" d="M10 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z" fill="#8874FE"/>
+  <path data-part="detail" data-move="node-3" d="M17 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z" fill="#F97D25"/>
+  <path data-part="detail" d="M5.6 8.6A3 3 0 0 1 8.5 6" fill="none" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6"/>
 </svg>

@@ -5,8 +5,10 @@
   <g data-part="detail">
     <path d="M7 3h10"/>
   </g>
-  <g data-part="glyph">
+  <g data-part="glyph" data-move="play">
     <path d="M7 12.2v3.6l2.8-1.8z"/>
+  </g>
+  <g data-part="glyph">
     <path d="M15 12h2M15 16h2"/>
   </g>
 </svg>

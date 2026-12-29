@@ -1,0 +1,1 @@
+{ "action": "spin", "parts": { "disc": { "rotate": 360, "origin": [12, 12] } } }

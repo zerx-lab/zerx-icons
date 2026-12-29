@@ -1,11 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <g data-part="body">
-    <path d="M17.5 14H8.5A5.5 5.5 0 1 1 13.79 7H17.5a3.5 3.5 0 0 1 0 7z"/>
-  </g>
-  <g data-part="detail">
-    <path d="M12 14v6M5 20h14"/>
-    <path d="M4 20a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z"/>
-    <path d="M11 20a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z"/>
-    <path d="M18 20a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z"/>
-  </g>
+  <path data-part="body" d="M17.5 14H8.5A5.5 5.5 0 1 1 13.79 7H17.5a3.5 3.5 0 0 1 0 7z"/>
+  <path data-part="detail" d="M12 14v6M7 20h10"/>
+  <path data-part="detail" data-move="node-1" d="M4 20a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z"/>
+  <path data-part="detail" data-move="node-2" d="M11 20a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z"/>
+  <path data-part="detail" data-move="node-3" d="M18 20a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z"/>
 </svg>

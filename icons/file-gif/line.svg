@@ -2,7 +2,7 @@
   <g data-part="body">
     <path d="M6 5h12M6 19h12"/>
   </g>
-  <g data-part="glyph">
+  <g data-part="glyph" data-move="letters">
     <path d="M7.5 9.4A3 3 0 1 0 9 12H7"/>
     <path d="M13 9v6"/>
     <path d="M17 15V9h4M17 12h3"/>

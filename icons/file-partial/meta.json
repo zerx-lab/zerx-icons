@@ -4,6 +4,7 @@
     "en": "Unfinished download"
   },
   "category": "basic",
+  "badge": false,
   "tags": ["incomplete", "temp", "downloading", "临时", "下载中"],
   "match": {
     "extensions": ["!bt", "!qb", "!sync", "!ut", "adadownload", "aria2", "bc!", "crdownload", "dctmp", "download", "downloading", "fdownloading", "filepart", "jc!", "opdownload", "part", "partial", "td", "tdl", "temp", "tmp", "xltd", "xunlei", "ytdl"]

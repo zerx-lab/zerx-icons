@@ -3,10 +3,6 @@
     <stop stop-color="#FACD46"/>
     <stop offset="1" stop-color="#F97D25"/>
   </linearGradient>
-  <g data-part="body">
-    <path d="M13 3L5 13.5h6.5L11 21l8-10.5h-6.5z" fill="url(#a)" stroke="url(#a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
-  <g data-part="detail">
-    <path d="M13 3L5 13.5h3.2z" fill="#FFF" fill-opacity="0.4"/>
-  </g>
+  <path data-part="body" data-move="bolt" d="M13 3L5 13.5h6.5L11 21l8-10.5h-6.5z" fill="url(#a)" stroke="url(#a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path data-part="detail" data-move="bolt" d="M13 3L5 13.5h3.2z" fill="#FFF" fill-opacity="0.4"/>
 </svg>

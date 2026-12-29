@@ -7,7 +7,7 @@
     <stop stop-color="#64A6FF"/>
     <stop offset="1" stop-color="#1B6FED"/>
   </linearGradient>
-  <g data-part="body">
+  <g data-part="body" data-move="helix">
     <path d="M9.5 12h5" fill="none" stroke="#B0BDD4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M17 3c0 4.5-10 4.5-10 9s10 4.5 10 9" fill="none" stroke="url(#b)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M7 3c0 4.5 10 4.5 10 9s-10 4.5-10 9" fill="none" stroke="url(#a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>

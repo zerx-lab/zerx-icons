@@ -1,5 +1,6 @@
 <script>
   import { Icon } from "@zerx-icons/svelte";
+  import { Plus } from "@zerx-icons/svelte/badges";
   import { FileImage as ColorImage, Folder as ColorFolder } from "@zerx-icons/svelte/color";
   import { FileImage as DuotoneImage } from "@zerx-icons/svelte/duotone";
   import { Folder } from "@zerx-icons/svelte/line";
@@ -13,3 +14,4 @@
 <Icon icon={DuotoneImage} />
 <Icon icon={ColorImage} />
 <Icon icon={ColorFolder} size={32} label="文件夹" />
+<Icon icon={SolidImage} size={32} badge={Plus} badgeTone="color" />

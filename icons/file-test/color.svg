@@ -7,7 +7,7 @@
     <stop stop-color="#9F93FF"/>
     <stop offset="1" stop-color="#7259EB"/>
   </linearGradient>
-  <g data-part="body">
+  <g data-part="body" data-move="flask">
     <path d="M10 3v6.34a6 6 0 1 0 4 0V3z" fill="url(#a)" stroke="url(#a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M9 3h6" fill="none" stroke="#96A5C1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>

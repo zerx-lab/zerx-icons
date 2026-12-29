@@ -14,7 +14,7 @@
   <g data-part="detail">
     <path d="M9.25 7H14.75a2.75 2.75 0 0 1 2.75 2.75V14.25a2.75 2.75 0 0 1 -2.75 2.75H9.25a2.75 2.75 0 0 1 -2.75 -2.75V9.75a2.75 2.75 0 0 1 2.75 -2.75z" fill="url(#a)"/>
   </g>
-  <g data-part="glyph">
+  <g data-part="glyph" data-move="hands">
     <path d="M12 10v2.25l1 1" fill="none" stroke="#FFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>

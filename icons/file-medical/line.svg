@@ -2,7 +2,7 @@
   <g data-part="body">
     <path d="M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1 -3 3h-10a3 3 0 0 1 -3 -3v-10a3 3 0 0 1 3 -3z"/>
   </g>
-  <g data-part="glyph">
+  <g data-part="glyph" data-move="pulse">
     <path d="M4 12h3.5l2-4 4 8 2-4H20"/>
   </g>
 </svg>

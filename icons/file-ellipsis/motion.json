@@ -1,0 +1,1 @@
+{ "action": "blink", "still": ["solid"], "parts": { "dot-1": { "opacity": 0.4 }, "dot-2": { "opacity": 0.4 }, "dot-3": { "opacity": 0.4 } } }

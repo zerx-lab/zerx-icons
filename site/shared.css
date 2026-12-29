@@ -1,4 +1,5 @@
 @import "@fontsource-variable/host-grotesk/wght.css";
+@import "../packages/core/motion.css";
 
 /* 注册后才能过渡:换图标时整块底色渐变,拆层时整组转动。 */
 @property --accent {
@@ -386,6 +387,20 @@ body {
 
 /* ───────── 代码 ───────── */
 
+.code {
+  .token-keyword {
+    color: light-dark(#ab185a, #ff96c1);
+  }
+  .token-string {
+    color: light-dark(#007348, #5cd79d);
+  }
+  .token-number {
+    color: light-dark(#9f3d00, #ffa268);
+  }
+  .token-name {
+    color: light-dark(#5b44c7, #b8b1ff);
+  }
+}
 .code {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

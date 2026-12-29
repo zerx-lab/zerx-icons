@@ -1,9 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <g data-part="body">
+  <g data-part="body" data-move="flask">
     <path d="M10 3v6.34a6 6 0 1 0 4 0V3z"/>
   </g>
-  <g data-part="detail">
+  <g data-part="detail" data-move="flask">
     <path d="M9 3h6"/>
+  </g>
+  <g data-part="detail">
     <path d="M6.1 14h11.8"/>
   </g>
 </svg>

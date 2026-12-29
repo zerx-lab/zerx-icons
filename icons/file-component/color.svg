@@ -15,10 +15,8 @@
     <stop stop-color="#FF96C1"/>
     <stop offset="1" stop-color="#E64A8E"/>
   </linearGradient>
-  <g data-part="body">
-    <path d="M12 3l3 3-3 3-3-3z" fill="url(#a)" stroke="url(#a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M6 9l3 3-3 3-3-3z" fill="url(#b)" stroke="url(#b)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M18 9l3 3-3 3-3-3z" fill="url(#c)" stroke="url(#c)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M12 15l3 3-3 3-3-3z" fill="url(#d)" stroke="url(#d)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
+  <path data-part="body" data-move="top" d="M12 3l3 3-3 3-3-3z" fill="url(#a)" stroke="url(#a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path data-part="body" data-move="left" d="M6 9l3 3-3 3-3-3z" fill="url(#b)" stroke="url(#b)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path data-part="body" data-move="right" d="M18 9l3 3-3 3-3-3z" fill="url(#c)" stroke="url(#c)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path data-part="body" data-move="bottom" d="M12 15l3 3-3 3-3-3z" fill="url(#d)" stroke="url(#d)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

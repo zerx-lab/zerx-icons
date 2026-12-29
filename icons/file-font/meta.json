@@ -4,6 +4,7 @@
     "en": "Font"
   },
   "category": "image",
+  "badge": false,
   "tags": ["typeface", "letter", "字形"],
   "match": {
     "extensions": ["afm", "bdf", "dfont", "eot", "fnt", "fon", "glyphs", "otf", "pcf", "pfa", "pfb", "psf", "sfd", "tfm", "ttc", "ttf", "ufo", "vfb", "woff", "woff2"]

@@ -13,7 +13,7 @@
   <g data-part="detail">
     <path d="M6 6h1M17 6h1M6 18h1M17 18h1" fill="none" stroke="#FFF" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.4"/>
   </g>
-  <g data-part="glyph">
+  <g data-part="glyph" data-move="pulse">
     <path d="M6 12h1.5l2-4 4 8 2-4H18" fill="none" stroke="url(#b)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>

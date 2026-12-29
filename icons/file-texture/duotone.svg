@@ -6,6 +6,11 @@
   </g>
   <g data-part="detail">
     <path d="M12 4v16M4 12h16"/>
-    <path d="M8 8h.01M16 16h.01"/>
+  </g>
+  <g data-part="detail" data-move="tile-1">
+    <path d="M8 8h.01"/>
+  </g>
+  <g data-part="detail" data-move="tile-2">
+    <path d="M16 16h.01"/>
   </g>
 </svg>

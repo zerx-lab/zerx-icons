@@ -4,6 +4,7 @@
     "en": "Paused download"
   },
   "category": "basic",
+  "badge": false,
   "tags": ["paused", "hold", "stopped", "暂停", "停止"],
   "match": {}
 }

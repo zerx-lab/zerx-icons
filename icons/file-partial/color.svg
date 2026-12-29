@@ -13,7 +13,7 @@
     <path d="M13.17 2H13v4.5A2.5 2.5 0 0 0 15.5 9H20v-.17a2 2 0 0 0-.59-1.42l-4.82-4.82A2 2 0 0 0 13.17 2z" fill="#B4D6FE" fill-opacity="0.8"/>
     <g clip-path="url(#c)"><path d="M4 12h5v-2h6v2h5v10H4z" fill="url(#a)"/></g>
   </g>
-  <g data-part="glyph">
+  <g data-part="glyph" data-move="arrow">
     <path d="M12 12v5M9.5 14.5L12 17l2.5-2.5" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>

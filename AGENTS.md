@@ -1,12 +1,12 @@
 # Zerx Icons
 
-跨框架图标库:一份图标源,编译到 Web、NSH(nsh.dev)、StencilKit(tern 自研)、gpui / gpui-kit。后续支持动态图标与 3D 图标。
+跨框架图标库:一份图标源,编译到 Web、NSH(nsh.dev)、StencilKit(tern 自研)、gpui / gpui-kit。后续支持 3D 图标。
 选型依据、各框架限制与路线图见 `docs/architecture.md`;改源格式、IR 或后端前先读它。
 图标的隐喻、容器、配色、边距、居中,以及新风格与动画的规则见 `docs/icon-design.md`;画图标或改图标前先读它。操作流程见 `.omp/rules/icon-design.md`(omp:`rule://icon-design`),新增风格或动画见 `.omp/rules/icon-style-motion.md`。
 
 ## 当前状态
 
-已有:128 个图标(文件类型、下载状态与设备,四种风格)、解析校验与 IR(`compiler/`)、FluxDown 图标包(`packages/fluxdown/`)、Web 包(`packages/` 下的 `core`、`react`、`vue`、`svelte`、`solid`、`svg`)、NSH(`crates/nsh/`)、示例(`examples/`)、官网(`site/`)。StencilKit 与 gpui 后端尚未建立,下文对应的目录和包名是约定。
+已有:128 个图标(文件类型、下载状态与设备,四种风格,全部带动画)、10 个状态徽标(`badges.json`)、解析校验与 IR(`compiler/`)、FluxDown 图标包(`packages/fluxdown/`)、Web 包(`packages/` 下的 `core`、`react`、`vue`、`svelte`、`solid`、`svg`)、NSH(`crates/nsh/`)、gpui 与 gpui-kit(`crates/gpui/`)、示例(`examples/`)、官网(`site/`)。StencilKit 后端尚未建立,下文对应的目录和包名是约定。
 
 仓库 `github.com/zerx-lab/zerx-icons`,许可证 Apache-2.0;官网 <https://icons.zerx.dev>,Cloudflare Pages 项目 `zerx-icons`。**所有包都没有发布**,写安装说明时用本地路径(见 `site/frameworks.ts`),不写 `npm i @zerx-icons/…` 或 `cargo add zerx-icons-nsh`。
 
@@ -22,7 +22,7 @@
 
 ## 架构不变量
 
-- **单一事实源**:手写内容只在 `icons/<name>/`(`meta.json`、`<style>.svg`、可选 `motion.json`、`model.glb`)。包内的图标代码与资源全部由编译器生成,禁止手改,要改就改源或编译器。
+- **单一事实源**:手写内容只在 `icons/<name>/`(`meta.json`、`<style>.svg`、可选 `motion.json`、`model.glb`)和 `badges.json`(状态徽标)。包内的图标代码与资源全部由编译器生成,禁止手改,要改就改源或编译器。
 - **三段式**:解析校验 → IR → 每个目标一个 emitter。emitter 只读 IR,不读 SVG 文件,不互相依赖。框架差异留在 emitter 和适配包,不得进入源文件或 IR。
 - **生成物入库**:发布的 crate / npm 包不要求使用者运行生成器;CI 重新生成并比对,有差异即失败。生成必须确定:排序固定,不写时间戳和绝对路径。
 - **按需打包**:每个图标是独立的常量或模块。默认路径禁止引入全量表、全量枚举数据或按名字查找;这些只能放在显式开启的 feature / 子入口。
@@ -45,8 +45,9 @@
 ## 动态图标
 
 - 动画只描述在 `motion.json`,禁止写进 SVG(SMIL、内嵌 CSS)或各框架的手写代码。
-- 只用公共子集:部件级平移、旋转、缩放、不透明度、描边进度(trim),加关键帧与缓动。扩展子集前,先确认全部目标都能实现。
-- SVG 用 `data-part` 标记可动部件。静止帧必须与静态图标一致。
+- 只用公共子集:`docs/icon-design.md` 动作表里的 `hold`、`nudge`、`spin`、`swing`、`draw`、`pop`、`blink`,不写任意关键帧。扩展子集前,先确认全部目标都能实现。
+- SVG 用 `data-move` 标记可动部件,四种风格同名;`data-part` 只供设计检查。静止帧必须与静态图标一致。
+- `solid` 拆开的部件由 `compiler/merge.ts` 合并成静止图形(IR 的 `rest`)。emitter 画静态图标用 `stillSvg()`,不直接读 `svg.solid`。
 - 触发方式(悬停、加载、受控)属于适配层,不进 IR。必须遵守系统的"减少动态效果"设置。
 
 ## 3D 图标

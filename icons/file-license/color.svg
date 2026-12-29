@@ -8,7 +8,10 @@
     <stop offset="1" stop-color="#3D4961"/>
   </linearGradient>
   <g data-part="body">
-    <path d="M12 3v18M8 21h8M5.5 7c2.6 0 4.4-.8 6.5-2 2.1 1.2 3.9 2 6.5 2" fill="none" stroke="url(#b)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M12 3v18M8 21h8" fill="none" stroke="url(#b)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g data-part="body" data-move="beam">
+    <path d="M5.5 7c2.6 0 4.4-.8 6.5-2 2.1 1.2 3.9 2 6.5 2" fill="none" stroke="url(#b)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M5.5 7L3 13.5a2.5 2.5 0 0 0 5 0zM18.5 7L16 13.5a2.5 2.5 0 0 0 5 0z" fill="url(#a)" stroke="url(#a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g data-part="detail">

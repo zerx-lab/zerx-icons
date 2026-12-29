@@ -13,7 +13,11 @@
   <g data-part="detail">
     <path d="M7 8h10a2 2 0 0 1 2 2v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7a2 2 0 0 1 2 -2z" fill="url(#b)"/>
     <path d="M9 14.5h.7V19H9zM14.3 14.5h.7V19h-.7z" fill="#B0BDD4"/>
-    <path d="M7.9 8h2.9v5.7a.8.8 0 0 1-.8.8H8.7a.8.8 0 0 1-.8-.8zM13.2 8h2.9v5.7a.8.8 0 0 1-.8.8H14a.8.8 0 0 1-.8-.8z" fill="#3F205F"/>
+    <path d="M7.9 8h2.9v2h-2.9z" fill="#3F205F"/>
+    <path d="M13.2 8h2.9v5.7a.8.8 0 0 1-.8.8H14a.8.8 0 0 1-.8-.8z" fill="#3F205F"/>
     <path d="M6.5 5.5h2" fill="none" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.8"/>
+  </g>
+  <g data-part="detail" data-move="key">
+    <path d="M7.9 8h2.9v5.7a.8.8 0 0 1-.8.8H8.7a.8.8 0 0 1-.8-.8z" fill="#3F205F"/>
   </g>
 </svg>

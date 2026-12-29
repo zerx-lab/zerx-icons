@@ -4,12 +4,18 @@
   "description": "Zerx Icons 的 React 组件",
   "license": "Apache-2.0",
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": ["*.css"],
   "files": [
     "*.js",
+    "*.css",
     "*.d.ts"
   ],
   "exports": {
+    "./motion.css": "./motion.css",
+    "./badges": {
+      "types": "./badges.d.ts",
+      "default": "./badges.js"
+    },
     ".": {
       "types": "./index.d.ts",
       "default": "./index.js"

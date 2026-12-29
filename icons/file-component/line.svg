@@ -1,8 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <g data-part="body">
-    <path d="M12 3l3 3-3 3-3-3z"/>
-    <path d="M6 9l3 3-3 3-3-3z"/>
-    <path d="M18 9l3 3-3 3-3-3z"/>
-    <path d="M12 15l3 3-3 3-3-3z"/>
-  </g>
+  <path data-part="body" data-move="top" d="M12 3l3 3-3 3-3-3z"/>
+  <path data-part="body" data-move="left" d="M6 9l3 3-3 3-3-3z"/>
+  <path data-part="body" data-move="right" d="M18 9l3 3-3 3-3-3z"/>
+  <path data-part="body" data-move="bottom" d="M12 15l3 3-3 3-3-3z"/>
 </svg>

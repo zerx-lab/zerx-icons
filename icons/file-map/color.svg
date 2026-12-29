@@ -7,18 +7,22 @@
     <stop stop-color="#05C380"/>
     <stop offset="1" stop-color="#03A86D"/>
   </linearGradient>
-  <linearGradient id="c" x1="12" y1="8" x2="12" y2="16" gradientUnits="userSpaceOnUse">
-    <stop stop-color="#FE726A"/>
-    <stop offset="1" stop-color="#D62B31"/>
-  </linearGradient>
+  <g data-part="body" data-move="left">
+    <path d="M9.01 3Q8.9 3 8.8 3.02Q8.7 3.04 8.6 3.08L3.8 5.18Q2.99 5.54 2.5 6.27Q2.01 7 2 7.88L2 18.5Q2.01 18.98 2.22 19.4Q2.47 19.88 2.92 20.17Q3.37 20.46 3.9 20.48Q4.37 20.5 4.8 20.32L9 18.4Z" fill="url(#a)"/>
+  </g>
+  <g data-part="detail" data-move="left">
+    <path d="M5.2 14.8l1.3-.9" fill="none" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.8"/>
+  </g>
   <g data-part="body">
-    <path d="M9 4L4.2 6.1A2 2 0 0 0 3 7.9V18.5a1 1 0 0 0 1.4.9L9 17.3l6 2.7 4.8-2.1a2 2 0 0 0 1.2-1.8V5.5a1 1 0 0 0-1.4-.9L15 6.7z" fill="url(#a)" stroke="url(#a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M8.98 3L9.01 3Q9.11 3 9.21 3.02Q9.31 3.05 9.41 3.09L15 5.6L15 21L14.99 21Q14.89 21 14.79 20.98Q14.69 20.95 14.59 20.91L9 18.4L8.98 18.4Z" fill="url(#b)"/>
   </g>
   <g data-part="detail">
-    <path d="M9 3v15.3l6 2.7V5.7z" fill="url(#b)"/>
-    <path d="M5.2 14.8l1.3-.9M17.4 13.4l1.3-.9" fill="none" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.8"/>
+    <path d="M11.3 11.4l1.4.7" fill="none" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.8"/>
   </g>
-  <g data-part="glyph">
-    <path d="M12 15.5C10.2 13.6 9.4 12.2 9.4 10.8a2.6 2.6 0 0 1 5.2 0c0 1.4-.8 2.8-2.6 4.7z" fill="url(#c)"/><path d="M11 10.8a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z" fill="#FFF"/>
+  <g data-part="body" data-move="right">
+    <path d="M14.99 21Q15.1 21 15.2 20.98Q15.3 20.96 15.4 20.92L20.2 18.82Q21.01 18.46 21.5 17.73Q21.99 17 22 16.12L22 5.5Q21.99 5.02 21.78 4.6Q21.53 4.12 21.08 3.83Q20.63 3.54 20.1 3.52Q19.63 3.5 19.2 3.68L15 5.6L14.98 21Z" fill="url(#a)"/>
+  </g>
+  <g data-part="detail" data-move="right">
+    <path d="M17.4 10.9l1.3-.9" fill="none" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.8"/>
   </g>
 </svg>

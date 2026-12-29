@@ -4,6 +4,7 @@
     "en": "Upload"
   },
   "category": "basic",
+  "badge": false,
   "tags": ["upload", "uploading", "send", "seeding", "上传中", "发送", "做种"],
   "match": {}
 }

@@ -15,6 +15,7 @@ const NOTES: Record<string, MessageKey> = {
   svg: "svgNote",
   nsh: "nshNote",
   "nsh-rust": "nsh-rustNote",
+  "gpui-kit": "gpui-kitNote",
 };
 
 const main = element("main");

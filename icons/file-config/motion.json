@@ -1,0 +1,1 @@
+{ "action": "hold", "parts": { "knob-1": { "translate": [-1.5, 0] }, "knob-2": { "translate": [1.5, 0] } } }

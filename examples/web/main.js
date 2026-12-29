@@ -1,5 +1,7 @@
-// 每个框架画同一行图标,浅色与深色各一遍,用来并排比对。
+// 每个框架画同一行图标,浅色与深色各一遍,用来并排比对。悬停播放动画。
+import "@zerx-icons/core/motion.css";
 import { toSvg } from "@zerx-icons/core";
+import { Plus } from "@zerx-icons/core/badges";
 import { FileImage as ColorImage, Folder as ColorFolder } from "@zerx-icons/core/color";
 import { FileImage as DuotoneImage } from "@zerx-icons/core/duotone";
 import { Folder } from "@zerx-icons/core/line";
@@ -29,6 +31,7 @@ const targets = {
       toSvg(DuotoneImage),
       toSvg(ColorImage, { id: "core" }),
       toSvg(ColorFolder, { size: 32, label: "文件夹", id: "core" }),
+      toSvg(SolidImage, { size: 32, badge: Plus, badgeTone: "color", id: "core" }),
     ].join("");
   },
   svg: (target) => {

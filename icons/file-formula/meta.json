@@ -4,6 +4,7 @@
     "en": "Formula"
   },
   "category": "document",
+  "badge": false,
   "tags": ["latex", "tex", "math", "equation", "typst", "数学", "论文"],
   "match": {
     "extensions": ["aux", "bbl", "bib", "bst", "ctx", "dtx", "ins", "latex", "ltx", "ltxd", "lyx", "mathml", "mml", "rnw", "sty", "tex", "tikz", "typ"]

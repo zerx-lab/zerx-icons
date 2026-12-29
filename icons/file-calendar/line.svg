@@ -5,7 +5,7 @@
   <g data-part="detail">
     <path d="M8 3v3M16 3v3M4 10h16"/>
   </g>
-  <g data-part="glyph">
+  <g data-part="glyph" data-move="days">
     <path d="M8 13.75h.01M12 13.75h.01M16 13.75h.01M8 17.25h.01M12 17.25h.01"/>
   </g>
 </svg>

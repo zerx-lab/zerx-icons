@@ -7,7 +7,5 @@
     <path d="M12 15v6M7 21h10" fill="none" stroke="#96A5C1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M6 2h12a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-6a4 4 0 0 1 4 -4z" fill="url(#a)"/>
   </g>
-  <g data-part="glyph">
-    <path d="M9.75 6h4.5a1.75 1.75 0 0 1 1.75 1.75v2.5a1.75 1.75 0 0 1 -1.75 1.75h-4.5a1.75 1.75 0 0 1 -1.75 -1.75v-2.5a1.75 1.75 0 0 1 1.75 -1.75z" fill="#FFF"/>
-  </g>
+  <path data-part="glyph" data-move="screen" d="M9.75 6h4.5a1.75 1.75 0 0 1 1.75 1.75v2.5a1.75 1.75 0 0 1 -1.75 1.75h-4.5a1.75 1.75 0 0 1 -1.75 -1.75v-2.5a1.75 1.75 0 0 1 1.75 -1.75z" fill="#FFF"/>
 </svg>

@@ -1,7 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <g data-part="body">
+  <g data-part="body" data-move="up">
     <path d="M3 8l5-5v5z" fill="currentColor" fill-opacity="0.2" stroke="none"/>
+    <path d="M21 8H3l5-5"/>
+  </g>
+  <g data-part="body" data-move="down">
     <path d="M21 16l-5 5v-5z" fill="currentColor" fill-opacity="0.2" stroke="none"/>
-    <path d="M21 8H3l5-5M3 16h18l-5 5"/>
+    <path d="M3 16h18l-5 5"/>
   </g>
 </svg>

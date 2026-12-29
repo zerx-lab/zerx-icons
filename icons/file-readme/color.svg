@@ -7,14 +7,17 @@
     <stop stop-color="#378AFF"/>
     <stop offset="1" stop-color="#1557C9"/>
   </linearGradient>
-  <clipPath id="c">
-    <path d="M12 6.5C10.3 5 7.8 4.1 4 4a1 1 0 0 0-1 1v11.5a1 1 0 0 0 1 1c3.6.1 6.2.9 8 2.5 1.8-1.6 4.4-2.4 8-2.5a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1c-3.8.1-6.3 1-8 2.5z"/>
-  </clipPath>
-  <g data-part="body">
-    <path d="M12 6.5C10.3 5 7.8 4.1 4 4a1 1 0 0 0-1 1v11.5a1 1 0 0 0 1 1c3.6.1 6.2.9 8 2.5 1.8-1.6 4.4-2.4 8-2.5a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1c-3.8.1-6.3 1-8 2.5z" fill="url(#a)" stroke="url(#a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g data-part="body" data-move="left">
+    <path d="M12 6.5C10.3 5 7.8 4.1 4 4a1 1 0 0 0-1 1v11.5a1 1 0 0 0 1 1c3.6.1 6.2.9 8 2.5z" fill="url(#a)" stroke="url(#a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <g data-part="detail">
+  <g data-part="detail" data-move="left">
+    <path d="M6 8.6c1.2.2 2.2.4 3 .8M6 12.4c1.2.2 2.2.4 3 .8" fill="none" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.8"/>
+  </g>
+  <g data-part="body" data-move="right">
+    <path d="M12 20c1.8-1.6 4.4-2.4 8-2.5a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1c-3.8.1-6.3 1-8 2.5z" fill="url(#a)" stroke="url(#a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g data-part="detail" data-move="right">
     <path d="M12 6.5C13.7 5 16.2 4.1 20 4V3a2 2 0 0 1 2 2v11.5a2 2 0 0 1-2 2c-3.5.1-6 1-7.3 2.3a1 1 0 0 1-.7.3z" fill="url(#b)"/>
-    <path d="M6 8.6c1.2.2 2.2.4 3 .8M6 12.4c1.2.2 2.2.4 3 .8M18 8.6c-1.2.2-2.2.4-3 .8M18 12.4c-1.2.2-2.2.4-3 .8" fill="none" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.8"/>
+    <path d="M18 8.6c-1.2.2-2.2.4-3 .8M18 12.4c-1.2.2-2.2.4-3 .8" fill="none" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.8"/>
   </g>
 </svg>

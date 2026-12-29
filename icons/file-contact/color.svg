@@ -6,9 +6,11 @@
   <g data-part="body">
     <path d="M6 4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8a4 4 0 0 1 4 -4z" fill="url(#a)"/>
   </g>
-  <g data-part="glyph">
+  <g data-part="glyph" data-move="avatar">
     <path d="M7.2 9.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0z" fill="#FFF"/>
     <path d="M7.2 15.2c0-1 .8-1.5 1.8-1.5s1.8.5 1.8 1.5z" fill="#FFF" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g data-part="glyph">
     <path d="M15 10h2M15 14h2" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6"/>
   </g>
 </svg>

@@ -4,6 +4,7 @@
     "en": "Translation"
   },
   "category": "code",
+  "badge": false,
   "tags": ["i18n", "l10n", "language", "localization", "国际化", "本地化", "多语言"],
   "match": {
     "extensions": ["arb", "arpa", "lang", "lproj", "mo", "po", "pot", "resx", "sdlxliff", "strings", "stringsdict", "tmx", "xcstrings", "xlf", "xliff", "xtb"]

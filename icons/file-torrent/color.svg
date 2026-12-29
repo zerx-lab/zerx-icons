@@ -7,13 +7,13 @@
     <stop stop-color="#E0E7F2"/>
     <stop offset="1" stop-color="#B0BDD4"/>
   </linearGradient>
-  <g data-part="body">
+  <g data-part="body" data-move="magnet">
     <path d="M4.5 3h3A1.5 1.5 0 0 1 9 4.5V12a3 3 0 0 0 6 0V4.5A1.5 1.5 0 0 1 16.5 3h3A1.5 1.5 0 0 1 21 4.5V12a9 9 0 0 1-18 0V4.5A1.5 1.5 0 0 1 4.5 3z" fill="url(#a)"/>
   </g>
-  <g data-part="detail">
+  <g data-part="detail" data-move="magnet">
     <path d="M4.5 3h3A1.5 1.5 0 0 1 9 4.5V8H3V4.5A1.5 1.5 0 0 1 4.5 3zM16.5 3h3A1.5 1.5 0 0 1 21 4.5V8h-6V4.5A1.5 1.5 0 0 1 16.5 3z" fill="url(#b)"/>
   </g>
-  <g data-part="detail">
+  <g data-part="detail" data-move="magnet">
     <path d="M6 12a6 6 0 0 0 4.5 5.8" fill="none" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.4"/>
   </g>
 </svg>

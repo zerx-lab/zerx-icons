@@ -16,6 +16,8 @@ export interface Subpath {
 /** 一个图形元素,属性已含从父级继承的部分。 */
 export interface Shape {
   part: string;
+  /** 所属的可动部件,空串表示不动。 */
+  move: string;
   subpaths: Subpath[];
   filled: boolean;
   evenOdd: boolean;
@@ -32,7 +34,7 @@ export interface Box {
   bottom: number;
 }
 
-const INHERITED = ["fill", "fill-rule", "stroke", "stroke-width", "stroke-linecap", "data-part", "clip-path"];
+const INHERITED = ["fill", "fill-rule", "stroke", "stroke-width", "stroke-linecap", "data-part", "data-move", "clip-path"];
 
 export function shapes(root: SvgNode): Shape[] {
   const clips = new Map<string, SvgNode>();
@@ -54,6 +56,7 @@ export function shapes(root: SvgNode): Shape[] {
     return [
       {
         part: attrs["data-part"] ?? "",
+        move: attrs["data-move"] ?? "",
         subpaths,
         filled: attrs.fill !== "none",
         evenOdd: attrs["fill-rule"] === "evenodd",
@@ -205,6 +208,19 @@ function segments({ points, closed }: Subpath): [Point, Point][] {
   const last = points.at(-1);
   if (closed && first && last) list.push([last, first]);
   return list;
+}
+
+/** 中心线总长。略微放大:展平成折线会少算,少算会让画完的描边缺一截。 */
+export function strokeLength(d: string): number {
+  let length = 0;
+  for (const { points, closed } of pathSubpaths(d)) {
+    let previous = closed ? points.at(-1) : undefined;
+    for (const point of points) {
+      if (previous) length += Math.hypot(point[0] - previous[0], point[1] - previous[1]);
+      previous = point;
+    }
+  }
+  return Math.ceil(length * 100) / 100 + 0.1;
 }
 
 export function distanceTo(point: Point, subpath: Subpath): number {

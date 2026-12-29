@@ -9,5 +9,9 @@ keywords = ["nsh", "nshm", "icons", "svg"]
 include = ["/Cargo.toml", "/nsh.json", "/src/**", "/tsx/**"]
 
 [dependencies]
-nsh-core = ">=0.7"
+nsh-core = ">=0.11"
 nsh-icon = "0.2.6"
+
+[dev-dependencies]
+nsh-engine = { version = "0.11", default-features = false }
+nsh-testing = { version = "0.11", default-features = false }

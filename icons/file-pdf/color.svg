@@ -9,7 +9,7 @@
   <g data-part="detail">
     <path d="M13.17 2H13v4.5A2.5 2.5 0 0 0 15.5 9H20v-.17a2 2 0 0 0-.59-1.42l-4.82-4.82A2 2 0 0 0 13.17 2z" fill="#FFC1BA"/>
   </g>
-  <g data-part="glyph">
+  <g data-part="glyph" data-move="letters">
     <path d="M6.65 17.3v-5h.95a1.4 1.4 0 0 1 0 2.8h-.95M11 12.3v5a2.4 2.5 0 0 0 0-5zM15.5 17.3v-5h1.85M15.5 14.8h1.45" fill="none" stroke="#FFF" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>

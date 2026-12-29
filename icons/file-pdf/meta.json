@@ -4,6 +4,7 @@
     "en": "PDF document"
   },
   "category": "document",
+  "badge": false,
   "tags": ["acrobat", "便携文档"],
   "match": {
     "extensions": ["fdf", "oxps", "pdf", "ps", "xfdf", "xps"]

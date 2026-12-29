@@ -7,7 +7,21 @@ export interface Icon {
   readonly strokeWidth?: number;
 }
 
-export interface IconOptions {
+export interface Badge {
+  readonly name: string;
+  /** 以 (17.5, 17.5) 为中心的填充轮廓。 */
+  readonly d: string;
+  readonly color: string;
+}
+
+export interface BadgeOptions {
+  /** 右下角的状态徽标,从 `badges` 入口引入。 */
+  badge?: Badge | undefined;
+  /** 徽标用单色还是自己的颜色;默认 `color` 风格用颜色,其余单色。 */
+  badgeTone?: "mono" | "color" | undefined;
+}
+
+export interface IconOptions extends BadgeOptions {
   /** 宽与高,默认 24。 */
   size?: number | string | undefined;
   /** 读屏朗读的名称;省略即装饰性图标。 */
@@ -25,5 +39,5 @@ export interface SvgOptions extends IconOptions {
 }
 
 export declare function attributes(icon: Icon, options?: IconOptions): Record<string, string | number | undefined>;
-export declare function body(icon: Icon, id?: string): string;
+export declare function body(icon: Icon, id?: string, options?: BadgeOptions): string;
 export declare function toSvg(icon: Icon, options?: SvgOptions): string;

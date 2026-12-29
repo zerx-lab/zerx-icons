@@ -3,11 +3,7 @@
     <stop stop-color="#677897"/>
     <stop offset="1" stop-color="#3D4961"/>
   </linearGradient>
-  <g data-part="body">
-    <path d="M6 4h12a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-12a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4z" fill="url(#a)"/>
-  </g>
-  <g data-part="glyph">
-    <path d="M7 9l3 3-3 3" fill="none" stroke="#99E6BE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M13 15h4" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
+  <path data-part="body" d="M6 4h12a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-12a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4z" fill="url(#a)"/>
+  <path data-part="glyph" d="M7 9l3 3-3 3" fill="none" stroke="#99E6BE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path data-part="glyph" data-move="cursor" d="M13 15h4" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

@@ -1,9 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <g data-part="body">
-    <path d="M11.09 3.98a1.11 1.11 0 0 1 1.81 0l7.86 11.49a1.31 1.31 0 0 1-0.6 1.97l-7.46 2.92a2.02 2.02 0 0 1-1.41 0l-7.46-2.92a1.31 1.31 0 0 1-0.6-1.97z" fill="currentColor" fill-opacity="0.2" stroke="none"/>
-    <path d="M11.09 3.98a1.11 1.11 0 0 1 1.81 0l7.86 11.49a1.31 1.31 0 0 1-0.6 1.97l-7.46 2.92a2.02 2.02 0 0 1-1.41 0l-7.46-2.92a1.31 1.31 0 0 1-0.6-1.97z"/>
+  <g data-part="body" data-move="left">
+    <path d="M12 3.51a1.11 1.11 0 0 0-.91.47L3.23 15.47a1.31 1.31 0 0 0 .6 1.97l7.46 2.92a2.02 2.02 0 0 0 .71.13z" fill="currentColor" fill-opacity="0.2" stroke="none"/>
+    <path d="M12 3.51a1.11 1.11 0 0 0-.91.47L3.23 15.47a1.31 1.31 0 0 0 .6 1.97l7.46 2.92a2.02 2.02 0 0 0 .71.13z"/>
   </g>
-  <g data-part="detail">
-    <path d="M12 3.98v16.13"/>
+  <g data-part="body" data-move="right">
+    <path d="M12 3.51a1.11 1.11 0 0 1 .9.47l7.86 11.49a1.31 1.31 0 0 1-.6 1.97l-7.46 2.92a2.02 2.02 0 0 1-.7.13z" fill="currentColor" fill-opacity="0.2" stroke="none"/>
+    <path d="M12 3.51a1.11 1.11 0 0 1 .9.47l7.86 11.49a1.31 1.31 0 0 1-.6 1.97l-7.46 2.92a2.02 2.02 0 0 1-.7.13z"/>
   </g>
 </svg>
