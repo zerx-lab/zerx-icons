@@ -11,11 +11,6 @@
   inherits: true;
   initial-value: 0;
 }
-@property --shown {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 1;
-}
 @property --turn-x {
   syntax: "<number>";
   inherits: true;
@@ -38,10 +33,11 @@
     color-scheme: dark;
   }
 
+  --header: 64px;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
   --sans: "Host Grotesk Variable", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --gutter: clamp(16px, 2.2vw, 32px);
-  --gap: clamp(12px, 1.4vw, 20px);
 }
 
 /*
@@ -55,6 +51,7 @@
   --ink: light-dark(#0c0c0e, #f4f4f5);
   --quiet: light-dark(#63636b, #a0a0a9);
   --rule: light-dark(#dcdce0, #2a2a2f);
+  --tile: light-dark(#f5f5f7, #151517);
 }
 .on-light {
   color-scheme: light;
@@ -79,6 +76,7 @@ h1,
 h2,
 h3,
 p,
+pre,
 ol,
 ul,
 fieldset,
@@ -122,7 +120,7 @@ svg {
 
 /* 用图标自己的色相铺满一块底色:明度固定,文字对比度因此稳定。 */
 .field,
-.flood:is(:hover, :focus-visible, [aria-selected="true"]) {
+.flood:is(:hover, :focus-visible) {
   --quiet: color-mix(in oklab, var(--ink) 74%, transparent);
   --rule: color-mix(in oklab, var(--ink) 22%, transparent);
   background: light-dark(
@@ -134,9 +132,84 @@ svg {
   transition: --accent 0.5s var(--ease);
 }
 
+/* ───────── 页头 ───────── */
+
+main,
+.bar,
+.columns,
+footer {
+  inline-size: min(1280px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+.bar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  block-size: var(--header);
+
+  /* 底色与分隔线铺满整个页宽。 */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(50% - 50vw);
+    z-index: -1;
+    border-block-end: 1px solid var(--rule);
+    background: var(--page);
+  }
+  nav {
+    display: flex;
+    gap: 4px;
+  }
+  nav a {
+    padding-inline: 12px;
+    color: var(--quiet);
+  }
+  nav a[aria-current] {
+    background: var(--tile);
+    color: var(--ink);
+    font-weight: 560;
+  }
+  nav a:hover {
+    color: var(--ink);
+  }
+  .preferences {
+    margin-inline-start: auto;
+  }
+}
+.bar a,
+footer a {
+  display: inline-grid;
+  align-items: center;
+  min-block-size: 32px;
+  text-decoration: none;
+}
+footer a:not(.wordmark):hover,
+.text-button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+:root {
+  scroll-padding-block-start: calc(var(--header) + 16px);
+}
+body {
+  /* 页头底色按视口宽度铺开,滚动条占宽时会多出几像素。 */
+  overflow-x: clip;
+}
 .wordmark {
   font-weight: 680;
   text-decoration: none;
+}
+@media (max-width: 560px) {
+  .bar {
+    gap: 8px;
+
+    .preferences {
+      gap: 14px;
+    }
+  }
 }
 .text-button {
   min-block-size: 32px;
@@ -224,6 +297,138 @@ svg {
     pointer-events: none;
   }
 }
+.swatches {
+  display: flex;
+  gap: 8px;
+
+  label {
+    position: relative;
+    inline-size: 28px;
+    block-size: 28px;
+    background: var(--swatch);
+    cursor: pointer;
+  }
+  label:has(:checked) {
+    box-shadow:
+      0 0 0 2px var(--page),
+      0 0 0 4px var(--ink);
+  }
+  label:has(:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: 6px;
+  }
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* ───────── 侧栏加正文:图标页与文档页 ───────── */
+
+.columns {
+  display: grid;
+  grid-template-columns: 184px minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+
+  main {
+    inline-size: 100%;
+  }
+}
+.side {
+  position: sticky;
+  inset-block-start: var(--header);
+  max-block-size: calc(100svh - var(--header));
+  /* fieldset 默认不会小于内容宽度。 */
+  min-inline-size: 0;
+  padding-block: 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  :is(a, label) {
+    /* 隐藏的单选框以此定位,否则会逃出滚动容器撑宽页面。 */
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-block-size: 34px;
+    padding-inline: 12px;
+    color: var(--quiet);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  :is(a, label):hover {
+    color: var(--ink);
+  }
+  :is(a[aria-current], label:has(:checked)) {
+    background: var(--tile);
+    color: var(--ink);
+    font-weight: 560;
+  }
+  :is(a:focus-visible, label:has(:focus-visible)) {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
+  }
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+@media (max-width: 860px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+/* ───────── 代码 ───────── */
+
+.code {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  background: var(--tile);
+
+  pre {
+    padding: 14px 16px;
+    overflow-x: auto;
+    font: 0.8125rem/1.6 var(--mono);
+    tab-size: 2;
+  }
+  pre:focus-visible {
+    outline-offset: -2px;
+  }
+  .text-button {
+    min-block-size: 48px;
+    padding-inline: 16px;
+    color: var(--quiet);
+    font-size: 0.875rem;
+  }
+  .text-button:hover {
+    color: var(--ink);
+  }
+}
+.frameworks {
+  position: relative;
+  flex-wrap: nowrap;
+  gap: 0 18px;
+  min-inline-size: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  label {
+    flex: none;
+    min-block-size: 40px;
+    white-space: nowrap;
+  }
+  label:has(:focus-visible) {
+    outline-offset: -3px;
+  }
+}
+
 .preferences {
   display: flex;
   justify-content: flex-end;
@@ -271,9 +476,6 @@ svg {
     block-size: 100%;
     overflow: visible;
   }
-  .layer {
-    opacity: var(--shown);
-  }
   .layer::before {
     content: "";
     position: absolute;
@@ -293,7 +495,7 @@ svg {
       repeating-linear-gradient(to right, var(--grid-faint) 0 1px, transparent 1px calc(100% / 24)),
       repeating-linear-gradient(to bottom, var(--grid-faint) 0 1px, transparent 1px calc(100% / 24));
     box-shadow: 0 0 0 1px var(--grid);
-    opacity: calc(var(--spread) * 3 * var(--shown));
+    opacity: calc(var(--spread) * 3);
 
     svg {
       fill: none;

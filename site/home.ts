@@ -1,99 +1,161 @@
-import { drawing, fillStack } from "./drawing.ts";
+import { PALETTE } from "../compiler/paint.ts";
+import type { Style } from "../compiler/svg.ts";
+import { frameworkCode } from "./code.ts";
+import { drawing, fillStack, KEYLINES } from "./drawing.ts";
 import { home } from "./home-data.ts" with { type: "macro" };
-import { create, element, formatted, language, reducedMotion, start, text } from "./shared.ts";
+import { create, element, formatted, language, radio, reducedMotion, start, STYLE_ORDER, text, TINTS, tint } from "./shared.ts";
 
 // 宏在打包时执行,这里拿到的已是普通对象。
-const { count, reel, wall, chart } = await home();
+const { count, tiles, keylines, categories } = await home();
 
-// ───────── 开场:滚动时图标逐层拆开,换成下一种风格再合拢 ─────────
+// ───────── 首屏:切换风格,指到哪个图标就在大格里拆开哪个 ─────────
 
-const track = element("reel");
-const scene = element("scene");
-const subject = element("subject");
-let current = 0;
+let style: Style = STYLE_ORDER[0];
+let subject = 0;
+const field = element("subject");
 
-const step = () => (track.offsetHeight - scene.offsetHeight) / (reel.length - 1);
-const buttons = reel.map((_, index) => {
-  const button = create("button");
-  button.type = "button";
-  button.addEventListener("click", () => window.scrollTo({ top: track.offsetTop + index * step() }));
-  element("reel-list").append(create("li", "", button));
-  return button;
-});
-track.style.setProperty("--count", String(reel.length));
-
-function show(index: number) {
-  const shown = reel[index];
-  if (!shown) return;
-  current = index;
-  fillStack(element("reel-stack"), shown.svg);
-  scene.style.setProperty("--accent", shown.accent);
-  labelReel();
+function showSubject(index: number) {
+  const tile = tiles[index];
+  if (!tile) return;
+  subject = index;
+  fillStack(element("stack"), tile.svg[style]);
+  field.style.setProperty("--accent", tile.accent);
+  element("heading-icon").replaceChildren(drawing(tile.svg[style]));
+  labelSubject();
 }
-function labelReel() {
-  buttons.forEach((button, index) => {
-    const style = reel[index]?.style;
-    if (style) button.textContent = text(style);
-    button.setAttribute("aria-current", String(index === current));
-  });
-  const style = reel[current]?.style;
-  if (!style) return;
-  element("giant").textContent = text(style);
-  element("note").textContent = text(`${style}Note`);
+function labelSubject() {
+  element("subject-title").textContent = tiles[subject]?.title[language] ?? "";
+  element("subject-name").textContent = tiles[subject]?.name ?? "";
 }
 
-const ramp = (from: number, to: number, value: number) => {
-  const x = Math.min(1, Math.max(0, (value - from) / (to - from)));
-  return x * x * (3 - 2 * x);
-};
-let frame = 0;
-function followScroll() {
-  frame = 0;
-  const position = Math.min(reel.length - 1, Math.max(0, (window.scrollY - track.offsetTop) / step()));
-  const index = Math.round(position);
-  if (index !== current) show(index);
-  // 每一档中段保持合拢,接近换图标时才拆开、淡出。
-  const away = reducedMotion.matches ? 0 : Math.abs(position - index);
-  scene.style.setProperty("--spread", String(ramp(0.15, 0.5, away)));
-  scene.style.setProperty("--shown", String(1 - ramp(0.38, 0.5, away)));
-}
-window.addEventListener("scroll", () => {
-  frame ||= requestAnimationFrame(followScroll);
-}, { passive: true });
-
-scene.addEventListener("pointermove", (event) => {
-  if (event.pointerType !== "mouse" || reducedMotion.matches) return;
-  subject.style.setProperty("--turn-y", String((event.clientX / window.innerWidth - 0.5) * 44));
-  subject.style.setProperty("--turn-x", String((0.5 - event.clientY / window.innerHeight) * 32));
-});
-scene.addEventListener("pointerleave", () => {
-  subject.style.removeProperty("--turn-x");
-  subject.style.removeProperty("--turn-y");
-});
-
-// ───────── 图标墙与深浅色对比 ─────────
-
-const wallLinks = wall.map(({ name, accent, svg }) => {
-  const link = create("a", "flood", drawing(svg));
-  link.href = `icons/#${name}`;
+const links = tiles.map(({ accent }, index) => {
+  const link = create("a", "flood");
   link.style.setProperty("--accent", accent);
-  element("wall").append(create("li", "", link));
+  link.style.setProperty("--index", String(index));
+  link.addEventListener("pointerenter", () => showSubject(index));
+  link.addEventListener("focus", () => showSubject(index));
   return link;
 });
+element("tiles").append(...links);
 
-for (const side of document.querySelectorAll(".chart")) side.append(...chart.flat().map(drawing));
+function setStyle(next: Style) {
+  style = next;
+  links.forEach((link, index) => {
+    const tile = tiles[index];
+    if (!tile) return;
+    link.href = `icons/${style === STYLE_ORDER[0] ? "" : `?style=${style}`}#${tile.name}`;
+    link.replaceChildren(drawing(tile.svg[style]));
+  });
+  showSubject(subject);
+}
+
+const styleNames = STYLE_ORDER.map((value) => {
+  const caption = create("span");
+  const choice = radio("style", value, () => setStyle(value), caption);
+  if (value === style) choice.querySelector("input")?.setAttribute("checked", "");
+  element("styles").append(choice);
+  return caption;
+});
+
+field.addEventListener("pointermove", (event) => {
+  if (event.pointerType !== "mouse" || reducedMotion.matches) return;
+  const box = field.getBoundingClientRect();
+  field.style.setProperty("--turn-y", String(((event.clientX - box.left) / box.width - 0.5) * 36));
+  field.style.setProperty("--turn-x", String((0.5 - (event.clientY - box.top) / box.height) * 28));
+});
+field.addEventListener("pointerleave", () => {
+  field.style.removeProperty("--turn-x");
+  field.style.removeProperty("--turn-y");
+});
+
+frameworkCode(element("install"), ({ install }) => install);
+
+// ───────── 风格对照:左侧说明与右侧每一行对齐 ─────────
+
+const methods = STYLE_ORDER.map((value) => {
+  const [name, note] = [create("dt"), create("dd")];
+  element("methods").append(create("div", "", name, note));
+  return { value, name, note };
+});
+const compare = element("compare");
+compare.style.setProperty("--rows", String(STYLE_ORDER.length));
+const charted = tiles.filter((_, index) => index % 2 === 0);
+for (const side of compare.querySelectorAll(".chart")) side.append(...STYLE_ORDER.flatMap((value) => charted.map(({ svg }) => drawing(svg[value]))));
 const divider = element<HTMLInputElement>("divider");
 divider.addEventListener("input", () => {
   // 滑块宽 44px,中心走不到两端;换算成中心的真实位置,分隔线才跟手。
-  element("compare").style.setProperty("--split", `calc(22px + (100% - 44px) * ${divider.valueAsNumber / 100})`);
+  compare.style.setProperty("--split", `calc(22px + (100% - 44px) * ${divider.valueAsNumber / 100})`);
 });
 
-show(0);
-start("homeTitle", () => count, () => {
-  labelReel();
-  element("count").textContent = formatted(count);
-  wallLinks.forEach((link, index) => {
-    link.ariaLabel = wall[index]?.title[language] ?? "";
-  });
+// ───────── 尺寸、颜色、关键线、色板 ─────────
+
+const [first, second, third, fourth] = tiles;
+if (first) {
+  for (const size of [16, 24, 32, 48, 64]) {
+    const icon = drawing(first.svg.line);
+    icon.style.inlineSize = icon.style.blockSize = `${size}px`;
+    element("sizes").append(icon);
+  }
+}
+for (const tile of [first, second, third, fourth]) if (tile) element("tinted").append(drawing(tile.svg.duotone));
+
+const tintNames = [undefined, ...TINTS].map((hue) => {
+  const name = create("span", "sr-only");
+  const choice = radio("tint", hue ?? "ink", () => element("tint").style.setProperty("--tint", tint(hue)), name);
+  choice.style.setProperty("--swatch", tint(hue));
+  if (!hue) choice.querySelector("input")?.setAttribute("checked", "");
+  element("swatches").append(choice);
+  return { name, key: hue ?? ("ink" as const) };
 });
-followScroll();
+
+keylines.forEach((svg, index) => {
+  const guide = drawing(KEYLINES);
+  const current = guide.children[index];
+  current?.classList.add("current");
+  // 移到最后,免得被其他轮廓压住。
+  if (current) guide.append(current);
+  element("keylines").append(create("div", "", drawing(svg), guide));
+});
+
+for (const steps of Object.values(PALETTE)) {
+  for (const color of steps) {
+    const swatch = create("i");
+    swatch.style.background = color;
+    element("palette").append(swatch);
+  }
+}
+
+// ───────── 分类 ─────────
+
+const categoryLinks = categories.map(({ category, count: total, samples }) => {
+  const [name, amount] = [create("span"), create("span", "quiet")];
+  const link = create("a", "", create("span", "caption", name, amount), create("span", "samples", ...samples.map(drawing)));
+  link.href = `icons/?category=${category}`;
+  element("categories").append(create("li", "", link));
+  return { category, total, name, amount };
+});
+
+setStyle(style);
+start("homeTitle", () => count, () => {
+  const names = STYLE_ORDER.map((value) => text(value));
+  element("lede").textContent = text("lede", {
+    count: formatted(count),
+    styles: new Intl.ListFormat(language === "zh" ? "zh-CN" : "en", { type: "conjunction" }).format(language === "zh" ? names : names.map((name) => name.toLowerCase())),
+  });
+  styleNames.forEach((caption, index) => {
+    caption.textContent = names[index] ?? "";
+  });
+  for (const { value, name, note } of methods) {
+    name.textContent = text(value);
+    note.textContent = text(`${value}Note`);
+  }
+  for (const { name, key } of tintNames) name.textContent = text(key);
+  for (const { category, total, name, amount } of categoryLinks) {
+    name.textContent = text(category);
+    amount.textContent = formatted(total);
+  }
+  links.forEach((link, index) => {
+    link.ariaLabel = tiles[index]?.title[language] ?? "";
+  });
+  labelSubject();
+});

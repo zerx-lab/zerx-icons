@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
+      } catch {}
+    </script>
+    <title>Zerx Icons</title>
+    <link rel="icon" type="image/svg+xml" href="../../icons/file-layers/color.svg" />
+    <link rel="stylesheet" href="./docs.css" />
+    <script type="module" src="./docs.ts"></script>
+  </head>
+  <body data-page="docs">
+    <header class="bar" id="header"></header>
+    <div class="columns">
+      <nav class="side" id="contents" data-i18n-label="contents"></nav>
+      <main id="main"></main>
+    </div>
+  </body>
+</html>

@@ -1,12 +1,13 @@
+import { type Hue, PALETTE, STEPS } from "../../compiler/paint.ts";
 import type { Style } from "../../compiler/svg.ts";
+import { copyWith, frameworkCode } from "../code.ts";
 import type { CatalogIndex, Chunk, Entry } from "../data.ts";
 import { drawing, exported, fillStack } from "../drawing.ts";
-import type { MessageKey } from "../i18n.ts";
-import { create, element, formatted, language, reducedMotion, start, text, trackDrag } from "../shared.ts";
+import { caption, create, element, formatted, language, radio, reducedMotion, start, STYLE_ORDER, text, TINTS, tint, trackDrag } from "../shared.ts";
 
-const STYLE_ORDER = ["color", "line", "duotone", "solid"] as const satisfies Style[];
 const DEFAULT_SIZE = 40;
 const HEADING_HEIGHT = 56;
+const GAP = 8;
 /** 视口上下各多画这么多像素,滚动时不露白。 */
 const OVERSCAN = 480;
 
@@ -53,30 +54,37 @@ const accentOf = (entry: Entry) => `light-dark(${entry[5]}, ${entry[6]})`;
 
 // ───────── 状态与地址 ─────────
 
-const state = { query: "", category: "all", style: "color" as Style, size: DEFAULT_SIZE };
+const state = { query: "", category: "all", style: "color" as Style, tint: undefined as Hue | undefined, size: DEFAULT_SIZE };
+/** 键盘所在的图标,也是详情里显示的图标。 */
 let selected = -1;
-/** 用户自己选过图标才写进地址;默认选中的第一个不写。 */
-let pinned = false;
+/** 详情打开时,图标名写进地址。 */
+let opened = false;
+/** 详情里可以单独换风格,不影响网格。 */
+let detailStyle: Style = "color";
 
 function readAddress() {
   const params = new URLSearchParams(location.search);
   state.query = params.get("q")?.trim() ?? "";
   state.category = catalog.categories.find((category) => category === params.get("category")) ?? "all";
   state.style = STYLE_ORDER.find((style) => style === params.get("style")) ?? "color";
+  state.tint = TINTS.find((hue) => hue === params.get("tint"));
   const size = Number(params.get("size"));
   state.size = size >= 16 && size <= 96 ? size : DEFAULT_SIZE;
   const named = indexByName.get(location.hash.slice(1));
-  pinned = named !== undefined;
+  opened = named !== undefined;
   if (named !== undefined) selected = named;
+  detailStyle = state.style;
 }
 function address() {
   const params = new URLSearchParams();
   if (state.query) params.set("q", state.query);
   if (state.category !== "all") params.set("category", state.category);
-  if (state.style !== "color") params.set("style", state.style);
+  const style = opened ? detailStyle : state.style;
+  if (style !== "color") params.set("style", style);
+  if (state.tint) params.set("tint", state.tint);
   if (state.size !== DEFAULT_SIZE) params.set("size", String(state.size));
   const search = params.size > 0 ? `?${params}` : "";
-  return `${location.pathname}${search}${pinned ? `#${catalog.icons[selected]?.[0]}` : ""}`;
+  return `${location.pathname}${search}${opened ? `#${catalog.icons[selected]?.[0]}` : ""}`;
 }
 let addressTimer = 0;
 /** 合并连续输入:浏览器会限制 replaceState 的频率。 */
@@ -115,7 +123,7 @@ function search() {
   element("count").textContent = text(results.length === 1 ? "result" : "results", { count: formatted(results.length) });
   if (results.length === 0) showMessage(text("empty", { query: state.query }), text("clear"), clearFilters);
   else hideMessage();
-  if (!pinned) selected = results[0] ?? selected;
+  if (!opened && !results.includes(selected)) selected = results[0] ?? -1;
 }
 
 // ───────── 虚拟网格:行高固定,只有视口附近的行在 DOM 里 ─────────
@@ -137,9 +145,9 @@ let painted = new Map<string, HTMLElement>();
 
 function layout() {
   const width = grid.clientWidth;
-  columns = Math.max(1, Math.floor(width / Math.max(104, state.size + 40)));
-  cellWidth = width / columns;
-  const cellHeight = state.size + 64;
+  columns = Math.max(1, Math.floor((width + GAP) / (Math.max(104, state.size + 48) + GAP)));
+  cellWidth = (width - GAP * (columns - 1)) / columns;
+  const cellHeight = state.size + 76;
   grid.style.setProperty("--icon-size", `${state.size}px`);
   grid.style.setProperty("--cell-width", `${cellWidth}px`);
   grid.style.setProperty("--cell-height", `${cellHeight}px`);
@@ -158,7 +166,7 @@ function layout() {
     if (grouped && (start === 0 || category !== categoryAt(start - 1))) add(HEADING_HEIGHT, start, start);
     let end = Math.min(results.length, start + columns);
     if (grouped) while (categoryAt(end - 1) !== category) end--;
-    add(cellHeight, start, end);
+    add(cellHeight + GAP, start, end);
     start = end;
   }
   grid.style.blockSize = `${top}px`;
@@ -200,7 +208,7 @@ function paint() {
       if (icon === undefined || !entry) continue;
       const key = `icon-${entry[0]}`;
       const cell = painted.get(key) ?? createCell(icon, entry, key);
-      cell.style.transform = `translate(${(position - row.start) * cellWidth}px, ${row.top}px)`;
+      cell.style.transform = `translate(${(position - row.start) * (cellWidth + GAP)}px, ${row.top}px)`;
       cell.ariaPosInSet = String(position + 1);
       cell.ariaSetSize = String(results.length);
       cell.ariaSelected = String(icon === selected);
@@ -272,11 +280,11 @@ window.addEventListener("scroll", schedulePaint, { passive: true });
 
 /** 重排后让原来在最上面的图标留在原位。 */
 function relayout() {
-  const offset = -grid.getBoundingClientRect().top + tools.offsetHeight;
+  const offset = tools.getBoundingClientRect().bottom - grid.getBoundingClientRect().top;
   const before = rows[rowAt(offset)];
   const anchor = before && results[before.start];
   layout();
-  if (before && anchor !== undefined && offset > tools.offsetHeight) {
+  if (before && anchor !== undefined && window.scrollY > 0) {
     const row = rowOf(anchor);
     if (row) window.scrollBy({ top: row.top - before.top, behavior: "instant" });
   }
@@ -298,7 +306,7 @@ function reveal(icon: number) {
   const row = rowOf(icon);
   if (!row) return;
   const top = grid.getBoundingClientRect().top + row.top;
-  const upper = tools.getBoundingClientRect().height;
+  const upper = tools.getBoundingClientRect().bottom;
   if (top < upper) window.scrollBy({ top: top - upper, behavior: "instant" });
   else if (top + row.height > window.innerHeight) window.scrollBy({ top: top + row.height - window.innerHeight, behavior: "instant" });
 }
@@ -309,7 +317,6 @@ function refresh() {
   window.scrollTo({ top: 0, behavior: "instant" });
   layout();
   paint();
-  renderPanel();
   writeAddress();
 }
 
@@ -340,22 +347,37 @@ const queryInput = element<HTMLInputElement>("query");
 const sizeInput = element<HTMLInputElement>("size");
 const categoryNumbers = new Map<string, HTMLElement>();
 
-function radio(name: string, value: string, change: () => void, ...content: Node[]) {
-  const input = create("input");
-  Object.assign(input, { type: "radio", name, value });
-  input.addEventListener("change", change);
-  return create("label", "", input, ...content);
-}
-function caption(key: MessageKey) {
-  const node = create("span");
-  node.dataset["i18n"] = key;
-  return node;
-}
-
 for (const style of STYLE_ORDER) {
   element("styles").append(radio("style", style, () => setStyle(style), caption(style)));
-  element("variants").append(radio("variant", style, () => setStyle(style), create("span", "picture"), caption(style)));
+  element("variants").append(
+    radio("variant", style, () => {
+      detailStyle = style;
+      renderDetail();
+      writeAddress();
+    }, create("span", "picture"), caption(style)),
+  );
 }
+for (const hue of [undefined, ...TINTS]) {
+  const name = caption(hue ?? "ink");
+  name.className = "sr-only";
+  const choice = radio("tint", hue ?? "", () => {
+    state.tint = hue;
+    renderControls();
+    writeAddress();
+  }, name);
+  choice.style.setProperty("--swatch", tint(hue));
+  element("tints").append(choice);
+}
+let previewSize = 24;
+for (const size of [16, 24, 32, 48]) {
+  element("sizes").append(
+    radio("preview-size", String(size), () => {
+      previewSize = size;
+      renderUsage();
+    }, create("span", "picture"), create("span", "", String(size))),
+  );
+}
+document.querySelector('input[name="preview-size"][value="24"]')?.toggleAttribute("checked", true);
 function buildCategories() {
   for (const category of ["all", ...catalog.categories] as const) {
     const number = create("span", "number");
@@ -373,7 +395,6 @@ function setStyle(style: Style) {
   renderControls();
   search();
   relayout();
-  renderPanel();
   writeAddress();
 }
 function renderControls() {
@@ -382,8 +403,12 @@ function renderControls() {
   element("size-value").textContent = String(state.size);
   for (const input of document.querySelectorAll<HTMLInputElement>('input[type="radio"]')) {
     if (input.name === "category") input.checked = input.value === state.category;
-    if (input.name === "style" || input.name === "variant") input.checked = input.value === state.style;
+    if (input.name === "style") input.checked = input.value === state.style;
+    if (input.name === "tint") input.checked = input.value === (state.tint ?? "");
   }
+  // 彩色风格有自己的颜色,不受文字颜色影响。
+  element("tints").hidden = state.style === "color";
+  document.body.style.setProperty("--tint", tint(state.tint));
 }
 queryInput.addEventListener("input", () => {
   state.query = queryInput.value.trim();
@@ -403,17 +428,11 @@ document.addEventListener("keydown", (event) => {
 
 // ───────── 选中 ─────────
 
-function select(icon: number) {
-  selected = icon;
-  pinned = true;
-  paint();
-  renderPanel();
-  writeAddress();
-}
 grid.addEventListener("click", (event) => {
   const cell = (event.target as Element).closest<HTMLElement>(".cell");
   if (!cell) return;
-  select(Number(cell.dataset["icon"]));
+  selected = Number(cell.dataset["icon"]);
+  paint();
   openDialog();
 });
 grid.addEventListener("keydown", (event) => {
@@ -441,106 +460,117 @@ grid.addEventListener("keydown", (event) => {
   if (icon === undefined) return;
   selected = icon;
   reveal(icon);
-  select(icon);
+  paint();
 });
 
-// ───────── 详情:宽屏在右栏,窄屏在对话框 ─────────
+// ───────── 详情 ─────────
 
-const wide = matchMedia("(min-width: 1080px)");
 const dialog = element<HTMLDialogElement>("dialog");
-const panel = element("panel");
-
-function placePanel() {
-  if (wide.matches && dialog.open) dialog.close();
-  (wide.matches ? element("aside") : dialog).append(panel);
-}
-wide.addEventListener("change", placePanel);
 
 function openDialog() {
-  if (wide.matches || dialog.open) return;
-  // 压入一条记录,手机的后退键就能关闭详情。
+  if (dialog.open) return;
+  detailStyle = state.style;
+  opened = true;
+  // 压入一条记录,后退键就能关闭详情。
   window.clearTimeout(addressTimer);
+  history.replaceState(history.state, "", address().split("#")[0]);
   history.pushState({ dialog: true }, "", address());
+  renderDetail();
   dialog.showModal();
-  element("title").focus();
 }
 dialog.addEventListener("close", () => {
   if ((history.state as { dialog?: boolean } | null)?.dialog) history.back();
-  else if (!wide.matches) {
-    pinned = false;
+  else if (opened) {
+    opened = false;
     writeAddress();
   }
   grid.focus({ preventScroll: true });
 });
 element("close").addEventListener("click", () => dialog.close());
+if (!("closedBy" in HTMLDialogElement.prototype)) {
+  // Safari 还没有 closedby。按下与松开都在外面才关,免得拖选文字时误关。
+  const outside = (event: PointerEvent) => {
+    const box = dialog.getBoundingClientRect();
+    return event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
+  };
+  let pressedOutside = false;
+  dialog.addEventListener("pointerdown", (event) => {
+    pressedOutside = outside(event);
+  });
+  dialog.addEventListener("pointerup", (event) => {
+    if (pressedOutside && outside(event)) dialog.close();
+  });
+}
 window.addEventListener("popstate", () => {
+  window.clearTimeout(addressTimer);
   readAddress();
   renderControls();
   search();
   relayout();
-  renderPanel();
-  if (dialog.open && !(history.state as { dialog?: boolean } | null)?.dialog) dialog.close();
+  if (opened) {
+    renderDetail();
+    if (!dialog.open) dialog.showModal();
+  } else if (dialog.open) dialog.close();
+});
+
+/** 复制与下载的 SVG:选了颜色就写死那个颜色,否则保留 `currentColor`。 */
+const tintHex = () => (state.tint && detailStyle !== "color" ? PALETTE[state.tint][STEPS.indexOf(600)] : undefined);
+function exportedDetail() {
+  const svg = markup(selected, detailStyle);
+  return svg && exported(svg).replaceAll("currentColor", tintHex() ?? "currentColor");
+}
+
+const renderUsage = frameworkCode(element("usage"), ({ usage }) => {
+  const name = catalog.icons[selected]?.[0];
+  const color = tintHex();
+  return name ? usage({ name, style: detailStyle, size: previewSize, ...(color && { color }) }) : "";
 });
 
 /** 详情里的四种风格来自四个切片;加载途中换了图标就作废。 */
-async function renderPanel() {
+async function renderDetail() {
   const icon = selected;
   const entry = catalog.icons[icon];
-  panel.hidden = !entry;
   if (!entry) return;
-  const [name, , , , , , , tags, files] = entry;
-  panel.style.setProperty("--accent", accentOf(entry));
+  const [name, , , category, , , , tags, files] = entry;
+  const available = STYLE_ORDER.filter((style) => hasStyle(entry, style));
+  if (!available.includes(detailStyle)) detailStyle = available[0] ?? "color";
+  element("preview").style.setProperty("--accent", accentOf(entry));
+  element("preview").classList.toggle("field", detailStyle === "color");
   element("title").textContent = titleOf(entry);
   element("name").textContent = name;
+  element("category").textContent = text(catalog.categories[category] ?? "all");
   element("facts").replaceChildren(
     ...([["tags", tags], ["files", files]] as const)
       .filter(([, values]) => values.length > 0)
       .map(([key, values]) => create("div", "", create("dt", "", text(key)), create("dd", "", values.join(", ")))),
   );
-  const available = STYLE_ORDER.filter((style) => hasStyle(entry, style));
-  const shown = hasStyle(entry, state.style) ? state.style : available[0];
-  if (!shown) return;
+  for (const input of element("variants").querySelectorAll("input")) input.checked = input.value === detailStyle;
+  renderUsage();
   await Promise.all(available.map((style) => load(icon, style))).catch(() => {});
   if (icon !== selected) return;
 
   for (const label of element("variants").querySelectorAll("label")) {
-    const style = label.querySelector("input")?.value as Style;
-    const svg = markup(icon, style);
+    const svg = markup(icon, label.querySelector("input")?.value as Style);
     label.hidden = !svg;
     if (svg) label.querySelector(".picture")?.replaceChildren(drawing(svg));
   }
-  const svg = markup(icon, shown);
+  const svg = markup(icon, detailStyle);
   if (!svg) return;
   fillStack(element("stack"), svg);
+  for (const label of element("sizes").querySelectorAll("label")) {
+    const small = drawing(svg);
+    const size = label.querySelector("input")?.value ?? "";
+    small.setAttribute("width", size);
+    small.setAttribute("height", size);
+    label.querySelector(".picture")?.replaceChildren(small);
+  }
   const download = element<HTMLAnchorElement>("download");
-  download.href = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(exported(svg))}`;
-  download.download = `${name}-${shown}.svg`;
+  download.href = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(exportedDetail() ?? "")}`;
+  download.download = `${name}-${detailStyle}.svg`;
 }
 
-function copyWith(button: HTMLElement, label: MessageKey, content: () => string | undefined) {
-  let timer = 0;
-  button.addEventListener("click", async () => {
-    const value = content();
-    if (!value) return;
-    let outcome: MessageKey = "copied";
-    try {
-      await navigator.clipboard.writeText(value);
-    } catch {
-      outcome = "copyFailed";
-    }
-    window.clearTimeout(timer);
-    button.textContent = element("copy-status").textContent = text(outcome);
-    timer = window.setTimeout(() => {
-      button.textContent = text(label);
-      element("copy-status").textContent = "";
-    }, 1600);
-  });
-}
-copyWith(element("copy-svg"), "copySvg", () => {
-  const svg = markup(selected, state.style);
-  return svg && exported(svg);
-});
-copyWith(element("copy-name"), "copyName", () => catalog.icons[selected]?.[0]);
+copyWith(element("copy-svg"), exportedDetail);
+copyWith(element("copy-name"), () => catalog.icons[selected]?.[0]);
 
 const stage = element("stage");
 trackDrag(
@@ -570,19 +600,15 @@ async function open() {
   buildCategories();
   readAddress();
   renderControls();
-  placePanel();
   start("iconsTitle", () => catalog.icons.length, () => {
     search();
     layout();
     paint();
-    renderPanel();
+    if (opened) renderDetail();
   });
-  if (!pinned) return;
+  if (!opened) return;
   reveal(selected);
   paint();
-  if (!wide.matches) {
-    dialog.showModal();
-    element("title").focus();
-  }
+  dialog.showModal();
 }
 open();

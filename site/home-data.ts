@@ -1,42 +1,54 @@
 // 首页用到的少量图标,由 Bun 宏在打包时内联;体积不随图标总数增长。
-import { type Icon, type IconMeta, loadIcons } from "../compiler/ir.ts";
+import { CATEGORIES, type Icon, type IconMeta, loadIcons } from "../compiler/ir.ts";
 import { STYLES, type Style } from "../compiler/svg.ts";
-import { accents, markup, ordered } from "./data.ts";
+import { accents, type Category, markup, ordered } from "./data.ts";
 
-/** 四种风格各用一个轮廓差异大的图标。 */
-const REEL: [Style, string][] = [
-  ["color", "file-raw"],
-  ["line", "file-html"],
-  ["duotone", "file-package"],
-  ["solid", "file-torrent"],
+/** 首屏的图标:轮廓各不相同,相邻的色系错开。5 列减去 2 × 2 的大格,正好四行。 */
+const TILES = [
+  "file-image", "file-html", "file-lock",
+  "folder", "file-audio", "file-key",
+  "file-package", "file-calendar", "file-game", "file-database", "file-layers",
+  "laptop", "file-raw", "file-video", "file-email", "file-chart",
 ];
-const CHART = ["folder", "file-image", "file-audio", "file-email", "file-html", "file-package", "file-raw", "file-layers", "file-database", "file-library"];
-/** 图标墙的列数是 12、6 或 4,取 12 的倍数才不会缺角。 */
-const WALL_COLUMNS = 12;
-const WALL_LIMIT = 72;
+/** 四种关键线各一个,次序与 drawing.ts 的 `KEYLINES` 相同。 */
+const KEYLINE_ICONS = ["file-disc", "file-audio", "file-email", "file"];
+const SAMPLES = 5;
 
 export interface HomeIcon {
   name: string;
   title: IconMeta["title"];
   accent: string;
-  svg: string;
+  svg: Record<Style, string>;
+}
+export interface HomeCategory {
+  category: Category;
+  count: number;
+  samples: string[];
 }
 
 export async function home() {
   const icons = ordered(await loadIcons());
-  const pick = (icon: Icon | undefined, style: Style, wanted = icon?.name): HomeIcon => {
-    const svg = icon && markup(icon, style);
-    if (!icon || !svg) throw new Error(`首页:没有 ${wanted} 的 ${style} 风格`);
-    const [onLight, onDark] = accents(icon);
-    return { name: icon.name, title: icon.meta.title, accent: `light-dark(${onLight}, ${onDark})`, svg };
+  const find = (name: string): Icon => {
+    const icon = icons.find((candidate) => candidate.name === name);
+    if (!icon) throw new Error(`首页:没有图标 ${name}`);
+    return icon;
   };
-  const named = (name: string, style: Style) => pick(icons.find((icon) => icon.name === name), style, name);
-  const colored = icons.filter((icon) => icon.svg.color);
-  const shown = Math.min(WALL_LIMIT, Math.floor(colored.length / WALL_COLUMNS) * WALL_COLUMNS);
+  const drawn = (icon: Icon, style: Style): string => {
+    const svg = markup(icon, style);
+    if (!svg) throw new Error(`首页:${icon.name} 没有 ${style} 风格`);
+    return svg;
+  };
   return {
     count: icons.length,
-    reel: REEL.map(([style, name]) => ({ style, ...named(name, style) })),
-    wall: Array.from({ length: shown }, (_, n) => pick(colored[Math.floor((n * colored.length) / shown)], "color")),
-    chart: STYLES.map((style) => CHART.map((name) => named(name, style).svg)),
+    tiles: TILES.map(find).map((icon): HomeIcon => {
+      const [onLight, onDark] = accents(icon);
+      const svg = Object.fromEntries(STYLES.map((style) => [style, drawn(icon, style)])) as Record<Style, string>;
+      return { name: icon.name, title: icon.meta.title, accent: `light-dark(${onLight}, ${onDark})`, svg };
+    }),
+    keylines: KEYLINE_ICONS.map((name) => drawn(find(name), "line")),
+    categories: CATEGORIES.map((category): HomeCategory => {
+      const members = icons.filter(({ meta }) => meta.category === category);
+      return { category, count: members.length, samples: members.slice(0, SAMPLES).map((icon) => drawn(icon, "color")) };
+    }).filter(({ count }) => count > 0),
   };
 }

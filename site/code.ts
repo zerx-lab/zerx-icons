@@ -1,0 +1,71 @@
+// 可复制的代码块,以及按框架切换的代码块。
+import { FRAMEWORKS, type Framework } from "./frameworks.ts";
+import type { MessageKey } from "./i18n.ts";
+import { caption, create, radio, recall, remember, text } from "./shared.ts";
+
+/** 复制后按钮文字短暂变成结果,并让读屏念出来。朗读区放在按钮外:按钮的子节点不会被可靠地播报。 */
+export function copyWith(button: HTMLElement, content: () => string | undefined) {
+  const label = button.dataset["i18n"] as MessageKey;
+  const status = create("span", "sr-only");
+  status.role = "status";
+  button.after(status);
+  let timer = 0;
+  button.addEventListener("click", async () => {
+    const value = content();
+    if (!value) return;
+    let outcome: MessageKey = "copied";
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      outcome = "copyFailed";
+    }
+    window.clearTimeout(timer);
+    button.textContent = status.textContent = text(outcome);
+    timer = window.setTimeout(() => {
+      button.textContent = text(label);
+      status.textContent = "";
+    }, 1600);
+  });
+}
+
+export function codeBlock(code = "") {
+  const content = create("code", "", code);
+  const scroller = create("pre", "", content);
+  // 代码会横向滚动,键盘用户也要能滚。
+  scroller.tabIndex = 0;
+  scroller.translate = false;
+  const copy = create("button", "text-button", text("copy"));
+  copy.type = "button";
+  copy.dataset["i18n"] = "copy";
+  const node = create("div", "code", scroller, copy);
+  copyWith(copy, () => content.textContent);
+  return { node, content };
+}
+
+let groups = 0;
+/** 框架单选加代码块;选过的框架各页通用。返回的函数用来在图标变化后重画。 */
+export function frameworkCode(container: HTMLElement, code: (framework: Framework) => string): () => void {
+  const saved = recall("framework");
+  let current = FRAMEWORKS.find(({ id }) => id === saved) ?? FRAMEWORKS[0];
+  const { node, content } = codeBlock();
+  const render = () => {
+    content.textContent = code(current);
+  };
+  const group = `framework-${groups++}`;
+  const choices = create("fieldset", "choices frameworks", create("legend", "sr-only", caption("framework")));
+  for (const framework of FRAMEWORKS) {
+    const name = create("span", "", framework.name);
+    name.translate = false;
+    const choice = radio(group, framework.id, () => {
+      current = framework;
+      remember("framework", framework.id);
+      choice.scrollIntoView({ block: "nearest", inline: "nearest" });
+      render();
+    }, name);
+    choice.querySelector("input")?.toggleAttribute("checked", framework === current);
+    choices.append(choice);
+  }
+  container.append(choices, node);
+  render();
+  return render;
+}

@@ -9,70 +9,92 @@
         document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
       } catch {}
     </script>
-    <title>zerx-icons</title>
+    <title>Zerx Icons</title>
     <link rel="icon" type="image/svg+xml" href="../icons/file-layers/color.svg" />
     <link rel="stylesheet" href="./home.css" />
     <script type="module" src="./home.ts"></script>
   </head>
-  <body>
+  <body data-page="home">
+    <header class="bar" id="header"></header>
+
     <main>
-      <section class="reel" id="reel">
-        <div class="scene field" id="scene">
-          <header class="bar">
-            <span class="wordmark" translate="no">zerx-icons</span>
-            <nav><a href="icons/" data-i18n="allIcons"></a></nav>
-            <div class="preferences">
-              <fieldset class="choices" id="language">
-                <legend class="sr-only" data-i18n="language"></legend>
-                <label lang="zh-CN"><input type="radio" name="language" value="zh" />中文</label>
-                <label lang="en"><input type="radio" name="language" value="en" />English</label>
-              </fieldset>
-              <button type="button" class="text-button" id="theme">
-                <span class="when-light" data-i18n="toDark"></span>
-                <span class="when-dark" data-i18n="toLight"></span>
-              </button>
-            </div>
-          </header>
-
-          <div class="intro">
-            <h1 data-i18n="heading"></h1>
-            <p data-i18n="lede"></p>
-          </div>
-          <ol class="reel-list" id="reel-list" data-i18n-label="styles"></ol>
-          <div class="subject" id="subject" aria-hidden="true">
-            <div class="stack" id="reel-stack"></div>
-          </div>
-          <p class="note" id="note"></p>
-
-          <h2 class="giant" id="giant"></h2>
+      <section class="hero">
+        <div class="intro">
+          <h1>
+            <span data-i18n="headingFirst"></span>
+            <span class="heading-icon" id="heading-icon" aria-hidden="true"></span>
+            <br />
+            <span data-i18n="headingSecond"></span>
+          </h1>
+          <p id="lede"></p>
           <search>
             <form action="icons/">
               <input class="search" type="search" name="q" autocomplete="off" spellcheck="false" data-i18n-label="searchAll" data-i18n-placeholder="searchAll" />
             </form>
           </search>
+          <a class="button primary" href="icons/" data-i18n="browse"></a>
+          <div class="install" id="install"></div>
+        </div>
+
+        <div class="showcase">
+          <fieldset class="choices" id="styles">
+            <legend class="sr-only" data-i18n="styles"></legend>
+          </fieldset>
+          <div class="cells tiles" id="tiles">
+            <div class="subject field" id="subject" aria-hidden="true">
+              <div class="stack" id="stack"></div>
+              <p><span id="subject-title"></span><span id="subject-name" translate="no"></span></p>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section>
-        <a class="banner" href="icons/">
-          <h2 data-i18n="allIcons"></h2>
-          <span id="count"></span>
-        </a>
-        <ul class="wall" id="wall"></ul>
-      </section>
-
-      <section>
-        <h2 class="banner" data-i18n="themes"></h2>
+      <section class="cells matrix">
+        <h2 data-i18n="sameShape"></h2>
+        <dl class="methods" id="methods"></dl>
         <div class="compare" id="compare">
           <div class="chart on-light" aria-hidden="true"></div>
           <div class="chart on-dark" aria-hidden="true"></div>
           <input type="range" id="divider" min="0" max="100" step="0.5" value="50" data-i18n-label="divider" />
         </div>
       </section>
+
+      <section class="cells facts">
+        <div>
+          <h2 data-i18n="sizes"></h2>
+          <p data-i18n="sizesNote"></p>
+          <div class="figure sizes" id="sizes" aria-hidden="true"></div>
+        </div>
+        <div id="tint">
+          <h2 data-i18n="tint"></h2>
+          <p data-i18n="tintNote"></p>
+          <div class="figure tinted" id="tinted" aria-hidden="true"></div>
+          <fieldset class="swatches" id="swatches">
+            <legend class="sr-only" data-i18n="tint"></legend>
+          </fieldset>
+        </div>
+        <div>
+          <h2 data-i18n="keylines"></h2>
+          <p data-i18n="keylinesNote"></p>
+          <div class="figure keylines" id="keylines" aria-hidden="true"></div>
+        </div>
+        <div>
+          <h2 data-i18n="palette"></h2>
+          <p data-i18n="paletteNote"></p>
+          <div class="figure palette" id="palette" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="heading" data-i18n="categories"></h2>
+        <ul class="cells categories" id="categories"></ul>
+      </section>
     </main>
+
     <footer>
-      <span class="wordmark" translate="no">zerx-icons</span>
-      <a href="icons/" data-i18n="allIcons"></a>
+      <span class="wordmark" translate="no">Zerx Icons</span>
+      <a href="icons/" data-i18n="icons"></a>
+      <a href="docs/" data-i18n="docs"></a>
     </footer>
   </body>
 </html>

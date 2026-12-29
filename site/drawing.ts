@@ -17,7 +17,7 @@ export function exported(markup: string): string {
 }
 
 /** 四种关键线:圆 Ø20、方 18、横 20×16、竖 16×20,见 docs/icon-design.md。 */
-const KEYLINES =
+export const KEYLINES =
   '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><rect x="3" y="3" width="18" height="18" rx="4"/><rect x="2" y="4" width="20" height="16" rx="4"/><rect x="4" y="2" width="16" height="20" rx="4"/></svg>';
 
 /** 把图标按部件拆成叠放的层,由 CSS 的 `--spread` 决定拉开多少。 */
