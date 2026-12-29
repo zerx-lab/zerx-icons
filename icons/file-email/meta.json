@@ -6,6 +6,6 @@
   "category": "document",
   "tags": ["mail", "envelope", "outlook", "信封"],
   "match": {
-    "extensions": ["eml", "mbox", "msg"]
+    "extensions": ["dbx", "eml", "emlx", "mbox", "mbx", "msf", "msg", "nsf", "oft", "ost", "pst", "vmg"]
   }
 }

@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "票券卡包",
+    "en": "Ticket pass"
+  },
+  "category": "document",
+  "tags": ["wallet", "boarding pass", "coupon", "登机牌", "门票", "卡券"],
+  "match": {
+    "extensions": ["espass", "pkpass", "pkpassbundle", "pkpasses"]
+  }
+}

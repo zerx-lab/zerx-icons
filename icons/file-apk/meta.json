@@ -6,7 +6,7 @@
   "category": "install",
   "tags": ["phone", "mobile", "手机", "安卓"],
   "match": {
-    "extensions": ["aab", "apk", "apkm", "apks", "xapk"],
+    "extensions": ["aab", "apex", "apk", "apkm", "apks", "obb", "wgt", "xapk"],
     "kinds": ["mobile"]
   }
 }

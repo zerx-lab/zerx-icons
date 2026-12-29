@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "备份",
+    "en": "Backup"
+  },
+  "category": "system",
+  "tags": ["history", "restore", "old", "swap", "历史", "恢复", "旧版本"],
+  "match": {
+    "extensions": ["ab", "abk", "asd", "autosave", "backup", "bak", "bck", "bk", "bkp", "old", "orig", "sbf", "sna", "swo", "swp", "vbk", "vib", "wbcat", "wbk", "xlk"]
+  }
+}

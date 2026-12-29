@@ -1,0 +1,12 @@
+{
+  "title": {
+    "zh": "容器编排",
+    "en": "Container"
+  },
+  "category": "code",
+  "tags": ["docker", "compose", "image", "oci", "镜像", "部署"],
+  "match": {
+    "extensions": ["containerfile", "dockerfile"],
+    "fileNames": [".dockerignore", "compose.yaml", "compose.yml", "containerfile", "docker-bake.hcl", "docker-compose.yaml", "docker-compose.yml", "dockerfile", "procfile"]
+  }
+}

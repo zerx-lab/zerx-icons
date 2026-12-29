@@ -6,6 +6,6 @@
   "category": "system",
   "tags": ["puzzle", "addon", "browser", "插件", "拼图"],
   "match": {
-    "extensions": ["crx", "vsix", "xpi"]
+    "extensions": ["8bf", "8bi", "aaxplugin", "alfredworkflow", "ccx", "crx", "mex", "oxt", "plugin", "raycast", "sublime-package", "vsix", "vst", "vst3", "xll", "xpi", "xpt", "zxp"]
   }
 }

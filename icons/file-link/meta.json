@@ -6,6 +6,6 @@
   "category": "basic",
   "tags": ["url", "chain", "shortcut", "metalink", "网址", "快捷方式"],
   "match": {
-    "extensions": ["desktop", "lnk", "meta4", "metalink", "url", "webloc"]
+    "extensions": ["alias", "appref-ms", "desktop", "lnk", "maff", "meta4", "metalink", "nzb", "strm", "symlink", "uri", "url", "urls", "webloc"]
   }
 }

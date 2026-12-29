@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <linearGradient id="a" x1="12" y1="7" x2="12" y2="21" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#A78BFF"/>
+    <stop offset="1" stop-color="#6A4BE0"/>
+  </linearGradient>
+  <g data-part="body">
+    <path d="M12 8V4M3 14h2M19 14h2" fill="none" stroke="#B5A2FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M8 7h8a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4v-6a4 4 0 0 1 4 -4z" fill="url(#a)"/>
+  </g>
+  <g data-part="detail">
+    <path d="M9 10h6a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-6a3 3 0 0 1 -3 -3v-2a3 3 0 0 1 3 -3z" fill="#221A4D"/>
+  </g>
+  <g data-part="glyph">
+    <path d="M9.5 13v2M14.5 13v2" fill="none" stroke="#7DF0FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

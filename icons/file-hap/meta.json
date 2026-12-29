@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "鸿蒙应用",
+    "en": "HarmonyOS app"
+  },
+  "category": "install",
+  "tags": ["harmonyos", "openharmony", "phone", "mobile", "手机", "鸿蒙"],
+  "match": {
+    "extensions": ["hap", "hsp"]
+  }
+}

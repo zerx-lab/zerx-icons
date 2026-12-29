@@ -6,6 +6,6 @@
   "category": "document",
   "tags": ["powerpoint", "keynote", "chart", "幻灯片"],
   "match": {
-    "extensions": ["dps", "key", "odp", "pps", "ppsx", "ppt", "pptm", "pptx"]
+    "extensions": ["dps", "dpt", "fodp", "gslides", "key", "odp", "otp", "potm", "potx", "ppam", "pps", "ppsm", "ppsx", "ppt", "pptm", "pptx", "sldx", "sxi"]
   }
 }

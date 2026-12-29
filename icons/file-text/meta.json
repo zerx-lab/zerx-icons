@@ -4,10 +4,10 @@
     "en": "Plain text"
   },
   "category": "document",
-  "tags": ["note", "log", "readme", "文本", "日志"],
+  "tags": ["txt", "plain", "文本", "纯文本"],
   "match": {
-    "extensions": ["log", "nfo", "text", "txt"],
+    "extensions": ["1st", "ans", "man", "me", "ms", "nfo", "roff", "rtx", "text", "txt"],
     "kinds": ["document"],
-    "fileNames": ["readme", "license", "changelog", "authors", "notice"]
+    "fileNames": ["authors", "changelog", "changelog.md", "changes", "contributors", "history.md"]
   }
 }

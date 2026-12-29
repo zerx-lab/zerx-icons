@@ -1,0 +1,12 @@
+{
+  "title": {
+    "zh": "虚拟机",
+    "en": "Virtual machine"
+  },
+  "category": "system",
+  "tags": ["vmware", "virtualbox", "utm", "snapshot", "虚拟化", "快照"],
+  "match": {
+    "fileNames": ["vagrantfile"],
+    "extensions": ["nvram", "ova", "ovf", "pvm", "utm", "vbox", "vmem", "vmsn", "vmss", "vmx"]
+  }
+}

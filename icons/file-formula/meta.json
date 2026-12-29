@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "公式排版",
+    "en": "Formula"
+  },
+  "category": "document",
+  "tags": ["latex", "tex", "math", "equation", "typst", "数学", "论文"],
+  "match": {
+    "extensions": ["aux", "bbl", "bib", "bst", "ctx", "dtx", "ins", "latex", "ltx", "ltxd", "lyx", "mathml", "mml", "rnw", "sty", "tex", "tikz", "typ"]
+  }
+}

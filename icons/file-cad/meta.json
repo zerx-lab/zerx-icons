@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "工程图纸",
+    "en": "CAD drawing"
+  },
+  "category": "image",
+  "tags": ["autocad", "blueprint", "drafting", "engineering", "图纸", "建模", "圆规"],
+  "match": {
+    "extensions": ["3dm", "brep", "catdrawing", "catpart", "catproduct", "dgn", "dwf", "dwfx", "dwg", "dwt", "dxf", "f3d", "f3z", "fcstd", "iam", "idw", "ifc", "iges", "igs", "ipt", "lay", "nwc", "nwd", "p21", "par", "pln", "plt", "prt", "psm", "rfa", "rte", "rvt", "scad", "skp", "sldasm", "slddrw", "sldprt", "step", "stp", "stpnc", "stpx", "stpz"]
+  }
+}

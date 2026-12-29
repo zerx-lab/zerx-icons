@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "崩溃转储",
+    "en": "Crash dump"
+  },
+  "category": "system",
+  "tags": ["bug", "debug", "dump", "stacktrace", "调试", "报错"],
+  "match": {
+    "extensions": ["core", "cpuprofile", "crash", "dmp", "hdmp", "heapsnapshot", "hprof", "ips", "kdmp", "mdmp", "stackdump", "tombstone", "wer"]
+  }
+}

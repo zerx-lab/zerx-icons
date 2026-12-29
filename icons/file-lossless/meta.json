@@ -6,6 +6,6 @@
   "category": "media",
   "tags": ["waveform", "hifi", "波形", "无损"],
   "match": {
-    "extensions": ["aif", "aiff", "alac", "ape", "dff", "dsf", "flac", "tak", "wav", "wv"]
+    "extensions": ["aif", "aifc", "aiff", "alac", "ape", "bwf", "dff", "dsf", "flac", "mlp", "ofr", "rf64", "shn", "tak", "tta", "w64", "wav", "wv"]
   }
 }

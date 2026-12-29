@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "日志",
+    "en": "Log"
+  },
+  "category": "system",
+  "tags": ["trace", "event", "journal", "output", "事件", "运行记录"],
+  "match": {
+    "extensions": ["blg", "dlt", "err", "etl", "evt", "evtx", "gclog", "jfr", "log", "logcat", "out", "trace", "trc"]
+  }
+}

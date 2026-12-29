@@ -1,0 +1,12 @@
+{
+  "title": {
+    "zh": "持续集成",
+    "en": "CI pipeline"
+  },
+  "category": "code",
+  "tags": ["ci", "cd", "devops", "jenkins", "gitlab", "流水线", "自动部署"],
+  "match": {
+    "extensions": ["jenkinsfile"],
+    "fileNames": [".drone.yml", ".gitlab-ci.yml", ".travis.yml", "appveyor.yml", "azure-pipelines.yml", "bitbucket-pipelines.yml", "buildspec.yml", "cloudbuild.yaml", "jenkinsfile"]
+  }
+}

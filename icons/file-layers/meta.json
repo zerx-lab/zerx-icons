@@ -6,6 +6,6 @@
   "category": "image",
   "tags": ["layers", "photoshop", "figma", "sketch", "图层", "设计"],
   "match": {
-    "extensions": ["afdesign", "afphoto", "fig", "kra", "psb", "psd", "sketch", "xcf", "xd"]
+    "extensions": ["afdesign", "afphoto", "clip", "cpt", "fig", "kra", "mdp", "ora", "pdn", "penpot", "psb", "psd", "psdt", "pspimage", "pxm", "sai", "sai2", "sketch", "sketchpad", "xcf", "xd", "xdt"]
   }
 }

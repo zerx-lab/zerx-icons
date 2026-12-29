@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "差异补丁",
+    "en": "Diff"
+  },
+  "category": "code",
+  "tags": ["patch", "change", "compare", "补丁", "对比", "变更"],
+  "match": {
+    "extensions": ["diff", "patch", "rej"]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "title": {
+    "zh": "失败的下载",
+    "en": "Failed download"
+  },
+  "category": "basic",
+  "tags": ["failed", "error", "broken", "cancelled", "失败", "错误", "取消", "损坏"],
+  "match": {}
+}

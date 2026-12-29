@@ -6,6 +6,6 @@
   "category": "document",
   "tags": ["word", "writer", "文稿"],
   "match": {
-    "extensions": ["doc", "docm", "docx", "dot", "dotx", "odt", "pages", "rtf", "wps"]
+    "extensions": ["abw", "doc", "docm", "docx", "docxf", "dot", "dotm", "dotx", "fodt", "gdoc", "hwp", "hwpx", "lwp", "odt", "ott", "pages", "rtf", "sxw", "uot", "wpd", "wps", "wpt"]
   }
 }

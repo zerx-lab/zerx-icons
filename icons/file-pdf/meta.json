@@ -6,6 +6,6 @@
   "category": "document",
   "tags": ["acrobat", "便携文档"],
   "match": {
-    "extensions": ["pdf", "xps"]
+    "extensions": ["fdf", "oxps", "pdf", "ps", "xfdf", "xps"]
   }
 }

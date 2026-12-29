@@ -6,6 +6,6 @@
   "category": "document",
   "tags": ["excel", "table", "grid", "表格", "报表"],
   "match": {
-    "extensions": ["csv", "et", "numbers", "ods", "tsv", "xls", "xlsb", "xlsm", "xlsx"]
+    "extensions": ["csv", "dif", "et", "ett", "fods", "gsheet", "numbers", "ods", "ots", "slk", "sxc", "tab", "tsv", "wk1", "wks", "xla", "xlam", "xls", "xlsb", "xlsm", "xlsx", "xlt", "xltm", "xltx", "xlw"]
   }
 }

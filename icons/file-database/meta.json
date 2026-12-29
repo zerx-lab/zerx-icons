@@ -6,6 +6,6 @@
   "category": "code",
   "tags": ["sql", "cylinder", "storage", "存储"],
   "match": {
-    "extensions": ["accdb", "db", "dump", "mdb", "parquet", "sql", "sqlite", "sqlite3"]
+    "extensions": ["accdb", "accde", "accdt", "aof", "bson", "cql", "db", "db3", "dbf", "dbml", "ddl", "dml", "duckdb", "dump", "edgeql", "fdb", "fmp12", "fp7", "frm", "gdb", "ibd", "ldb", "ldf", "lmdb", "mdb", "mde", "myd", "myi", "mysql", "ndf", "odb", "pgsql", "plsql", "prisma", "psql", "rdb", "realm", "s3db", "sl3", "sql", "sqlite", "sqlite3", "sqlitedb", "sst", "surql", "tsql", "wdb"]
   }
 }

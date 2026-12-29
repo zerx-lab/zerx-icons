@@ -1,0 +1,12 @@
+{
+  "title": {
+    "zh": "说明文档",
+    "en": "Readme"
+  },
+  "category": "document",
+  "tags": ["guide", "manual", "docs", "book", "手册", "文档", "指南"],
+  "match": {
+    "extensions": ["adoc", "asciidoc", "pod", "rst", "texi", "texinfo"],
+    "fileNames": ["code_of_conduct.md", "contributing", "contributing.md", "readme", "readme.md", "readme.rst", "readme.txt", "readme.zh-cn.md", "security.md"]
+  }
+}

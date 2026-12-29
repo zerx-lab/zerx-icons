@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "模板",
+    "en": "Template"
+  },
+  "category": "code",
+  "tags": ["handlebars", "jinja", "ejs", "placeholder", "模版", "占位"],
+  "match": {
+    "extensions": ["ejs", "erb", "ftl", "gohtml", "gotmpl", "haml", "handlebars", "hbs", "j2", "jade", "jinja", "jinja2", "liquid", "mustache", "njk", "pug", "slim", "tmpl", "tpl", "twig"]
+  }
+}

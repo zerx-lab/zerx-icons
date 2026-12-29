@@ -4,9 +4,9 @@
     "en": "Application"
   },
   "category": "install",
-  "tags": ["exe", "windows", "program", "程序", "软件"],
+  "tags": ["program", "executable", "程序", "软件"],
   "match": {
-    "extensions": ["app", "appimage", "com", "exe", "msi"],
+    "extensions": ["air", "application", "jnlp", "prg", "xap", "xbe", "xex"],
     "kinds": ["application"]
   }
 }

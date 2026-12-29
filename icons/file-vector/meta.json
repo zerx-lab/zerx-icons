@@ -6,6 +6,6 @@
   "category": "image",
   "tags": ["bezier", "curve", "pen", "贝塞尔", "曲线"],
   "match": {
-    "extensions": ["ai", "cdr", "eps", "svg"]
+    "extensions": ["ai", "ait", "cdr", "cdt", "emz", "eps", "fh10", "fh11", "odg", "sk1", "svg", "svgz", "vectornator", "wpg"]
   }
 }

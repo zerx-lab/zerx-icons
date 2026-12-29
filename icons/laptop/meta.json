@@ -1,0 +1,9 @@
+{
+  "title": {
+    "zh": "笔记本电脑",
+    "en": "Laptop"
+  },
+  "category": "device",
+  "tags": ["notebook", "computer", "pc", "macbook", "电脑", "笔记本"],
+  "match": {}
+}

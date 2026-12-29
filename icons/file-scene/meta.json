@@ -1,0 +1,12 @@
+{
+  "title": {
+    "zh": "引擎场景",
+    "en": "Game scene"
+  },
+  "category": "media",
+  "tags": ["unity", "unreal", "godot", "prefab", "3d", "场景", "预制体", "资源包"],
+  "match": {
+    "extensions": ["godot", "pak", "pck", "prefab", "tres", "tscn", "uasset", "umap", "unity", "unitypackage", "uproject", "vpk"],
+    "fileNames": ["project.godot"]
+  }
+}

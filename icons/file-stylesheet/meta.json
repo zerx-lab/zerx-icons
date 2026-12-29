@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "样式表",
+    "en": "Stylesheet"
+  },
+  "category": "code",
+  "tags": ["css", "sass", "theme", "paint", "样式", "主题", "前端"],
+  "match": {
+    "extensions": ["acss", "css", "less", "pcss", "postcss", "qss", "sass", "scss", "styl", "stylus", "tss", "wxss"]
+  }
+}

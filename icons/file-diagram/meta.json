@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "流程图",
+    "en": "Diagram"
+  },
+  "category": "document",
+  "tags": ["flowchart", "uml", "mermaid", "graph", "visio", "图表", "架构图"],
+  "match": {
+    "extensions": ["archimate", "bpmn", "canvas", "d2", "dbd", "dia", "dio", "drawio", "erd", "excalidraw", "graffle", "graphml", "gv", "mdj", "mermaid", "mmd", "plantuml", "puml", "tldr", "tldraw", "uxf", "vdx", "vpp", "vsd", "vsdm", "vsdx", "vssm", "vssx", "vstx"]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "title": {
+    "zh": "平板电脑",
+    "en": "Tablet"
+  },
+  "category": "device",
+  "tags": ["ipad", "pad", "stylus", "平板", "触控笔"],
+  "match": {}
+}

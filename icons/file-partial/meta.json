@@ -6,6 +6,6 @@
   "category": "basic",
   "tags": ["incomplete", "temp", "downloading", "临时", "下载中"],
   "match": {
-    "extensions": ["!qb", "!ut", "aria2", "crdownload", "download", "fdownloading", "part", "partial"]
+    "extensions": ["!bt", "!qb", "!sync", "!ut", "adadownload", "aria2", "bc!", "crdownload", "dctmp", "download", "downloading", "fdownloading", "filepart", "jc!", "opdownload", "part", "partial", "td", "tdl", "temp", "tmp", "xltd", "xunlei", "ytdl"]
   }
 }

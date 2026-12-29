@@ -1,0 +1,9 @@
+{
+  "title": {
+    "zh": "十六进制",
+    "en": "Hexadecimal"
+  },
+  "category": "system",
+  "tags": ["base 16", "radix", "number", "hexdump", "进制", "数字"],
+  "match": {}
+}

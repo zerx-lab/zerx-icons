@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "分子结构",
+    "en": "Molecule"
+  },
+  "category": "image",
+  "tags": ["chemistry", "protein", "structure", "crystal", "化学", "蛋白质", "晶体"],
+  "match": {
+    "extensions": ["cdx", "cdxml", "cif", "cml", "dcd", "gro", "mmtf", "mol", "mol2", "pdb", "pdbqt", "pse", "sdf", "smiles", "xtc", "xyz"]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "项目计划",
+    "en": "Project plan"
+  },
+  "category": "document",
+  "tags": ["gantt", "timeline", "ms project", "甘特图", "进度", "排期"],
+  "match": {
+    "extensions": ["gan", "mpp", "mpt", "planner"]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "title": {
+    "zh": "已完成的下载",
+    "en": "Completed download"
+  },
+  "category": "basic",
+  "tags": ["done", "complete", "finished", "success", "downloaded", "完成", "成功", "对勾"],
+  "match": {}
+}

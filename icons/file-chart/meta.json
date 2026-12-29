@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "数据报表",
+    "en": "Report"
+  },
+  "category": "document",
+  "tags": ["power bi", "tableau", "analytics", "dashboard", "图表", "商业智能", "统计"],
+  "match": {
+    "extensions": ["frx", "grf", "hyper", "mrt", "opj", "opju", "pbip", "pbit", "pbix", "qvd", "qvf", "qvw", "rdl", "rdlx", "rpt", "tds", "tdsx", "twb", "twbx"]
+  }
+}

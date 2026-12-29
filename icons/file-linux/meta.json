@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "Linux 应用",
+    "en": "Linux app"
+  },
+  "category": "install",
+  "tags": ["penguin", "debian", "ubuntu", "fedora", "企鹅", "软件包"],
+  "match": {
+    "extensions": ["appimage", "click", "deb", "eopkg", "flatpak", "flatpakref", "flatpakrepo", "ipk", "opk", "pacman", "pet", "rpm", "snap", "xbps"]
+  }
+}

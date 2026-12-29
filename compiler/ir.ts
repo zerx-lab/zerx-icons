@@ -7,7 +7,7 @@ import { parseSvg, STYLES, type Style, type SvgNode, validateSvg } from "./svg.t
 export const ROOT = resolve(import.meta.dir, "..");
 
 /** 展示顺序即分类顺序。 */
-export const CATEGORIES = ["basic", "media", "image", "document", "install", "system", "code"] as const;
+export const CATEGORIES = ["basic", "media", "image", "document", "install", "system", "device", "code"] as const;
 export const FILE_KINDS = [
   "directory", "application", "diskImage", "mobile", "video", "audio", "document", "image", "archive", "other",
 ] as const;

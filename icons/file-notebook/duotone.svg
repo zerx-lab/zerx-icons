@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <g data-part="body">
+    <path d="M9 3h7a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-7a3 3 0 0 1 -3 -3v-12a3 3 0 0 1 3 -3z" fill="currentColor" fill-opacity="0.2" stroke="none"/>
+    <path d="M9 3h7a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-7a3 3 0 0 1 -3 -3v-12a3 3 0 0 1 3 -3z"/>
+  </g>
+  <g data-part="detail">
+    <path d="M5 7.5h3M5 12h3M5 16.5h3"/>
+  </g>
+  <g data-part="glyph">
+    <path d="M12.4 10v4l3-2z" fill="currentColor"/>
+  </g>
+</svg>

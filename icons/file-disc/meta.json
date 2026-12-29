@@ -6,7 +6,7 @@
   "category": "install",
   "tags": ["cd", "dvd", "iso", "光盘", "镜像"],
   "match": {
-    "extensions": ["ccd", "cue", "iso", "mdf", "mds", "nrg"],
+    "extensions": ["b5t", "b6t", "bwt", "ccd", "cdi", "ciso", "cue", "daa", "dvd", "iso", "isz", "mdf", "mds", "nrg", "pdi", "toast", "uif", "vcd"],
     "kinds": ["diskImage"]
   }
 }

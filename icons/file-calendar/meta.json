@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "日历",
+    "en": "Calendar"
+  },
+  "category": "document",
+  "tags": ["date", "event", "schedule", "invite", "日程", "日期", "会议"],
+  "match": {
+    "extensions": ["hol", "ical", "icalendar", "icbu", "ics", "ifb", "vcs"]
+  }
+}

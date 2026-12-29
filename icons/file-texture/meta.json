@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "纹理贴图",
+    "en": "Texture"
+  },
+  "category": "image",
+  "tags": ["dds", "ktx", "material", "uv", "checker", "材质", "棋盘格"],
+  "match": {
+    "extensions": ["astc", "basis", "blp", "crn", "dds", "ktx", "ktx2", "pkm", "pvr", "sbs", "sbsar", "tga", "vmt", "vtf", "wal", "xnb"]
+  }
+}

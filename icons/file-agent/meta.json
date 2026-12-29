@@ -1,0 +1,12 @@
+{
+  "title": {
+    "zh": "智能体",
+    "en": "AI agent"
+  },
+  "category": "code",
+  "tags": ["bot", "robot", "assistant", "prompt", "mcp", "机器人", "提示词", "规则"],
+  "match": {
+    "extensions": ["agent", "chatmode", "instructions", "mdc", "prompt", "skill"],
+    "fileNames": [".aider.conf.yml", ".clinerules", ".cursorrules", ".mcp.json", ".windsurfrules", "agent.md", "agents.md", "claude.md", "copilot-instructions.md", "gemini.md", "llms.txt", "mcp.json", "skill.md", "system_prompt.md"]
+  }
+}

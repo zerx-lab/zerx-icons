@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "动画",
+    "en": "Animation"
+  },
+  "category": "media",
+  "tags": ["lottie", "rive", "motion", "flash", "动效", "弹跳"],
+  "match": {
+    "extensions": ["dotlottie", "fla", "fxg", "gfx", "lottie", "moho", "riv", "rive", "skel", "spine", "spr", "swf", "tgs", "tnz", "tvpp", "xfl"]
+  }
+}

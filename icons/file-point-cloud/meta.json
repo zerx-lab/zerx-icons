@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "点云",
+    "en": "Point cloud"
+  },
+  "category": "image",
+  "tags": ["gaussian splat", "lidar", "scan", "photogrammetry", "高斯泼溅", "激光雷达", "三维扫描"],
+  "match": {
+    "extensions": ["e57", "ksplat", "las", "laz", "pcd", "pts", "splat", "spz"]
+  }
+}

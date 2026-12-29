@@ -6,6 +6,6 @@
   "category": "system",
   "tags": ["signature", "seal", "badge", "签名", "徽章"],
   "match": {
-    "extensions": ["asc", "cer", "crt", "csr", "der", "gpg", "p12", "pem", "pfx", "sig"]
+    "extensions": ["asc", "asice", "ca-bundle", "cer", "cert", "crl", "crt", "csr", "der", "gpg", "jwk", "jws", "minisig", "mobileprovision", "p12", "p7b", "p7c", "p7m", "p7s", "pem", "pfx", "provisionprofile", "sig", "sigstore", "spc"]
   }
 }

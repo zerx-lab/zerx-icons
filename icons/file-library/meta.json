@@ -6,6 +6,6 @@
   "category": "system",
   "tags": ["gear", "cog", "driver", "齿轮", "驱动", "动态库"],
   "match": {
-    "extensions": ["dll", "drv", "dylib", "ko", "ocx", "so", "sys"]
+    "extensions": ["a", "ax", "cat", "def", "dll", "drv", "dylib", "framework", "jnilib", "kext", "ko", "lib", "node", "ocx", "prx", "so", "sprx", "sys", "tlb", "xcframework"]
   }
 }

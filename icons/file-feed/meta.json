@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "订阅源",
+    "en": "Feed"
+  },
+  "category": "code",
+  "tags": ["rss", "atom", "podcast", "subscription", "订阅", "播客"],
+  "match": {
+    "extensions": ["atom", "rss"]
+  }
+}

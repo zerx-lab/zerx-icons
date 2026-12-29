@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "地图",
+    "en": "Map"
+  },
+  "category": "image",
+  "tags": ["gps", "geo", "track", "route", "地理", "轨迹", "路线"],
+  "match": {
+    "extensions": ["adf", "aprx", "cpg", "dem", "geojson", "geotiff", "gml", "gpx", "hgt", "igc", "kml", "kmz", "lyr", "mbtiles", "mvt", "mxd", "nmea", "osm", "pbf", "pmtiles", "prj", "qgs", "qgz", "sbn", "sbx", "shp", "shx", "tcx", "topo", "topojson", "vrt", "wkt"]
+  }
+}

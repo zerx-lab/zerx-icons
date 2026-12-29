@@ -6,6 +6,6 @@
   "category": "document",
   "tags": ["md", "readme", "笔记"],
   "match": {
-    "extensions": ["markdown", "md", "mdx"]
+    "extensions": ["creole", "livemd", "markdn", "markdown", "md", "mdown", "mdwn", "mdx", "mediawiki", "mkd", "mkdn", "org", "textile", "wiki"]
   }
 }

@@ -10,9 +10,11 @@ const NAMES = { line: "Zerx Line", solid: "Zerx Solid", duotone: "Zerx Duotone",
 export function emitFluxdown(icons: readonly Icon[], version: string): Map<string, string> {
   const tables = matchTables(icons);
   const prefixed = (table: Record<string, string>) => Object.fromEntries(Object.entries(table).map(([key, name]) => [key, PREFIX + name]));
+  // 包按文件取图标,没有对应文件的(设备、下载状态等)永远用不到。
+  const matched = icons.filter(({ meta }) => Object.keys(meta.match).length > 0);
   const files = new Map<string, string>();
   for (const style of STYLES) {
-    const entries = icons.map(({ name, svg }) => {
+    const entries = matched.map(({ name, svg }) => {
       const node = svg[style];
       if (!node) throw new Error(`fluxdown: ${name} 缺少 ${style} 风格`);
       return [PREFIX + name, { mode: style === "color" ? "color" : "mask", svg: serializeSvg(node, `${PREFIX}${name}-`) }] as const;

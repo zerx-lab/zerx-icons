@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "自动化脚本",
+    "en": "Automation"
+  },
+  "category": "system",
+  "tags": ["macro", "autohotkey", "applescript", "shortcut", "快捷指令", "宏"],
+  "match": {
+    "extensions": ["ahk", "applescript", "au3", "kmmacros", "scpt", "shortcut", "workflow"]
+  }
+}

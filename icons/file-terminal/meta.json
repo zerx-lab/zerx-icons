@@ -6,6 +6,7 @@
   "category": "system",
   "tags": ["terminal", "prompt", "console", "命令行", "终端"],
   "match": {
-    "extensions": ["bash", "bat", "cmd", "command", "fish", "ps1", "run", "sh", "zsh"]
+    "fileNames": [".bash_history", ".bash_profile", ".bashrc", ".profile", ".zprofile", ".zsh_history", ".zshenv", ".zshrc", "configure", "gradlew", "mvnw"],
+    "extensions": ["bash", "bashrc", "bat", "btm", "cmd", "command", "csh", "elv", "fish", "ion", "ksh", "nu", "profile", "ps1", "psd1", "psm1", "run", "sh", "tcsh", "xsh", "zsh", "zsh-theme", "zshrc"]
   }
 }

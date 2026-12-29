@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "便签",
+    "en": "Note"
+  },
+  "category": "document",
+  "tags": ["sticky", "memo", "onenote", "evernote", "随手记", "备忘"],
+  "match": {
+    "extensions": ["enex", "enl", "goodnotes", "jex", "joplin", "note", "notes", "nsx", "one", "onepkg", "onetoc2", "sticky"]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "Windows 应用",
+    "en": "Windows app"
+  },
+  "category": "install",
+  "tags": ["windows", "win32", "pc", "installer", "程序", "软件"],
+  "match": {
+    "extensions": ["appinstaller", "appx", "appxbundle", "com", "cpl", "exe", "gadget", "msi", "msix", "msixbundle", "msp", "mst", "pif", "scr"]
+  }
+}

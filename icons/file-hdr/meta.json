@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "高动态图像",
+    "en": "HDR image"
+  },
+  "category": "image",
+  "tags": ["exr", "high dynamic range", "environment", "曝光", "环境贴图"],
+  "match": {
+    "extensions": ["exr", "hdr", "hdri", "pfm", "rgbe"]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "title": {
+    "zh": "台式电脑",
+    "en": "Desktop computer"
+  },
+  "category": "device",
+  "tags": ["pc", "computer", "workstation", "monitor", "tower", "电脑", "主机", "显示器"],
+  "match": {}
+}

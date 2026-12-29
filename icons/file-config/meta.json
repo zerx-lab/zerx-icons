@@ -6,7 +6,7 @@
   "category": "system",
   "tags": ["settings", "sliders", "设置"],
   "match": {
-    "extensions": ["cfg", "conf", "env", "ini", "plist", "properties", "reg", "toml"],
-    "fileNames": [".env", ".editorconfig", ".gitconfig", ".npmrc"]
+    "extensions": ["cfg", "cnf", "conf", "config", "dhall", "editorconfig", "env", "htaccess", "inf", "ini", "jsonnet", "kdl", "libsonnet", "mobileconfig", "mount", "nginx", "nix", "plist", "prefs", "properties", "rc", "rdp", "reg", "service", "socket", "target", "theme", "timer", "toml", "vcl", "xcconfig"],
+    "fileNames": [".babelrc", ".browserslistrc", ".curlrc", ".editorconfig", ".env", ".env.development", ".env.example", ".env.local", ".env.production", ".env.test", ".eslintignore", ".eslintrc", ".gitconfig", ".htaccess", ".inputrc", ".node-version", ".npmignore", ".npmrc", ".nvmrc", ".prettierignore", ".prettierrc", ".python-version", ".stylelintrc", ".swcrc", ".tool-versions", ".vimrc", ".wgetrc", ".yarnrc", "caddyfile", "hosts"]
   }
 }

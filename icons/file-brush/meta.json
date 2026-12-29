@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "笔刷",
+    "en": "Brush"
+  },
+  "category": "image",
+  "tags": ["photoshop", "procreate", "paint", "preset", "画笔", "预设"],
+  "match": {
+    "extensions": ["abr", "brush", "brushset", "gih", "kpp", "procreate", "sut"]
+  }
+}

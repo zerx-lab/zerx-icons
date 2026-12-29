@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "漫画",
+    "en": "Comic"
+  },
+  "category": "document",
+  "tags": ["manga", "panel", "webtoon", "条漫", "分格"],
+  "match": {
+    "extensions": ["cb7", "cba", "cbr", "cbt", "cbz"]
+  }
+}

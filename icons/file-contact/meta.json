@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "名片",
+    "en": "Contact card"
+  },
+  "category": "document",
+  "tags": ["vcard", "person", "address book", "联系人", "通讯录"],
+  "match": {
+    "extensions": ["abbu", "contact", "ldif", "pab", "vcard", "vcf", "wab"]
+  }
+}

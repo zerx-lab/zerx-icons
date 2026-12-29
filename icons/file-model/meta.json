@@ -6,6 +6,6 @@
   "category": "image",
   "tags": ["3d", "mesh", "cad", "print", "pyramid", "模型", "建模"],
   "match": {
-    "extensions": ["3mf", "blend", "dae", "dwg", "dxf", "fbx", "glb", "gltf", "obj", "ply", "step", "stl", "stp", "usdz"]
+    "extensions": ["3ds", "3mf", "abc", "amf", "blend", "bsp", "bvh", "c4d", "dae", "fbx", "glb", "gltf", "hip", "hipnc", "jt", "lwo", "lws", "lxo", "ma", "max", "mb", "md5mesh", "mesh", "msh", "mtl", "nif", "obj", "off", "ogex", "ply", "pmd", "pmx", "sat", "stl", "u3d", "usd", "usda", "usdc", "usdz", "vdb", "vds", "vox", "vrm", "vrml", "wrl", "x", "x3d", "x3db", "x3dv", "x3dz", "x_b", "x_t", "zpr", "ztl"]
   }
 }

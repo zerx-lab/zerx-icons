@@ -1,0 +1,9 @@
+{
+  "title": {
+    "zh": "手机",
+    "en": "Phone"
+  },
+  "category": "device",
+  "tags": ["smartphone", "mobile", "iphone", "android", "移动设备", "智能手机"],
+  "match": {}
+}

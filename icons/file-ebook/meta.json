@@ -6,6 +6,6 @@
   "category": "document",
   "tags": ["book", "kindle", "epub", "书籍", "小说"],
   "match": {
-    "extensions": ["azw", "azw3", "cbr", "cbz", "chm", "djvu", "epub", "fb2", "mobi"]
+    "extensions": ["acsm", "azw", "azw3", "caj", "ceb", "chm", "djvu", "epub", "fb2", "iba", "ibooks", "kf8", "kfx", "lit", "lrf", "mobi", "ncx", "oeb", "opf", "prc", "snb", "tcr", "umd"]
   }
 }

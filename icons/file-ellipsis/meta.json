@@ -1,0 +1,9 @@
+{
+  "title": {
+    "zh": "等待中的下载",
+    "en": "Queued download"
+  },
+  "category": "basic",
+  "tags": ["queued", "waiting", "pending", "scheduled", "等待", "排队", "队列"],
+  "match": {}
+}

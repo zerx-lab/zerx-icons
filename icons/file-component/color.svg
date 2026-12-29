@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <linearGradient id="a" x1="12" y1="2" x2="12" y2="10" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#5CC8FF"/>
+    <stop offset="1" stop-color="#2F8DF0"/>
+  </linearGradient>
+  <linearGradient id="b" x1="12" y1="8" x2="12" y2="16" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#7F9BFF"/>
+    <stop offset="1" stop-color="#4C62E6"/>
+  </linearGradient>
+  <linearGradient id="c" x1="12" y1="8" x2="12" y2="16" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#B08CFF"/>
+    <stop offset="1" stop-color="#7A4FE8"/>
+  </linearGradient>
+  <linearGradient id="d" x1="12" y1="14" x2="12" y2="22" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#FF8FC4"/>
+    <stop offset="1" stop-color="#E9529A"/>
+  </linearGradient>
+  <g data-part="body">
+    <path d="M12 3l3 3-3 3-3-3z" fill="url(#a)" stroke="url(#a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M6 9l3 3-3 3-3-3z" fill="url(#b)" stroke="url(#b)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18 9l3 3-3 3-3-3z" fill="url(#c)" stroke="url(#c)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M12 15l3 3-3 3-3-3z" fill="url(#d)" stroke="url(#d)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

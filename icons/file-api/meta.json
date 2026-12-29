@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "接口定义",
+    "en": "API schema"
+  },
+  "category": "code",
+  "tags": ["graphql", "grpc", "protobuf", "openapi", "rest", "endpoint", "接口", "协议"],
+  "match": {
+    "extensions": ["aidl", "apib", "asn", "asn1", "avdl", "bru", "capnp", "fbs", "gql", "graphql", "graphqls", "http", "hurl", "idl", "proto", "prototxt", "raml", "rest", "smithy", "thrift", "wadl", "webidl", "wit", "wsdl", "yang"]
+  }
+}

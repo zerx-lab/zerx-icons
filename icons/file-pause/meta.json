@@ -1,0 +1,9 @@
+{
+  "title": {
+    "zh": "已暂停的下载",
+    "en": "Paused download"
+  },
+  "category": "basic",
+  "tags": ["paused", "hold", "stopped", "暂停", "停止"],
+  "match": {}
+}

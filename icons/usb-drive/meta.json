@@ -1,0 +1,9 @@
+{
+  "title": {
+    "zh": "U 盘",
+    "en": "USB drive"
+  },
+  "category": "device",
+  "tags": ["usb", "flash drive", "thumb drive", "removable", "优盘", "闪存盘", "移动存储"],
+  "match": {}
+}

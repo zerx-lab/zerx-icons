@@ -6,7 +6,7 @@
 
 ## 当前状态
 
-已有:43 个文件类型图标(四种风格)、解析校验与 IR(`compiler/`)、FluxDown 图标包(`packages/fluxdown/`)、官网(`site/`)。Web 框架包、NSH、StencilKit、gpui 后端尚未建立,下文对应的目录和包名是约定。
+已有:128 个图标(文件类型、下载状态与设备,四种风格)、解析校验与 IR(`compiler/`)、FluxDown 图标包(`packages/fluxdown/`)、官网(`site/`)。Web 框架包、NSH、StencilKit、gpui 后端尚未建立,下文对应的目录和包名是约定。
 
 | 命令 | 作用 |
 |---|---|

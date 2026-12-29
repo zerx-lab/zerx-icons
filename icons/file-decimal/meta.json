@@ -1,0 +1,9 @@
+{
+  "title": {
+    "zh": "十进制",
+    "en": "Decimal"
+  },
+  "category": "system",
+  "tags": ["base 10", "radix", "number", "进制", "数字"],
+  "match": {}
+}

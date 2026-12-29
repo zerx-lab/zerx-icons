@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "智能合约",
+    "en": "Smart contract"
+  },
+  "category": "code",
+  "tags": ["solidity", "blockchain", "web3", "ethereum", "区块链", "合约"],
+  "match": {
+    "extensions": ["cairo", "clar", "sol", "vy"]
+  }
+}

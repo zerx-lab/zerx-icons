@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "电路设计",
+    "en": "Circuit"
+  },
+  "category": "image",
+  "tags": ["pcb", "schematic", "eda", "kicad", "altium", "电路板", "原理图"],
+  "match": {
+    "extensions": ["brd", "cir", "dsn", "fzz", "gbr", "kicad_pcb", "kicad_pro", "kicad_sch", "lbr", "net", "pcbdoc", "prjpcb", "sch", "schdoc", "spice"]
+  }
+}

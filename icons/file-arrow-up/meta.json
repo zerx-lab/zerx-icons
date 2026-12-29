@@ -1,0 +1,9 @@
+{
+  "title": {
+    "zh": "上传",
+    "en": "Upload"
+  },
+  "category": "basic",
+  "tags": ["upload", "uploading", "send", "seeding", "上传中", "发送", "做种"],
+  "match": {}
+}

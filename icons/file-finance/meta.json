@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "账务",
+    "en": "Finance"
+  },
+  "category": "document",
+  "tags": ["money", "accounting", "ledger", "bank", "invoice", "记账", "银行", "账本"],
+  "match": {
+    "extensions": ["beancount", "gnucash", "iif", "ledger", "ofx", "qbo", "qbw", "qfx", "qif"]
+  }
+}

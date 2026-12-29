@@ -6,7 +6,7 @@
   "category": "image",
   "tags": ["photo", "picture", "照片", "相片"],
   "match": {
-    "extensions": ["avif", "bmp", "heic", "heif", "ico", "jpeg", "jpg", "jxl", "png", "tif", "tiff", "webp"],
+    "extensions": ["avci", "avcs", "avif", "avifs", "bmp", "btf", "btif", "cgm", "dib", "djv", "dpx", "emf", "farbfeld", "flif", "fpx", "heic", "heics", "heif", "heifs", "hif", "icns", "ico", "j2k", "jfif", "jls", "jng", "jp2", "jp2k", "jpe", "jpeg", "jpf", "jpg", "jpg2", "jpgm", "jph", "jpm", "jpx", "jxl", "jxr", "jxs", "mmr", "mpo", "pbm", "pct", "pcx", "pgm", "pic", "pict", "png", "pnm", "ppm", "pti", "qoi", "ras", "rgb", "sgi", "tif", "tiff", "wbmp", "wdp", "webp", "webp2", "wmf", "xbm", "xif", "xpm", "xwd"],
     "kinds": ["image"]
   }
 }

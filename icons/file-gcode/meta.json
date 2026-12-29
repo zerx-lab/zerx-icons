@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "3D 打印切片",
+    "en": "3D print job"
+  },
+  "category": "image",
+  "tags": ["gcode", "slicer", "cnc", "nozzle", "printer", "打印机", "数控", "喷嘴"],
+  "match": {
+    "extensions": ["bgcode", "chitubox", "cnc", "ctb", "curaprofile", "gco", "gcode", "goo", "lys", "makerbot", "nc", "ngc", "photon", "sl1", "tap", "ufp", "x3g"]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "许可证",
+    "en": "License"
+  },
+  "category": "document",
+  "tags": ["legal", "copyright", "scales", "law", "法律", "版权", "天平"],
+  "match": {
+    "fileNames": ["copying", "copying.lesser", "licence", "licence.md", "license", "license.md", "license.txt", "notice", "patents", "unlicense"]
+  }
+}

@@ -6,6 +6,6 @@
   "category": "install",
   "tags": ["drive", "virtual", "machine", "硬盘", "虚拟机"],
   "match": {
-    "extensions": ["dmg", "esd", "img", "ova", "qcow2", "vdi", "vhd", "vhdx", "vmdk", "wim"]
+    "extensions": ["aff", "dmg", "e01", "esd", "gho", "hdd", "hds", "ima", "img", "qcow", "qcow2", "qed", "simg", "sparsebundle", "sparseimage", "tib", "vdi", "vfd", "vhd", "vhdx", "vmdk", "wim"]
   }
 }

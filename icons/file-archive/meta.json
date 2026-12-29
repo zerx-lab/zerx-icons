@@ -6,7 +6,7 @@
   "category": "install",
   "tags": ["zip", "compressed", "zipper", "压缩", "解压"],
   "match": {
-    "extensions": ["7z", "arj", "br", "bz2", "cab", "gz", "lz", "lz4", "lzma", "rar", "tar", "tbz2", "tgz", "txz", "xz", "zip", "zipx", "zst"],
+    "extensions": ["001", "7z", "ace", "alz", "ar", "arc", "arj", "asar", "br", "bz2", "bzip2", "cab", "cpio", "egg", "gz", "gzip", "hqx", "kgb", "lha", "lz", "lz4", "lzh", "lzma", "lzo", "pea", "r00", "r01", "rar", "rz", "s7z", "shar", "sit", "sitx", "sqfs", "squashfs", "tar", "tbz", "tbz2", "tgz", "tlz", "txz", "tzst", "uu", "uue", "xar", "xxe", "xz", "z", "zip", "zipx", "zoo", "zpaq", "zst"],
     "kinds": ["archive"]
   }
 }

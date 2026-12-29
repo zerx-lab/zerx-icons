@@ -1,0 +1,9 @@
+{
+  "title": {
+    "zh": "服务器",
+    "en": "Server"
+  },
+  "category": "device",
+  "tags": ["nas", "host", "rack", "vps", "主机", "机架", "网络存储"],
+  "match": {}
+}

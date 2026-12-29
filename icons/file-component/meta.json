@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "界面组件",
+    "en": "Component"
+  },
+  "category": "code",
+  "tags": ["react", "vue", "svelte", "ui", "frontend", "前端", "组件"],
+  "match": {
+    "extensions": ["astro", "jsx", "marko", "mxml", "nib", "riot", "storyboard", "svelte", "tsx", "vue", "wxml", "xib"]
+  }
+}

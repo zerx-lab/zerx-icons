@@ -6,6 +6,6 @@
   "category": "system",
   "tags": ["chip", "rom", "binary", "芯片", "刷机"],
   "match": {
-    "extensions": ["bin", "efi", "fw", "hex", "ipsw", "rom", "uf2"]
+    "extensions": ["bin", "bios", "bit", "chk", "dfu", "dtb", "dtbo", "dtsi", "efi", "fw", "hex", "ihex", "ipsw", "itb", "jed", "mot", "nvm", "pof", "rom", "s19", "sof", "srec", "trx", "uf2"]
   }
 }

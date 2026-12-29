@@ -6,6 +6,6 @@
   "category": "image",
   "tags": ["typeface", "letter", "字形"],
   "match": {
-    "extensions": ["eot", "otf", "ttc", "ttf", "woff", "woff2"]
+    "extensions": ["afm", "bdf", "dfont", "eot", "fnt", "fon", "glyphs", "otf", "pcf", "pfa", "pfb", "psf", "sfd", "tfm", "ttc", "ttf", "ufo", "vfb", "woff", "woff2"]
   }
 }

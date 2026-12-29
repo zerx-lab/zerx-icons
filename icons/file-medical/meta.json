@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "医学影像",
+    "en": "Medical imaging"
+  },
+  "category": "image",
+  "tags": ["dicom", "ct", "mri", "x-ray", "scan", "核磁", "检查"],
+  "match": {
+    "extensions": ["dcm", "dicom", "edf", "gdt", "hl7", "mgh", "mha", "mhd", "mnc", "ndpi", "nii", "nrrd", "svs"]
+  }
+}

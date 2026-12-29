@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "翻译文本",
+    "en": "Translation"
+  },
+  "category": "code",
+  "tags": ["i18n", "l10n", "language", "localization", "国际化", "本地化", "多语言"],
+  "match": {
+    "extensions": ["arb", "arpa", "lang", "lproj", "mo", "po", "pot", "resx", "sdlxliff", "strings", "stringsdict", "tmx", "xcstrings", "xlf", "xliff", "xtb"]
+  }
+}

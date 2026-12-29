@@ -6,6 +6,6 @@
   "category": "media",
   "tags": ["stream", "hls", "dash", "串流", "列表"],
   "match": {
-    "extensions": ["m3u", "m3u8", "mpd", "pls", "xspf"]
+    "extensions": ["b4s", "dpl", "fpl", "m3u", "m3u8", "mpcpl", "mpd", "pls", "smil", "wpl", "xspf", "zpl"]
   }
 }

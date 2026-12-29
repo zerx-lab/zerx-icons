@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "调色板",
+    "en": "Palette"
+  },
+  "category": "image",
+  "tags": ["color", "swatch", "icc", "lut", "色板", "色卡", "色彩配置"],
+  "match": {
+    "extensions": ["3dl", "aco", "act", "ase", "ccc", "clr", "cube", "gpl", "icc", "icm", "look", "lut", "mga", "olm", "palette", "sbz", "soc"]
+  }
+}

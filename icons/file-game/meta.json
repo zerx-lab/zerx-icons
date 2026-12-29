@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "游戏",
+    "en": "Game"
+  },
+  "category": "media",
+  "tags": ["rom", "save", "emulator", "gamepad", "存档", "模拟器", "手柄"],
+  "match": {
+    "extensions": ["chd", "cia", "cso", "gb", "gba", "gbc", "gcm", "gen", "gg", "litematic", "mca", "mcaddon", "mcpack", "mcworld", "n64", "nbt", "nca", "nds", "nes", "nro", "nsp", "nsz", "pbp", "pce", "ps2", "rgssad", "rpy", "rvz", "sav", "schematic", "sfc", "smc", "smd", "sms", "srm", "state", "v64", "wad", "wbfs", "wua", "wux", "xci", "xcz", "xiso", "z64"]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "title": {
+    "zh": "待办清单",
+    "en": "Task list"
+  },
+  "category": "document",
+  "tags": ["todo", "checklist", "taskpaper", "任务", "清单"],
+  "match": {
+    "extensions": ["taskpaper", "todo"],
+    "fileNames": ["todo", "todo.md", "todo.txt"]
+  }
+}

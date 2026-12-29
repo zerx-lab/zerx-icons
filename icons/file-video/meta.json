@@ -6,7 +6,7 @@
   "category": "media",
   "tags": ["movie", "film", "play", "影片", "电影", "播放"],
   "match": {
-    "extensions": ["3gp", "avi", "f4v", "flv", "m2ts", "m4v", "mkv", "mov", "mp4", "mpeg", "mpg", "mts", "ogv", "rm", "rmvb", "ts", "vob", "webm", "wmv"],
+    "extensions": ["264", "265", "3g2", "3gp", "3gpp", "amv", "asf", "asx", "av1", "avi", "bik", "braw", "bup", "dav", "divx", "dv", "dvb", "evo", "f4v", "fli", "flv", "fvt", "h261", "h263", "h264", "h265", "hevc", "ifo", "ivf", "m1v", "m2t", "m2ts", "m2v", "m4s", "m4u", "m4v", "mj2", "mjp2", "mjpeg", "mjpg", "mk3d", "mks", "mkv", "mov", "movie", "mp4", "mp4v", "mpe", "mpeg", "mpg", "mpg4", "mpv", "mts", "mxf", "mxu", "nut", "ogm", "ogv", "qt", "r3d", "rm", "rmvb", "roq", "smk", "smv", "tod", "trp", "ts", "viv", "vivo", "vob", "webm", "wm", "wmv", "wtv", "xvid", "y4m"],
     "kinds": ["video"]
   }
 }

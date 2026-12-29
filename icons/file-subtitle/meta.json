@@ -6,6 +6,6 @@
   "category": "media",
   "tags": ["caption", "lyrics", "歌词"],
   "match": {
-    "extensions": ["ass", "idx", "lrc", "srt", "ssa", "sub", "sup", "vtt"]
+    "extensions": ["ass", "dfxp", "idx", "itt", "jss", "krc", "lrc", "lrcx", "mpl", "qrc", "rt", "sami", "sbv", "scc", "smi", "srt", "ssa", "ssf", "sub", "sup", "ttml", "vobsub", "vtt", "ytt"]
   }
 }

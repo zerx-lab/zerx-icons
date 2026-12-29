@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "录音",
+    "en": "Voice recording"
+  },
+  "category": "media",
+  "tags": ["microphone", "memo", "speech", "podcast", "麦克风", "语音备忘"],
+  "match": {
+    "extensions": ["amr", "aud", "awb", "caf", "ds2", "dss", "dvf", "g729", "ilbc", "msv", "nmf", "silk", "voc"]
+  }
+}

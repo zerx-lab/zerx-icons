@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "乐谱与 MIDI",
+    "en": "MIDI & score"
+  },
+  "category": "media",
+  "tags": ["piano", "music", "notation", "sheet music", "钢琴", "五线谱", "编曲"],
+  "match": {
+    "extensions": ["capx", "gp", "gp3", "gp4", "gp5", "kar", "ly", "mid", "midi", "mscx", "mscz", "mus", "musicxml", "musx", "mxl", "ove", "ptb", "rmi", "sib", "tg", "ustx", "vsq", "vsqx"]
+  }
+}

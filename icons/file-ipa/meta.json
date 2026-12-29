@@ -6,6 +6,6 @@
   "category": "install",
   "tags": ["phone", "iphone", "mobile", "手机", "苹果"],
   "match": {
-    "extensions": ["ipa"]
+    "extensions": ["ipa", "tipa", "xcarchive"]
   }
 }

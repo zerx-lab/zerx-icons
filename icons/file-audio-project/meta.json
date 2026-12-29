@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "音频工程",
+    "en": "Audio project"
+  },
+  "category": "media",
+  "tags": ["daw", "ableton", "logic", "mixing", "knob", "编曲", "混音", "旋钮"],
+  "match": {
+    "extensions": ["aaf", "als", "aup", "aup3", "band", "cpr", "cwp", "flp", "fst", "logicx", "ncw", "nki", "omf", "ptf", "ptx", "ptxt", "reason", "rpp", "rx2", "sesx", "sf2", "sf3", "sfz"]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "排版出版物",
+    "en": "Publication"
+  },
+  "category": "document",
+  "tags": ["indesign", "magazine", "layout", "print", "杂志", "版面", "印刷"],
+  "match": {
+    "extensions": ["afpub", "idap", "idml", "indd", "indt", "inx", "mdi", "p65", "ppp", "qxd", "qxp", "scd", "sla"]
+  }
+}

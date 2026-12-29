@@ -1,0 +1,12 @@
+{
+  "title": {
+    "zh": "锁文件",
+    "en": "Lock file"
+  },
+  "category": "system",
+  "tags": ["lockfile", "encrypted", "secure", "加密", "依赖锁定", "安全"],
+  "match": {
+    "extensions": ["aes", "aes256", "age", "axx", "crypt", "crypt12", "crypt14", "crypt15", "enc", "hc", "lock", "lockb", "p7e", "pfile", "tc", "vault"],
+    "fileNames": ["go.sum", "npm-shrinkwrap.json", "package-lock.json", "pnpm-lock.yaml"]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "基因序列",
+    "en": "Genome"
+  },
+  "category": "document",
+  "tags": ["dna", "bioinformatics", "sequence", "生物信息", "测序"],
+  "match": {
+    "extensions": ["2bit", "ab1", "aln", "bai", "bam", "bcf", "bed", "bigwig", "bw", "cram", "embl", "fa", "faa", "fasta", "fastq", "fna", "fq", "gbk", "gff", "gff3", "gtf", "maf", "nex", "nwk", "phy", "sam", "sra", "wig"]
+  }
+}

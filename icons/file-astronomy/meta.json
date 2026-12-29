@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "天文数据",
+    "en": "Astronomy"
+  },
+  "category": "image",
+  "tags": ["fits", "telescope", "planet", "space", "天体", "望远镜", "行星"],
+  "match": {
+    "extensions": ["fit", "fits", "fts", "xisf"]
+  }
+}

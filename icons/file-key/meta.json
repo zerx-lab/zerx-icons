@@ -1,0 +1,12 @@
+{
+  "title": {
+    "zh": "密钥",
+    "en": "Key"
+  },
+  "category": "system",
+  "tags": ["ssh", "secret", "keystore", "password", "credential", "私钥", "密码库"],
+  "match": {
+    "extensions": ["1pux", "agilekeychain", "gnupg", "jks", "jwt", "kdb", "kdbx", "keychain", "keystore", "openssh", "opvault", "ovpn", "p8", "pkcs12", "pkcs8", "ppk", "psafe3", "pub", "pvk", "snk", "wg"],
+    "fileNames": ["authorized_keys", "id_ed25519", "id_rsa", "known_hosts"]
+  }
+}

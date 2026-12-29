@@ -1,0 +1,12 @@
+{
+  "title": {
+    "zh": "Git 配置",
+    "en": "Git"
+  },
+  "category": "code",
+  "tags": ["git", "branch", "version control", "repository", "分支", "版本控制", "仓库"],
+  "match": {
+    "extensions": ["bundle"],
+    "fileNames": [".git-blame-ignore-revs", ".gitattributes", ".gitignore", ".gitkeep", ".gitmessage", ".gitmodules", ".mailmap", "codeowners"]
+  }
+}

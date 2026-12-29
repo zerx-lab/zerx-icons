@@ -1,0 +1,9 @@
+{
+  "title": {
+    "zh": "八进制",
+    "en": "Octal"
+  },
+  "category": "system",
+  "tags": ["base 8", "radix", "number", "进制", "数字"],
+  "match": {}
+}

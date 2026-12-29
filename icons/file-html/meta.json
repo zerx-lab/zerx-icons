@@ -6,6 +6,6 @@
   "category": "code",
   "tags": ["globe", "browser", "internet", "地球", "浏览器"],
   "match": {
-    "extensions": ["htm", "html", "mht", "mhtml", "xhtml"]
+    "extensions": ["hta", "htm", "html", "htmls", "mht", "mhtml", "phtml", "shtm", "shtml", "webarchive", "wml", "xht", "xhtml"]
   }
 }

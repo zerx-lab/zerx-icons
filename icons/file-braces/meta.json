@@ -6,6 +6,6 @@
   "category": "code",
   "tags": ["json", "xml", "curly", "花括号", "数据"],
   "match": {
-    "extensions": ["json", "json5", "jsonl", "xml", "yaml", "yml"]
+    "extensions": ["avsc", "cson", "dtd", "edn", "hjson", "json", "json5", "jsonc", "jsonl", "jsonld", "ndjson", "resjson", "ron", "sgml", "tmlanguage", "webmanifest", "xml", "xsd", "xsl", "xslt", "yaml", "yaml-tmlanguage", "yml"]
   }
 }

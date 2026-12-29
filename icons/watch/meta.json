@@ -1,0 +1,9 @@
+{
+  "title": {
+    "zh": "智能手表",
+    "en": "Smartwatch"
+  },
+  "category": "device",
+  "tags": ["wearable", "wrist", "watchos", "手表", "穿戴设备"],
+  "match": {}
+}

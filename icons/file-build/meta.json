@@ -1,0 +1,12 @@
+{
+  "title": {
+    "zh": "构建脚本",
+    "en": "Build script"
+  },
+  "category": "code",
+  "tags": ["make", "cmake", "gradle", "bazel", "hammer", "构建", "编译", "锤子"],
+  "match": {
+    "extensions": ["ac", "am", "bazel", "bp", "buck", "bzl", "cabal", "cmake", "csproj", "fsproj", "gemspec", "gn", "gni", "gradle", "gyp", "gypi", "jam", "m4", "mak", "mk", "ninja", "pbxproj", "pri", "props", "qbs", "sbt", "sln", "slnx", "star", "targets", "vbproj", "vcproj", "vcxproj", "xcodeproj", "xcworkspace", "xmake"],
+    "fileNames": ["build", "build.gradle", "cmakelists.txt", "doxyfile", "gnumakefile", "gulpfile.js", "justfile", "makefile", "meson.build", "pom.xml", "rakefile", "rollup.config.js", "sconstruct", "taskfile.yml", "tsconfig.json", "turbo.json", "vite.config.js", "vite.config.ts", "webpack.config.js", "workspace", "wscript"]
+  }
+}

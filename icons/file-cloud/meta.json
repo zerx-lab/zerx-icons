@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "基础设施代码",
+    "en": "Infrastructure"
+  },
+  "category": "code",
+  "tags": ["terraform", "iac", "cloud", "deploy", "云", "运维", "编排"],
+  "match": {
+    "extensions": ["bicep", "bicepparam", "cf", "hcl", "nomad", "nomadpack", "pkr", "policy", "rego", "sentinel", "terragrunt", "tf", "tfstate", "tfvars", "tofu"]
+  }
+}

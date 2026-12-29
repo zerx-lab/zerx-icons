@@ -1,0 +1,9 @@
+{
+  "title": {
+    "zh": "存储卡",
+    "en": "Memory card"
+  },
+  "category": "device",
+  "tags": ["sd card", "microsd", "tf card", "flash", "内存卡", "SD 卡", "TF 卡"],
+  "match": {}
+}

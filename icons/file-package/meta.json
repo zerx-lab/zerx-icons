@@ -4,8 +4,9 @@
     "en": "Installer package"
   },
   "category": "install",
-  "tags": ["box", "linux", "installer", "软件包"],
+  "tags": ["box", "installer", "软件包"],
   "match": {
-    "extensions": ["appx", "appxbundle", "deb", "flatpak", "jar", "mpkg", "msix", "msixbundle", "nupkg", "pkg", "rpm", "snap", "whl"]
+    "fileNames": ["bower.json", "brewfile", "cargo.toml", "composer.json", "conanfile.txt", "deno.json", "gemfile", "go.mod", "package.json", "pipfile", "pkgbuild", "podfile", "pubspec.yaml", "pyproject.toml", "requirements.txt", "setup.py", "vcpkg.json"],
+    "extensions": ["conda", "crate", "ear", "ebuild", "egg-info", "gem", "jar", "mcpb", "nupkg", "nuspec", "phar", "podspec", "pyz", "rockspec", "slackbuild", "spec", "war", "whl"]
   }
 }

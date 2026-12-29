@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "剪辑工程",
+    "en": "Video project"
+  },
+  "category": "media",
+  "tags": ["premiere", "after effects", "davinci", "clapper", "timeline", "场记板", "后期"],
+  "match": {
+    "extensions": ["aep", "aepx", "aet", "camproj", "capcut", "cmproj", "drp", "edl", "fcp", "fcpbundle", "fcpxml", "ffx", "hfp", "imovieproj", "jianying", "kdenlive", "mlt", "mogrt", "motn", "msdvd", "nk", "osp", "otio", "ppj", "prel", "prproj", "screenflow", "trec", "tscproj", "veg", "vegas", "vf", "vpj", "wlmp"]
+  }
+}

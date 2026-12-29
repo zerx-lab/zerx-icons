@@ -6,7 +6,7 @@
   "category": "media",
   "tags": ["music", "song", "note", "音乐", "歌曲"],
   "match": {
-    "extensions": ["aac", "amr", "m4a", "m4b", "mid", "midi", "mp3", "oga", "ogg", "opus", "wma"],
+    "extensions": ["3ga", "aa", "aac", "aax", "ac3", "adp", "adts", "au", "dra", "dts", "dtshd", "eac3", "ec3", "gsm", "it", "m2a", "m3a", "m4a", "m4b", "m4p", "m4r", "mka", "mo3", "mod", "mp2", "mp2a", "mp3", "mp4a", "mpc", "mpga", "oga", "ogg", "opus", "ra", "ram", "rip", "rmp", "s3m", "snd", "spx", "thd", "vqf", "wax", "weba", "wma", "xm"],
     "kinds": ["audio"]
   }
 }

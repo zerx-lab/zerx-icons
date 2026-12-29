@@ -1,0 +1,12 @@
+{
+  "title": {
+    "zh": "测试",
+    "en": "Test"
+  },
+  "category": "code",
+  "tags": ["spec", "jest", "cucumber", "flask", "单元测试", "用例"],
+  "match": {
+    "extensions": ["bats", "feature", "jmx", "robot"],
+    "fileNames": [".coveragerc", "conftest.py", "cypress.config.js", "cypress.config.ts", "jest.config.js", "jest.config.ts", "phpunit.xml", "playwright.config.ts", "pytest.ini", "tox.ini", "vitest.config.js", "vitest.config.ts"]
+  }
+}

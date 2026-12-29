@@ -1,0 +1,9 @@
+{
+  "title": {
+    "zh": "电视",
+    "en": "TV"
+  },
+  "category": "device",
+  "tags": ["television", "screen", "set-top box", "cast", "电视机", "机顶盒", "投屏"],
+  "match": {}
+}

@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "着色器",
+    "en": "Shader"
+  },
+  "category": "code",
+  "tags": ["gpu", "graphics", "render", "glsl", "渲染", "图形"],
+  "match": {
+    "extensions": ["agsl", "cg", "cginc", "comp", "frag", "fx", "fxh", "gdshader", "geom", "glsl", "hlsl", "hlsli", "hlslinc", "metal", "mtlx", "osl", "rchit", "rgen", "rmiss", "shader", "shadergraph", "sksl", "slang", "spv", "tesc", "tese", "usf", "ush", "vert", "wgsl"]
+  }
+}
