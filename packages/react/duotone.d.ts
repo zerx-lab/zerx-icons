@@ -126,6 +126,7 @@ export declare const MemoryCard: IconComponent;
 export declare const Phone: IconComponent;
 export declare const Server: IconComponent;
 export declare const Tablet: IconComponent;
+export declare const Trash: IconComponent;
 export declare const Tv: IconComponent;
 export declare const UsbDrive: IconComponent;
 export declare const Watch: IconComponent;

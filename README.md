@@ -14,7 +14,7 @@
 <p align="center">
   <a href="https://icons.zerx.dev"><img src="https://img.shields.io/badge/browse-icons.zerx.dev-2F6BFF?style=flat-square" alt="Browse at icons.zerx.dev"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-2EA56F?style=flat-square" alt="License: Apache-2.0"></a>
-  <img src="https://img.shields.io/badge/icons-128-F27A1A?style=flat-square" alt="128 icons">
+  <img src="https://img.shields.io/badge/icons-129-F27A1A?style=flat-square" alt="129 icons">
   <img src="https://img.shields.io/badge/styles-4-8A5CF6?style=flat-square" alt="4 styles">
 </p>
 
@@ -94,7 +94,7 @@ Every other framework is covered in the [docs](https://icons.zerx.dev/docs/).
 <a href="https://icons.zerx.dev/icons/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/gallery-dark.svg">
-    <img src="docs/assets/gallery-light.svg" alt="All 128 icons in the color style" width="100%">
+    <img src="docs/assets/gallery-light.svg" alt="All 129 icons in the color style" width="100%">
   </picture>
 </a>
 

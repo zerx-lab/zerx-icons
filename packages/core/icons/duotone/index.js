@@ -124,6 +124,7 @@ export { default as MemoryCard } from "./memory-card.js";
 export { default as Phone } from "./phone.js";
 export { default as Server } from "./server.js";
 export { default as Tablet } from "./tablet.js";
+export { default as Trash } from "./trash.js";
 export { default as Tv } from "./tv.js";
 export { default as UsbDrive } from "./usb-drive.js";
 export { default as Watch } from "./watch.js";

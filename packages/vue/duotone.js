@@ -125,6 +125,7 @@ import MemoryCardIcon from "@zerx-icons/core/duotone/memory-card";
 import PhoneIcon from "@zerx-icons/core/duotone/phone";
 import ServerIcon from "@zerx-icons/core/duotone/server";
 import TabletIcon from "@zerx-icons/core/duotone/tablet";
+import TrashIcon from "@zerx-icons/core/duotone/trash";
 import TvIcon from "@zerx-icons/core/duotone/tv";
 import UsbDriveIcon from "@zerx-icons/core/duotone/usb-drive";
 import WatchIcon from "@zerx-icons/core/duotone/watch";
@@ -254,6 +255,7 @@ export const MemoryCard = /* @__PURE__ */ createIcon("MemoryCard", MemoryCardIco
 export const Phone = /* @__PURE__ */ createIcon("Phone", PhoneIcon);
 export const Server = /* @__PURE__ */ createIcon("Server", ServerIcon);
 export const Tablet = /* @__PURE__ */ createIcon("Tablet", TabletIcon);
+export const Trash = /* @__PURE__ */ createIcon("Trash", TrashIcon);
 export const Tv = /* @__PURE__ */ createIcon("Tv", TvIcon);
 export const UsbDrive = /* @__PURE__ */ createIcon("UsbDrive", UsbDriveIcon);
 export const Watch = /* @__PURE__ */ createIcon("Watch", WatchIcon);
