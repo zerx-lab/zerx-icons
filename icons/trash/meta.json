@@ -1,0 +1,9 @@
+{
+  "title": {
+    "zh": "垃圾桶",
+    "en": "Trash"
+  },
+  "category": "basic",
+  "tags": ["delete", "remove", "bin", "garbage", "recycle bin", "删除", "移除", "回收站", "废纸篓"],
+  "match": {}
+}

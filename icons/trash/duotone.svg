@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <g data-part="body">
+    <path d="M5.57 8l.75 10.22A3 3 0 0 0 9.31 21h5.38a3 3 0 0 0 2.99-2.78L18.43 8z" fill="currentColor" fill-opacity="0.2" stroke="none"/>
+    <path d="M5.57 8l.75 10.22A3 3 0 0 0 9.31 21h5.38a3 3 0 0 0 2.99-2.78L18.43 8"/>
+  </g>
+  <g data-part="body" data-move="lid">
+    <path d="M4 7h16"/>
+    <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>
+  </g>
+  <g data-part="glyph">
+    <path d="M10 12v5"/>
+    <path d="M14 12v5"/>
+  </g>
+</svg>
