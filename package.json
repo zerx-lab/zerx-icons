@@ -1,6 +1,7 @@
 {
   "name": "zerx-icons",
   "private": true,
+  "license": "Apache-2.0",
   "type": "module",
   "workspaces": [
     "packages/*",
@@ -12,7 +13,8 @@
     "check": "tsc --noEmit && bun compiler/cli.ts check",
     "pack": "bun compiler/pack.ts",
     "preview": "bun run --cwd site dev",
-    "build:site": "bun run --cwd site build"
+    "build:site": "bun run --cwd site build",
+    "readme": "bun site/readme.ts"
   },
   "devDependencies": {
     "@types/bun": "^1.5.0",

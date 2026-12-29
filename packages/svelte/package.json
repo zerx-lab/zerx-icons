@@ -2,6 +2,7 @@
   "name": "@zerx-icons/svelte",
   "version": "0.1.0",
   "description": "Zerx Icons 的 Svelte 组件",
+  "license": "Apache-2.0",
   "type": "module",
   "sideEffects": false,
   "files": [

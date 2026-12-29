@@ -2,6 +2,7 @@
   "name": "@zerx-icons/svg",
   "version": "0.1.0",
   "description": "Zerx Icons 静态 SVG 文件",
+  "license": "Apache-2.0",
   "type": "module",
   "sideEffects": false,
   "files": [
