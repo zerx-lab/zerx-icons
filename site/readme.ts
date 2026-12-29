@@ -1,6 +1,6 @@
 // 从图标源生成 README 的配图,写到 docs/assets,浅色与深色各一份。
 import { join } from "node:path";
-import { type Icon, loadIcons } from "../compiler/ir.ts";
+import { type Icon, loadIcons, stillSvg } from "../compiler/ir.ts";
 import { PALETTE } from "../compiler/paint.ts";
 import { STYLES, type Style, serializeSvg } from "../compiler/svg.ts";
 
@@ -22,7 +22,7 @@ function named(name: string): Icon {
 }
 
 function place(icon: Icon, style: Style, x: number, y: number, size: number): string {
-  const node = icon.svg[style];
+  const node = stillSvg(icon, style);
   if (!node) throw new Error(`${icon.name} 没有 ${style} 风格`);
   // 同一张图里会出现多个渐变,id 按图标与风格区分。
   return serializeSvg({ ...node, attrs: { ...node.attrs, x: String(x), y: String(y), width: String(size), height: String(size) } }, `${icon.name}-${style}-`);

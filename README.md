@@ -43,6 +43,8 @@
 
 - **Only what you use.** Each icon is its own module or constant, so the rest stays out of your bundle.
 - **The same everywhere.** Names, styles and options match across frameworks.
+- **Motion built in.** Every icon has a hover animation that respects the system's reduced-motion setting.
+- **Status badges.** Add one of ten badges, such as `check`, `lock` or `alert`, to any icon.
 - **Checked by the compiler.** Margins, keylines, centering and colors are validated on every build.
 - **Accessible.** An icon is hidden from screen readers until you give it a `label`.
 
@@ -57,6 +59,7 @@
 | JavaScript | [`@zerx-icons/core`](packages/core) |
 | Static SVG | [`@zerx-icons/svg`](packages/svg) |
 | [NSH](https://nsh.dev) 0.7+, TSX and Rust | [`zerx-icons-nsh`](crates/nsh) |
+| gpui and gpui-kit 1.1+ | [`zerx-icons-gpui`](crates/gpui) |
 
 ## Quick start
 
@@ -102,6 +105,7 @@ flowchart LR
   S["icons/"] --> C["compiler<br>parse and validate"] --> IR
   IR --> W["Web packages"]
   IR --> N["NSH crate"]
+  IR --> G["gpui crate"]
   IR --> F["FluxDown pack"]
 ```
 

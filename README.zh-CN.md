@@ -43,6 +43,8 @@
 
 - **按需打包**：每个图标是独立的模块或常量，没用到的不进产物。
 - **各处一致**：名称、风格与属性在各框架里相同。
+- **自带动画**：每个图标都有悬停动画，并遵守系统的“减少动态效果”设置。
+- **状态徽标**：任意图标可叠加十种徽标之一，例如 `check`、`lock`、`alert`。
 - **编译器把关**：每次构建都校验边距、外轮廓、居中与配色。
 - **无障碍**：图标默认对读屏隐藏，设置 `label` 后才会朗读。
 
@@ -57,6 +59,7 @@
 | JavaScript | [`@zerx-icons/core`](packages/core) |
 | 静态 SVG | [`@zerx-icons/svg`](packages/svg) |
 | [NSH](https://nsh.dev) 0.7+，TSX 与 Rust | [`zerx-icons-nsh`](crates/nsh) |
+| gpui 与 gpui-kit 1.1+ | [`zerx-icons-gpui`](crates/gpui) |
 
 ## 快速开始
 
@@ -102,6 +105,7 @@ flowchart LR
   S["icons/"] --> C["编译器<br>解析与校验"] --> IR
   IR --> W["Web 包"]
   IR --> N["NSH crate"]
+  IR --> G["gpui crate"]
   IR --> F["FluxDown 图标包"]
 ```
 
