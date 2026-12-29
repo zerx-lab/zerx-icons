@@ -1,1 +1,1 @@
-{ "action": "blink", "parts": { "row-1": { "opacity": 0.4 }, "row-2": { "opacity": 0.4 }, "row-3": { "opacity": 0.4 } } }
+{ "action": "draw", "parts": { "row-1": {}, "row-2": {}, "row-3": {} } }

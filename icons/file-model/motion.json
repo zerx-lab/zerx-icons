@@ -1,1 +1,1 @@
-{ "action": "hold", "parts": { "left": { "translate": [-1.5, 0] }, "right": { "translate": [1.5, 0] } } }
+{ "action": "pop", "parts": { "pyramid": { "scale": 1.08, "origin": [12, 14] } } }

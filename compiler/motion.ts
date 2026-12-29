@@ -26,7 +26,8 @@ export const Motion = z.discriminatedUnion("action", [
   z.strictObject({ action: z.literal("nudge"), still, parts: parts(z.strictObject({ translate: within(2) })) }),
   z.strictObject({ action: z.literal("spin"), still, parts: parts(z.strictObject({ rotate: z.number().min(-360).max(360), origin: Pair })) }),
   z.strictObject({ action: z.literal("swing"), still, parts: parts(z.strictObject({ rotate: z.number().min(-12).max(12), origin: Pair })) }),
-  z.strictObject({ action: z.literal("draw"), still, parts: parts(z.strictObject({})) }),
+  // together:这个部件的描边同时开始,用于成对、对称的线;不写则逐条依次开始。
+  z.strictObject({ action: z.literal("draw"), still, parts: parts(z.strictObject({ together: z.literal(true).optional() })) }),
   z.strictObject({ action: z.literal("pop"), still, parts: parts(z.strictObject({ scale: z.number().min(0.9).max(1.1), origin: Pair })) }),
   z.strictObject({ action: z.literal("blink"), still, parts: parts(z.strictObject({ opacity: z.number().min(0.4).max(1) })) }),
 ]);
@@ -40,12 +41,27 @@ export interface Pose {
   origin: Point;
 }
 
+/** 任一动作的部件写法。 */
+export type PartMotion = Partial<Pose> & { opacity?: number; together?: true };
+
 const REST: Pose = { translate: [0, 0], rotate: 0, scale: 1, origin: [12, 12] };
+
+/** `draw` 的描边第几个开始,0 起。按文档顺序对每条描边调用一次返回的函数。 */
+export function strokeOrder(motion: Motion): (part: string) => number {
+  let order = -1;
+  let previous: string | undefined;
+  return (part) => {
+    const together = motion.action === "draw" && motion.parts[part]?.together;
+    if (!together || part !== previous) order++;
+    previous = part;
+    return order;
+  };
+}
 
 /** 动作经过的极限姿态,每项是部件名到姿态的表。 */
 export function extremes(motion: Motion): Record<string, Pose>[] {
   const each = (pose: (part: Partial<Pose>) => Partial<Pose>) =>
-    Object.fromEntries(Object.entries<Partial<Pose> & { opacity?: number }>(motion.parts).map(([name, part]): [string, Pose] => [name, { ...REST, ...pose(part) }]));
+    Object.fromEntries(Object.entries<PartMotion>(motion.parts).map(([name, part]): [string, Pose] => [name, { ...REST, ...pose(part) }]));
   switch (motion.action) {
     case "hold":
     case "nudge":

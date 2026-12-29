@@ -1,1 +1,1 @@
-{"action":"hold","parts":{"left":{"scale":1.15,"origin":[9.5,5]},"right":{"scale":1.15,"origin":[14.5,5]}}}
+{ "action": "draw", "parts": { "curve": { "together": true } } }

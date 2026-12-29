@@ -1,1 +1,1 @@
-{"action":"hold","parts":{"ball":{"translate":[1,-1.1]}}}
+{ "action": "nudge", "parts": { "ball": { "translate": [0.9, -1.5] } } }

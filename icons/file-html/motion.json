@@ -1,1 +1,1 @@
-{ "action": "pop", "parts": { "globe": { "scale": 1.06, "origin": [12, 12] } } }
+{ "action": "draw", "still": ["solid"], "parts": { "grid": {} } }

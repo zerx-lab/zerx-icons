@@ -57,11 +57,18 @@ pub(crate) enum Action {
 pub(crate) enum Part {
     Pose { translate: [f32; 2], rotate: f32, scale: f32, origin: [f32; 2] },
     Fade { opacity: f32 },
-    /// 一条描边,`length` 略大于中心线总长。
-    Stroke { length: f32 },
+    /// 一条描边,`length` 略大于中心线总长,`order` 是第几个开始。
+    Stroke { length: f32, order: usize },
 }
 
 impl Part {
+    /// 第几个开始;`index` 是它在部件表里的位置。
+    fn order(&self, index: usize) -> usize {
+        match *self {
+            Self::Stroke { order, .. } => order,
+            Self::Pose { .. } | Self::Fade { .. } => index,
+        }
+    }
     /// 写出进度为 `value` 时的属性。
     pub(crate) fn write(&self, svg: &mut String, value: f32) {
         // 写入 String 不会失败。
@@ -78,7 +85,7 @@ impl Part {
             ),
             Self::Fade { opacity } => write!(svg, " opacity='{}'", 1.0 + (opacity - 1.0) * value),
             // 虚线一段长过整条路径,间隔再长一点:偏移到头时两端的圆头都不露出来。
-            Self::Stroke { length } => {
+            Self::Stroke { length, .. } => {
                 write!(svg, " stroke-dasharray='{length} {}' stroke-dashoffset='{}'", length + 1.0, (length + 0.5) * value)
             }
         };
@@ -125,9 +132,9 @@ impl Action {
     fn duration(self) -> f32 {
         match self {
             Self::Hold => 460.0,
-            Self::Nudge | Self::Draw => 400.0,
+            Self::Nudge => 400.0,
             Self::Spin => 800.0,
-            Self::Swing | Self::Blink => 600.0,
+            Self::Swing | Self::Blink | Self::Draw => 600.0,
             Self::Pop => 250.0,
         }
     }
@@ -142,7 +149,7 @@ impl Action {
             Self::Blink => keyframes(VISIT, EASE_IN_OUT, at),
             Self::Spin => ease(EASE, at),
             Self::Swing => keyframes(SWING, EASE_IN_OUT, at),
-            Self::Draw => 1.0 - ease(EASE, at),
+            Self::Draw => 1.0 - ease(EASE_IN_OUT, at),
         }
     }
 }
@@ -192,8 +199,8 @@ impl Playback {
         let elapsed = now.saturating_duration_since(start).as_secs_f32() * 1000.0;
         let duration = icon.action.duration();
         let target = if on { 1.0 } else { 0.0 };
-        for (index, (value, from)) in self.values.iter_mut().zip(&self.from).enumerate() {
-            let at = ((elapsed - index as f32 * STAGGER) / duration).clamp(0.0, 1.0);
+        for (index, ((value, from), part)) in self.values.iter_mut().zip(&self.from).zip(icon.parts).enumerate() {
+            let at = ((elapsed - part.order(index) as f32 * STAGGER) / duration).clamp(0.0, 1.0);
             *value = icon.action.value(at, *from, target);
         }
         if elapsed < total(icon).as_secs_f32() * 1000.0 {
@@ -210,6 +217,7 @@ impl Playback {
 
 /// 整个动作的时长,含各部件的错开。
 pub(crate) fn total(icon: &MotionIcon) -> Duration {
-    let stagger = icon.parts.len().saturating_sub(1) as f32 * STAGGER;
+    let last = icon.parts.iter().enumerate().map(|(index, part)| part.order(index)).max().unwrap_or(0);
+    let stagger = last as f32 * STAGGER;
     Duration::from_secs_f32((icon.action.duration() + stagger) / 1000.0)
 }

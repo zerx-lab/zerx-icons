@@ -1,1 +1,1 @@
-{ "action": "blink", "still": ["solid"], "parts": { "plus": { "opacity": 0.4 }, "minus": { "opacity": 0.4 } } }
+{ "action": "draw", "still": ["solid"], "parts": { "plus": {}, "minus": {} } }

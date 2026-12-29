@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <g data-part="body" data-move="nozzle">
+  <g data-part="body">
     <path d="M8 3h8v5l-2.5 3h-3L8 8z"/>
   </g>
-  <g data-part="detail" data-move="nozzle">
-    <path d="M12 11v4a2 2 0 0 1-2 2H8.5"/>
+  <g data-part="detail" data-move="filament">
+    <path d="M12 11v4a2 2 0 0 1-2 2H6"/>
   </g>
   <g data-part="detail">
-    <path d="M6 17h4M3 21h18"/>
+    <path d="M3 21h18"/>
   </g>
 </svg>

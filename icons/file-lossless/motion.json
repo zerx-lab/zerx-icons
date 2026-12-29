@@ -1,1 +1,1 @@
-{"action":"blink","still":["solid"],"parts":{"bar-1":{"opacity":0.4},"bar-2":{"opacity":0.4},"bar-3":{"opacity":0.4}}}
+{ "action": "nudge", "still": ["solid"], "parts": { "bar-1": { "translate": [0, -1.5] }, "bar-2": { "translate": [0, 1.25] }, "bar-3": { "translate": [0, -1.5] } } }

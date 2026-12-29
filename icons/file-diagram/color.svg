@@ -11,19 +11,21 @@
     <stop stop-color="#FF9E95"/>
     <stop offset="1" stop-color="#F14947"/>
   </linearGradient>
-  <g data-part="body">
-    <path d="M12 8v4M6 15v-1a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" fill="none" stroke="#B0BDD4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g data-part="body" data-move="links">
+    <path d="M12 8v4" fill="none" stroke="#B0BDD4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M6 15v-1a2 2 0 0 1 2-2h4" fill="none" stroke="#B0BDD4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18 15v-1a2 2 0 0 0-2-2h-4" fill="none" stroke="#B0BDD4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <g data-part="body" data-move="node-1">
+  <g data-part="body">
     <path d="M9.5 2h5a2.5 2.5 0 0 1 2.5 2.5v2a2.5 2.5 0 0 1 -2.5 2.5h-5a2.5 2.5 0 0 1 -2.5 -2.5v-2a2.5 2.5 0 0 1 2.5 -2.5z" fill="url(#a)"/>
   </g>
-  <g data-part="body" data-move="node-2">
+  <g data-part="body">
     <path d="M4.5 14h3a2.5 2.5 0 0 1 2.5 2.5v3a2.5 2.5 0 0 1 -2.5 2.5h-3a2.5 2.5 0 0 1 -2.5 -2.5v-3a2.5 2.5 0 0 1 2.5 -2.5z" fill="url(#b)"/>
   </g>
-  <g data-part="body" data-move="node-3">
+  <g data-part="body">
     <path d="M14 18a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z" fill="url(#c)"/>
   </g>
-  <g data-part="detail" data-move="node-1">
+  <g data-part="detail">
     <path d="M10.5 5.5h3" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.8"/>
   </g>
 </svg>

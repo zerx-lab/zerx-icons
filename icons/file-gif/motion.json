@@ -1,1 +1,1 @@
-{"action":"pop","parts":{"letters":{"scale":1.08,"origin":[12,12]}}}
+{ "action": "nudge", "parts": { "letter-1": { "translate": [0, -1.25] }, "letter-2": { "translate": [0, -1.25] }, "letter-3": { "translate": [0, -1.25] } } }

@@ -7,14 +7,16 @@
     <stop stop-color="#FFA268"/>
     <stop offset="1" stop-color="#F97D25"/>
   </linearGradient>
-  <g data-part="body" data-move="nozzle">
-    <path d="M12 11v4a2 2 0 0 1-2 2H8.5" fill="none" stroke="url(#b)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g data-part="body" data-move="filament">
+    <path d="M12 11v4a2 2 0 0 1-2 2H6" fill="none" stroke="url(#b)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g data-part="body">
     <path d="M8 3h8v5l-2.5 3h-3L8 8z" fill="url(#a)" stroke="url(#a)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <g data-part="body">
-    <path d="M6 17h4M3 21h18" fill="none" stroke="url(#b)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M3 21h18" fill="none" stroke="url(#b)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <g data-part="detail" data-move="nozzle">
+  <g data-part="detail">
     <path d="M7 5.5h10v2H7z" fill="#FFF" fill-opacity="0.4"/>
   </g>
 </svg>

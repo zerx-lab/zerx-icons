@@ -5,10 +5,14 @@
   </g>
   <g data-part="detail" data-move="trace-1">
     <path d="M9 4v5"/>
+  </g>
+  <g data-part="detail">
     <path d="M8 10a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z"/>
   </g>
   <g data-part="detail" data-move="trace-2">
-    <path d="M15 15v5"/>
+    <path d="M15 20v-5"/>
+  </g>
+  <g data-part="detail">
     <path d="M14 14a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z"/>
   </g>
 </svg>

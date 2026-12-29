@@ -1,12 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <g data-part="body">
     <path d="M5 16.5A9.5 9.5 0 0 1 9.8 6.6h4.4a9.5 9.5 0 0 1 4.8 9.9z" fill="currentColor" fill-opacity="0.2" stroke="none"/>
-    <path d="M5 16.5A9.5 9.5 0 0 1 9.8 6.6M19 16.5a9.5 9.5 0 0 0-4.8-9.9"/>
   </g>
-  <g data-part="detail" data-move="left">
+  <g data-part="body" data-move="curve">
+    <path d="M9.8 6.6A9.5 9.5 0 0 0 5 16.5"/>
+    <path d="M14.2 6.6a9.5 9.5 0 0 1 4.8 9.9"/>
+  </g>
+  <g data-part="detail">
     <path d="M9.5 5H4"/>
   </g>
-  <g data-part="detail" data-move="right">
+  <g data-part="detail">
     <path d="M14.5 5H20"/>
   </g>
   <g data-part="glyph">

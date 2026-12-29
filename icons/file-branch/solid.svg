@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-  <path data-part="detail" d="M6.5 5.5h2v8.04Q9.09 13.22 9.75 13.08Q10.39 12.95 11.04 13L13 13Q13.48 13 13.92 12.82Q14.4 12.63 14.77 12.27Q15.13 11.9 15.32 11.42Q15.44 11.14 15.48 10.85L15.5 10.5V7.5h2v3L17.49 10.86Q17.43 11.53 17.18 12.16Q16.84 13.02 16.18 13.68Q15.52 14.34 14.66 14.68Q13.86 15 13 15L11 15Q10.12 14.92 9.43 15.31Q9.32 15.38 9.22 15.45L8.5 16v2.5h-2z"/>
-  <path data-part="body" data-move="node-2" d="M4 5.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0z"/>
-  <path data-part="body" data-move="node-1" d="M4 18.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0z"/>
-  <path data-part="body" data-move="node-3" d="M13 7.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0z"/>
+  <g data-part="detail" data-move="links">
+    <path d="M7.5 16V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M7.5 16a3.5 3.5 0 0 1 3.5-2h2a3.5 3.5 0 0 0 3.5-3.5V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path data-part="body" d="M4 5.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0z"/>
+  <path data-part="body" d="M4 18.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0z"/>
+  <path data-part="body" d="M13 7.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0z"/>
 </svg>

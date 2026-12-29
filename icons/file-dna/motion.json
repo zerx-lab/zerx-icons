@@ -1,1 +1,1 @@
-{ "action": "pop", "parts": { "helix": { "scale": 1.06, "origin": [12, 12] } } }
+{ "action": "draw", "parts": { "helix": { "together": true } } }

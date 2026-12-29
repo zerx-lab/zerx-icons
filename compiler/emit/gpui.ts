@@ -3,11 +3,12 @@
 // 动画用的 SVG 里,会动的部件带 `data-zx='<序号>'`,crates/gpui/src/motion.rs 逐帧在那里填入变换:
 //   hold、nudge、spin、swing、pop、blink   包住部件的 `<g>`,序号是部件在 motion.json 里的次序
 //   draw                                   每条描边自己,序号是描边的次序
-// 序号也决定 60 ms 的错开。属性一律用单引号,Rust 字符串里不必转义。
+// 序号也决定 60 ms 的错开;描边可以同时开始,次序另写在 `Part::Stroke` 的 `order`。
+// 属性一律用单引号,Rust 字符串里不必转义。
 import type { BADGES } from "../badges.ts";
 import { strokeLength } from "../geometry.ts";
 import { type Icon, stillSvg } from "../ir.ts";
-import type { Motion, Pose } from "../motion.ts";
+import { type Motion, type PartMotion, strokeOrder } from "../motion.ts";
 import { pascalCase } from "../names.ts";
 import { serializeSvg, STYLES, type SvgNode } from "../svg.ts";
 
@@ -21,12 +22,14 @@ const pair = ([x, y]: readonly [number, number]) => `[${float(x)}, ${float(y)}]`
 /** 标出部件的 SVG,以及按序号排列的 `Part`。 */
 function moving(root: SvgNode, motion: Motion): { svg: SvgNode; parts: string[] } {
   const names = Object.keys(motion.parts);
-  const lengths: number[] = [];
+  const drawn: string[] = [];
+  const nextStroke = strokeOrder(motion);
 
-  const strokes = (node: SvgNode): SvgNode => {
-    if (node.tag === "g") return { ...node, children: node.children.map(strokes) };
+  const strokes = (node: SvgNode, part: string): SvgNode => {
+    if (node.tag === "g") return { ...node, children: node.children.map((child) => strokes(child, part)) };
     if (node.tag !== "path") throw new Error(`gpui: draw 只支持 <path>,遇到 <${node.tag}>`);
-    return { ...node, attrs: { ...node.attrs, "data-zx": String(lengths.push(strokeLength(node.attrs.d ?? "")) - 1) } };
+    const length = Math.round(strokeLength(node.attrs.d ?? "") * 1000) / 1000;
+    return { ...node, attrs: { ...node.attrs, "data-zx": String(drawn.push(`Part::Stroke { length: ${float(length)}, order: ${nextStroke(part)} }`) - 1) } };
   };
   const mark = (node: SvgNode): SvgNode => {
     const children: SvgNode[] = [];
@@ -36,7 +39,7 @@ function moving(root: SvgNode, motion: Motion): { svg: SvgNode; parts: string[] 
       const move = child.attrs["data-move"];
       if (move === undefined || motion.action === "draw") {
         open = undefined;
-        children.push(move === undefined ? mark(child) : strokes(child));
+        children.push(move === undefined ? mark(child) : strokes(child, move));
       } else if (open?.move === move) {
         open.group.children.push(child);
       } else {
@@ -48,8 +51,8 @@ function moving(root: SvgNode, motion: Motion): { svg: SvgNode; parts: string[] 
   };
 
   const svg = mark(root);
-  if (motion.action === "draw") return { svg, parts: lengths.map((length) => `Part::Stroke { length: ${float(Math.round(length * 1000) / 1000)} }`) };
-  const parts = Object.values<Partial<Pose> & { opacity?: number }>(motion.parts).map(({ translate = [0, 0], rotate = 0, scale = 1, origin = [12, 12], opacity }) =>
+  if (motion.action === "draw") return { svg, parts: drawn };
+  const parts = Object.values<PartMotion>(motion.parts).map(({ translate = [0, 0], rotate = 0, scale = 1, origin = [12, 12], opacity }) =>
     opacity === undefined
       ? `Part::Pose { translate: ${pair(translate)}, rotate: ${float(rotate)}, scale: ${float(scale)}, origin: ${pair(origin)} }`
       : `Part::Fade { opacity: ${float(opacity)} }`,

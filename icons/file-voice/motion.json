@@ -1,1 +1,1 @@
-{"action":"blink","parts":{"mic":{"opacity":0.4}}}
+{ "action": "pop", "parts": { "mic": { "scale": 1.08, "origin": [12, 8.5] } } }

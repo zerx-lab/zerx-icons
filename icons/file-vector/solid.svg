@@ -1,5 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-  <path data-part="body" fill-rule="evenodd" d="M11 2L13 2Q13.83 2 14.41 2.59Q15 3.17 15 4L15.16 6Q17.74 7.58 19.08 10.35Q20.39 13.06 20.08 16Q20.86 16.03 21.41 16.59Q22 17.17 22 18L22 20Q22 20.83 21.41 21.41Q20.83 22 20 22L18 22Q17.17 22 16.59 21.41Q16 20.83 16 20L16 18Q16 17.17 16.59 16.59Q17.17 16 18 16L18.06 16Q18.39 13.51 17.28 11.22Q16.19 8.97 14.08 7.69Q13.61 8 13 8L11 8Q10.39 8 9.92 7.69Q7.81 8.97 6.72 11.22Q5.61 13.51 5.94 16L6 16Q6.83 16 7.41 16.59Q8 17.17 8 18L8 20Q8 20.83 7.41 21.41Q6.83 22 6 22L4 22Q3.17 22 2.59 21.41Q2 20.83 2 20L2 18Q2 17.17 2.59 16.59Q3.14 16.03 3.92 16Q3.61 13.06 4.92 10.35Q6.26 7.58 8.84 6L9 6L9 4Q9 3.17 9.59 2.59Q10.17 2 11 2Z"/>
-  <path data-part="body" data-move="left" d="M9.1 4L9.1 6L4 6a1 1 0 0 1 0-2z"/>
-  <path data-part="body" data-move="right" d="M14.9 4L20 4a1 1 0 0 1 0 2L14.9 6z"/>
+  <g data-part="body" data-move="curve">
+    <path d="M9.8 6.6A9.5 9.5 0 0 0 5 16.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14.2 6.6a9.5 9.5 0 0 1 4.8 9.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path data-part="body" d="M11 2h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2zM4 16h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2zM18 16h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2z"/>
+  <path data-part="body" d="M9.1 4L9.1 6L4 6a1 1 0 0 1 0-2z"/>
+  <path data-part="body" d="M14.9 4L20 4a1 1 0 0 1 0 2L14.9 6z"/>
 </svg>

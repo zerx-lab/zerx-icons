@@ -99,9 +99,9 @@ impl Action {
     fn duration(self) -> f32 {
         match self {
             Self::Hold => 460.0,
-            Self::Nudge | Self::Draw => 400.0,
+            Self::Nudge => 400.0,
             Self::Spin => 800.0,
-            Self::Swing | Self::Blink => 600.0,
+            Self::Swing | Self::Blink | Self::Draw => 600.0,
             Self::Pop => 250.0,
         }
     }
@@ -120,13 +120,13 @@ impl Track {
         let visit = |easing: Easing| {
             value.keyframes([0.0, 1.0, 0.0].map(Keyframe::new), KeyframeTiming::new(duration).easing(easing).delay(delay));
         };
-        let timing = |to: f32| {
-            let mut timing = Timing::new(duration, EASE);
+        let timing = |to: f32, easing: Easing| {
+            let mut timing = Timing::new(duration, easing);
             timing.delay_ms = delay;
             value.timing_with(to, timing);
         };
         if let Action::Hold = self.action {
-            timing(if hovered { 1.0 } else { 0.0 });
+            timing(if hovered { 1.0 } else { 0.0 }, EASE);
             return;
         }
         // 其余动作播一次:离开时回到静止,再次悬停从头播。
@@ -151,7 +151,7 @@ impl Track {
             Action::Draw => {
                 // 等待错开时间的描边先藏起来。
                 value.set(1.0);
-                timing(0.0);
+                timing(0.0, EASE_IN_OUT);
             }
         }
     }

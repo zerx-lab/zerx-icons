@@ -1,1 +1,1 @@
-{ "action": "blink", "still": ["solid"], "parts": { "trace-1": { "opacity": 0.4 }, "trace-2": { "opacity": 0.4 } } }
+{ "action": "draw", "still": ["solid"], "parts": { "trace-1": {}, "trace-2": {} } }

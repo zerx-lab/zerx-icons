@@ -4,13 +4,13 @@
 // 图层串按叠放顺序一行一层,静态层就是一个 `data:` URI,所以静态图标常量本身也是合法的输入。
 // 其余各层是「表头\t内容」:
 //   <action> <序号> <tx> <ty> <rotate> <scale> <ox> <oy> <opacity>\t<data URI>   整层做变换或透明度
-//   draw <序号> <长度> <线宽> <linecap> <linejoin> <alpha> <颜色>\t<路径数据>      一条描边
+//   draw <序号> <长度> <线宽> <linecap> <linejoin> <alpha> <颜色>\t<路径数据>      一条描边,同时开始的序号相同
 //   rest\t<data URI>                                                     只能是第一行:静止时画它,播放时换成其余各层
 // 序号决定 60 ms 的错开;颜色是 currentColor、#RRGGBB 或 linear,x1,y1,x2,y2,偏移:颜色:alpha,…
 import { BADGES } from "../badges.ts";
 import { strokeLength } from "../geometry.ts";
 import { type Icon, stillSvg } from "../ir.ts";
-import type { Motion, Pose } from "../motion.ts";
+import { type Motion, type PartMotion, strokeOrder } from "../motion.ts";
 import { pascalCase } from "../names.ts";
 import { serializeSvg, STYLES, type SvgNode } from "../svg.ts";
 
@@ -71,7 +71,7 @@ function layers(root: SvgNode, motion: Motion): string {
   const records: string[] = [];
   let run: SvgNode[] = [];
   let part: string | undefined;
-  let strokeIndex = 0;
+  const nextStroke = strokeOrder(motion);
   const flush = () => {
     if (run.length === 0) return;
     const uri = layerUri(root, defs, run);
@@ -80,7 +80,7 @@ function layers(root: SvgNode, motion: Motion): string {
       records.push(uri);
       return;
     }
-    const { translate = [0, 0], rotate = 0, scale = 1, origin = [12, 12], opacity = 1 }: Partial<Pose> & { opacity?: number } = motion.parts[part] ?? {};
+    const { translate = [0, 0], rotate = 0, scale = 1, origin = [12, 12], opacity = 1 }: PartMotion = motion.parts[part] ?? {};
     records.push(`${[motion.action, names.indexOf(part), ...translate, rotate, scale, ...origin, opacity].join(" ")}\t${uri}`);
   };
 
@@ -94,7 +94,7 @@ function layers(root: SvgNode, motion: Motion): string {
         const alpha = Number(attrs["stroke-opacity"] ?? 1) * Number(attrs.opacity ?? 1);
         const header = [
           "draw",
-          strokeIndex++,
+          nextStroke(move),
           round(strokeLength(d)),
           attrs["stroke-width"] ?? 1,
           attrs["stroke-linecap"] ?? "butt",
