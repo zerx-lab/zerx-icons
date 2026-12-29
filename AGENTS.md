@@ -8,7 +8,7 @@
 
 已有:128 个图标(文件类型、下载状态与设备,四种风格)、解析校验与 IR(`compiler/`)、FluxDown 图标包(`packages/fluxdown/`)、Web 包(`packages/` 下的 `core`、`react`、`vue`、`svelte`、`solid`、`svg`)、NSH(`crates/nsh/`)、示例(`examples/`)、官网(`site/`)。StencilKit 与 gpui 后端尚未建立,下文对应的目录和包名是约定。
 
-**所有包都没有发布**,仓库也没有公开地址。写安装说明时用本地路径(见 `site/frameworks.ts`),不写 `npm i @zerx-icons/…` 或 `cargo add zerx-icons-nsh`。
+仓库 `github.com/zerx-lab/zerx-icons`,许可证 Apache-2.0;官网 <https://icons.zerx.dev>,Cloudflare Pages 项目 `zerx-icons`。**所有包都没有发布**,写安装说明时用本地路径(见 `site/frameworks.ts`),不写 `npm i @zerx-icons/…` 或 `cargo add zerx-icons-nsh`。
 
 | 命令 | 作用 |
 |---|---|
@@ -18,6 +18,7 @@
 | `bun run pack` | 把 Web 包打成 `dist/<name>.tgz`,供其他项目从本地安装 |
 | `bun run preview` | 启动官网;图标源在启动时读入,改动后需重启 |
 | `bun run build:site` | 构建官网到 `site/dist` |
+| `bun run readme` | 从图标源重新生成 README 配图(`docs/assets`) |
 
 ## 架构不变量
 

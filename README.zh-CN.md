@@ -1,0 +1,119 @@
+<p align="center">
+  <a href="https://icons.zerx.dev">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
+      <img src="docs/assets/hero-light.svg" alt="Zerx Icons" width="100%">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <b>一份图标源，编译到你使用的每个框架。</b>
+</p>
+
+<p align="center">
+  <a href="https://icons.zerx.dev"><img src="https://img.shields.io/badge/浏览-icons.zerx.dev-2F6BFF?style=flat-square" alt="在 icons.zerx.dev 浏览"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/许可证-Apache--2.0-2EA56F?style=flat-square" alt="许可证：Apache-2.0"></a>
+  <img src="https://img.shields.io/badge/图标-128-F27A1A?style=flat-square" alt="128 个图标">
+  <img src="https://img.shields.io/badge/风格-4-8A5CF6?style=flat-square" alt="4 种风格">
+</p>
+
+<p align="center">
+  <a href="https://icons.zerx.dev/icons/">图标</a> ·
+  <a href="https://icons.zerx.dev/docs/">文档</a> ·
+  <a href="README.md">English</a> ·
+  <b>简体中文</b>
+</p>
+
+## 同一个图形，四种风格
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/styles-dark.svg">
+  <img src="docs/assets/styles-light.svg" alt="同样十个图标的线性、实心、双色与彩色风格" width="100%">
+</picture>
+
+| 风格 | 外观 | 颜色 |
+|---|---|---|
+| `line` 线性 | 2 px 线宽，圆角端点 | 跟随文字 |
+| `solid` 实心 | 整块填充，细节镂空 | 跟随文字 |
+| `duotone` 双色 | 线条之下，一层淡底 | 跟随文字 |
+| `color` 彩色 | 渐变与层次 | 自带色板 |
+
+## 特点
+
+- **按需打包**：每个图标是独立的模块或常量，没用到的不进产物。
+- **各处一致**：名称、风格与属性在各框架里相同。
+- **编译器把关**：每次构建都校验边距、外轮廓、居中与配色。
+- **无障碍**：图标默认对读屏隐藏，设置 `label` 后才会朗读。
+
+## 框架
+
+| 目标 | 包 |
+|---|---|
+| React 18+ | [`@zerx-icons/react`](packages/react) |
+| Vue 3.5+ | [`@zerx-icons/vue`](packages/vue) |
+| Svelte 5.20+ | [`@zerx-icons/svelte`](packages/svelte) |
+| Solid 1.9 | [`@zerx-icons/solid`](packages/solid) |
+| JavaScript | [`@zerx-icons/core`](packages/core) |
+| 静态 SVG | [`@zerx-icons/svg`](packages/svg) |
+| [NSH](https://nsh.dev) 0.7+，TSX 与 Rust | [`zerx-icons-nsh`](crates/nsh) |
+
+## 快速开始
+
+> [!NOTE]
+> 软件包还没有发布到 npm 和 crates.io，需要从本地仓库安装，并依赖 [Bun](https://bun.sh)。
+
+把仓库克隆到应用旁边：
+
+```sh
+git clone https://github.com/zerx-lab/zerx-icons.git
+cd zerx-icons
+bun install
+```
+
+再到应用目录运行：
+
+```sh
+bun run --cwd ../zerx-icons pack
+npm i ../zerx-icons/dist/react.tgz
+```
+
+```jsx
+import { FileImage } from "@zerx-icons/react/color";
+
+<FileImage size={32} label="图片" />
+```
+
+其他框架的用法见[文档](https://icons.zerx.dev/docs/)。
+
+## 全部图标
+
+<a href="https://icons.zerx.dev/icons/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/gallery-dark.svg">
+    <img src="docs/assets/gallery-light.svg" alt="全部 128 个图标的彩色风格" width="100%">
+  </picture>
+</a>
+
+## 开发
+
+```mermaid
+flowchart LR
+  S["icons/"] --> C["编译器<br>解析与校验"] --> IR
+  IR --> W["Web 包"]
+  IR --> N["NSH crate"]
+  IR --> F["FluxDown 图标包"]
+```
+
+| 命令 | 作用 |
+|---|---|
+| `bun run build` | 校验图标源并生成全部目标 |
+| `bun run check` | 类型检查、校验设计规范，并比对生成物与源是否一致 |
+| `bun run preview` | 在本地启动官网 |
+| `bun run readme` | 重新生成本页配图 |
+
+图形只在 `icons/<name>/` 里修改，不手改生成物。画图标前先读[图标设计规范](docs/icon-design.md)，改编译器前先读[架构与选型](docs/architecture.md)。
+
+## 许可证
+
+[Apache License 2.0](LICENSE)
