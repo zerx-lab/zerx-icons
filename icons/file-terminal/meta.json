@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "脚本",
+    "en": "Shell script"
+  },
+  "category": "system",
+  "tags": ["terminal", "prompt", "console", "命令行", "终端"],
+  "match": {
+    "extensions": ["bash", "bat", "cmd", "command", "fish", "ps1", "run", "sh", "zsh"]
+  }
+}

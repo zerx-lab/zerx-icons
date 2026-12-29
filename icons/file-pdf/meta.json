@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "PDF 文档",
+    "en": "PDF document"
+  },
+  "category": "document",
+  "tags": ["acrobat", "便携文档"],
+  "match": {
+    "extensions": ["pdf", "xps"]
+  }
+}

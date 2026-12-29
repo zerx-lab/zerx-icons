@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "Markdown",
+    "en": "Markdown"
+  },
+  "category": "document",
+  "tags": ["md", "readme", "笔记"],
+  "match": {
+    "extensions": ["markdown", "md", "mdx"]
+  }
+}

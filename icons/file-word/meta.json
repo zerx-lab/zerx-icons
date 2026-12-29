@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "文字文档",
+    "en": "Word document"
+  },
+  "category": "document",
+  "tags": ["word", "writer", "文稿"],
+  "match": {
+    "extensions": ["doc", "docm", "docx", "dot", "dotx", "odt", "pages", "rtf", "wps"]
+  }
+}

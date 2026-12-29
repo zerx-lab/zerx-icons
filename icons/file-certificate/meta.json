@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "证书与签名",
+    "en": "Certificate"
+  },
+  "category": "system",
+  "tags": ["signature", "seal", "badge", "签名", "徽章"],
+  "match": {
+    "extensions": ["asc", "cer", "crt", "csr", "der", "gpg", "p12", "pem", "pfx", "sig"]
+  }
+}

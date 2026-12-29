@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "电子书",
+    "en": "E-book"
+  },
+  "category": "document",
+  "tags": ["book", "kindle", "epub", "书籍", "小说"],
+  "match": {
+    "extensions": ["azw", "azw3", "cbr", "cbz", "chm", "djvu", "epub", "fb2", "mobi"]
+  }
+}

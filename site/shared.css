@@ -1,0 +1,298 @@
+@import "@fontsource-variable/host-grotesk/wght.css";
+
+/* 注册后才能过渡:换图标时整块底色渐变,拆层时整组转动。 */
+@property --accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #5b6472;
+}
+@property --spread {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --shown {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+@property --turn-x {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --turn-y {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+:root {
+  color-scheme: light dark;
+  accent-color: var(--ink);
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  --sans: "Host Grotesk Variable", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --gutter: clamp(16px, 2.2vw, 32px);
+  --gap: clamp(12px, 1.4vw, 20px);
+}
+
+/*
+ * 界面本身没有颜色,颜色只来自图标。
+ * 局部主题也要重新声明:打包器会把 light-dark() 降级成变量,只在声明处求值一次。
+ */
+:root,
+.on-light,
+.on-dark {
+  --page: light-dark(#ffffff, #0a0a0b);
+  --ink: light-dark(#0c0c0e, #f4f4f5);
+  --quiet: light-dark(#63636b, #a0a0a9);
+  --rule: light-dark(#dcdce0, #2a2a2f);
+}
+.on-light {
+  color-scheme: light;
+}
+.on-dark {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 420 0.9375rem/1.45 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+}
+ol,
+ul {
+  list-style: none;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+a {
+  color: inherit;
+}
+svg {
+  display: block;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 用图标自己的色相铺满一块底色:明度固定,文字对比度因此稳定。 */
+.field,
+.flood:is(:hover, :focus-visible, [aria-selected="true"]) {
+  --quiet: color-mix(in oklab, var(--ink) 74%, transparent);
+  --rule: color-mix(in oklab, var(--ink) 22%, transparent);
+  background: light-dark(
+    oklch(from var(--accent) 0.87 min(c * 0.8, 0.12) h),
+    oklch(from var(--accent) 0.27 min(c * 0.7, 0.085) h)
+  );
+}
+.field {
+  transition: --accent 0.5s var(--ease);
+}
+
+.wordmark {
+  font-weight: 680;
+  text-decoration: none;
+}
+.text-button {
+  min-block-size: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.button {
+  display: grid;
+  place-items: center;
+  min-block-size: 44px;
+  padding-inline: 18px;
+  border: 1.5px solid var(--ink);
+  background: none;
+  font-weight: 560;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.15s;
+
+  &.primary {
+    background: var(--ink);
+    color: var(--page);
+  }
+  &:hover {
+    opacity: 0.78;
+  }
+}
+.search {
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  border-block-end: 1.5px solid var(--ink);
+  border-radius: 0;
+  background: none;
+  appearance: none;
+
+  &::placeholder {
+    color: var(--quiet);
+    opacity: 1;
+  }
+  &:focus-visible {
+    outline: 0;
+    box-shadow: 0 2px 0 var(--ink);
+  }
+  &::-webkit-search-cancel-button {
+    appearance: none;
+    inline-size: 20px;
+    block-size: 20px;
+    background:
+      linear-gradient(45deg, transparent 47%, var(--ink) 47% 53%, transparent 53%) center / 14px 14px no-repeat,
+      linear-gradient(-45deg, transparent 47%, var(--ink) 47% 53%, transparent 53%) center / 14px 14px no-repeat;
+    cursor: pointer;
+  }
+}
+
+/* 一排文字单选,选中项加下划线。 */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+
+  label {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 32px;
+    color: var(--quiet);
+    cursor: pointer;
+  }
+  label:hover {
+    color: var(--ink);
+  }
+  label:has(:checked) {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+  label:has(:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+.preferences {
+  display: flex;
+  justify-content: flex-end;
+  gap: 24px;
+}
+.when-dark {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    .when-light {
+      display: none;
+    }
+    .when-dark {
+      display: inline;
+    }
+  }
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  .when-light {
+    display: none;
+  }
+  .when-dark {
+    display: inline;
+  }
+}
+
+/* ───────── 分层图标 ───────── */
+
+.stack {
+  position: relative;
+  inline-size: var(--size);
+  block-size: var(--size);
+  transform-style: preserve-3d;
+  transform: scale(calc(1 - var(--spread) * 0.28)) rotateX(calc(var(--spread) * 56deg + var(--turn-x) * 1deg)) rotateY(calc(var(--turn-y) * 1deg)) rotateZ(calc(var(--spread) * -42deg));
+
+  > * {
+    position: absolute;
+    inset: 0;
+    /* 合拢时仍留一点间距,转动才有视差。 */
+    transform: translateZ(calc((var(--layer) - var(--middle)) * (var(--spread) * 0.34 + 0.035) * var(--size)));
+  }
+  svg {
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+  .layer {
+    opacity: var(--shown);
+  }
+  .layer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--ink);
+    opacity: calc(var(--spread) * 0.3);
+  }
+  /* 24 网格底板,四条关键线在 2 与 22。 */
+  .plate {
+    --grid: color-mix(in oklab, var(--ink) 26%, transparent);
+    --grid-faint: color-mix(in oklab, var(--ink) 9%, transparent);
+    background:
+      linear-gradient(var(--grid) 0 0) 0 calc(100% * 2 / 24) / 100% 1px no-repeat,
+      linear-gradient(var(--grid) 0 0) 0 calc(100% * 22 / 24) / 100% 1px no-repeat,
+      linear-gradient(var(--grid) 0 0) calc(100% * 2 / 24) 0 / 1px 100% no-repeat,
+      linear-gradient(var(--grid) 0 0) calc(100% * 22 / 24) 0 / 1px 100% no-repeat,
+      repeating-linear-gradient(to right, var(--grid-faint) 0 1px, transparent 1px calc(100% / 24)),
+      repeating-linear-gradient(to bottom, var(--grid-faint) 0 1px, transparent 1px calc(100% / 24));
+    box-shadow: 0 0 0 1px var(--grid);
+    opacity: calc(var(--spread) * 3 * var(--shown));
+  }
+}

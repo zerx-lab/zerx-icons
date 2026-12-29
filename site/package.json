@@ -1,0 +1,12 @@
+{
+  "name": "@zerx-icons/site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun dev.ts",
+    "build": "bun build.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/host-grotesk": "^6.0.0"
+  }
+}

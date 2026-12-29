@@ -1,0 +1,12 @@
+{
+  "title": {
+    "zh": "配置",
+    "en": "Configuration"
+  },
+  "category": "system",
+  "tags": ["settings", "sliders", "设置"],
+  "match": {
+    "extensions": ["cfg", "conf", "env", "ini", "plist", "properties", "reg", "toml"],
+    "fileNames": [".env", ".editorconfig", ".gitconfig", ".npmrc"]
+  }
+}

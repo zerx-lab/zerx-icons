@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "三维模型",
+    "en": "3D model"
+  },
+  "category": "image",
+  "tags": ["3d", "mesh", "cad", "print", "pyramid", "模型", "建模"],
+  "match": {
+    "extensions": ["3mf", "blend", "dae", "dwg", "dxf", "fbx", "glb", "gltf", "obj", "ply", "step", "stl", "stp", "usdz"]
+  }
+}

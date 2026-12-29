@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "种子",
+    "en": "Torrent"
+  },
+  "category": "basic",
+  "tags": ["magnet", "bittorrent", "bt", "p2p", "磁力", "磁铁"],
+  "match": {
+    "extensions": ["magnet", "torrent"]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "字幕",
+    "en": "Subtitles"
+  },
+  "category": "media",
+  "tags": ["caption", "lyrics", "歌词"],
+  "match": {
+    "extensions": ["ass", "idx", "lrc", "srt", "ssa", "sub", "sup", "vtt"]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "title": {
+    "zh": "源代码",
+    "en": "Source code"
+  },
+  "category": "code",
+  "tags": ["programming", "brackets", "编程", "代码"],
+  "match": {
+    "extensions": ["c", "cc", "cjs", "cpp", "cs", "css", "dart", "diff", "go", "h", "hpp", "ipynb", "java", "js", "jsx", "kt", "less", "lua", "mjs", "patch", "php", "pl", "py", "r", "rb", "rs", "scala", "scss", "svelte", "swift", "tsx", "vue", "zig"],
+    "fileNames": ["dockerfile", "makefile", "cmakelists.txt"]
+  }
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <linearGradient id="a" x1="12" y1="2" x2="12" y2="17" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#FFD36B"/>
+    <stop offset="1" stop-color="#DE9512"/>
+  </linearGradient>
+  <linearGradient id="b" x1="12" y1="13" x2="12" y2="22" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#C9780D"/>
+    <stop offset="1" stop-color="#94500A"/>
+  </linearGradient>
+  <g data-part="detail">
+    <path d="M7.4 13.5h9.2l1.3 7.5a.8.8 0 0 1-1.15.85L12 19.4l-4.75 2.45A.8.8 0 0 1 6.1 21z" fill="url(#b)"/>
+  </g>
+  <g data-part="body">
+    <path d="M10.98 2.78L11.26 1.74L12.74 1.74L13.02 2.78L14.33 3.13L15.09 2.36L16.38 3.11L16.09 4.15L17.05 5.11L18.09 4.82L18.84 6.11L18.07 6.87L18.42 8.18L19.46 8.46L19.46 9.94L18.42 10.22L18.07 11.53L18.84 12.29L18.09 13.58L17.05 13.29L16.09 14.25L16.38 15.29L15.09 16.04L14.33 15.27L13.02 15.62L12.74 16.66L11.26 16.66L10.98 15.62L9.67 15.27L8.91 16.04L7.62 15.29L7.91 14.25L6.95 13.29L5.91 13.58L5.16 12.29L5.93 11.53L5.58 10.22L4.54 9.94L4.54 8.46L5.58 8.18L5.93 6.87L5.16 6.11L5.91 4.82L6.95 5.11L7.91 4.15L7.62 3.11L8.91 2.36L9.67 3.13z" fill="url(#a)" stroke="url(#a)" stroke-width="1" stroke-linejoin="round"/>
+  </g>
+  <g data-part="glyph">
+    <path d="M7.1 9.2a4.9 4.9 0 1 0 9.8 0a4.9 4.9 0 1 0-9.8 0z" fill="#fff" fill-opacity="0.3"/>
+    <path d="M9.4 9.4l1.9 1.9 3.4-3.7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "系统组件",
+    "en": "System library"
+  },
+  "category": "system",
+  "tags": ["gear", "cog", "driver", "齿轮", "驱动", "动态库"],
+  "match": {
+    "extensions": ["dll", "drv", "dylib", "ko", "ocx", "so", "sys"]
+  }
+}

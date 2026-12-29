@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "固件",
+    "en": "Firmware"
+  },
+  "category": "system",
+  "tags": ["chip", "rom", "binary", "芯片", "刷机"],
+  "match": {
+    "extensions": ["bin", "efi", "fw", "hex", "ipsw", "rom", "uf2"]
+  }
+}

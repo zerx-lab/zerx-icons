@@ -1,0 +1,12 @@
+{
+  "title": {
+    "zh": "未知文件",
+    "en": "Unknown file"
+  },
+  "category": "basic",
+  "tags": ["generic", "blank", "unknown", "其他", "空白"],
+  "match": {
+    "kinds": ["other"],
+    "default": true
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "网页",
+    "en": "Web page"
+  },
+  "category": "code",
+  "tags": ["globe", "browser", "internet", "地球", "浏览器"],
+  "match": {
+    "extensions": ["htm", "html", "mht", "mhtml", "xhtml"]
+  }
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
+      } catch {}
+    </script>
+    <title>zerx-icons</title>
+    <link rel="icon" type="image/svg+xml" href="../icons/file-layers/color.svg" />
+    <link rel="stylesheet" href="./home.css" />
+    <script type="module" src="./home.ts"></script>
+  </head>
+  <body>
+    <main>
+      <section class="reel" id="reel">
+        <div class="scene field" id="scene">
+          <header class="bar">
+            <span class="wordmark" translate="no">zerx-icons</span>
+            <nav><a href="icons/" data-i18n="allIcons"></a></nav>
+            <div class="preferences">
+              <fieldset class="choices" id="language">
+                <legend class="sr-only" data-i18n="language"></legend>
+                <label lang="zh-CN"><input type="radio" name="language" value="zh" />中文</label>
+                <label lang="en"><input type="radio" name="language" value="en" />English</label>
+              </fieldset>
+              <button type="button" class="text-button" id="theme">
+                <span class="when-light" data-i18n="toDark"></span>
+                <span class="when-dark" data-i18n="toLight"></span>
+              </button>
+            </div>
+          </header>
+
+          <div class="intro">
+            <h1 data-i18n="heading"></h1>
+            <p data-i18n="lede"></p>
+          </div>
+          <ol class="reel-list" id="reel-list" data-i18n-label="styles"></ol>
+          <div class="subject" id="subject" aria-hidden="true">
+            <div class="stack" id="reel-stack"></div>
+          </div>
+          <p class="note" id="note"></p>
+
+          <h2 class="giant" id="giant"></h2>
+          <search>
+            <form action="icons/">
+              <input class="search" type="search" name="q" autocomplete="off" spellcheck="false" data-i18n-label="searchAll" data-i18n-placeholder="searchAll" />
+            </form>
+          </search>
+        </div>
+      </section>
+
+      <section>
+        <a class="banner" href="icons/">
+          <h2 data-i18n="allIcons"></h2>
+          <span id="count"></span>
+        </a>
+        <ul class="wall" id="wall"></ul>
+      </section>
+
+      <section>
+        <h2 class="banner" data-i18n="themes"></h2>
+        <div class="compare" id="compare">
+          <div class="chart on-light" aria-hidden="true"></div>
+          <div class="chart on-dark" aria-hidden="true"></div>
+          <input type="range" id="divider" min="0" max="100" step="0.5" value="50" data-i18n-label="divider" />
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span class="wordmark" translate="no">zerx-icons</span>
+      <a href="icons/" data-i18n="allIcons"></a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "设计稿",
+    "en": "Layered design"
+  },
+  "category": "image",
+  "tags": ["layers", "photoshop", "figma", "sketch", "图层", "设计"],
+  "match": {
+    "extensions": ["afdesign", "afphoto", "fig", "kra", "psb", "psd", "sketch", "xcf", "xd"]
+  }
+}

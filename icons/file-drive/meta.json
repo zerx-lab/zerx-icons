@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "磁盘镜像",
+    "en": "Disk image"
+  },
+  "category": "install",
+  "tags": ["drive", "virtual", "machine", "硬盘", "虚拟机"],
+  "match": {
+    "extensions": ["dmg", "esd", "img", "ova", "qcow2", "vdi", "vhd", "vhdx", "vmdk", "wim"]
+  }
+}

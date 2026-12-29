@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <linearGradient id="a" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#FF7DAE"/>
+    <stop offset="1" stop-color="#D42C70"/>
+  </linearGradient>
+  <g data-part="body">
+    <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-10a5 5 0 0 1-5-5v-10a5 5 0 0 1 5-5z" fill="url(#a)"/>
+  </g>
+  <g data-part="glyph">
+    <path d="M10.2 9.4a1.6 1.6 0 0 1 1.24-1.56l4.2-.97a1.5 1.5 0 0 1 1.84 1.46v6.17h-1.8v-3.6l-3.68.85V16h-1.8z" fill="#fff"/>
+    <path d="M6.6 16a2.7 2.7 0 1 0 5.4 0a2.7 2.7 0 1 0-5.4 0z" fill="#fff"/>
+    <path d="M12.1 14.6a2.7 2.7 0 1 0 5.4 0a2.7 2.7 0 1 0-5.4 0z" fill="#fff"/>
+  </g>
+</svg>

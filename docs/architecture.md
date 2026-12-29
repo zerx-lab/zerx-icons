@@ -1,0 +1,158 @@
+# 架构与选型
+
+调研日期 2026-12-29。标注"推断"的结论尚未编译验证,落地时先做最小验证。
+
+## 结论
+
+采用编译器结构:一份 SVG + 元数据 → IR → 每个框架一个 emitter。Lucide 用同样的结构从一份源生成十来个框架包,`nsh-icon` 用它同时生成 Rust 与 TSX。
+
+```mermaid
+flowchart LR
+  S["icons/ 源"] --> P[解析与校验]
+  P --> IR[IR]
+  IR --> W[Web]
+  IR --> N[NSH]
+  IR --> K[StencilKit]
+  IR --> G[gpui]
+```
+
+放弃的方案:
+
+| 方案 | 放弃原因 |
+|---|---|
+| 图标字体 | 不支持多色和部件动画,小尺寸渲染受字体光栅化影响 |
+| 各框架各自维护 | 图标数 × 框架数,必然漂移 |
+| 运行时加载 SVG 目录 | 无法按需打包,缺失的图标到运行时才暴露 |
+| 统一用 Lottie 或 Rive | 四个目标中只有 Web 有现成播放器可直接用;对界面图标过重,主题色难以跟随 |
+
+## 各框架的接入点与限制
+
+| 目标 | 接入点 | 单色跟随 | 多色 |
+|---|---|---|---|
+| Web | 内联 `<svg>` 组件 | `currentColor` | 直接支持 |
+| NSH | `nsh_icon::Icon::new(name, data_uri)`,TSX 复用 `<Icon>` | `svg()` 取文字颜色 | 直接支持 |
+| StencilKit | `stencil_icons_build::extend(&[dir], "Icon")` | 按根属性判定 Stroke / Fill | Mixed / Color |
+| gpui | `svg().path()` + `AssetSource` | `text_color` | 必须改用 `img()` |
+| gpui-kit | 实现 `IconNamed`,交给 `Icon` | 同 gpui | 同 gpui |
+| FluxDown | `fluxdown.icon-pack` v2 JSON,每种风格一份 | `mode: "mask"` | `mode: "color"` |
+
+### NSH
+
+- `svg()` 把 SVG 转为画布矢量操作:忽略 mask 和 filter,不画 pattern、text、image,渐变里的 `currentColor` 变黑(`nsh-core/src/svg/drawing.rs`)。源规范的禁用清单主要由此而来。
+- `nsh-icon` 已解决 `currentColor`、线宽、无障碍和按需打包。我们只发布一个依赖它的图标集,Rust 关联常量与 TSX 导出常量使用同一份 data URI。
+- 其实测:链接 2 个图标增加 640 B,全量 1818 个增加 1.24 MiB。按需打包因此是硬性要求。
+- TSX 侧没有 `Svg` 元素(0.11 类型声明),所以不能绕开 `nsh-icon` 的 Rust 组件,除非用 `Canvas` + `Path2D`。
+
+### StencilKit
+
+- **线宽陷阱**:`stencil-icons` 对描边图标强制 `stroke-width: 1.45px`,单位是 viewBox 单位。24 网格原样送入会明显偏细。emitter 必须把几何缩放到 16 网格,tern 自己的 `tools/icons/lucide.ts` 也是这样做的。
+- **重名会 panic**:`extend` 不允许与内置图标同名,而内置集多来自 Lucide。输出文件统一加 `zx-` 前缀,标记写作 `<i:zx-search/>`。
+- **不能依赖 stencil 的 crate**:它们 `publish = false`,且在 tern 内是 path 依赖。我们若以 git 依赖,tern 会得到两份不兼容的类型。因此适配包不依赖 stencil,只作为 build-dependency 提供 SVG 和选择函数(推断):
+
+```rust
+// 应用的 build.rs;API 为设计草案
+let dir = zerx_icons_stencil::select(&["search", "trash"]);
+stencil_icons_build::extend(&[&dir], "Icon");
+```
+
+- `extend` 会嵌入目录内全部文件,所以必须先选择再传入。
+
+### gpui 与 gpui-kit
+
+- `svg()` 只把图形当作单色蒙版。`line`、`solid`、`duotone`(靠不透明度)可用,`color` 必须走 `img()`。
+- 不要在每帧用 `Svg::data`:它每次构造都会复制字节并计算哈希。走 `path` + `AssetSource`,由 gpui 按路径缓存。
+- `AssetSource` 需要路径表。沿用 gpui-kit `icon_assets!` 的做法,用宏列出要嵌入的图标,并支持回退到应用原有的资源源。路径统一以 `zerx/` 开头。
+- 存在 `gpui` 与 `gpui-fast` 两套引擎,用互斥 feature 选择。`IconNamed` 放在可选的 `kit` feature,纯 gpui 使用者不引入 gpui-kit。
+- 使用 gpui-kit 的 fork 时须用 `[patch.crates-io]` 统一来源,否则 `IconNamed` 是两个不同的 trait。
+
+### FluxDown
+
+- 图标、扩展名、文件名与大类的对应关系写在各图标 `meta.json` 的 `match`,emitter 汇总成包;同一个扩展名归两个图标时生成失败。
+- 包内图标名加 `zx-` 前缀。FluxDown 移动端遇到与内置 Lucide 同名的单色图标(`file`、`folder`)会改画自己的图形。
+- 设置页只列内置包,没有导入自定义包的入口。接入方式是把 JSON 放进其 `assets/icon-packs/`,并在桌面(`crates/icon_pack/src/registry.rs`)、Web(`web/src/lib/icon-pack/registry.ts`)和移动端(`app/src/ui/filePacks.ts`)三处注册表登记。
+
+### Web
+
+- 核心包只含图标数据与类型,各框架包是薄组件。先做 `core`、`react`、`vue` 和静态 SVG,其他框架按需加 emitter。
+- 每个图标一个 ES 模块,`sideEffects: false`。
+
+## 文件类型图标的图形语言
+
+- **轮廓表示大类,图形表示格式**。折角纸只给文档和代码;视频是横幅画框,音频是方形封面,压缩包是带拉链的箱子,镜像是光盘或硬盘,手机应用是手机。列表里先看轮廓就能分类。
+- **色相按大类**,与 FluxDown 的 `kind-*` 一致:视频紫、音频粉、图片橙、文件夹蓝、压缩包褐、程序与镜像青。办公格式例外,用大家已熟悉的颜色(PDF 红、表格绿、演示橙红)。
+- **字母只用于名称本身就是辨识点的格式**(PDF、GIF、Word 的 W、Markdown 的 M),并画成路径。线性风格放不下时断开外框,不缩小线宽。
+- 不使用品牌商标:apk 与 ipa 用打孔屏和药丸屏区分,不画机器人和苹果。
+- `solid.svg` 的镂空是描边转出的轮廓,改图形时要与 `line.svg` 一起改。
+
+## 目录
+
+```
+icons/<name>/       手写源:meta.json、line.svg、solid.svg、motion.json、model.glb
+compiler/           解析、校验、IR、emitters(TypeScript + Bun)
+packages/<target>/  npm 包
+crates/<target>/    Rust crate
+examples/<target>/  每个目标一个可运行示例,兼作截图比对
+site/               官网:首页与「全部图标」
+docs/
+```
+
+## 官网
+
+- 面向整个图标库,不为某个使用方写内容。文案只说是什么,不解释限制。
+- **按几万个图标设计**。首页只内联抽样的图标,体积不随总数增长。「全部图标」先取一份文字索引用于搜索,SVG 每 64 个一片按需加载,网格只渲染视口附近的行。
+- 数据由 `site/data.ts` 生成,预览与构建共用;切片放在以内容哈希命名的目录,索引与切片不会错配。
+- 筛选条件和选中的图标写在地址里。
+
+## 动态图标
+
+IR 只描述"哪个部件的哪个属性如何随时间变化",由各后端用本框架的机制播放:
+
+| 目标 | 实现 | 描边进度 |
+|---|---|---|
+| Web | CSS keyframes;需要受控时用 Web Animations API | `pathLength="1"` + `stroke-dashoffset` |
+| StencilKit | 内联 `<svg>` 子元素 + `@keyframes`(推断) | `stroke-dashoffset` 可动画 |
+| NSH | `Canvas` + 动画值,由平台逐帧重绘 | `lineDashOffset` 接受动画值 |
+| gpui | Rust 求值器 + `paint_path` 逐帧绘制 | 由求值器截断路径 |
+
+- gpui 的 `PathBuilder` 有 `dash_array`,但偏移固定为 0,所以描边进度必须自行计算。求值器做成不依赖框架的 crate `zerx-icons-motion`。
+- gpui 上整体旋转之类的动画只需 `with_transformation`,不必逐帧重建路径。
+- 首版不做路径变形:各框架要求不一,且需要源路径段数一致。
+- StencilKit 内置的图标组件把整个图标录制为一份绘制,不能单独驱动部件,动态图标需要另一条渲染路径。
+
+## 3D 图标
+
+| 层级 | 做法 | 覆盖 |
+|---|---|---|
+| 基线 | `model.glb` 离线渲染为透明位图,多倍率,浅色 / 深色 | 全部 |
+| 增强 | 预渲染旋转帧序列 | 全部 |
+| 实时 | 独立可选包 | Web、StencilKit |
+
+- Web 实时渲染用 WebGL / WebGPU 库,作为 peer dependency。
+- StencilKit 有 `stencil-mesh`(读取 glTF)和 `custom-gpu` 的 `RenderNode`,可以画真实模型。
+- NSH 的 `Shader` 只有一个片元函数 `shade(uv)`,没有顶点阶段,不适合网格模型,只适合光泽、倾斜之类的效果。
+- gpui 0.3.0 的公开绘制接口中没有找到自定义着色器,只用位图。
+- 位图体积大,按图标单独分包或由应用按需复制,不进入 2D 包。
+
+## 路线
+
+1. **静态闭环**:源格式与校验器、IR、约 20 个覆盖四种风格的图标,打通 Web、NSH、StencilKit、gpui 四个后端及示例。先用这批图标暴露框架差异,再扩充数量。
+2. **规模化**:更多图标与 Web 框架、预览站点、别名与弃用流程、发布流程。
+3. **动态图标**:`motion.json` 与求值器,先用 5 个图标验证四个后端表现一致。
+4. **3D 图标**:离线渲染管线与位图分发,之后再做实时渲染。
+
+第 1 步就在 SVG 里保留 `data-part`,第 3 步不必返工源文件。
+
+## 待定
+
+- 图形来源:完全自绘,还是以 Lucide 等开源集为底。影响许可证声明和视觉辨识度;源规范与 Lucide 网格一致,两条路都可行。
+- 本仓库的许可证。
+- npm 组织 `@zerx-icons` 是否可注册。调研时 crates.io 上没有 `zerx-icons`,npm 上没有 `zerx-icons` 与 `@zerx-icons/core`。
+- 3D 离线渲染工具(Blender 无界面模式或其他)。
+
+## 参考
+
+- [Lucide 构建管线](https://deepwiki.com/lucide-icons/lucide/4.1-icon-build-pipeline)
+- [nsh-icon](https://github.com/huacnlee/nsh-icon)
+- [nshm 打包格式](https://nsh.dev/docs/nshm)、[Canvas](https://nsh.dev/docs/canvas)、[Shader](https://nsh.dev/elements/shader)
+- [gpui-kit 图标与资源](https://gpui-kit.com/docs/assets)
+- StencilKit:tern 仓库的 `lib/icons`、`lib/icons-build`、`tools/icons/lucide.ts`

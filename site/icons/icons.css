@@ -1,0 +1,377 @@
+@import "../shared.css";
+
+body {
+  display: grid;
+  grid-template-columns: 208px minmax(0, 1fr) clamp(320px, 25vw, 400px);
+  align-items: start;
+}
+
+/* ───────── 左:分类 ───────── */
+
+.side {
+  position: sticky;
+  inset-block-start: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  block-size: 100svh;
+  padding: 20px 0 20px var(--gutter);
+
+  .wordmark {
+    align-self: start;
+    line-height: 32px;
+  }
+  .preferences {
+    justify-content: flex-start;
+    gap: 14px;
+  }
+}
+.categories {
+  flex: 1;
+  min-block-size: 0;
+  /* fieldset 默认不会小于内容宽度。 */
+  min-inline-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  label {
+    /* 隐藏的单选框以此定位,否则会逃出滚动容器撑宽页面。 */
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    min-block-size: 32px;
+    padding-inline-end: 12px;
+    color: var(--quiet);
+    cursor: pointer;
+  }
+  label:hover {
+    color: var(--ink);
+  }
+  label:has(:checked) {
+    color: var(--ink);
+    font-weight: 680;
+  }
+  label:has(:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
+  }
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .number {
+    font-weight: 420;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ───────── 中:工具与网格 ───────── */
+
+main {
+  min-block-size: 100svh;
+  padding: 0 24px 64px;
+}
+.tools {
+  position: sticky;
+  z-index: 1;
+  inset-block-start: 0;
+  padding-block: 12px 10px;
+  background: var(--page);
+
+  .search {
+    min-block-size: 56px;
+    font-size: clamp(1.375rem, 1rem + 1vw, 2rem);
+    font-weight: 520;
+    letter-spacing: -0.03em;
+  }
+}
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 32px;
+  padding-block-start: 10px;
+
+  p {
+    margin-inline-start: auto;
+    color: var(--quiet);
+    font-variant-numeric: tabular-nums;
+  }
+}
+.size {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--quiet);
+
+  input {
+    inline-size: 112px;
+    min-block-size: 32px;
+    margin: 0;
+    cursor: pointer;
+  }
+  output {
+    min-inline-size: 2ch;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* 只有可见的格子在 DOM 里,位置由脚本给出。 */
+.grid {
+  position: relative;
+  contain: layout style;
+
+  &:focus-visible {
+    outline: 0;
+  }
+  > * {
+    position: absolute;
+    inset: 0 auto auto 0;
+  }
+  h2 {
+    display: flex;
+    align-items: end;
+    gap: 6px;
+    block-size: 56px;
+    padding-block-end: 12px;
+    font-weight: 680;
+  }
+}
+.cell {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  place-items: center;
+  inline-size: var(--cell-width);
+  block-size: var(--cell-height);
+  padding: 8px 6px 10px;
+  contain: strict;
+  cursor: pointer;
+  user-select: none;
+
+  .picture {
+    inline-size: var(--icon-size);
+    block-size: var(--icon-size);
+  }
+  .picture:empty {
+    background: var(--rule);
+    opacity: 0.5;
+  }
+  svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .label {
+    max-inline-size: 100%;
+    overflow: hidden;
+    color: var(--quiet);
+    font-size: 0.8125rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  &:is(:hover, [aria-selected="true"]) .label {
+    color: var(--ink);
+  }
+}
+.grid:focus-visible .cell[aria-selected="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+.message {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding-block: 24px 14px;
+  font-size: 1.25rem;
+
+  .button {
+    font-size: 0.9375rem;
+  }
+}
+
+/* ───────── 右:详情 ───────── */
+
+aside {
+  position: sticky;
+  inset-block-start: 0;
+  block-size: 100svh;
+
+  .close {
+    display: none;
+  }
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-block-size: 100%;
+  max-block-size: 100%;
+  padding: 24px;
+  overflow: auto;
+  color: var(--ink);
+
+  h2 {
+    font-size: 2rem;
+    font-weight: 560;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    outline: 0;
+  }
+  dl {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+  }
+  dt {
+    font-weight: 680;
+  }
+  dd {
+    margin: 0;
+    color: var(--quiet);
+    overflow-wrap: anywhere;
+  }
+}
+.quiet {
+  color: var(--quiet);
+}
+.stage {
+  --size: min(272px, 34svh);
+  flex: 1 0 calc(var(--size) + 32px);
+  display: grid;
+  place-items: center;
+  perspective: 1000px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+  .plate {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &:not(:active) {
+      transition:
+        --spread 0.5s var(--ease),
+        --turn-x 0.7s cubic-bezier(0.2, 1.5, 0.4, 1),
+        --turn-y 0.7s cubic-bezier(0.2, 1.5, 0.4, 1);
+    }
+  }
+}
+.variants {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  label {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding: 12px 4px 8px;
+    font-size: 0.8125rem;
+    cursor: pointer;
+  }
+  label:has(:checked) {
+    background: var(--ink);
+    color: var(--page);
+  }
+  label:has(:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .picture {
+    inline-size: 32px;
+    block-size: 32px;
+  }
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+
+  .primary {
+    grid-column: 1 / -1;
+  }
+  .button {
+    padding-inline: 8px;
+  }
+}
+
+dialog {
+  inline-size: 100%;
+  max-inline-size: none;
+  block-size: 100dvh;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overscroll-behavior: contain;
+
+  &::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+  .close {
+    align-self: end;
+  }
+}
+
+/* ───────── 窄屏:分类变成一行,详情变成整屏对话框 ───────── */
+
+@media (max-width: 1079px) {
+  body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  aside {
+    display: none;
+  }
+  .side {
+    position: static;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 16px;
+    block-size: auto;
+    padding: 12px var(--gutter) 0;
+
+    .preferences {
+      grid-area: 1 / 2;
+    }
+  }
+  .categories {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 18px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow: auto hidden;
+    scrollbar-width: none;
+
+    label {
+      flex: none;
+      gap: 5px;
+      min-block-size: 40px;
+      padding: 0;
+    }
+  }
+  main {
+    padding-inline: var(--gutter);
+  }
+  .tools {
+    padding-block-start: 0;
+  }
+  .options {
+    gap: 0 20px;
+  }
+  .size input {
+    inline-size: 88px;
+  }
+}

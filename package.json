@@ -1,0 +1,17 @@
+{
+  "name": "zerx-icons",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "site"],
+  "scripts": {
+    "build": "bun compiler/cli.ts build",
+    "check": "tsc --noEmit && bun compiler/cli.ts check",
+    "preview": "bun run --cwd site dev",
+    "build:site": "bun run --cwd site build"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "typescript": "^7.1.2",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "演示文稿",
+    "en": "Presentation"
+  },
+  "category": "document",
+  "tags": ["powerpoint", "keynote", "chart", "幻灯片"],
+  "match": {
+    "extensions": ["dps", "key", "odp", "pps", "ppsx", "ppt", "pptm", "pptx"]
+  }
+}

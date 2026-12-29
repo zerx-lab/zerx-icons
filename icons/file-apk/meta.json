@@ -1,0 +1,12 @@
+{
+  "title": {
+    "zh": "Android 应用",
+    "en": "Android app"
+  },
+  "category": "install",
+  "tags": ["phone", "mobile", "手机", "安卓"],
+  "match": {
+    "extensions": ["aab", "apk", "apkm", "apks", "xapk"],
+    "kinds": ["mobile"]
+  }
+}

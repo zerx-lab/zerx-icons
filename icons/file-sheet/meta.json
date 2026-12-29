@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "电子表格",
+    "en": "Spreadsheet"
+  },
+  "category": "document",
+  "tags": ["excel", "table", "grid", "表格", "报表"],
+  "match": {
+    "extensions": ["csv", "et", "numbers", "ods", "tsv", "xls", "xlsb", "xlsm", "xlsx"]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "title": {
+    "zh": "应用程序",
+    "en": "Application"
+  },
+  "category": "install",
+  "tags": ["exe", "windows", "program", "程序", "软件"],
+  "match": {
+    "extensions": ["app", "appimage", "com", "exe", "msi"],
+    "kinds": ["application"]
+  }
+}

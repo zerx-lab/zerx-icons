@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "安装包",
+    "en": "Installer package"
+  },
+  "category": "install",
+  "tags": ["box", "linux", "installer", "软件包"],
+  "match": {
+    "extensions": ["appx", "appxbundle", "deb", "flatpak", "jar", "mpkg", "msix", "msixbundle", "nupkg", "pkg", "rpm", "snap", "whl"]
+  }
+}

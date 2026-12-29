@@ -1,0 +1,12 @@
+{
+  "title": {
+    "zh": "图片",
+    "en": "Image"
+  },
+  "category": "image",
+  "tags": ["photo", "picture", "照片", "相片"],
+  "match": {
+    "extensions": ["avif", "bmp", "heic", "heif", "ico", "jpeg", "jpg", "jxl", "png", "tif", "tiff", "webp"],
+    "kinds": ["image"]
+  }
+}

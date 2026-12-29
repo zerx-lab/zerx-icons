@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "字体",
+    "en": "Font"
+  },
+  "category": "image",
+  "tags": ["typeface", "letter", "字形"],
+  "match": {
+    "extensions": ["eot", "otf", "ttc", "ttf", "woff", "woff2"]
+  }
+}

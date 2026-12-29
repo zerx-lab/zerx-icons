@@ -1,0 +1,12 @@
+{
+  "title": {
+    "zh": "光盘镜像",
+    "en": "Disc image"
+  },
+  "category": "install",
+  "tags": ["cd", "dvd", "iso", "光盘", "镜像"],
+  "match": {
+    "extensions": ["ccd", "cue", "iso", "mdf", "mds", "nrg"],
+    "kinds": ["diskImage"]
+  }
+}

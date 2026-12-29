@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "未完成的下载",
+    "en": "Unfinished download"
+  },
+  "category": "basic",
+  "tags": ["incomplete", "temp", "downloading", "临时", "下载中"],
+  "match": {
+    "extensions": ["!qb", "!ut", "aria2", "crdownload", "download", "fdownloading", "part", "partial"]
+  }
+}

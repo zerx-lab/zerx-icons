@@ -1,0 +1,12 @@
+{
+  "title": {
+    "zh": "音频",
+    "en": "Audio"
+  },
+  "category": "media",
+  "tags": ["music", "song", "note", "音乐", "歌曲"],
+  "match": {
+    "extensions": ["aac", "amr", "m4a", "m4b", "mid", "midi", "mp3", "oga", "ogg", "opus", "wma"],
+    "kinds": ["audio"]
+  }
+}

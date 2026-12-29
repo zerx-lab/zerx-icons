@@ -1,0 +1,12 @@
+{
+  "title": {
+    "zh": "压缩包",
+    "en": "Archive"
+  },
+  "category": "install",
+  "tags": ["zip", "compressed", "zipper", "压缩", "解压"],
+  "match": {
+    "extensions": ["7z", "arj", "br", "bz2", "cab", "gz", "lz", "lz4", "lzma", "rar", "tar", "tbz2", "tgz", "txz", "xz", "zip", "zipx", "zst"],
+    "kinds": ["archive"]
+  }
+}

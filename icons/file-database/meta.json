@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "数据库",
+    "en": "Database"
+  },
+  "category": "code",
+  "tags": ["sql", "cylinder", "storage", "存储"],
+  "match": {
+    "extensions": ["accdb", "db", "dump", "mdb", "parquet", "sql", "sqlite", "sqlite3"]
+  }
+}

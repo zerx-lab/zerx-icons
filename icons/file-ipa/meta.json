@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "iOS 应用",
+    "en": "iOS app"
+  },
+  "category": "install",
+  "tags": ["phone", "iphone", "mobile", "手机", "苹果"],
+  "match": {
+    "extensions": ["ipa"]
+  }
+}

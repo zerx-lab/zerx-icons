@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
+      } catch {}
+    </script>
+    <title>zerx-icons</title>
+    <link rel="icon" type="image/svg+xml" href="../../icons/file-layers/color.svg" />
+    <link rel="stylesheet" href="./icons.css" />
+    <script type="module" src="./icons.ts"></script>
+  </head>
+  <body>
+    <header class="side">
+      <a class="wordmark" href="../" translate="no">zerx-icons</a>
+      <fieldset class="categories" id="categories">
+        <legend class="sr-only" data-i18n="category"></legend>
+      </fieldset>
+      <div class="preferences">
+        <fieldset class="choices" id="language">
+          <legend class="sr-only" data-i18n="language"></legend>
+          <label lang="zh-CN"><input type="radio" name="language" value="zh" />中文</label>
+          <label lang="en"><input type="radio" name="language" value="en" />English</label>
+        </fieldset>
+        <button type="button" class="text-button" id="theme">
+          <span class="when-light" data-i18n="toDark"></span>
+          <span class="when-dark" data-i18n="toLight"></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <h1 class="sr-only" data-i18n="allIcons"></h1>
+      <div class="tools" id="tools">
+        <search>
+          <input class="search" id="query" type="search" autocomplete="off" spellcheck="false" data-i18n-label="search" data-i18n-placeholder="search" />
+        </search>
+        <div class="options">
+          <fieldset class="choices" id="styles">
+            <legend class="sr-only" data-i18n="styles"></legend>
+          </fieldset>
+          <label class="size">
+            <span data-i18n="size"></span>
+            <input type="range" id="size" min="16" max="96" step="8" />
+            <output id="size-value" for="size"></output>
+          </label>
+          <p id="count" role="status"></p>
+        </div>
+        <div class="message" id="message" role="alert" hidden>
+          <p id="message-text"></p>
+          <button type="button" class="button" id="message-action"></button>
+        </div>
+      </div>
+      <div class="grid" id="grid" role="listbox" tabindex="0" data-i18n-label="allIcons"></div>
+    </main>
+
+    <aside id="aside"></aside>
+    <dialog id="dialog" aria-labelledby="title">
+      <div class="panel field" id="panel" hidden>
+        <button type="button" class="text-button close" id="close" data-i18n="close"></button>
+        <div class="stage" id="stage">
+          <div class="stack" id="stack" aria-hidden="true"></div>
+        </div>
+        <div>
+          <h2 id="title" tabindex="-1"></h2>
+          <p class="quiet" id="name" translate="no"></p>
+        </div>
+        <fieldset class="variants" id="variants">
+          <legend class="sr-only" data-i18n="styles"></legend>
+        </fieldset>
+        <dl id="facts"></dl>
+        <div class="actions">
+          <button type="button" class="button primary" id="copy-svg" data-i18n="copySvg"></button>
+          <button type="button" class="button" id="copy-name" data-i18n="copyName"></button>
+          <a class="button" id="download" data-i18n="download"></a>
+        </div>
+        <p class="sr-only" id="copy-status" role="status"></p>
+      </div>
+    </dialog>
+  </body>
+</html>

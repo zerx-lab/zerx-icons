@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "动图",
+    "en": "Animated image"
+  },
+  "category": "image",
+  "tags": ["animation", "动画"],
+  "match": {
+    "extensions": ["apng", "gif"]
+  }
+}

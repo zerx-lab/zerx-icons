@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "结构化数据",
+    "en": "Structured data"
+  },
+  "category": "code",
+  "tags": ["json", "xml", "curly", "花括号", "数据"],
+  "match": {
+    "extensions": ["json", "json5", "jsonl", "xml", "yaml", "yml"]
+  }
+}

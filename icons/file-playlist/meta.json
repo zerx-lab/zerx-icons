@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "播放列表",
+    "en": "Playlist"
+  },
+  "category": "media",
+  "tags": ["stream", "hls", "dash", "串流", "列表"],
+  "match": {
+    "extensions": ["m3u", "m3u8", "mpd", "pls", "xspf"]
+  }
+}

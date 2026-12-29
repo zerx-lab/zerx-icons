@@ -1,0 +1,7 @@
+{
+  "name": "@zerx-icons/fluxdown",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FluxDown 文件图标包(fluxdown.icon-pack v2),由编译器生成",
+  "files": ["*.json"]
+}

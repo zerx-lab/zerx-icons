@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "矢量图",
+    "en": "Vector graphic"
+  },
+  "category": "image",
+  "tags": ["bezier", "curve", "pen", "贝塞尔", "曲线"],
+  "match": {
+    "extensions": ["ai", "cdr", "eps", "svg"]
+  }
+}

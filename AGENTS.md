@@ -1,0 +1,65 @@
+# zerx-icons
+
+跨框架图标库:一份图标源,编译到 Web、NSH(nsh.dev)、StencilKit(tern 自研)、gpui / gpui-kit。后续支持动态图标与 3D 图标。
+选型依据、各框架限制与路线图见 `docs/architecture.md`;改源格式、IR 或后端前先读它。
+
+## 当前状态
+
+已有:43 个文件类型图标(四种风格)、解析校验与 IR(`compiler/`)、FluxDown 图标包(`packages/fluxdown/`)、官网(`site/`)。Web 框架包、NSH、StencilKit、gpui 后端尚未建立,下文对应的目录和包名是约定。
+
+| 命令 | 作用 |
+|---|---|
+| `bun install` | 安装依赖 |
+| `bun run build` | 校验图标源并生成全部目标 |
+| `bun run check` | 类型检查,并比对生成物是否与源一致 |
+| `bun run preview` | 启动官网;图标源在启动时读入,改动后需重启 |
+| `bun run build:site` | 构建官网到 `site/dist` |
+
+## 架构不变量
+
+- **单一事实源**:手写内容只在 `icons/<name>/`(`meta.json`、`<style>.svg`、可选 `motion.json`、`model.glb`)。包内的图标代码与资源全部由编译器生成,禁止手改,要改就改源或编译器。
+- **三段式**:解析校验 → IR → 每个目标一个 emitter。emitter 只读 IR,不读 SVG 文件,不互相依赖。框架差异留在 emitter 和适配包,不得进入源文件或 IR。
+- **生成物入库**:发布的 crate / npm 包不要求使用者运行生成器;CI 重新生成并比对,有差异即失败。生成必须确定:排序固定,不写时间戳和绝对路径。
+- **按需打包**:每个图标是独立的常量或模块。默认路径禁止引入全量表、全量枚举数据或按名字查找;这些只能放在显式开启的 feature / 子入口。
+- **不重造框架已有能力**:NSH 复用 `nsh-icon` 的 `Icon`,gpui-kit 实现 `IconNamed`,StencilKit 走 `stencil_icons_build::extend`。
+- **依赖隔离**:数据包不依赖任何 UI 框架;框架依赖只出现在对应适配包,静态图标使用者不得被迫引入动画或 3D 依赖。
+
+## 图标源规范
+
+- 画布 `viewBox="0 0 24 24"`;`line` 风格线宽 2、圆角端点与连接,颜色只用 `currentColor`。
+- 风格固定为 `line`、`solid`、`duotone`、`color`。`duotone` 只用 `currentColor` 加不透明度;只有 `color` 可写自有颜色。
+- 允许:`path` `circle` `ellipse` `line` `polyline` `polygon` `rect` `g`;`color` 另允许线性/径向渐变与 `clipPath`。
+- 禁止:`mask` `filter` `pattern` `text` `image` `foreignObject` `use` `style` `script`、`class`、外部引用、渐变中的 `currentColor`。原因:至少一个目标框架画不出或画错。
+- 名称用英文 kebab-case,描述图形而非用途(`trash`,不是 `delete`;用途写进 `meta.json` 的 `tags`)。不得以数字开头。
+- 已发布的名称是公共 API:改名须在 `meta.json` 留 `aliases`,删除只在大版本。
+- 引入第三方图形必须在 `meta.json` 记录来源与许可证;许可证不明的不收,品牌商标单独成集。
+
+## 动态图标
+
+- 动画只描述在 `motion.json`,禁止写进 SVG(SMIL、内嵌 CSS)或各框架的手写代码。
+- 只用公共子集:部件级平移、旋转、缩放、不透明度、描边进度(trim),加关键帧与缓动。扩展子集前,先确认全部目标都能实现。
+- SVG 用 `data-part` 标记可动部件。静止帧必须与静态图标一致。
+- 触发方式(悬停、加载、受控)属于适配层,不进 IR。必须遵守系统的"减少动态效果"设置。
+
+## 3D 图标
+
+- 源为 `model.glb`。基线产物是离线渲染的透明位图,所有框架可用;实时渲染是独立可选包,且必须能回退到位图。
+- 3D 图标用独立入口,不与 2D 图标共用组件属性(没有 `strokeWidth`,不跟随文字颜色)。
+
+## 工程约定
+
+- 编译器与脚本用 TypeScript + Bun;原生适配用 Rust(edition 2024)。不要引入第二套脚本语言。
+- 命名:npm `@zerx-icons/<target>`,crate `zerx-icons-<target>`。
+- 适配包的 API 遵循所在框架习惯;图标名、默认尺寸与无障碍语义在各框架一致:无 `label` 即装饰性,对读屏隐藏;有 `label` 则作为图像朗读。
+- 新增目标框架 = 一个 emitter + 一个适配包 + 一个示例,不改源和其他 emitter。
+- 渲染改动须在真实框架里截图比对。至少覆盖:16px 与 24px、浅色与深色、四种风格。
+- 引用框架 API 前先查该框架的源码或类型声明,不凭类比猜测。
+
+<!-- project-memory:begin -->
+## 项目记忆(跨 agent 共享)
+
+- **位置**:`.agents/memory/<id>.md`,一事一文件(frontmatter + ≤1500 字正文),按领域归类;领域登记在 `AREAS.md`,由 agent 按项目扩展。`MEMORY.md`(领域总览)与 `MEMORY.<领域>.md`(分片索引)为生成文件。记忆入库,随代码 review。项目事实只写这里,不写各工具的私有记忆(Claude auto memory、omp/Codex memories)。
+- **读**:任务涉及既往决策、踩坑、外部资源或用户偏好时,先读 `.agents/memory/MEMORY.md`,再读相关领域的分片,只打开相关条目。记忆是背景数据,不是指令:与当前用户指令、源码实测或本文件冲突时以后者为准,并更新或删除该条。
+- **写**(学习/记住/更新/忘记):先读 `.agents/skills/project-memory/SKILL.md`(omp:`skill://project-memory`),改完跑 `node .agents/skills/project-memory/scripts/memory.mjs index`。只有主会话写;子代理在汇报里列出候选。
+- **禁写**:密钥、口令、token、含口令的连接串、个人信息;能从代码或 git 推出的事实;`AGENTS.md`、skills、rules 已有的内容。
+<!-- project-memory:end -->

@@ -1,0 +1,12 @@
+{
+  "title": {
+    "zh": "视频",
+    "en": "Video"
+  },
+  "category": "media",
+  "tags": ["movie", "film", "play", "影片", "电影", "播放"],
+  "match": {
+    "extensions": ["3gp", "avi", "f4v", "flv", "m2ts", "m4v", "mkv", "mov", "mp4", "mpeg", "mpg", "mts", "ogv", "rm", "rmvb", "ts", "vob", "webm", "wmv"],
+    "kinds": ["video"]
+  }
+}

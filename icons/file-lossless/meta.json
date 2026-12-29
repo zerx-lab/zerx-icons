@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "无损音频",
+    "en": "Lossless audio"
+  },
+  "category": "media",
+  "tags": ["waveform", "hifi", "波形", "无损"],
+  "match": {
+    "extensions": ["aif", "aiff", "alac", "ape", "dff", "dsf", "flac", "tak", "wav", "wv"]
+  }
+}

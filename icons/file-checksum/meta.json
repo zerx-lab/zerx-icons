@@ -1,0 +1,12 @@
+{
+  "title": {
+    "zh": "校验值",
+    "en": "Checksum"
+  },
+  "category": "system",
+  "tags": ["hash", "verify", "哈希", "校验"],
+  "match": {
+    "extensions": ["blake3", "md5", "sfv", "sha1", "sha256", "sha512"],
+    "fileNames": ["md5sums", "sha1sums", "sha256sums", "sha512sums", "checksums.txt"]
+  }
+}

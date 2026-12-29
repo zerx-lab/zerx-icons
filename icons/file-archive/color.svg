@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <linearGradient id="a" x1="12" y1="8" x2="12" y2="22" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#D9A24E"/>
+    <stop offset="1" stop-color="#96631A"/>
+  </linearGradient>
+  <linearGradient id="b" x1="12" y1="2.5" x2="12" y2="9" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#FFDFA3"/>
+    <stop offset="1" stop-color="#F0B95A"/>
+  </linearGradient>
+  <g data-part="body">
+    <path d="M3.5 7h17v11a4 4 0 0 1-4 4h-9a4 4 0 0 1-4-4z" fill="url(#a)"/>
+  </g>
+  <g data-part="detail">
+    <path d="M3.5 9h17v1.3h-17z" fill="#5E3A08" fill-opacity="0.28"/>
+    <path d="M4.3 2.5h15.4a2.3 2.3 0 0 1 2.3 2.3v1.9a2.3 2.3 0 0 1-2.3 2.3h-15.4a2.3 2.3 0 0 1-2.3-2.3v-1.9a2.3 2.3 0 0 1 2.3-2.3z" fill="url(#b)"/>
+  </g>
+  <g data-part="glyph">
+    <path d="M10.5 3.4h1.1a0.5 0.5 0 0 1 0.5 0.5v0.2a0.5 0.5 0 0 1-0.5 0.5h-1.1a0.5 0.5 0 0 1-0.5-0.5v-0.2a0.5 0.5 0 0 1 0.5-0.5zM12.4 5h1.1a0.5 0.5 0 0 1 0.5 0.5v0.2a0.5 0.5 0 0 1-0.5 0.5h-1.1a0.5 0.5 0 0 1-0.5-0.5v-0.2a0.5 0.5 0 0 1 0.5-0.5zM10.5 6.6h1.1a0.5 0.5 0 0 1 0.5 0.5v0.2a0.5 0.5 0 0 1-0.5 0.5h-1.1a0.5 0.5 0 0 1-0.5-0.5v-0.2a0.5 0.5 0 0 1 0.5-0.5z" fill="#A56A17"/>
+    <path d="M12.4 9.7h1.1a0.5 0.5 0 0 1 0.5 0.5v0.2a0.5 0.5 0 0 1-0.5 0.5h-1.1a0.5 0.5 0 0 1-0.5-0.5v-0.2a0.5 0.5 0 0 1 0.5-0.5zM10.5 11.3h1.1a0.5 0.5 0 0 1 0.5 0.5v0.2a0.5 0.5 0 0 1-0.5 0.5h-1.1a0.5 0.5 0 0 1-0.5-0.5v-0.2a0.5 0.5 0 0 1 0.5-0.5zM12 13.2h0a1.8 1.8 0 0 1 1.8 1.8v2a1.8 1.8 0 0 1-1.8 1.8h-0a1.8 1.8 0 0 1-1.8-1.8v-2a1.8 1.8 0 0 1 1.8-1.8zM12 15.9h0a0.7 0.7 0 0 1 0.7 0.7v0.3a0.7 0.7 0 0 1-0.7 0.7h-0a0.7 0.7 0 0 1-0.7-0.7v-0.3a0.7 0.7 0 0 1 0.7-0.7z" fill="#fff" fill-rule="evenodd"/>
+  </g>
+</svg>

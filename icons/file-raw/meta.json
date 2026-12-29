@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "相机原片",
+    "en": "Camera raw"
+  },
+  "category": "image",
+  "tags": ["camera", "photo", "相机", "底片"],
+  "match": {
+    "extensions": ["arw", "cr2", "cr3", "dng", "nef", "orf", "raf", "raw", "rw2"]
+  }
+}

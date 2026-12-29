@@ -1,0 +1,11 @@
+{
+  "title": {
+    "zh": "链接",
+    "en": "Shortcut link"
+  },
+  "category": "basic",
+  "tags": ["url", "chain", "shortcut", "metalink", "网址", "快捷方式"],
+  "match": {
+    "extensions": ["desktop", "lnk", "meta4", "metalink", "url", "webloc"]
+  }
+}
