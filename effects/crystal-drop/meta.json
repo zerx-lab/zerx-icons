@@ -1,0 +1,77 @@
+{
+  "title": {
+    "zh": "晶体液滴",
+    "en": "Crystal drop"
+  },
+  "group": "material",
+  "colors": [
+    "blue-600",
+    "sky-400",
+    "sky-100"
+  ],
+  "still": 3.4,
+  "defaults": {
+    "glass": 1,
+    "refraction": 0.5,
+    "lens": 0.26,
+    "glow": 0.2
+  },
+  "knobs": [
+    {
+      "name": "density",
+      "title": {
+        "zh": "纹理密度",
+        "en": "Texture density"
+      },
+      "min": 0.5,
+      "max": 2.2,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "warp",
+      "title": {
+        "zh": "扭曲",
+        "en": "Warp"
+      },
+      "min": 0,
+      "max": 2.2,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "veins",
+      "title": {
+        "zh": "脊线",
+        "en": "Ridges"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "value": 0.42
+    },
+    {
+      "name": "sharpness",
+      "title": {
+        "zh": "锐度",
+        "en": "Sharpness"
+      },
+      "min": 1,
+      "max": 6,
+      "step": 0.1,
+      "value": 2.4
+    }
+  ],
+  "tags": [
+    "水滴",
+    "液体",
+    "大理石",
+    "蓝",
+    "ai",
+    "agent",
+    "liquid",
+    "marble",
+    "water",
+    "thinking"
+  ]
+}

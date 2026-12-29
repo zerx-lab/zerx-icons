@@ -44,6 +44,7 @@
 - **Only what you use.** Each icon is its own module or constant, so the rest stays out of your bundle.
 - **The same everywhere.** Names, styles and options match across frameworks.
 - **Motion built in.** Every icon has a hover animation that respects the system's reduced-motion setting.
+- **Live effects.** 29 shader-drawn particles, lights and materials for loading, thinking and listening, on the Web, NSH and gpui. Each has adjustable color, motion, shape and a glass shell, and can follow sound. [Browse them](https://icons.zerx.dev/effects/).
 - **Status badges.** Add one of ten badges, such as `check`, `lock` or `alert`, to any icon.
 - **Checked by the compiler.** Margins, keylines, centering and colors are validated on every build.
 - **Accessible.** An icon is hidden from screen readers until you give it a `label`.
@@ -124,4 +125,4 @@ Open an [issue](https://github.com/zerx-lab/zerx-icons/issues/new/choose) with t
 
 ## License
 
-[Apache License 2.0](LICENSE)
+[Apache License 2.0](LICENSE). Parts of the effect shaders are adapted from MIT-licensed work, see [effects/NOTICE](effects/NOTICE).

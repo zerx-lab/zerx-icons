@@ -69,6 +69,7 @@ stencil_icons_build::extend(&[&dir], "Icon");
 - gpui-kit 的 `Icon` 只认路径,用到的图标要列在 `ZerxAssets::new(&[…])`,其余路径回退到应用原有的资源源。常量自带路径与内容,不需要宏。路径统一以 `zerx/` 开头。
 - 引擎用 feature 选择,名称同 gpui-kit:默认 `gpui-pre`(官方 `gpui`),或 `gpui-fast`;都开时用后者。`IconNamed` 放在可选的 `kit` feature,只依赖 `gpui-kit-assets` 里的 trait,不带它的图标。
 - `gpui-fast` 的库名也是 `gpui`,`Cargo.toml` 里要写 `package = "gpui-fast"` 才能以 `gpui_fast` 引入。
+- 特效 `EffectIcon` 在可选的 `effects` feature 里,wgpu 只随它引入;实现与限制见 `docs/effects.md`。
 - 使用 gpui-kit 的 fork 时须用 `[patch.crates-io]` 统一来源,否则 `IconNamed` 是两个不同的 trait。
 
 ### FluxDown
@@ -102,6 +103,7 @@ stencil_icons_build::extend(&[&dir], "Icon");
 ## 目录
 
 ```
+effects/<name>/   特效源:meta.json、effect.glsl
 icons/<name>/       手写源:meta.json、line.svg、solid.svg、motion.json、model.glb
 compiler/           解析、校验、IR、emitters(TypeScript + Bun)
 packages/<target>/  npm 包
@@ -130,7 +132,7 @@ IR 只描述"哪个部件的哪个属性如何随时间变化",由各后端用�
 | gpui | `ZerxIcon::animated`:Rust 求值器(`crates/gpui/src/motion.rs`)逐帧改写部件的 `transform`、`opacity`,再栅格化整张 SVG | `stroke-dashoffset`,由栅格器处理 |
 
 - gpui 不逐层叠放:`with_transformation` 只对单色蒙版有效,`paint_path` 画不了裁剪,边缘也与静止图不同。逐帧栅格化只发生在正在播放的图标上。
-- `solid` 的部件互相重叠,半透明的文字色会在重叠处叠深。编译器把它们合并成一条路径(`compiler/merge.ts`,IR 的 `rest`):静态产物只用它,会动的产物静止时画它、播放时换成部件。播放期间与 `line` 的描边交叉处仍会叠深,要淡化图标应设 `opacity`,不用半透明的颜色。gpui 例外:透明度乘在整张图上,不会叠深。
+- `solid` 的部件互相重叠,半透明的文字色会在重叠处叠深。编译器把它们连同 `draw` 的描边合并成一条填充路径(`compiler/merge.ts`,IR 的 `rest`):静态产物只用它,会动的产物静止时画它、播放时换成部件。播放期间与 `line` 的描边交叉处仍会叠深,要淡化图标应设 `opacity`,不用半透明的颜色。gpui 例外:透明度乘在整张图上,不会叠深。
 - 首版不做路径变形:各框架要求不一,且需要源路径段数一致。
 - 每种含义对应哪个动作、幅度与时长,见 [图标设计规范](icon-design.md#动画)。
 - StencilKit 内置的图标组件把整个图标录制为一份绘制,不能单独驱动部件,动态图标需要另一条渲染路径。
@@ -141,6 +143,10 @@ IR 只描述"哪个部件的哪个属性如何随时间变化",由各后端用�
 
 - 输出只含 `path`(抖动)或 `circle`(粒子),每个 `data-part` 一组。
 - 体积是 `line` 的十倍以上,各风格因此必须能单独引入。
+
+## 特效
+
+粒子、光与材质不进 `icons/`:它们持续播放,由着色器绘制。源、规则与各目标的做法见 [特效](effects.md)。
 
 ## 3D 图标
 

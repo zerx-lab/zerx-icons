@@ -1,0 +1,60 @@
+{
+  "title": {
+    "zh": "光环",
+    "en": "Halo ring"
+  },
+  "group": "light",
+  "colors": [
+    "blue-400",
+    "violet-500",
+    "pink-400"
+  ],
+  "still": 2.2,
+  "fit": 1.15,
+  "knobs": [
+    {
+      "name": "thickness",
+      "title": {
+        "zh": "粗细",
+        "en": "Thickness"
+      },
+      "min": 0.4,
+      "max": 2,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "swing",
+      "title": {
+        "zh": "缠绕幅度",
+        "en": "Swing"
+      },
+      "min": 0,
+      "max": 2.2,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "bloom",
+      "title": {
+        "zh": "辉光",
+        "en": "Bloom"
+      },
+      "min": 0,
+      "max": 2.5,
+      "step": 0.05,
+      "value": 1
+    }
+  ],
+  "tags": [
+    "等待",
+    "呼吸",
+    "极光",
+    "ai",
+    "agent",
+    "aurora",
+    "glow",
+    "idle",
+    "loading"
+  ]
+}

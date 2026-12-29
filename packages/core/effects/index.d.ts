@@ -1,0 +1,32 @@
+// 由 compiler/emit/web-effects.ts 生成,不要手改。
+import type { Effect } from "../effect.js";
+
+export declare const Bubble: Effect<"film" | "swirl" | "wobble">;
+export declare const ChromaMetal: Effect<"bands" | "split" | "roughness" | "angle" | "stretch" | "evolve">;
+export declare const CrystalDrop: Effect<"density" | "warp" | "veins" | "sharpness">;
+export declare const EmberOrb: Effect<"swirl" | "density" | "warp" | "sharpness">;
+export declare const FrostFlow: Effect<"density" | "warp" | "veins" | "sharpness">;
+export declare const GelOrb: Effect<"density" | "warp" | "caustics" | "sharpness">;
+export declare const GlassOrb: Effect<"swirl" | "spread" | "ink">;
+export declare const LiquidDots: Effect<"bounce" | "droplet" | "bridge">;
+export declare const MagmaOrb: Effect<"density" | "sharpness" | "heat">;
+export declare const Mercury: Effect<"density" | "ripples" | "wobble">;
+export declare const NeuralPlasma: Effect<"density" | "sharpness" | "veins" | "bloom">;
+export declare const OpalOrb: Effect<"fire" | "milk" | "density" | "warp">;
+export declare const SilkOrb: Effect<"folds" | "drape" | "sheen">;
+export declare const SpectrumOrb: Effect<"strands" | "amplitude" | "thickness">;
+export declare const VoiceMembrane: Effect<"amplitude" | "waves" | "thickness">;
+export declare const DitherOrb: Effect<"pixel" | "contrast" | "ripple">;
+export declare const DotMatrix: Effect<"density" | "waves" | "contrast">;
+export declare const DotMorph: Effect<"density" | "dots" | "scatter" | "stagger">;
+export declare const DotRing: Effect<"density" | "dots" | "scatter" | "gap">;
+export declare const DotSphere: Effect<"density" | "dots" | "wave" | "tilt">;
+export declare const DotVortex: Effect<"density" | "dots" | "arms" | "winding">;
+export declare const OrbitDots: Effect<"trail" | "flatness" | "dots" | "core">;
+export declare const ParticleRibbon: Effect<"ribbons" | "density" | "dots" | "thickness" | "turns" | "fold">;
+export declare const AuroraVeil: Effect<"curtains" | "thickness" | "rays" | "swing" | "stars">;
+export declare const CometRing: Effect<"tail" | "thickness" | "sparks">;
+export declare const GlowFrame: Effect<"spread" | "thickness" | "turbulence">;
+export declare const HaloRing: Effect<"thickness" | "swing" | "bloom">;
+export declare const PrismWave: Effect<"amplitude" | "waves" | "softness" | "fill">;
+export declare const SpectrumWave: Effect<"strands" | "amplitude" | "thickness" | "fill">;

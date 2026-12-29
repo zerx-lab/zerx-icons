@@ -1,0 +1,59 @@
+{
+  "title": {
+    "zh": "熔岩球",
+    "en": "Magma orb"
+  },
+  "group": "material",
+  "colors": [
+    "red-600",
+    "orange-400",
+    "yellow-200"
+  ],
+  "still": 2,
+  "knobs": [
+    {
+      "name": "density",
+      "title": {
+        "zh": "裂纹密度",
+        "en": "Crack density"
+      },
+      "min": 0.5,
+      "max": 2.2,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "sharpness",
+      "title": {
+        "zh": "裂缝锐度",
+        "en": "Crack sharpness"
+      },
+      "min": 2,
+      "max": 16,
+      "step": 0.5,
+      "value": 7
+    },
+    {
+      "name": "heat",
+      "title": {
+        "zh": "热度",
+        "en": "Heat"
+      },
+      "min": 0.3,
+      "max": 2,
+      "step": 0.05,
+      "value": 1
+    }
+  ],
+  "tags": [
+    "岩浆",
+    "火",
+    "高负载",
+    "ai",
+    "lava",
+    "fire",
+    "ember",
+    "heavy",
+    "working"
+  ]
+}

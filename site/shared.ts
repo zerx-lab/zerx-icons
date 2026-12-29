@@ -80,6 +80,7 @@ export function start(title: MessageKey, count: () => number, render: () => void
 
 const PAGES = [
   { page: "icons", path: "icons/", label: "icons" },
+  { page: "effects", path: "effects/", label: "effects" },
   { page: "docs", path: "docs/", label: "docs" },
 ] as const satisfies { page: string; path: string; label: MessageKey }[];
 

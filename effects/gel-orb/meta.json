@@ -1,0 +1,79 @@
+{
+  "title": {
+    "zh": "折射软体",
+    "en": "Gel orb"
+  },
+  "group": "material",
+  "colors": [
+    "violet-700",
+    "violet-300",
+    "violet-50"
+  ],
+  "still": 1.8,
+  "defaults": {
+    "deform": 0.3,
+    "glass": 1,
+    "refraction": 0.7,
+    "lens": 0.42,
+    "highlight": 0.5,
+    "glow": 0.15
+  },
+  "knobs": [
+    {
+      "name": "density",
+      "title": {
+        "zh": "纹理密度",
+        "en": "Texture density"
+      },
+      "min": 0.5,
+      "max": 2,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "warp",
+      "title": {
+        "zh": "扭曲",
+        "en": "Warp"
+      },
+      "min": 0,
+      "max": 2.2,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "caustics",
+      "title": {
+        "zh": "焦散",
+        "en": "Caustics"
+      },
+      "min": 0,
+      "max": 2,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "sharpness",
+      "title": {
+        "zh": "锐度",
+        "en": "Sharpness"
+      },
+      "min": 1,
+      "max": 6,
+      "step": 0.1,
+      "value": 2.2
+    }
+  ],
+  "tags": [
+    "果冻",
+    "凝胶",
+    "软体",
+    "折射",
+    "ai",
+    "agent",
+    "jelly",
+    "soft",
+    "refraction",
+    "blob"
+  ]
+}

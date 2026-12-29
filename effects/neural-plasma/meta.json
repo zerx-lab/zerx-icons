@@ -1,0 +1,76 @@
+{
+  "title": {
+    "zh": "神经电浆",
+    "en": "Neural plasma"
+  },
+  "group": "material",
+  "colors": [
+    "blue-700",
+    "blue-500",
+    "sky-300"
+  ],
+  "still": 2.3,
+  "defaults": {
+    "glass": 1,
+    "glow": 0.35
+  },
+  "knobs": [
+    {
+      "name": "density",
+      "title": {
+        "zh": "纹理密度",
+        "en": "Texture density"
+      },
+      "min": 0.5,
+      "max": 2,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "sharpness",
+      "title": {
+        "zh": "锐度",
+        "en": "Sharpness"
+      },
+      "min": 1,
+      "max": 10,
+      "step": 0.1,
+      "value": 4.2
+    },
+    {
+      "name": "veins",
+      "title": {
+        "zh": "细丝",
+        "en": "Filaments"
+      },
+      "min": 0,
+      "max": 2,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "bloom",
+      "title": {
+        "zh": "辉光",
+        "en": "Bloom"
+      },
+      "min": 0,
+      "max": 2,
+      "step": 0.05,
+      "value": 1
+    }
+  ],
+  "tags": [
+    "神经",
+    "电弧",
+    "网络",
+    "思考",
+    "ai",
+    "agent",
+    "neural",
+    "electric",
+    "network",
+    "thinking",
+    "reasoning"
+  ]
+}

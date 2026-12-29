@@ -1,0 +1,75 @@
+{
+  "title": {
+    "zh": "光谱声波",
+    "en": "Spectrum wave"
+  },
+  "group": "light",
+  "colors": [
+    "sky-400",
+    "violet-500",
+    "pink-400"
+  ],
+  "still": 1.3,
+  "shell": [
+    0.9,
+    0.9
+  ],
+  "fit": 1.1,
+  "knobs": [
+    {
+      "name": "strands",
+      "title": {
+        "zh": "光带数",
+        "en": "Strands"
+      },
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "value": 5
+    },
+    {
+      "name": "amplitude",
+      "title": {
+        "zh": "振幅",
+        "en": "Amplitude"
+      },
+      "min": 0.1,
+      "max": 1.2,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "thickness",
+      "title": {
+        "zh": "粗细",
+        "en": "Thickness"
+      },
+      "min": 0.4,
+      "max": 2.5,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "fill",
+      "title": {
+        "zh": "填充",
+        "en": "Fill"
+      },
+      "min": 0,
+      "max": 2,
+      "step": 0.05,
+      "value": 1
+    }
+  ],
+  "tags": [
+    "siri",
+    "说话",
+    "语音",
+    "声波",
+    "ai",
+    "voice",
+    "speaking",
+    "audio",
+    "waveform"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "title": {
+    "zh": "光谱球",
+    "en": "Spectrum orb"
+  },
+  "group": "material",
+  "colors": [
+    "sky-400",
+    "violet-500",
+    "pink-400"
+  ],
+  "still": 2.4,
+  "knobs": [
+    {
+      "name": "strands",
+      "title": {
+        "zh": "光带数",
+        "en": "Strands"
+      },
+      "min": 2,
+      "max": 7,
+      "step": 1,
+      "value": 4
+    },
+    {
+      "name": "amplitude",
+      "title": {
+        "zh": "振幅",
+        "en": "Amplitude"
+      },
+      "min": 0.1,
+      "max": 1.6,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "thickness",
+      "title": {
+        "zh": "粗细",
+        "en": "Thickness"
+      },
+      "min": 0.4,
+      "max": 2.5,
+      "step": 0.05,
+      "value": 1
+    }
+  ],
+  "tags": [
+    "siri",
+    "语音助手",
+    "聆听",
+    "ai",
+    "agent",
+    "assistant",
+    "voice",
+    "listening",
+    "thinking"
+  ]
+}

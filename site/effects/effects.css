@@ -1,0 +1,358 @@
+/* 工具栏、弹窗与图标页相同。 */
+@import "../icons/icons.css";
+
+.options .text-button {
+  min-inline-size: 3em;
+}
+.options .size + .size {
+  margin-inline-start: 0;
+}
+.group {
+  padding-block-start: 28px;
+
+  h2 {
+    padding-block-end: 12px;
+    font-weight: 620;
+  }
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(132px, var(--size) + 40px), 1fr));
+  gap: 8px;
+
+  button {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    place-items: center;
+    gap: 20px;
+    min-block-size: calc(var(--size) + 88px);
+    padding: 24px 8px 14px;
+    border: 0;
+    background: var(--tile);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  button:hover {
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+  }
+  canvas {
+    inline-size: var(--size);
+    block-size: var(--size);
+  }
+  span {
+    color: var(--quiet);
+    font-size: 0.8125rem;
+  }
+  button:hover span {
+    color: var(--ink);
+  }
+}
+.show {
+  display: grid;
+  place-items: center;
+  min-block-size: 304px;
+
+  canvas {
+    inline-size: 256px;
+    block-size: 256px;
+  }
+}
+
+/* ───────── 详情:左边预览与代码,右边参数,各自滚动,调参数时预览一直看得见 ───────── */
+
+dialog {
+  inline-size: min(1120px, 100% - 2 * var(--gutter));
+  max-block-size: none;
+}
+.detail {
+  grid-template-columns: minmax(0, 1fr) 352px;
+  block-size: min(860px, 100dvh - 32px);
+}
+/* relative:读屏文字是绝对定位的,不留在滚动区里就会把弹窗撑高。 */
+.about,
+.panel {
+  position: relative;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.panel {
+  border-inline-start: 1px solid var(--rule);
+}
+.panel-bar {
+  position: sticky;
+  z-index: 1;
+  inset-block-start: 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-block-size: 60px;
+  padding-inline: 20px;
+  border-block-end: 1px solid var(--rule);
+  background: var(--page);
+
+  h2 {
+    margin-inline-end: auto;
+    font-size: 1.125rem;
+    font-weight: 620;
+  }
+}
+#sections {
+  details {
+    border-block-end: 1px solid var(--rule);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-block-size: 48px;
+    padding-inline: 20px;
+    font-weight: 560;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+    &::before {
+      content: "";
+      flex: none;
+      inline-size: 7px;
+      block-size: 7px;
+      border: solid currentColor;
+      border-width: 0 1.5px 1.5px 0;
+      rotate: -45deg;
+    }
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+  }
+  details[open] > summary::before {
+    rotate: 45deg;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    summary::before {
+      transition: rotate 0.2s;
+    }
+  }
+  .body,
+  .body fieldset:not(.segments) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    min-inline-size: 0;
+  }
+  .body {
+    padding: 2px 20px 20px;
+  }
+  .body fieldset:disabled {
+    opacity: 0.45;
+  }
+  .button {
+    min-block-size: 40px;
+    cursor: pointer;
+  }
+  .button[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--page);
+  }
+  .button:focus-within {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+  audio {
+    inline-size: 100%;
+  }
+  [role="status"]:empty {
+    display: none;
+  }
+}
+
+.slider {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+
+  label {
+    color: var(--quiet);
+  }
+  input[type="number"] {
+    inline-size: 9ch;
+    min-block-size: 28px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    appearance: textfield;
+
+    &::-webkit-inner-spin-button {
+      appearance: none;
+    }
+  }
+  input[type="range"] {
+    --track: linear-gradient(to right, var(--ink) var(--progress), color-mix(in oklab, var(--ink) 48%, var(--page)) var(--progress));
+    grid-column: 1 / -1;
+    appearance: none;
+    inline-size: 100%;
+    block-size: 28px;
+    margin: 0;
+    background: none;
+    cursor: pointer;
+
+    &::-webkit-slider-runnable-track {
+      block-size: 2px;
+      background: var(--track);
+    }
+    &::-webkit-slider-thumb {
+      appearance: none;
+      inline-size: 14px;
+      block-size: 14px;
+      margin-block-start: -6px;
+      border: 0;
+      border-radius: 0;
+      background: var(--ink);
+    }
+    &::-moz-range-track {
+      block-size: 2px;
+      background: var(--track);
+    }
+    &::-moz-range-thumb {
+      inline-size: 14px;
+      block-size: 14px;
+      border: 0;
+      border-radius: 0;
+      background: var(--ink);
+    }
+  }
+}
+
+/* 低、中、高三段音量。 */
+.meter {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+
+  i {
+    block-size: 4px;
+    background: linear-gradient(var(--ink) 0 0) left / calc(var(--volume, 0) * 100%) 100% no-repeat var(--rule);
+  }
+}
+.segments {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--rule);
+
+  label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-block-size: 40px;
+    color: var(--quiet);
+    cursor: pointer;
+  }
+  label:has(:checked) {
+    background: var(--ink);
+    color: var(--page);
+    font-weight: 560;
+  }
+  label:has(:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+.pickers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+
+  input {
+    inline-size: 100%;
+    block-size: 40px;
+    padding: 0;
+    border: 1px solid var(--rule);
+    border-radius: 0;
+    background: none;
+    cursor: pointer;
+
+    &::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+    &::-webkit-color-swatch {
+      border: 0;
+      border-radius: 0;
+    }
+  }
+}
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-self: start;
+  cursor: pointer;
+
+  input {
+    appearance: none;
+    inline-size: 40px;
+    block-size: 22px;
+    margin: 0;
+    border: 1.5px solid var(--ink);
+    background: linear-gradient(var(--ink) 0 0) 3px center / 13px 13px no-repeat;
+    cursor: pointer;
+
+    &:checked {
+      background: linear-gradient(var(--page) 0 0) calc(100% - 3px) center / 13px 13px no-repeat var(--ink);
+    }
+  }
+}
+
+/* 窄屏:预览钉在顶上,参数在它下面滚动,代码排在最后。 */
+@media (max-width: 860px) {
+  dialog {
+    inline-size: 100%;
+    block-size: 100dvh;
+    margin: 0;
+  }
+  .detail {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: max-content;
+    align-content: start;
+    block-size: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .about {
+    display: contents;
+  }
+  .preview {
+    position: sticky;
+    z-index: 2;
+    inset-block-start: 0;
+  }
+  .show {
+    min-block-size: 208px;
+
+    canvas {
+      inline-size: 184px;
+      block-size: 184px;
+    }
+  }
+  .sizes {
+    display: none;
+  }
+  .panel {
+    overflow: visible;
+    border-inline-start: 0;
+  }
+  .panel-bar {
+    position: static;
+  }
+  .info {
+    order: 1;
+  }
+}

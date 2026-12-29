@@ -1,0 +1,71 @@
+{
+  "title": {
+    "zh": "点阵球",
+    "en": "Dot sphere"
+  },
+  "group": "particle",
+  "colors": [
+    "violet-400",
+    "blue-400",
+    "teal-400"
+  ],
+  "still": 1,
+  "fit": 1.2,
+  "knobs": [
+    {
+      "name": "density",
+      "title": {
+        "zh": "粒子数",
+        "en": "Dot count"
+      },
+      "min": 0.3,
+      "max": 1,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "dots",
+      "title": {
+        "zh": "粒子大小",
+        "en": "Dot size"
+      },
+      "min": 0.5,
+      "max": 2,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "wave",
+      "title": {
+        "zh": "扫描波",
+        "en": "Scan wave"
+      },
+      "min": 0,
+      "max": 2,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "tilt",
+      "title": {
+        "zh": "倾角",
+        "en": "Tilt"
+      },
+      "min": -1.5,
+      "max": 1.5,
+      "step": 0.01,
+      "value": 0.42
+    }
+  ],
+  "tags": [
+    "思考",
+    "粒子",
+    "地球",
+    "ai",
+    "agent",
+    "thinking",
+    "particles",
+    "globe",
+    "loading"
+  ]
+}

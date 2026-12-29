@@ -393,7 +393,7 @@ dialog {
     overflow: auto hidden;
     scrollbar-width: none;
 
-    label {
+    :is(a, label) {
       flex: none;
       gap: 6px;
     }

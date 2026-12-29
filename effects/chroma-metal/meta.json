@@ -1,0 +1,100 @@
+{
+  "title": {
+    "zh": "色差金属",
+    "en": "Chroma metal"
+  },
+  "group": "material",
+  "colors": [
+    "slate-700",
+    "slate-50",
+    "sky-300"
+  ],
+  "still": 1.4,
+  "defaults": {
+    "glass": 1,
+    "refraction": 0.3,
+    "highlight": 0.4,
+    "dispersion": 0.4
+  },
+  "knobs": [
+    {
+      "name": "bands",
+      "title": {
+        "zh": "反光条数",
+        "en": "Bands"
+      },
+      "min": 1,
+      "max": 6,
+      "step": 0.1,
+      "value": 2
+    },
+    {
+      "name": "split",
+      "title": {
+        "zh": "RGB 分离",
+        "en": "RGB split"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "value": 0.42
+    },
+    {
+      "name": "roughness",
+      "title": {
+        "zh": "表面粗糙度",
+        "en": "Roughness"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "value": 0.16
+    },
+    {
+      "name": "angle",
+      "title": {
+        "zh": "流带角度",
+        "en": "Band angle"
+      },
+      "min": -180,
+      "max": 180,
+      "step": 1,
+      "value": 65
+    },
+    {
+      "name": "stretch",
+      "title": {
+        "zh": "纵横拉伸",
+        "en": "Stretch"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "value": 0.23
+    },
+    {
+      "name": "evolve",
+      "title": {
+        "zh": "演化幅度",
+        "en": "Evolution"
+      },
+      "min": 0,
+      "max": 2,
+      "step": 0.05,
+      "value": 1
+    }
+  ],
+  "tags": [
+    "金属",
+    "铬",
+    "色散",
+    "拉丝",
+    "ai",
+    "agent",
+    "metal",
+    "chrome",
+    "chromatic",
+    "brushed",
+    "loading"
+  ]
+}

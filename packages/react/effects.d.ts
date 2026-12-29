@@ -1,0 +1,32 @@
+// 由 compiler/emit/web-effects.ts 生成,不要手改。
+import type { EffectComponent } from "./effect.js";
+
+export declare const Bubble: EffectComponent<"film" | "swirl" | "wobble">;
+export declare const ChromaMetal: EffectComponent<"bands" | "split" | "roughness" | "angle" | "stretch" | "evolve">;
+export declare const CrystalDrop: EffectComponent<"density" | "warp" | "veins" | "sharpness">;
+export declare const EmberOrb: EffectComponent<"swirl" | "density" | "warp" | "sharpness">;
+export declare const FrostFlow: EffectComponent<"density" | "warp" | "veins" | "sharpness">;
+export declare const GelOrb: EffectComponent<"density" | "warp" | "caustics" | "sharpness">;
+export declare const GlassOrb: EffectComponent<"swirl" | "spread" | "ink">;
+export declare const LiquidDots: EffectComponent<"bounce" | "droplet" | "bridge">;
+export declare const MagmaOrb: EffectComponent<"density" | "sharpness" | "heat">;
+export declare const Mercury: EffectComponent<"density" | "ripples" | "wobble">;
+export declare const NeuralPlasma: EffectComponent<"density" | "sharpness" | "veins" | "bloom">;
+export declare const OpalOrb: EffectComponent<"fire" | "milk" | "density" | "warp">;
+export declare const SilkOrb: EffectComponent<"folds" | "drape" | "sheen">;
+export declare const SpectrumOrb: EffectComponent<"strands" | "amplitude" | "thickness">;
+export declare const VoiceMembrane: EffectComponent<"amplitude" | "waves" | "thickness">;
+export declare const DitherOrb: EffectComponent<"pixel" | "contrast" | "ripple">;
+export declare const DotMatrix: EffectComponent<"density" | "waves" | "contrast">;
+export declare const DotMorph: EffectComponent<"density" | "dots" | "scatter" | "stagger">;
+export declare const DotRing: EffectComponent<"density" | "dots" | "scatter" | "gap">;
+export declare const DotSphere: EffectComponent<"density" | "dots" | "wave" | "tilt">;
+export declare const DotVortex: EffectComponent<"density" | "dots" | "arms" | "winding">;
+export declare const OrbitDots: EffectComponent<"trail" | "flatness" | "dots" | "core">;
+export declare const ParticleRibbon: EffectComponent<"ribbons" | "density" | "dots" | "thickness" | "turns" | "fold">;
+export declare const AuroraVeil: EffectComponent<"curtains" | "thickness" | "rays" | "swing" | "stars">;
+export declare const CometRing: EffectComponent<"tail" | "thickness" | "sparks">;
+export declare const GlowFrame: EffectComponent<"spread" | "thickness" | "turbulence">;
+export declare const HaloRing: EffectComponent<"thickness" | "swing" | "bloom">;
+export declare const PrismWave: EffectComponent<"amplitude" | "waves" | "softness" | "fill">;
+export declare const SpectrumWave: EffectComponent<"strands" | "amplitude" | "thickness" | "fill">;

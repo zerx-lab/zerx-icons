@@ -9179,6 +9179,10 @@ version = "0.1.0"
 dependencies = [
  "gpui",
  "gpui-kit-assets",
+ "image",
+ "log",
+ "pollster 0.4.0",
+ "wgpu",
 ]
 
 [[package]]

@@ -1,0 +1,77 @@
+{
+  "title": {
+    "zh": "流焰核",
+    "en": "Ember orb"
+  },
+  "group": "material",
+  "colors": [
+    "purple-700",
+    "purple-400",
+    "pink-200"
+  ],
+  "still": 2.6,
+  "defaults": {
+    "glass": 1,
+    "refraction": 0.4,
+    "glow": 0.4
+  },
+  "knobs": [
+    {
+      "name": "swirl",
+      "title": {
+        "zh": "旋涡",
+        "en": "Swirl"
+      },
+      "min": 0,
+      "max": 3,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "density",
+      "title": {
+        "zh": "纹理密度",
+        "en": "Texture density"
+      },
+      "min": 0.5,
+      "max": 2,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "warp",
+      "title": {
+        "zh": "扭曲",
+        "en": "Warp"
+      },
+      "min": 0,
+      "max": 2.2,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "sharpness",
+      "title": {
+        "zh": "锐度",
+        "en": "Sharpness"
+      },
+      "min": 1,
+      "max": 8,
+      "step": 0.1,
+      "value": 3.3
+    }
+  ],
+  "tags": [
+    "火焰",
+    "能量",
+    "核",
+    "紫",
+    "ai",
+    "agent",
+    "flame",
+    "plasma",
+    "core",
+    "energy",
+    "working"
+  ]
+}

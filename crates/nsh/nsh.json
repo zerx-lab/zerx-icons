@@ -9,7 +9,8 @@
     "zerx-icons-nsh/motion/solid": "tsx/motion/solid.ts",
     "zerx-icons-nsh/motion/duotone": "tsx/motion/duotone.ts",
     "zerx-icons-nsh/motion/color": "tsx/motion/color.ts",
-    "zerx-icons-nsh/badges": "tsx/badges.ts"
+    "zerx-icons-nsh/badges": "tsx/badges.ts",
+    "zerx-icons-nsh/effects": "tsx/effects.ts"
   },
   "dependencies": {
     "nsh-icon": "^0.2"

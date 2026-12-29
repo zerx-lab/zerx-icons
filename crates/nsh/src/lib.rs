@@ -58,10 +58,34 @@
 //!
 //! <MotionIcon icon={Folder} badge={Plus} size={24} class="text-foreground" />
 //! ```
+//!
+//! # 特效
+//!
+//! 粒子、光与材质由着色器绘制,用 [`effect_icon`] 播放,取自 [`ZerxEffect`]:
+//!
+//! ```
+//! use nsh_core::prelude::*;
+//! use zerx_icons_nsh::{ZerxEffect, effect_icon};
+//!
+//! #[component]
+//! fn Thinking() -> impl IntoElement {
+//!     effect_icon().effect(ZerxEffect::SpectrumOrb).size(64.0).label("思考中")
+//! }
+//! ```
+//!
+//! TSX:
+//!
+//! ```tsx
+//! import { EffectIcon } from "zerx-icons-nsh/motion";
+//! import { SpectrumOrb } from "zerx-icons-nsh/effects";
+//!
+//! <EffectIcon effect={SpectrumOrb} size={64} label="思考中" />
+//! ```
 
 mod badges;
 mod color;
 mod duotone;
+mod effect;
 mod line;
 mod motion;
 mod solid;
@@ -71,6 +95,7 @@ use nsh_core::prelude::*;
 pub use badges::ZerxBadge;
 pub use color::ZerxColor;
 pub use duotone::ZerxDuotone;
+pub use effect::{EffectIcon, EffectIconElement, EffectIconProps, ZerxEffect, effect_icon};
 pub use line::ZerxLine;
 pub use motion::{
     BadgeTone, MotionIcon, MotionIconElement, MotionIconProps, ZerxColorMotion, ZerxDuotoneMotion, ZerxLineMotion,
@@ -79,8 +104,9 @@ pub use motion::{
 pub use nsh_icon::{Icon, icon, icon_set, labeled_icon};
 pub use solid::ZerxSolid;
 
-/// 静态图标以 TSX 源码导出(见 `nsh.json`);这里注册 TSX 的 `<MotionIcon>`。
+/// 静态图标以 TSX 源码导出(见 `nsh.json`);这里注册 TSX 的 `<MotionIcon>` 与 `<EffectIcon>`。
 #[native_module("zerx-icons-nsh/motion")]
 fn native(registry: &mut Registry) {
     registry.register::<MotionIcon>();
+    registry.register::<EffectIcon>();
 }

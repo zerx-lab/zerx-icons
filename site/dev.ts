@@ -2,6 +2,7 @@
 import { loadIcons } from "../compiler/ir.ts";
 import { dataFiles } from "./data.ts";
 import docs from "./docs/index.html";
+import effects from "./effects/index.html";
 import icons from "./icons/index.html";
 import home from "./index.html";
 
@@ -27,6 +28,8 @@ const server = Bun.serve({
     "/": home,
     "/icons": Response.redirect("/icons/", 301),
     "/icons/": icons,
+    "/effects": Response.redirect("/effects/", 301),
+    "/effects/": effects,
     "/docs": Response.redirect("/docs/", 301),
     "/docs/": docs,
     "/data/*": (request) => {

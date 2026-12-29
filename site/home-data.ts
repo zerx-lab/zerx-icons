@@ -1,4 +1,5 @@
 // 首页用到的少量图标,由 Bun 宏在打包时内联;体积不随图标总数增长。
+import { loadEffects } from "../compiler/effects.ts";
 import { CATEGORIES, type Icon, type IconMeta, loadIcons } from "../compiler/ir.ts";
 import { STYLES, type Style } from "../compiler/svg.ts";
 import { accents, type Category, markup, ordered } from "./data.ts";
@@ -40,6 +41,7 @@ export async function home() {
   };
   return {
     count: icons.length,
+    effectCount: (await loadEffects()).length,
     tiles: TILES.map(find).map((icon): HomeIcon => {
       const [onLight, onDark] = accents(icon);
       const svg = Object.fromEntries(STYLES.map((style) => [style, drawn(icon, style)])) as Record<Style, string>;

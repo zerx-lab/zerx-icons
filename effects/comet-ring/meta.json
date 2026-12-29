@@ -1,0 +1,57 @@
+{
+  "title": {
+    "zh": "彗星环",
+    "en": "Comet ring"
+  },
+  "group": "light",
+  "colors": [
+    "sky-300",
+    "blue-500",
+    "violet-500"
+  ],
+  "still": 0.9,
+  "fit": 1.25,
+  "knobs": [
+    {
+      "name": "tail",
+      "title": {
+        "zh": "尾巴长度",
+        "en": "Tail"
+      },
+      "min": 0.2,
+      "max": 0.98,
+      "step": 0.01,
+      "value": 0.8
+    },
+    {
+      "name": "thickness",
+      "title": {
+        "zh": "粗细",
+        "en": "Thickness"
+      },
+      "min": 0.4,
+      "max": 1.8,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "sparks",
+      "title": {
+        "zh": "火星数",
+        "en": "Sparks"
+      },
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "value": 14
+    }
+  ],
+  "tags": [
+    "加载",
+    "转圈",
+    "spinner",
+    "progress",
+    "comet",
+    "loading"
+  ]
+}

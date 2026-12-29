@@ -1,0 +1,59 @@
+{
+  "title": {
+    "zh": "抖动球",
+    "en": "Dither orb"
+  },
+  "group": "particle",
+  "colors": [
+    "violet-600",
+    "violet-400",
+    "sky-400"
+  ],
+  "still": 0.8,
+  "knobs": [
+    {
+      "name": "pixel",
+      "title": {
+        "zh": "像素大小",
+        "en": "Pixel size"
+      },
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "value": 1
+    },
+    {
+      "name": "contrast",
+      "title": {
+        "zh": "明暗对比",
+        "en": "Contrast"
+      },
+      "min": 0.3,
+      "max": 1.6,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "ripple",
+      "title": {
+        "zh": "波纹",
+        "en": "Ripple"
+      },
+      "min": 0,
+      "max": 3,
+      "step": 0.05,
+      "value": 1
+    }
+  ],
+  "tags": [
+    "像素",
+    "复古",
+    "ai",
+    "agent",
+    "bayer",
+    "pixel",
+    "retro",
+    "terminal",
+    "loading"
+  ]
+}

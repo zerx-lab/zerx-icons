@@ -3,11 +3,11 @@ use gpui_kit::{
     *,
 };
 use zerx_icons_gpui::{
-    Art, BadgeTone, MotionIcon, ZerxAssets, ZerxBadge, ZerxColor, ZerxColorMotion, ZerxDuotone, ZerxDuotoneMotion, ZerxIcon, ZerxLine,
-    ZerxLineMotion, ZerxSolid, ZerxSolidMotion,
+    Art, BadgeTone, Effect, EffectIcon, MotionIcon, ZerxAssets, ZerxBadge, ZerxColor, ZerxColorMotion, ZerxDuotone, ZerxDuotoneMotion,
+    ZerxEffect, ZerxIcon, ZerxLine, ZerxLineMotion, ZerxSolid, ZerxSolidMotion,
 };
 
-pub const SIZE: Size<Pixels> = size(px(760.0), px(640.0));
+pub const SIZE: Size<Pixels> = size(px(760.0), px(860.0));
 
 /// `Icon` 与 `Button::icon()` 按路径取图形,用到的图标在这里登记;`ZerxIcon` 不需要。
 pub fn assets() -> impl AssetSource {
@@ -20,6 +20,34 @@ const MOTIONS: [(&str, [MotionIcon; 4]); 4] = [
     ("solid", [ZerxSolidMotion::Folder, ZerxSolidMotion::FileDisc, ZerxSolidMotion::FileApk, ZerxSolidMotion::FileCheck]),
     ("duotone", [ZerxDuotoneMotion::Folder, ZerxDuotoneMotion::FileDisc, ZerxDuotoneMotion::FileApk, ZerxDuotoneMotion::FileCheck]),
     ("color", [ZerxColorMotion::Folder, ZerxColorMotion::FileDisc, ZerxColorMotion::FileApk, ZerxColorMotion::FileCheck]),
+];
+
+const EFFECTS: [(&str, &[Effect]); 3] = [
+    (
+        "材质",
+        &[
+            ZerxEffect::Bubble,
+            ZerxEffect::GlassOrb,
+            ZerxEffect::LiquidDots,
+            ZerxEffect::MagmaOrb,
+            ZerxEffect::Mercury,
+            ZerxEffect::SilkOrb,
+            ZerxEffect::SpectrumOrb,
+        ],
+    ),
+    (
+        "粒子",
+        &[
+            ZerxEffect::DitherOrb,
+            ZerxEffect::DotMatrix,
+            ZerxEffect::DotMorph,
+            ZerxEffect::DotRing,
+            ZerxEffect::DotSphere,
+            ZerxEffect::DotVortex,
+            ZerxEffect::OrbitDots,
+        ],
+    ),
+    ("光", &[ZerxEffect::CometRing, ZerxEffect::GlowFrame, ZerxEffect::HaloRing, ZerxEffect::SpectrumWave]),
 ];
 
 #[derive(Default)]
@@ -81,6 +109,12 @@ impl Render for Gallery {
                             .label("新建文件夹")
                             .hover(hover),
                     )
+            }))
+            .children(EFFECTS.map(|(group, effects)| {
+                row(group)
+                    .children(effects.iter().enumerate().map(|(index, &effect)| EffectIcon::new(SharedString::from(format!("{group}-{index}")), effect)))
+                    // 小尺寸,跟随主题的文字颜色。
+                    .child(EffectIcon::new(SharedString::from(format!("{group}-small")), effects[0]).size(px(20.0)).colors([cx.theme().foreground]).label("加载中"))
             }))
     }
 }

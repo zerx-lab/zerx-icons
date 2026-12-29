@@ -7,10 +7,21 @@ import { mkdir, mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { $ } from "bun";
+import core from "../packages/core/package.json" with { type: "json" };
 import { ROOT } from "./ir.ts";
 
 /** `@zerx-icons/core`、`…/line` 与 `…/line/folder` 三种写法。 */
-const CORE_IMPORT = /"@zerx-icons\/core(?:\/([a-z]+)(?:\/([a-z0-9-]+))?)?"/g;
+const CORE_IMPORT = /"@zerx-icons\/core((?:\/[a-z0-9-]+)*)"/g;
+
+/** 按 core 的 `exports` 找到入口对应的文件。 */
+function corePath(entry: string): string {
+  const targets: Record<string, string | { default: string }> = core.exports;
+  const [, directory = "", name = ""] = /^(.*\/)([^/]+)$/.exec(`.${entry}`) ?? [];
+  const target = targets[`.${entry}`] ?? targets[`${directory}*`];
+  const file = (typeof target === "string" ? target : target?.default)?.replace("*", name);
+  if (!file) throw new Error(`@zerx-icons/core 没有入口 ${entry}`);
+  return file.replace("./", "./core/");
+}
 const out = join(ROOT, "dist");
 await rm(out, { recursive: true, force: true });
 await mkdir(out);
@@ -27,9 +38,9 @@ async function unpack(name: string): Promise<string> {
 }
 
 try {
-  const core = await unpack("core");
+  const coreDirectory = await unpack("core");
   for (const name of ["core", "react", "vue", "svelte", "solid", "svg"]) {
-    const directory = name === "core" ? core : await unpack(name);
+    const directory = name === "core" ? coreDirectory : await unpack(name);
     const manifest = Bun.file(join(directory, "package.json"));
     const { dependencies, ...content } = await manifest.json();
     if (dependencies) {
@@ -38,10 +49,10 @@ try {
       for (const file of await readdir(directory)) {
         if (!/\.(js|ts|svelte)$/.test(file)) continue;
         const source = Bun.file(join(directory, file));
-        const local = (await source.text()).replace(CORE_IMPORT, (_, style?: string, icon?: string) => `"./core/${style ? `icons/${style}/${icon ?? "index"}` : "index"}.js"`);
+        const local = (await source.text()).replace(CORE_IMPORT, (_, entry: string) => `"${corePath(entry)}"`);
         await Bun.write(source, local);
       }
-      await $`cp -R ${core} ${join(directory, "core")}`;
+      await $`cp -R ${coreDirectory} ${join(directory, "core")}`;
     }
     await $`tar -czf ${join(out, `${name}.tgz`)} -C ${join(directory, "..")} package`;
     console.log(`dist/${name}.tgz`);

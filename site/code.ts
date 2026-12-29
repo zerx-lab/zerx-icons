@@ -58,17 +58,18 @@ export function codeBlock(code = "") {
 }
 
 let groups = 0;
-/** 框架单选加代码块;选过的框架各页通用。返回的函数用来在图标变化后重画。 */
-export function frameworkCode(container: HTMLElement, code: (framework: Framework) => string): () => void {
+/** 框架单选加代码块;选过的框架各页通用,`code` 返回 undefined 的框架不列出。返回的函数用来在图标变化后重画。 */
+export function frameworkCode(container: HTMLElement, code: (framework: Framework) => string | undefined): () => void {
   const saved = recall("framework");
-  let current = FRAMEWORKS.find(({ id }) => id === saved) ?? FRAMEWORKS[0];
+  const available = FRAMEWORKS.filter((framework) => code(framework) !== undefined);
+  let current = available.find(({ id }) => id === saved) ?? FRAMEWORKS[0];
   const { node, content } = codeBlock();
   const render = () => {
-    highlight(content, code(current));
+    highlight(content, code(current) ?? "");
   };
   const group = `framework-${groups++}`;
   const choices = create("fieldset", "choices frameworks", create("legend", "sr-only", caption("framework")));
-  for (const framework of FRAMEWORKS) {
+  for (const framework of available) {
     const name = create("span", "", framework.name);
     name.translate = false;
     const choice = radio(group, framework.id, () => {

@@ -5,8 +5,28 @@ import { Icon } from "nsh-icon";
 import { Plus } from "zerx-icons-nsh/badges";
 import { FileImage as ColorImage, FileLock as ColorLock, Folder as ColorFolder } from "zerx-icons-nsh/color";
 import { FileImage as DuotoneImage, FileLock as DuotoneLock, Folder as DuotoneFolder } from "zerx-icons-nsh/duotone";
+import {
+  Bubble,
+  GlassOrb,
+  LiquidDots,
+  MagmaOrb,
+  Mercury,
+  SilkOrb,
+  SpectrumOrb,
+  DitherOrb,
+  DotMatrix,
+  DotMorph,
+  DotRing,
+  DotSphere,
+  DotVortex,
+  OrbitDots,
+  CometRing,
+  GlowFrame,
+  HaloRing,
+  SpectrumWave,
+} from "zerx-icons-nsh/effects";
 import { FileImage, FileLock, Folder } from "zerx-icons-nsh/line";
-import { MotionIcon } from "zerx-icons-nsh/motion";
+import { EffectIcon, MotionIcon } from "zerx-icons-nsh/motion";
 import * as color from "zerx-icons-nsh/motion/color";
 import * as duotone from "zerx-icons-nsh/motion/duotone";
 import * as line from "zerx-icons-nsh/motion/line";
@@ -28,6 +48,43 @@ const MOTIONS = [
   { style: "duotone", folder: duotone.Folder, icons: [{ name: "folder", icon: duotone.Folder }, { name: "file-disc", icon: duotone.FileDisc }, { name: "file-apk", icon: duotone.FileApk }, { name: "file-check", icon: duotone.FileCheck }] },
   { style: "color", folder: color.Folder, icons: [{ name: "folder", icon: color.Folder }, { name: "file-disc", icon: color.FileDisc }, { name: "file-apk", icon: color.FileApk }, { name: "file-check", icon: color.FileCheck }] },
 ];
+
+const EFFECTS = [
+  { name: "bubble", effect: Bubble },
+  { name: "glass-orb", effect: GlassOrb },
+  { name: "liquid-dots", effect: LiquidDots },
+  { name: "magma-orb", effect: MagmaOrb },
+  { name: "mercury", effect: Mercury },
+  { name: "silk-orb", effect: SilkOrb },
+  { name: "spectrum-orb", effect: SpectrumOrb },
+  { name: "dither-orb", effect: DitherOrb },
+  { name: "dot-matrix", effect: DotMatrix },
+  { name: "dot-morph", effect: DotMorph },
+  { name: "dot-ring", effect: DotRing },
+  { name: "dot-sphere", effect: DotSphere },
+  { name: "dot-vortex", effect: DotVortex },
+  { name: "orbit-dots", effect: OrbitDots },
+  { name: "comet-ring", effect: CometRing },
+  { name: "glow-frame", effect: GlowFrame },
+  { name: "halo-ring", effect: HaloRing },
+  { name: "spectrum-wave", effect: SpectrumWave },
+];
+
+function Effects() {
+  return (
+    <View class="flex-row flex-wrap gap-4 p-6">
+      <Each of={EFFECTS}>
+        {(item) => (
+          <View class="w-24 items-center gap-2">
+            <EffectIcon effect={item().effect} size={72} label={item().name} />
+            <EffectIcon effect={item().effect} size={24} />
+            <Text class="text-xs text-muted-foreground">{item().name}</Text>
+          </View>
+        )}
+      </Each>
+    </View>
+  );
+}
 
 function Samples(props: { label: string }) {
   return (
@@ -95,6 +152,7 @@ mount(() => (
   <Window id="main" title="Zerx Icons">
     {() => (
       <Scroll class="flex-1 bg-background">
+        <Effects />
         <Motions />
         <Samples label="Folder" />
       </Scroll>

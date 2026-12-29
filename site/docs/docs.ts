@@ -1,8 +1,9 @@
 import type { Style } from "../../compiler/svg.ts";
 import { codeBlock } from "../code.ts";
+import { stageParams } from "../effects-data.ts" with { type: "macro" };
 import { FRAMEWORKS } from "../frameworks.ts";
 import type { MessageKey } from "../i18n.ts";
-import { caption, create, element, start, STYLE_ORDER, text } from "../shared.ts";
+import { caption, create, element, language, start, STYLE_ORDER, text } from "../shared.ts";
 
 const SAMPLE = { name: "file-image", style: "line" as Style };
 /** 名称里的 solid 已被同名风格的说明占用。 */
@@ -96,8 +97,36 @@ section(
   ),
 );
 
+section(
+  basics,
+  "effects",
+  () => caption("effects"),
+  create("p", "", caption("effectsText")),
+  table(
+    ["option", "defaultValue", "meaning"],
+    [
+      [code("size"), "48", caption("effectSize")],
+      [code("colors"), "", caption("effectColors")],
+      [code("level"), "0.5", caption("effectLevel")],
+      [code("speed"), "1", caption("effectSpeed")],
+      [code("paused"), "false", caption("effectPaused")],
+      [code("idle"), "false", caption("effectIdle")],
+      [code("activation"), "0.22", caption("effectActivation")],
+      [code("settle"), "0.65", caption("effectSettle")],
+      [code("sound"), "", caption("effectSound")],
+      [code("params"), "", caption("effectParams")],
+      [code("label"), "", caption("labelOption")],
+    ],
+  ),
+  create("h3", "", caption("params")),
+  table(
+    ["option", "defaultValue", "range", "meaning"],
+    stageParams().map(({ name, value, min, max, title }) => [code(name), String(value), `${min} – ${max}`, live(create("span"), () => title[language])]),
+  ),
+);
+
 const packages = group("frameworks");
-for (const { id, name, install, usage } of FRAMEWORKS) {
+for (const { id, name, install, usage, effect } of FRAMEWORKS) {
   const note = NOTES[id];
   // 静态文件没有线宽可设。
   const options = id === "svg" ? { size: 32, label: "Image" } : { size: 32, strokeWidth: 1.5, label: "Image" };
@@ -116,6 +145,7 @@ for (const { id, name, install, usage } of FRAMEWORKS) {
     codeBlock(usage(SAMPLE)).node,
     create("h3", "", caption("withOptions")),
     codeBlock(usage({ ...SAMPLE, ...options })).node,
+    ...(effect ? [create("h3", "", caption("effects")), codeBlock(effect({ name: "spectrum-orb", size: 64, level: 0.8 })).node] : []),
   );
 }
 

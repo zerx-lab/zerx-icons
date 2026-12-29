@@ -50,9 +50,28 @@
 //!         .child(ZerxIcon::new(ZerxLine::File).size(px(24.0)).badge(ZerxBadge::Check).badge_tone(BadgeTone::Color))
 //! }
 //! ```
+//!
+//! # 特效
+//!
+//! 开启 `effects` 后,[`EffectIcon`] 持续播放粒子、光与材质,用于加载、思考、聆听等状态:
+//!
+//! ```
+//! # #[cfg(feature = "effects")] mod effects {
+//! # #[cfg(feature = "gpui-fast")] extern crate gpui_fast as gpui;
+//! use gpui::{IntoElement, Styled, px};
+//! use zerx_icons_gpui::{EffectIcon, ZerxEffect};
+//!
+//! fn listening(volume: f32) -> impl IntoElement {
+//!     EffectIcon::new("listening", ZerxEffect::SpectrumOrb).size(px(64.0)).level(volume).label("正在聆听")
+//! }
+//! # }
+//! ```
 
 #[cfg(not(any(feature = "gpui-pre", feature = "gpui-fast")))]
 compile_error!("zerx-icons-gpui: 需要开启 `gpui-pre` 或 `gpui-fast`");
+
+#[cfg(all(feature = "effects", target_family = "wasm"))]
+compile_error!("zerx-icons-gpui: `effects` 不支持 wasm");
 
 #[cfg(feature = "gpui-fast")]
 extern crate gpui_fast as gpui;
@@ -61,6 +80,8 @@ mod assets;
 mod badges;
 mod color;
 mod duotone;
+#[cfg(feature = "effects")]
+mod effect;
 mod element;
 mod icon;
 mod line;
@@ -73,6 +94,8 @@ pub use assets::ZerxAssets;
 pub use badges::ZerxBadge;
 pub use color::ZerxColor;
 pub use duotone::ZerxDuotone;
+#[cfg(feature = "effects")]
+pub use effect::{Effect, EffectIcon, ZerxEffect};
 pub use element::ZerxIcon;
 pub use icon::{Art, Badge, BadgeTone, ColorIcon, MonoIcon};
 pub use line::ZerxLine;

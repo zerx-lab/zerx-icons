@@ -1,0 +1,74 @@
+{
+  "title": {
+    "zh": "虹彩欧泊",
+    "en": "Opal orb"
+  },
+  "group": "material",
+  "colors": [
+    "teal-300",
+    "pink-300",
+    "violet-400"
+  ],
+  "still": 2.8,
+  "defaults": {
+    "glass": 1
+  },
+  "knobs": [
+    {
+      "name": "fire",
+      "title": {
+        "zh": "火彩",
+        "en": "Fire"
+      },
+      "min": 0,
+      "max": 2,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "milk",
+      "title": {
+        "zh": "乳白",
+        "en": "Milkiness"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "value": 0.45
+    },
+    {
+      "name": "density",
+      "title": {
+        "zh": "纹理密度",
+        "en": "Texture density"
+      },
+      "min": 0.4,
+      "max": 2.2,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "warp",
+      "title": {
+        "zh": "扭曲",
+        "en": "Warp"
+      },
+      "min": 0,
+      "max": 2,
+      "step": 0.05,
+      "value": 1
+    }
+  ],
+  "tags": [
+    "欧泊",
+    "宝石",
+    "珍珠",
+    "虹彩",
+    "ai",
+    "agent",
+    "gem",
+    "pearl",
+    "iridescent",
+    "opal"
+  ]
+}

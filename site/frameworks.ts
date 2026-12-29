@@ -21,6 +21,19 @@ export interface Sample {
   motion?: boolean;
 }
 
+export interface EffectSample {
+  name: string;
+  size: number;
+  colors?: string[];
+  level?: number | undefined;
+  speed?: number | undefined;
+  idle?: boolean | undefined;
+  activation?: number | undefined;
+  settle?: number | undefined;
+  /** 与默认值不同的外观参数。 */
+  params?: Record<string, number>;
+}
+
 export interface Framework {
   id: string;
   name: string;
@@ -28,7 +41,34 @@ export interface Framework {
   /** 省略 `size` 时的边长。 */
   defaultSize: number;
   usage(sample: Sample): string;
+  /** 特效的用法;没有着色器接口的框架省略。 */
+  effect?(sample: EffectSample): string;
 }
+
+function effectAttributes({ size, colors, level, speed, idle, activation, settle, params = {} }: EffectSample): [string, string][] {
+  const entries = Object.entries(params).map(([name, value]) => `${name}: ${value}`);
+  const all: [string, unknown][] = [
+    ["size", size],
+    ["level", level],
+    ["speed", speed],
+    ["idle", idle || undefined],
+    ["activation", activation],
+    ["settle", settle],
+    ["colors", colors && `[${colors.map((color) => `"${color}"`).join(", ")}]`],
+    ["params", entries.length > 0 ? `{ ${entries.join(", ")} }` : undefined],
+  ];
+  return all.filter(([, value]) => value !== undefined).map(([name, value]) => [name, String(value)]);
+}
+/** 太长就一行一个属性。 */
+function tag(name: string, attributes: string[], indent = "") {
+  const line = `<${[name, ...attributes].join(" ")} />`;
+  return line.length <= 72 ? line : `<${name}\n${attributes.map((attribute) => `${indent}  ${attribute}\n`).join("")}${indent}/>`;
+}
+const effectJsx = (sample: EffectSample) => effectAttributes(sample).map(([name, value]) => (value === "true" ? name : `${name}={${value}}`));
+/** Rust 的浮点数,至少一位小数。 */
+const float = (value: number) => (Number.isInteger(value) ? value.toFixed(1) : String(value));
+/** NSH 的颜色是具体值;跟随文字时用主题的文字颜色。 */
+const followsText = (colors?: string[]) => colors?.[0] === "currentColor";
 
 /** `code` 是变量名,原样写出,不加引号。 */
 type Value = number | string | { code: string };
@@ -59,6 +99,7 @@ const component = (id: string, name: string): Framework => ({
     const icon = pascalCase(sample.name);
     return `import { ${icon} } from "@zerx-icons/${id}/${sample.style}";${extras(id, sample)}\n\n<${icon}${jsx(attributes(sample, 24))} />`;
   },
+  effect: (sample) => `import { ${pascalCase(sample.name)} } from "@zerx-icons/${id}/effects";\n\n${tag(pascalCase(sample.name), effectJsx(sample))}`,
 });
 
 export const FRAMEWORKS: readonly [Framework, ...Framework[]] = [
@@ -76,6 +117,10 @@ export const FRAMEWORKS: readonly [Framework, ...Framework[]] = [
       });
       return `<script setup>\nimport { ${icon} } from "@zerx-icons/vue/${sample.style}";${extras("vue", sample)}\n</script>\n\n<template>\n  <${icon}${list.join("")} />\n</template>`;
     },
+    effect(sample) {
+      const list = effectAttributes(sample).map(([name, value]) => (value === "true" ? name : `:${name}="${value.replaceAll('"', "'")}"`));
+      return `<script setup>\nimport { ${pascalCase(sample.name)} } from "@zerx-icons/vue/effects";\n</script>\n\n<template>\n  ${tag(pascalCase(sample.name), list, "  ")}\n</template>`;
+    },
   },
   {
     id: "svelte",
@@ -86,6 +131,8 @@ export const FRAMEWORKS: readonly [Framework, ...Framework[]] = [
       const icon = pascalCase(sample.name);
       return `<script>\n  import { Icon } from "@zerx-icons/svelte";\n  import { ${icon} } from "@zerx-icons/svelte/${sample.style}";${extras("svelte", sample).replaceAll("\n", "\n  ")}\n</script>\n\n<Icon icon={${icon}}${jsx(attributes(sample, 24))} />`;
     },
+    effect: (sample) =>
+      `<script>\n  import { Effect } from "@zerx-icons/svelte";\n  import { ${pascalCase(sample.name)} } from "@zerx-icons/svelte/effects";\n</script>\n\n${tag("Effect", [`effect={${pascalCase(sample.name)}}`, ...effectJsx(sample)])}`,
   },
   component("solid", "Solid"),
   {
@@ -98,6 +145,11 @@ export const FRAMEWORKS: readonly [Framework, ...Framework[]] = [
       const list = attributes(sample, 24).map(([name, value]) => `${name}: ${typeof value === "string" ? JSON.stringify(value) : literal(value)}`);
       const options = list.length > 0 ? `, { ${list.join(", ")} }` : "";
       return `import { toSvg } from "@zerx-icons/core";\nimport { ${icon} } from "@zerx-icons/core/${sample.style}";${extras("core", sample)}\n\nelement.innerHTML = toSvg(${icon}${options});`;
+    },
+    effect(sample) {
+      const list = effectAttributes(sample).filter(([name]) => name !== "size").map(([name, value]) => `${name}: ${value}`);
+      const options = list.length > 0 ? `, { ${list.join(", ")} }` : "";
+      return `import { mountEffect } from "@zerx-icons/core/effect";\nimport { ${pascalCase(sample.name)} } from "@zerx-icons/core/effects";\n\ncanvas.style.width = canvas.style.height = "${sample.size}px";\nconst effect = mountEffect(canvas, ${pascalCase(sample.name)}${options});`;
     },
   },
   {
@@ -122,6 +174,11 @@ export const FRAMEWORKS: readonly [Framework, ...Framework[]] = [
         return `import { MotionIcon } from "zerx-icons-nsh/motion";\nimport { ${icon} } from "zerx-icons-nsh/${sample.motion ? "motion/" : ""}${sample.style}";${badge}\n\n<MotionIcon icon={${icon}}${jsx(attributes(sample, 16))}${tint} />`;
       }
       return `import { Icon } from "nsh-icon";\nimport { ${icon} } from "zerx-icons-nsh/${sample.style}";\n\n<Icon icon={${icon}}${jsx(attributes(sample, 16))}${tint} />`;
+    },
+    effect({ colors, ...sample }) {
+      const themed = followsText(colors);
+      const list = [...effectJsx({ ...sample, ...(colors && !themed && { colors }) }), ...(themed ? ['colors={[token("foreground")]}'] : [])];
+      return `${themed ? 'import { token } from "nsh";\n' : ""}import { ${pascalCase(sample.name)} } from "zerx-icons-nsh/effects";\nimport { EffectIcon } from "zerx-icons-nsh/motion";\n\n${tag("EffectIcon", [`effect={${pascalCase(sample.name)}}`, ...list])}`;
     },
   },
   {
@@ -150,6 +207,23 @@ export const FRAMEWORKS: readonly [Framework, ...Framework[]] = [
       const tint = color === undefined ? "" : `.text_color(rgb(0x${color.slice(1).toLowerCase()}))`;
       return `use nsh_core::prelude::*;\nuse zerx_icons_nsh::{${type}, ${label === undefined ? "icon" : "labeled_icon"}};\n\n${call}${sized}${tint}`;
     },
+    effect({ name, size, colors, level, speed, idle, activation, settle, params = {} }) {
+      const themed = followsText(colors);
+      const entries = Object.entries(params).map(([param, value]) => `("${param}".to_owned(), ${float(value)})`);
+      const list = themed ? "theme().foreground.into()" : colors?.map((color) => `rgb(0x${color.slice(1).toLowerCase()}).into()`).join(", ");
+      const calls = [
+        `.effect(ZerxEffect::${pascalCase(name)})`,
+        `.size(${size.toFixed(1)})`,
+        level !== undefined && `.level(${float(level)})`,
+        speed !== undefined && `.speed(${float(speed)})`,
+        idle && ".idle(true)",
+        activation !== undefined && `.activation(${float(activation)})`,
+        settle !== undefined && `.settle(${float(settle)})`,
+        list && `.colors(${themed ? "move || " : ""}Some(vec![${list}]))`,
+        entries.length > 0 && `.params(Some(BTreeMap::from([${entries.join(", ")}])))`,
+      ];
+      return `${entries.length > 0 ? "use std::collections::BTreeMap;\n\n" : ""}${themed ? "use nsh_base::theme;\n" : ""}use nsh_core::prelude::*;\nuse zerx_icons_nsh::{ZerxEffect, effect_icon};\n\neffect_icon()${calls.filter(Boolean).map((call) => `\n    ${call}`).join("")}`;
+    },
   },
   {
     id: "gpui-kit",
@@ -170,6 +244,21 @@ export const FRAMEWORKS: readonly [Framework, ...Framework[]] = [
       const imports = [badgeTone && "BadgeTone", badge && "ZerxBadge", "ZerxIcon", motion ? `${type}Motion` : type].filter(Boolean).join(", ");
       const source = motion ? `ZerxIcon::animated("${name}", ${type}Motion::${pascalCase(name)})` : `ZerxIcon::new(${icon})`;
       return `use gpui_kit::*;\nuse zerx_icons_gpui::{${imports}};\n\n${source}${calls.map((call) => `\n    ${call}`).join("")}`;
+    },
+    effect({ name, size, colors, level, speed, idle, activation, settle, params = {} }) {
+      const themed = followsText(colors);
+      const list = themed ? "cx.theme().foreground" : colors?.map((color) => `rgb(0x${color.slice(1).toLowerCase()})`).join(", ");
+      const calls = [
+        `.size(px(${size.toFixed(1)}))`,
+        level !== undefined && `.level(${float(level)})`,
+        speed !== undefined && `.speed(${float(speed)})`,
+        idle && ".idle(true)",
+        activation !== undefined && `.activation(${float(activation)})`,
+        settle !== undefined && `.settle(${float(settle)})`,
+        list && `.colors([${list}])`,
+        ...Object.entries(params).map(([param, value]) => `.param("${param}", ${float(value)})`),
+      ];
+      return `// zerx-icons-gpui: features = ["effects"]\nuse gpui_kit::${themed ? "{component::ActiveTheme, *}" : "*"};\nuse zerx_icons_gpui::{EffectIcon, ZerxEffect};\n\nEffectIcon::new("${name}", ZerxEffect::${pascalCase(name)})${calls.filter(Boolean).map((call) => `\n    ${call}`).join("")}`;
     },
   },
 ];

@@ -434,6 +434,9 @@ function buildCategories() {
       }, caption(category), number),
     );
   }
+  const effects = create("a", "", caption("effects"));
+  effects.href = "../effects/";
+  element("categories").append(effects);
 }
 function setStyle(style: Style) {
   state.style = style;

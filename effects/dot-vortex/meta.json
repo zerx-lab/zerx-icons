@@ -1,0 +1,75 @@
+{
+  "title": {
+    "zh": "粒子漩涡",
+    "en": "Dot vortex"
+  },
+  "group": "particle",
+  "colors": [
+    "sky-400",
+    "violet-500",
+    "pink-400"
+  ],
+  "still": 2,
+  "shell": [
+    0.9,
+    0.9
+  ],
+  "fit": 1.12,
+  "knobs": [
+    {
+      "name": "density",
+      "title": {
+        "zh": "粒子数",
+        "en": "Dot count"
+      },
+      "min": 0.3,
+      "max": 1,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "dots",
+      "title": {
+        "zh": "粒子大小",
+        "en": "Dot size"
+      },
+      "min": 0.5,
+      "max": 2,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "arms",
+      "title": {
+        "zh": "旋臂数",
+        "en": "Arms"
+      },
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "value": 2
+    },
+    {
+      "name": "winding",
+      "title": {
+        "zh": "缠绕",
+        "en": "Winding"
+      },
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "value": 4.6
+    }
+  ],
+  "tags": [
+    "星系",
+    "汇聚",
+    "压缩上下文",
+    "ai",
+    "agent",
+    "galaxy",
+    "gathering",
+    "compacting",
+    "loading"
+  ]
+}

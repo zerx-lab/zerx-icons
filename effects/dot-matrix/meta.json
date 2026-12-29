@@ -1,0 +1,60 @@
+{
+  "title": {
+    "zh": "点阵波纹",
+    "en": "Dot matrix"
+  },
+  "group": "particle",
+  "colors": [
+    "blue-500",
+    "sky-400",
+    "teal-400"
+  ],
+  "still": 0.9,
+  "fit": 1.2,
+  "knobs": [
+    {
+      "name": "density",
+      "title": {
+        "zh": "密度",
+        "en": "Density"
+      },
+      "min": 0.6,
+      "max": 1.8,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "waves",
+      "title": {
+        "zh": "波纹密度",
+        "en": "Waves"
+      },
+      "min": 0.3,
+      "max": 2.2,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "contrast",
+      "title": {
+        "zh": "大小对比",
+        "en": "Size contrast"
+      },
+      "min": 0.2,
+      "max": 1.5,
+      "step": 0.05,
+      "value": 1
+    }
+  ],
+  "tags": [
+    "聆听",
+    "半色调",
+    "波纹",
+    "ai",
+    "agent",
+    "halftone",
+    "ripple",
+    "listening",
+    "loading"
+  ]
+}

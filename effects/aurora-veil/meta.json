@@ -1,0 +1,87 @@
+{
+  "title": {
+    "zh": "极光帷幕",
+    "en": "Aurora veil"
+  },
+  "group": "light",
+  "colors": [
+    "teal-400",
+    "sky-400",
+    "purple-500"
+  ],
+  "still": 2.4,
+  "defaults": {
+    "glass": 1,
+    "glow": 0.2
+  },
+  "knobs": [
+    {
+      "name": "curtains",
+      "title": {
+        "zh": "帷幕层数",
+        "en": "Curtains"
+      },
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "value": 3
+    },
+    {
+      "name": "thickness",
+      "title": {
+        "zh": "帷幕高度",
+        "en": "Curtain height"
+      },
+      "min": 0.4,
+      "max": 2,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "rays",
+      "title": {
+        "zh": "光柱",
+        "en": "Rays"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "value": 0.7
+    },
+    {
+      "name": "swing",
+      "title": {
+        "zh": "摆动",
+        "en": "Sway"
+      },
+      "min": 0,
+      "max": 2,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "stars",
+      "title": {
+        "zh": "星星",
+        "en": "Stars"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "value": 0.7
+    }
+  ],
+  "tags": [
+    "极光",
+    "夜空",
+    "星星",
+    "等待",
+    "ai",
+    "agent",
+    "aurora",
+    "night",
+    "sky",
+    "ambient",
+    "idle"
+  ]
+}

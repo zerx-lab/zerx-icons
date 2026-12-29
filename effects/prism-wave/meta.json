@@ -1,0 +1,75 @@
+{
+  "title": {
+    "zh": "棱镜声场",
+    "en": "Prism wave"
+  },
+  "group": "light",
+  "colors": [
+    "blue-500",
+    "pink-400",
+    "teal-400"
+  ],
+  "still": 1.2,
+  "shell": [
+    0.9,
+    0.9
+  ],
+  "fit": 1.1,
+  "knobs": [
+    {
+      "name": "amplitude",
+      "title": {
+        "zh": "振幅",
+        "en": "Amplitude"
+      },
+      "min": 0.1,
+      "max": 1.5,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "waves",
+      "title": {
+        "zh": "波纹密度",
+        "en": "Waves"
+      },
+      "min": 0.4,
+      "max": 2.2,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "softness",
+      "title": {
+        "zh": "柔化",
+        "en": "Softness"
+      },
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "value": 0.3
+    },
+    {
+      "name": "fill",
+      "title": {
+        "zh": "填充",
+        "en": "Fill"
+      },
+      "min": 0.2,
+      "max": 1,
+      "step": 0.01,
+      "value": 0.8
+    }
+  ],
+  "tags": [
+    "siri",
+    "声场",
+    "聆听",
+    "语音",
+    "ai",
+    "voice",
+    "listening",
+    "audio",
+    "equalizer"
+  ]
+}

@@ -5,10 +5,14 @@ import { join } from "node:path";
 import fluxdown from "../packages/fluxdown/package.json" with { type: "json" };
 import { BADGES } from "./badges.ts";
 import { checkDesign } from "./design.ts";
+import { loadEffects } from "./effects.ts";
 import { emitFluxdown } from "./emit/fluxdown.ts";
 import { emitGpui } from "./emit/gpui.ts";
+import { emitGpuiEffects } from "./emit/gpui-effects.ts";
 import { emitNsh } from "./emit/nsh.ts";
+import { emitNshEffects } from "./emit/nsh-effects.ts";
 import { emitWeb } from "./emit/web.ts";
+import { emitWebEffects } from "./emit/web-effects.ts";
 import { loadIcons, ROOT } from "./ir.ts";
 import { checkMotion } from "./motion.ts";
 import { checkPaint } from "./paint.ts";
@@ -19,7 +23,7 @@ if (command !== "build" && command !== "check") {
   process.exit(2);
 }
 
-const icons = await loadIcons();
+const [icons, effects] = await Promise.all([loadIcons(), loadEffects()]);
 const problems = icons.flatMap(({ name, meta, svg, motion }) => [
   ...checkDesign(svg).map((problem) => `${name}/${problem}`),
   ...checkMotion(svg, motion).map((problem) => `${name}/${problem}`),
@@ -29,9 +33,12 @@ if (problems.length > 0) {
   console.error(`${problems.length} 处不符合设计规范(docs/icon-design.md):\n${problems.join("\n")}`);
   process.exit(1);
 }
-const files = new Map([...emitFluxdown(icons, fluxdown.version), ...emitWeb(icons, BADGES), ...emitNsh(icons), ...emitGpui(icons, BADGES)]);
-/** 每个图标一个文件的目录:图标改名或删除后,旧文件要清掉。 */
-const PER_ICON = ["packages/core/icons", "packages/svg/icons"];
+const files = new Map([...emitFluxdown(icons, fluxdown.version), ...emitWeb(icons, BADGES), ...emitNsh(icons), ...emitGpui(icons, BADGES), ...emitWebEffects(effects), ...emitNshEffects(effects), ...emitGpuiEffects(effects)]);
+// 着色器里有改写自第三方的部分,版权声明随每个带着色器的包分发。
+const notice = await Bun.file(join(ROOT, "effects/NOTICE")).text();
+for (const directory of ["packages/core/effects", "crates/nsh/src/effect", "crates/gpui/src/effect"]) files.set(`${directory}/NOTICE`, notice);
+/** 每个图标或特效一个文件的目录:改名或删除后,旧文件要清掉。 */
+const PER_ICON = ["packages/core/icons", "packages/core/effects", "packages/svg/icons"];
 const stale: string[] = [];
 for (const [path, content] of files) {
   const file = Bun.file(join(ROOT, path));
@@ -51,4 +58,4 @@ if (stale.length > 0) {
   console.error(`以下生成物已过期,请运行 bun run build:\n${stale.join("\n")}`);
   process.exit(1);
 }
-console.log(`${command}: ${icons.length} 个图标,${files.size} 个文件`);
+console.log(`${command}: ${icons.length} 个图标,${effects.length} 个特效,${files.size} 个文件`);

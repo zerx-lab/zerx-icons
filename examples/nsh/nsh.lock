@@ -18,6 +18,7 @@
         "zerx-icons-nsh/badges": "tsx/badges.ts",
         "zerx-icons-nsh/color": "tsx/color.ts",
         "zerx-icons-nsh/duotone": "tsx/duotone.ts",
+        "zerx-icons-nsh/effects": "tsx/effects.ts",
         "zerx-icons-nsh/line": "tsx/line.ts",
         "zerx-icons-nsh/motion/color": "tsx/motion/color.ts",
         "zerx-icons-nsh/motion/duotone": "tsx/motion/duotone.ts",

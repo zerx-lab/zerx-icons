@@ -376,6 +376,18 @@ h2 {
     inline-size: 32px;
     block-size: 32px;
   }
+  .effects {
+    grid-column: 1 / -1;
+
+    .samples {
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    canvas {
+      inline-size: 80px;
+      block-size: 80px;
+    }
+  }
 }
 
 footer {

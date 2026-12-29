@@ -1,0 +1,58 @@
+{
+  "title": {
+    "zh": "水银",
+    "en": "Mercury"
+  },
+  "group": "material",
+  "colors": [
+    "slate-800",
+    "slate-50",
+    "sky-300"
+  ],
+  "still": 1.2,
+  "knobs": [
+    {
+      "name": "density",
+      "title": {
+        "zh": "纹理密度",
+        "en": "Texture density"
+      },
+      "min": 0.4,
+      "max": 2.5,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "ripples",
+      "title": {
+        "zh": "起伏",
+        "en": "Ripples"
+      },
+      "min": 0,
+      "max": 2.5,
+      "step": 0.05,
+      "value": 1
+    },
+    {
+      "name": "wobble",
+      "title": {
+        "zh": "颤动",
+        "en": "Wobble"
+      },
+      "min": 0,
+      "max": 2,
+      "step": 0.05,
+      "value": 1
+    }
+  ],
+  "tags": [
+    "液态金属",
+    "铬",
+    "镜面",
+    "ai",
+    "agent",
+    "liquid metal",
+    "chrome",
+    "loading"
+  ]
+}

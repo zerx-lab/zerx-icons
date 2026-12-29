@@ -15,12 +15,18 @@ gpui-pre = ["dep:gpui", "gpui-kit-assets?/gpui-pre"]
 gpui-fast = ["dep:gpui-fast", "gpui-kit-assets?/gpui-fast"]
 # 为单色图标实现 gpui-kit 的 `IconNamed`。
 kit = ["dep:gpui-kit-assets"]
+# 特效 `EffectIcon`,用 wgpu 绘制;不支持 wasm。
+effects = ["dep:image", "dep:log", "dep:pollster", "dep:wgpu"]
 
 [dependencies]
 gpui = { version = "0.3.0", optional = true }
 # 写明 `package` 才会以 `gpui_fast` 引入:它的库名也是 `gpui`。
 gpui-fast = { package = "gpui-fast", version = "0.1.24", optional = true }
 gpui-kit-assets = { version = "1.1.0", default-features = false, optional = true }
+image = { version = "0.25.1", default-features = false, optional = true }
+log = { version = "0.4", optional = true }
+pollster = { version = "0.4", optional = true }
+wgpu = { version = "31.0.1", default-features = false, features = ["std", "wgsl", "metal", "dx12", "vulkan", "gles"], optional = true }
 
 [dev-dependencies]
 gpui = { version = "0.3.0", features = ["test-support"] }

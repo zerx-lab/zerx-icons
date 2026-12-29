@@ -1,12 +1,14 @@
 import { PALETTE } from "../compiler/paint.ts";
 import type { Style } from "../compiler/svg.ts";
+import { type Effect, mountEffect } from "../packages/core/effect.js";
+import { Bubble, DotMorph, DotSphere, DotVortex, GlowFrame, HaloRing, MagmaOrb, Mercury, SilkOrb, SpectrumOrb } from "../packages/core/effects/index.js";
 import { frameworkCode } from "./code.ts";
 import { drawing, fillStack, KEYLINES } from "./drawing.ts";
 import { home } from "./home-data.ts" with { type: "macro" };
-import { create, element, formatted, language, radio, reducedMotion, start, STYLE_ORDER, text, TINTS, tint } from "./shared.ts";
+import { caption, create, element, formatted, language, radio, reducedMotion, start, STYLE_ORDER, text, TINTS, tint } from "./shared.ts";
 
 // 宏在打包时执行,这里拿到的已是普通对象。
-const { count, tiles, keylines, categories } = await home();
+const { count, tiles, keylines, categories, effectCount } = await home();
 
 // ───────── 首屏:切换风格,指到哪个图标就在大格里拆开哪个 ─────────
 
@@ -134,6 +136,17 @@ const categoryLinks = categories.map(({ category, count: total, samples }) => {
   element("categories").append(create("li", "", link));
   return { category, total, name, amount };
 });
+
+/** 特效单独一行,实时播放;三组各取几个。 */
+const showcase: Effect[] = [SpectrumOrb, DotSphere, SilkOrb, HaloRing, DotVortex, Mercury, DotMorph, MagmaOrb, GlowFrame, Bubble];
+const effectCanvases = showcase.map((effect) => {
+  const canvas = create("canvas");
+  mountEffect(canvas, effect);
+  return canvas;
+});
+const effectLink = create("a", "", create("span", "caption", caption("effects"), create("span", "quiet", formatted(effectCount))), create("span", "samples", ...effectCanvases));
+effectLink.href = "effects/";
+element("categories").append(create("li", "effects", effectLink));
 
 setStyle(style);
 start("homeTitle", () => count, () => {

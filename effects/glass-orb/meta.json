@@ -1,0 +1,57 @@
+{
+  "title": {
+    "zh": "玻璃球",
+    "en": "Glass orb"
+  },
+  "group": "material",
+  "colors": [
+    "sky-400",
+    "blue-500",
+    "violet-400"
+  ],
+  "still": 1.6,
+  "knobs": [
+    {
+      "name": "swirl",
+      "title": {
+        "zh": "旋涡",
+        "en": "Swirl"
+      },
+      "min": 0,
+      "max": 5,
+      "step": 0.05,
+      "value": 1.8
+    },
+    {
+      "name": "spread",
+      "title": {
+        "zh": "颜料间距",
+        "en": "Ink spacing"
+      },
+      "min": 0.1,
+      "max": 0.5,
+      "step": 0.01,
+      "value": 0.3
+    },
+    {
+      "name": "ink",
+      "title": {
+        "zh": "颜料浓度",
+        "en": "Ink"
+      },
+      "min": 0,
+      "max": 2,
+      "step": 0.05,
+      "value": 1
+    }
+  ],
+  "tags": [
+    "液态玻璃",
+    "透明",
+    "ai",
+    "agent",
+    "liquid glass",
+    "refraction",
+    "loading"
+  ]
+}
