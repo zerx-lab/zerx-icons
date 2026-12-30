@@ -406,7 +406,7 @@ fn typing_in_a_cell_reports_the_edit_and_keeps_the_row_in_place(cx: &mut TestApp
     });
     let before = top(cx, "zx-dt-cell-a-name");
     click(cx, "zx-dt-cell-a-name", Modifiers::none());
-    cx.simulate_keystrokes("cmd-a");
+    cx.simulate_keystrokes("secondary-a");
     cx.simulate_input("Zed");
     settle(cx);
     assert_eq!(rows.borrow()[0].name, "Zed");
