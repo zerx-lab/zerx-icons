@@ -1,0 +1,12 @@
+# 静止、菜单打开、全部播放三种状态。
+size 760 900 2
+wait 200
+shot still
+click "#menu"
+wait 400
+shot menu
+key Escape
+wait 300
+click "#play"
+wait 1000
+shot playing

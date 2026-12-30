@@ -261,4 +261,44 @@ export const FRAMEWORKS: readonly [Framework, ...Framework[]] = [
       return `// zerx-icons-gpui: features = ["effects"]\nuse gpui_kit::${themed ? "{component::ActiveTheme, *}" : "*"};\nuse zerx_icons_gpui::{EffectIcon, ZerxEffect};\n\nEffectIcon::new("${name}", ZerxEffect::${pascalCase(name)})${calls.filter(Boolean).map((call) => `\n    ${call}`).join("")}`;
     },
   },
+  {
+    id: "brayer",
+    name: "Brayer",
+    install: `cargo add zerx-icons-brayer --path ${REPOSITORY}/crates/brayer`,
+    defaultSize: 16,
+    usage({ name, style, size, strokeWidth, label, color, badge, badgeTone, motion }) {
+      const type = `Zerx${pascalCase(style)}${motion ? "Motion" : ""}`;
+      const calls = [
+        size !== undefined && size !== 16 && `.size(${size.toFixed(1)})`,
+        badge && `.badge(ZerxBadge::${pascalCase(badge)})`,
+        badgeTone && `.badge_tone(BadgeTone::${pascalCase(badgeTone)})`,
+        label !== undefined && `.label("${label}")`,
+      ].filter(Boolean);
+      const tinted = color !== undefined && style !== "color";
+      // 图形在 16 网格上,线宽跟着换算。
+      const styles = [
+        tinted && `.set(Property::Color, Rgba::from_u32(0x${color.slice(1).toUpperCase()}))`,
+        strokeWidth !== undefined && style === "line" && `.set(Property::StrokeWidth, ${float(Math.round((strokeWidth * 2000) / 3) / 1000)})`,
+      ].filter(Boolean);
+      const imports = [badgeTone && "BadgeTone", badge && "ZerxBadge", "ZerxIcon", type].filter(Boolean).join(", ");
+      const framework = styles.length > 0 ? `{prelude::*, ui::${tinted ? "{color::Rgba, css::Property}" : "css::Property"}}` : "prelude::*";
+      const mount = `doc.mount_component::<ZerxIcon>(\n    parent,\n    ZerxIcon::new(${type}::${pascalCase(name)})${calls.map((call) => `\n        ${call}`).join("")},\n);`;
+      return `use brayer::${framework};\nuse zerx_icons_brayer::{${imports}};\n\n${styles.length > 0 ? `let icon = ${mount}\ndoc.style(icon)${styles.map((call) => `\n    ${call}`).join("")};` : mount}`;
+    },
+    effect({ name, size, colors, level, speed, idle, activation, settle, params = {} }) {
+      const themed = followsText(colors);
+      const calls = [
+        `.size(${size.toFixed(1)})`,
+        level !== undefined && `.level(${float(level)})`,
+        speed !== undefined && `.speed(${float(speed)})`,
+        idle && ".idle(true)",
+        activation !== undefined && `.activation(${float(activation)})`,
+        settle !== undefined && `.settle(${float(settle)})`,
+        themed ? ".text_color()" : colors && `.colors([${colors.map((color) => `0x${color.slice(1).toUpperCase()}`).join(", ")}].map(Rgba::from_u32))`,
+        ...Object.entries(params).map(([param, value]) => `.param("${param}", ${float(value)})`),
+      ].filter(Boolean);
+      const framework = colors && !themed ? "{prelude::*, ui::color::Rgba}" : "prelude::*";
+      return `// zerx-icons-brayer: features = ["effects"]\nuse brayer::${framework};\nuse zerx_icons_brayer::{EffectIcon, ZerxEffect};\n\ndoc.mount_component::<EffectIcon>(\n    parent,\n    EffectIcon::new(ZerxEffect::${pascalCase(name)})${calls.map((call) => `\n        ${call}`).join("")},\n);`;
+    },
+  },
 ];

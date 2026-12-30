@@ -6,6 +6,8 @@ import fluxdown from "../packages/fluxdown/package.json" with { type: "json" };
 import { BADGES } from "./badges.ts";
 import { checkDesign } from "./design.ts";
 import { loadEffects } from "./effects.ts";
+import { emitBrayer } from "./emit/brayer.ts";
+import { emitBrayerEffects } from "./emit/brayer-effects.ts";
 import { emitFluxdown } from "./emit/fluxdown.ts";
 import { emitGpui } from "./emit/gpui.ts";
 import { emitGpuiEffects } from "./emit/gpui-effects.ts";
@@ -33,10 +35,10 @@ if (problems.length > 0) {
   console.error(`${problems.length} 处不符合设计规范(docs/icon-design.md):\n${problems.join("\n")}`);
   process.exit(1);
 }
-const files = new Map([...emitFluxdown(icons, fluxdown.version), ...emitWeb(icons, BADGES), ...emitNsh(icons), ...emitGpui(icons, BADGES), ...emitWebEffects(effects), ...emitNshEffects(effects), ...emitGpuiEffects(effects)]);
+const files = new Map([...emitFluxdown(icons, fluxdown.version), ...emitWeb(icons, BADGES), ...emitNsh(icons), ...emitGpui(icons, BADGES), ...emitBrayer(icons, BADGES), ...emitWebEffects(effects), ...emitNshEffects(effects), ...emitGpuiEffects(effects), ...emitBrayerEffects(effects)]);
 // 着色器里有改写自第三方的部分,版权声明随每个带着色器的包分发。
 const notice = await Bun.file(join(ROOT, "effects/NOTICE")).text();
-for (const directory of ["packages/core/effects", "crates/nsh/src/effect", "crates/gpui/src/effect"]) files.set(`${directory}/NOTICE`, notice);
+for (const directory of ["packages/core/effects", "crates/nsh/src/effect", "crates/gpui/src/effect", "crates/brayer/src/effect"]) files.set(`${directory}/NOTICE`, notice);
 /** 每个图标或特效一个文件的目录:改名或删除后,旧文件要清掉。 */
 const PER_ICON = ["packages/core/icons", "packages/core/effects", "packages/svg/icons"];
 const stale: string[] = [];

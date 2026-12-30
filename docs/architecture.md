@@ -14,6 +14,7 @@ flowchart LR
   IR --> N[NSH]
   IR --> K[StencilKit]
   IR --> G[gpui]
+  IR --> B[Brayer]
 ```
 
 放弃的方案:
@@ -34,6 +35,7 @@ flowchart LR
 | StencilKit | `stencil_icons_build::extend(&[dir], "Icon")` | 按根属性判定 Stroke / Fill | Mixed / Color |
 | gpui | `ZerxIcon` 元素 | 文字颜色 | 直接支持(已在 macOS 离屏截图确认) |
 | gpui-kit | 单色实现 `IconNamed`,交给 `Icon`;其余用 `ZerxIcon` | 同 gpui | 同 gpui |
+| Brayer | 四种风格都实现 `IconSet`,框架里收图标的组件直接用;动画与徽标用 `ZerxIcon` | 描边与文字颜色,由组件的 `.ico` 样式决定 | 直接支持(已在 macOS 无窗口截图确认) |
 | FluxDown | `fluxdown.icon-pack` v2 JSON,每种风格一份 | `mode: "mask"` | `mode: "color"` |
 
 ### NSH
@@ -71,6 +73,21 @@ stencil_icons_build::extend(&[&dir], "Icon");
 - `gpui-fast` 的库名也是 `gpui`,`Cargo.toml` 里要写 `package = "gpui-fast"` 才能以 `gpui_fast` 引入。
 - 特效 `EffectIcon` 在可选的 `effects` feature 里,wgpu 只随它引入;实现与限制见 `docs/effects.md`。
 - 使用 gpui-kit 的 fork 时须用 `[patch.crates-io]` 统一来源,否则 `IconNamed` 是两个不同的 trait。
+
+### Brayer
+
+Brayer(`zerx-lab/brayer`)包装 StencilKit 的 fork,以 git tag 发布,应用只依赖 `brayer` 一个 crate。所以适配包可以直接依赖它,不受上面 StencilKit 一节的限制。
+
+- **接入 `IconSet`,不逐个适配组件**。`kit` 的组件收 `impl IconSet` 或 `AnyIcon`,主题自带的图形也是 `AnyIcon`,实现这一个 trait 就覆盖全部。`base` 的组件不收图标,由应用把图标放进去。
+- **槽位清单**:`crates/brayer/src/tests/kit.rs` 逐个挂载收图标的组件,并扫描 `Cargo.lock` 锁定的框架源码。升级后收图标的地方有增减,测试就失败并列出文件,补上用例再改清单。
+- 图标是常量,不走 `stencil_icons_build::extend`:那需要应用写 `build.rs`,而且会嵌入目录里的全部文件。没用到的常量不进二进制。
+- 图形由 emitter 换算到 16 网格,原因同 StencilKit 的线宽陷阱;另外框架只让 16×16 的图标跟随组件给的尺寸。
+- `ZerxIcon::any()` 把带徽标的静止图形交给只收 `AnyIcon` 的组件。每种组合生成一次,留到进程结束。
+- 媒体查询只认 `prefers-reduced-motion: reduce`,所以动作规则常开,再在这个查询里关掉。
+- **tag 要一致**:应用与适配包的 Brayer tag 不同,就是两份不相容的类型。`effects` 还要直接依赖 `stencil-gfx` 来打开 `custom-gpu`,它的 `rev` 必须等于该 tag 的 `Cargo.toml` 里那个。
+- 框架要求固定的 nightly,`crates/brayer` 与 `examples/brayer` 各带一份 `rust-toolchain.toml` 和 `.cargo/config.toml`。
+
+升级 Brayer:改 `crates/brayer/Cargo.toml` 的 `tag` 与 `rev`、`examples/brayer/Cargo.toml` 的 `tag`,同步两处工具链文件,在 `crates/brayer` 跑 `cargo test --features effects`,再在 `examples/brayer` 跑 `cargo run -- shot --theme both gallery` 看图。
 
 ### FluxDown
 
@@ -129,6 +146,7 @@ IR 只描述"哪个部件的哪个属性如何随时间变化",由各后端用�
 | Web | `motion.css`:CSS transition 与 keyframes,`data-zx-play` 可受控播放 | `pathLength="1"` + `stroke-dashoffset` |
 | StencilKit | 内联 `<svg>` 子元素 + `@keyframes`(推断) | `stroke-dashoffset` 可动画 |
 | NSH | `MotionIcon`:图层叠放,每层的变换与不透明度绑定动画值;`hover` 可受控,省略则跟随鼠标 | `Canvas` 描边,虚线偏移绑定动画值 |
+| Brayer | `ZerxIcon`:内联 `<svg>` 子元素,`motion.css` 与 Web 出自同一份规则(`compiler/motion-css.ts`),`play()` 可受控播放 | 同 Web |
 | gpui | `ZerxIcon::animated`:Rust 求值器(`crates/gpui/src/motion.rs`)逐帧改写部件的 `transform`、`opacity`,再栅格化整张 SVG | `stroke-dashoffset`,由栅格器处理 |
 
 - gpui 不逐层叠放:`with_transformation` 只对单色蒙版有效,`paint_path` 画不了裁剪,边缘也与静止图不同。逐帧栅格化只发生在正在播放的图标上。
@@ -154,7 +172,7 @@ IR 只描述"哪个部件的哪个属性如何随时间变化",由各后端用�
 |---|---|---|
 | 基线 | `model.glb` 离线渲染为透明位图,多倍率,浅色 / 深色 | 全部 |
 | 增强 | 预渲染旋转帧序列 | 全部 |
-| 实时 | 独立可选包 | Web、StencilKit |
+| 实时 | 独立可选包 | Web、StencilKit、Brayer |
 
 - Web 实时渲染用 WebGL / WebGPU 库,作为 peer dependency。
 - StencilKit 有 `stencil-mesh`(读取 glTF)和 `custom-gpu` 的 `RenderNode`,可以画真实模型。
@@ -167,7 +185,7 @@ IR 只描述"哪个部件的哪个属性如何随时间变化",由各后端用�
 1. **静态闭环**:源格式与校验器、IR、约 20 个覆盖四种风格的图标,打通 Web、NSH、StencilKit、gpui 四个后端及示例。先用这批图标暴露框架差异,再扩充数量。
 2. **规模化**:更多图标与 Web 框架、预览站点、别名与弃用流程、发布流程。
 3. **派生风格**:`dither` 与 `particle`,一次覆盖全部图标。
-4. **动态图标**:Web、NSH 与 gpui 已覆盖全部图标;StencilKit 随它的后端实现。
+4. **动态图标**:Web、NSH、gpui 与 Brayer 已覆盖全部图标;StencilKit 随它的后端实现。
 5. **3D 图标**:离线渲染管线与位图分发,之后再做实时渲染。
 
 第 1 步就在 SVG 里保留 `data-part`,第 3、4 步不必返工源文件。

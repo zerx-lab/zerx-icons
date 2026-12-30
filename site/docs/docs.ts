@@ -17,6 +17,7 @@ const NOTES: Record<string, MessageKey> = {
   nsh: "nshNote",
   "nsh-rust": "nsh-rustNote",
   "gpui-kit": "gpui-kitNote",
+  brayer: "brayerNote",
 };
 
 const main = element("main");

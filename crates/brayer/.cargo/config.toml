@@ -1,0 +1,14 @@
+# What the framework needs from the build, after the fork's .cargo/config.toml.
+
+# Layout recurses once per DOM level: Windows' default 1 MiB stack is too small.
+[target.'cfg(all(windows, target_env = "msvc"))']
+rustflags = [
+	"-C", "target-feature=+crt-static",
+	"-C", "link-arg=/STACK:8388608",
+]
+
+[target.'cfg(target_arch = "wasm32")']
+rustflags = ["-C", "target-feature=+simd128"]
+
+[env]
+MACOSX_DEPLOYMENT_TARGET = "11.0"

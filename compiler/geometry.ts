@@ -170,6 +170,18 @@ export function pathSubpaths(d: string): Subpath[] {
   return result;
 }
 
+/** 坐标与半径乘以 `factor`,圆弧的角度与标志位不变。 */
+export function scalePath(d: string, factor: number): string {
+  const scale = (value: number) => Math.round(value * factor * 1000) / 1000;
+  return [...d.matchAll(/([a-zA-Z])([^a-zA-Z]*)/g)]
+    .map(([, letter = "", body = ""]) => {
+      if (ARITY[letter.toUpperCase()] === undefined) throw new Error(`未知的路径命令 ${letter}`);
+      if (letter.toUpperCase() !== "A") return letter + [...body.matchAll(NUMBERS)].map(([number]) => scale(Number(number))).join(" ");
+      return letter + [...body.matchAll(ARC)].map((match) => match.slice(1).map((value, index) => (index >= 2 && index <= 4 ? Number(value) : scale(Number(value)))).join(" ")).join(" ");
+    })
+    .join("");
+}
+
 const cubic = (t: number, a: number, b: number, c: number, d: number) => (1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t ** 2 * c + t ** 3 * d;
 const quadratic = (t: number, a: number, b: number, c: number) => (1 - t) ** 2 * a + 2 * (1 - t) * t * b + t ** 2 * c;
 

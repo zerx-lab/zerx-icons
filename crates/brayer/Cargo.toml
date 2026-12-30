@@ -1,0 +1,20 @@
+[package]
+name = "zerx-icons-brayer"
+version = "0.1.0"
+edition = "2024"
+description = "Zerx Icons 图标,用于 Brayer 应用"
+license = "Apache-2.0"
+repository = "https://github.com/zerx-lab/zerx-ui"
+keywords = ["brayer", "icons", "svg", "ui"]
+include = ["/Cargo.toml", "/src/**"]
+publish = false
+
+[features]
+# 特效 `EffectIcon`,由框架的渲染器直接绘制。
+effects = ["dep:stencil-gfx"]
+
+[dependencies]
+# 必须与应用写同一个 tag:tag 不同就是两份互不相容的 Brayer。
+brayer = { git = "https://github.com/zerx-lab/brayer", tag = "v0.1.0" }
+# 只为打开 `custom-gpu`,Brayer 没有转出这个开关。rev 与上面那个 tag 的 Cargo.toml 一致,升级时一起改。
+stencil-gfx = { git = "https://github.com/zerx-lab/tern", rev = "b7e4574b8cd7fe9a2624286bd9b53e5aa78d2037", features = ["custom-gpu"], optional = true }

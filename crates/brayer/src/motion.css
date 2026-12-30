@@ -1,0 +1,33 @@
+/* 由 compiler/emit/brayer.ts 生成,不要手改。 */
+/* 没有安装 kit 主题时的默认外观;主题的 .ico 规则不在层里,总是优先。 */
+@layer zerx-icons {
+  :host { display: block; flex: none; width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.45; }
+}
+  [data-zx] { transform-origin: var(--zx-o, 8px 8px); animation-delay: var(--zx-d, 0ms); }
+  [data-zx="hold"] { transition: transform 460ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--zx-d, 0ms); }
+  :is(a, button, label, [role="button"], [role="menuitem"], [role="option"], [role="tab"], [data-zx-trigger]):is(:hover, :focus-visible) :host(:not([data-zx-play])) [data-zx="hold"], :host(:not([data-zx-play]):hover) [data-zx="hold"], :host([data-zx-play="on"]) [data-zx="hold"] { transform: var(--zx-t); }
+  :is(a, button, label, [role="button"], [role="menuitem"], [role="option"], [role="tab"], [data-zx-trigger]):is(:hover, :focus-visible) :host(:not([data-zx-play])) [data-zx="nudge"], :host(:not([data-zx-play]):hover) [data-zx="nudge"], :host([data-zx-play="on"]) [data-zx="nudge"] { animation-name: zx-visit; animation-duration: 400ms; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+  :is(a, button, label, [role="button"], [role="menuitem"], [role="option"], [role="tab"], [data-zx-trigger]):is(:hover, :focus-visible) :host(:not([data-zx-play])) [data-zx="pop"], :host(:not([data-zx-play]):hover) [data-zx="pop"], :host([data-zx-play="on"]) [data-zx="pop"] { animation-name: zx-visit; animation-duration: 250ms; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+  :is(a, button, label, [role="button"], [role="menuitem"], [role="option"], [role="tab"], [data-zx-trigger]):is(:hover, :focus-visible) :host(:not([data-zx-play])) [data-zx="spin"], :host(:not([data-zx-play]):hover) [data-zx="spin"], :host([data-zx-play="on"]) [data-zx="spin"] { animation-name: zx-spin; animation-duration: 800ms; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+  :is(a, button, label, [role="button"], [role="menuitem"], [role="option"], [role="tab"], [data-zx-trigger]):is(:hover, :focus-visible) :host(:not([data-zx-play])) [data-zx="swing"], :host(:not([data-zx-play]):hover) [data-zx="swing"], :host([data-zx-play="on"]) [data-zx="swing"] { animation-name: zx-swing; animation-duration: 600ms; animation-timing-function: ease-in-out; }
+  :is(a, button, label, [role="button"], [role="menuitem"], [role="option"], [role="tab"], [data-zx-trigger]):is(:hover, :focus-visible) :host(:not([data-zx-play])) [data-zx="blink"], :host(:not([data-zx-play]):hover) [data-zx="blink"], :host([data-zx-play="on"]) [data-zx="blink"] { animation-name: zx-blink; animation-duration: 600ms; animation-timing-function: ease-in-out; }
+  :is(a, button, label, [role="button"], [role="menuitem"], [role="option"], [role="tab"], [data-zx-trigger]):is(:hover, :focus-visible) :host(:not([data-zx-play])) [data-zx="draw"], :host(:not([data-zx-play]):hover) [data-zx="draw"], :host([data-zx-play="on"]) [data-zx="draw"] { stroke-dasharray: 1 2; animation-name: zx-draw; animation-duration: 600ms; animation-timing-function: ease-in-out; animation-fill-mode: backwards; }
+  [data-zx-layer] { transition: visibility 0s var(--zx-l); }
+  :is(a, button, label, [role="button"], [role="menuitem"], [role="option"], [role="tab"], [data-zx-trigger]):is(:hover, :focus-visible) :host(:not([data-zx-play])) [data-zx-layer="rest-hold"], :host(:not([data-zx-play]):hover) [data-zx-layer="rest-hold"], :host([data-zx-play="on"]) [data-zx-layer="rest-hold"] { visibility: hidden; transition-delay: 0s; }
+  :is(a, button, label, [role="button"], [role="menuitem"], [role="option"], [role="tab"], [data-zx-trigger]):is(:hover, :focus-visible) :host(:not([data-zx-play])) [data-zx-layer="parts-hold"], :host(:not([data-zx-play]):hover) [data-zx-layer="parts-hold"], :host([data-zx-play="on"]) [data-zx-layer="parts-hold"] { visibility: visible; transition-delay: 0s; }
+  :is(a, button, label, [role="button"], [role="menuitem"], [role="option"], [role="tab"], [data-zx-trigger]):is(:hover, :focus-visible) :host(:not([data-zx-play])) [data-zx-layer="rest"], :host(:not([data-zx-play]):hover) [data-zx-layer="rest"], :host([data-zx-play="on"]) [data-zx-layer="rest"] { animation: zx-hide var(--zx-l); }
+  :is(a, button, label, [role="button"], [role="menuitem"], [role="option"], [role="tab"], [data-zx-trigger]):is(:hover, :focus-visible) :host(:not([data-zx-play])) [data-zx-layer="parts"], :host(:not([data-zx-play]):hover) [data-zx-layer="parts"], :host([data-zx-play="on"]) [data-zx-layer="parts"] { animation: zx-show var(--zx-l); }
+/* 框架的媒体查询只认 reduce,所以写成事后关掉。 */
+@media (prefers-reduced-motion: reduce) {
+  [data-zx], [data-zx-layer] { transform: none !important; stroke-dasharray: none !important; transition: none !important; animation: none !important; }
+  [data-zx-layer="rest"], [data-zx-layer="rest-hold"] { visibility: visible !important; }
+  [data-zx-layer="parts"], [data-zx-layer="parts-hold"] { visibility: hidden !important; }
+}
+@keyframes zx-visit { 50% { transform: var(--zx-t); } }
+@keyframes zx-spin { to { transform: rotate(var(--zx-r)); } }
+@keyframes zx-swing { 20% { transform: rotate(var(--zx-r)); } 45% { transform: rotate(calc(var(--zx-r) * -0.7)); } 70% { transform: rotate(calc(var(--zx-r) * 0.4)); } 88% { transform: rotate(calc(var(--zx-r) * -0.15)); } }
+@keyframes zx-blink { 50% { opacity: var(--zx-a); } }
+/* 起点略大于 1:等待错开的描边,两端的圆头都不露出来。 */
+@keyframes zx-draw { from { stroke-dashoffset: 1.01; } to { stroke-dashoffset: 0; } }
+@keyframes zx-hide { from, to { visibility: hidden; } }
+@keyframes zx-show { from, to { visibility: visible; } }

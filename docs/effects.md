@@ -29,7 +29,7 @@ effects/NOTICE               第三方版权声明,由编译器复制进带着�
 - 可读的输入:`TIME`(秒)、`LEVEL`(活跃度 0..1)、`PX`(一个设备像素的长度)、`DETAIL`(20 点以下为 0,64 点以上为 1)、`C1` `C2` `C3`。
 - 自己的参数写在 `meta.json` 的 `knobs`,着色器里用大写名读取(`warp` → `WARP`);没有用到的参数会报错。共用参数与空闲、声音由 `stage.glsl` 处理,特效里不用管。
 - 顶层只写常量与函数,函数以行首的 `}` 收尾,一行一个声明,参数不得改写,`atan` 只用两个参数的写法。
-- 不能用:三元运算、`mod`(用 `wrap`)、屏幕导数(用 `cover`)、预处理指令、没有花括号的 `if`、数组。标量与向量的 `min`、`max`、`clamp` 不能混用。编译器检查前五项,其余由 `crates/nsh` 与 `crates/gpui` 的测试编译。
+- 不能用:三元运算、`mod`(用 `wrap`)、屏幕导数(用 `cover`)、预处理指令、没有花括号的 `if`、数组。标量与向量的 `min`、`max`、`clamp` 不能混用。编译器检查前五项,其余由 `crates/nsh`、`crates/gpui` 与 `crates/brayer` 的测试编译。
 - 循环次数写成常量,实际数量用 `break` 控制,不超过 170 次。
 
 ## 参数
@@ -51,7 +51,7 @@ effects/NOTICE               第三方版权声明,由编译器复制进带着�
 
 **状态**:`idle` 为真时放慢、收敛并褪色,由 `activation` 与 `settle` 决定过渡的秒数。
 
-**声音**:`sound` 是低、中、高三个频段的音量,各 0 到 1,低频推动形变,中频推动流动,高频推动高光。Web 传每帧调用的函数,`@zerx-icons/<框架>/sound` 的 `createSound()` 把麦克风或媒体元素变成这样的函数;NSH 与 gpui 传三个数,采集由应用负责。
+**声音**:`sound` 是低、中、高三个频段的音量,各 0 到 1,低频推动形变,中频推动流动,高频推动高光。Web 传每帧调用的函数,`@zerx-icons/<框架>/sound` 的 `createSound()` 把麦克风或媒体元素变成这样的函数;NSH、gpui 与 Brayer 传三个数,采集由应用负责。
 
 ## 设计规则
 
@@ -72,12 +72,13 @@ effects/NOTICE               第三方版权声明,由编译器复制进带着�
 | Web | `packages/core/effect.js`:WebGL 2。全页共用一个上下文,画完拷进各自的 2D 画布;浏览器只允许约 16 个上下文。没有 WebGL 2 时画静止的渐变球 |
 | NSH | `crates/nsh/src/effect`:`Shader` 元素,WGSL。同一个特效只编译一次。没有着色器的环境画纯色圆 |
 | gpui、gpui-kit | `crates/gpui/src/effect`,feature `effects`:WGSL,wgpu 离屏绘制后读回,作为图像交给 gpui。没有 GPU 时画纯色圆;不支持 wasm |
+| Brayer | `crates/brayer/src/effect`,feature `effects`:WGSL,作为框架的 `RenderNode` 直接画进自己的图层,不读回 |
 | FluxDown、静态 SVG | 不适用 |
 
 - gpui 没有公开自定义着色器,所以要读回。绘制、编译与等待都在后台线程;画好后通知视图,重绘时显示这一帧并开始下一帧,画面因此晚一帧。gpui 的图像要**直通**透明度的 BGRA。Apple 芯片、120 Hz、48 点、发布构建实测:一个特效约多占单核 5%,18 个约 65%,都保持 120 fps(加入 `stage.glsl` 之前测得)。
 - gpui 的测试模式会立即重绘脏窗口。时刻没有前进就不能再要新的一帧,否则使用者的 `run_until_parked` 不会返回。
 - 离开视口、标签页在后台、`paused`、系统要求减少动态效果时都不再重画。
-- `currentColor` 只有 Web 支持,NSH 与 gpui 传主题色。继承的文字颜色没有变化事件,运行时给画布一个 1 ms 的 `color` 过渡,靠 `transitionend` 得知主题切换。
+- `currentColor` 只有 Web 支持;NSH 与 gpui 传主题色,Brayer 用 `text_color()`,绘制时取元素的文字颜色。Web 上继承的文字颜色没有变化事件,运行时给画布一个 1 ms 的 `color` 过渡,靠 `transitionend` 得知主题切换。
 - Svelte 组件里不能有名为 `effect` 的变量,否则 `$effect` 会被当成 store 订阅。
 - 一个 NSH crate 只能注册一个原生模块,所以 `<EffectIcon>` 与 `<MotionIcon>` 都从 `zerx-icons-nsh/motion` 引入。
 
@@ -85,7 +86,7 @@ effects/NOTICE               第三方版权声明,由编译器复制进带着�
 
 1. 写 `meta.json` 与 `effect.glsl`,运行 `bun run build`。
 2. 在官网「特效」页看:20、48、128 px,浅色与深色,活跃度 0 与 1,文字颜色,空闲与思考中,玻璃罩开与关。
-3. 运行 `bun run check`、`cargo test`(在 `crates/nsh`)与 `cargo test --features effects`(在 `crates/gpui`,同时检查光晕没有被画布边缘切断)。
+3. 运行 `bun run check`、`cargo test`(在 `crates/nsh`)与 `cargo test --features effects`(在 `crates/gpui` 与 `crates/brayer`;前者同时检查光晕没有被画布边缘切断)。
 
 ## 参考
 

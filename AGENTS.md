@@ -8,7 +8,7 @@
 
 ## 当前状态
 
-已有:128 个图标(文件类型、下载状态与设备,四种风格,全部带动画)、10 个状态徽标(`badges.json`)、29 个特效(`effects/`,Web、NSH 与 gpui)、解析校验与 IR(`compiler/`)、FluxDown 图标包(`packages/fluxdown/`)、Web 包(`packages/` 下的 `core`、`react`、`vue`、`svelte`、`solid`、`svg`)、NSH(`crates/nsh/`)、gpui 与 gpui-kit(`crates/gpui/`)、示例(`examples/`)、官网(`site/`)。StencilKit 后端尚未建立,下文对应的目录和包名是约定。
+已有:128 个图标(文件类型、下载状态与设备,四种风格,全部带动画)、10 个状态徽标(`badges.json`)、29 个特效(`effects/`,Web、NSH、gpui 与 Brayer)、解析校验与 IR(`compiler/`)、FluxDown 图标包(`packages/fluxdown/`)、Web 包(`packages/` 下的 `core`、`react`、`vue`、`svelte`、`solid`、`svg`)、NSH(`crates/nsh/`)、gpui 与 gpui-kit(`crates/gpui/`)、Brayer(`crates/brayer/`)、示例(`examples/`)、官网(`site/`)。StencilKit 后端尚未建立,下文对应的目录和包名是约定。
 
 仓库 `github.com/zerx-lab/zerx-ui`,许可证 Apache-2.0;官网 <https://ui.zerx.dev>,旧域名 `icons.zerx.dev` 指向同一站点;Cloudflare Pages 项目仍叫 `zerx-icons`(项目名不能改)。**所有包都没有发布**,写安装说明时用本地路径(见 `site/frameworks.ts`),不写 `npm i @zerx-icons/…` 或 `cargo add zerx-icons-nsh`。
 
@@ -37,7 +37,7 @@
 - **三段式**:解析校验 → IR → 每个目标一个 emitter。emitter 只读 IR,不读 SVG 文件,不互相依赖。框架差异留在 emitter 和适配包,不得进入源文件或 IR。
 - **生成物入库**:发布的 crate / npm 包不要求使用者运行生成器;CI 重新生成并比对,有差异即失败。生成必须确定:排序固定,不写时间戳和绝对路径。
 - **按需打包**:每个图标是独立的常量或模块。默认路径禁止引入全量表、全量枚举数据或按名字查找;这些只能放在显式开启的 feature / 子入口。
-- **不重造框架已有能力**:NSH 复用 `nsh-icon` 的 `Icon`,gpui-kit 实现 `IconNamed`,StencilKit 走 `stencil_icons_build::extend`。
+- **不重造框架已有能力**:NSH 复用 `nsh-icon` 的 `Icon`,gpui-kit 实现 `IconNamed`,Brayer 实现 `IconSet`,StencilKit 走 `stencil_icons_build::extend`。
 - **依赖隔离**:数据包不依赖任何 UI 框架;框架依赖只出现在对应适配包,静态图标使用者不得被迫引入动画或 3D 依赖。
 
 ## 图标源规范
@@ -63,9 +63,9 @@
 
 ## 特效
 
-- 源是受限的 GLSL,一份编译到 Web(原样)、NSH 与 gpui(WGSL);不为某个目标单独写着色器。
+- 源是受限的 GLSL,一份编译到 Web(原样)、NSH、gpui 与 Brayer(WGSL);不为某个目标单独写着色器。
 - 独立入口 `effects`,不与图标共用属性。
-- 改动后除 `bun run check` 外还要在 `crates/nsh` 跑 `cargo test`、在 `crates/gpui` 跑 `cargo test --features effects`:WGSL 能否编译、光晕是否出界只在那里检查。
+- 改动后除 `bun run check` 外还要在 `crates/nsh` 跑 `cargo test`、在 `crates/gpui` 与 `crates/brayer` 跑 `cargo test --features effects`:WGSL 能否编译、光晕是否出界只在那里检查。
 
 ## 组件
 
@@ -87,6 +87,7 @@
 - 官网展示的安装命令与代码都由 `site/frameworks.ts` 生成。改动后在一个全新项目里照着执行一遍,不能只看页面。
 - 适配包的 API 遵循所在框架习惯;图标名、默认尺寸与无障碍语义在各框架一致:无 `label` 即装饰性,对读屏隐藏;有 `label` 则作为图像朗读。
 - 新增目标框架 = 一个 emitter + 一个适配包 + 一个示例,不改源和其他 emitter。
+- 升级 Brayer 的步骤见 `docs/architecture.md` 的 Brayer 一节;`crates/brayer/src/tests/kit.rs` 的槽位清单失败时先补组件用例,不只改数字。
 - 渲染改动须在真实框架里截图比对。至少覆盖:16px 与 24px、浅色与深色、四种风格。
 - 引用框架 API 前先查该框架的源码或类型声明,不凭类比猜测。
 

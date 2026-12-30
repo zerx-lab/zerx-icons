@@ -1,0 +1,9 @@
+[package]
+name = "zerx-icons-brayer-example"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+brayer = { git = "https://github.com/zerx-lab/brayer", tag = "v0.1.0" }
+zerx-icons-brayer = { path = "../../crates/brayer", features = ["effects"] }
