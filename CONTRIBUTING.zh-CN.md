@@ -2,7 +2,7 @@
 
 [English](CONTRIBUTING.md) · **简体中文**
 
-新图标和新特效通过 [issue](https://github.com/zerx-lab/zerx-icons/issues/new/choose) 申请。你说清楚要什么,机器人负责画图、评审和合并。
+新图标和新特效通过 [issue](https://github.com/zerx-lab/zerx-ui/issues/new/choose) 申请。你说清楚要什么,机器人负责画图、评审和合并。
 
 ## 提需求
 

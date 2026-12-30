@@ -1,6 +1,6 @@
-# Zerx Icons
+# Zerx UI
 
-跨框架图标库:一份图标源,编译到 Web、NSH(nsh.dev)、StencilKit(tern 自研)、gpui / gpui-kit。后续支持 3D 图标。
+跨框架组件库,由图标库 Zerx Icons 扩展而来。目前只有图标与特效,组件尚未建立。图标部分:一份图标源,编译到 Web、NSH(nsh.dev)、StencilKit(tern 自研)、gpui / gpui-kit。后续支持 3D 图标。
 选型依据、各框架限制与路线图见 `docs/architecture.md`;改源格式、IR 或后端前先读它。
 特效(粒子、光、材质)的源格式、设计规则与各目标的限制见 `docs/effects.md`;改 `effects/` 前先读它。
 图标的隐喻、容器、配色、边距、居中,以及新风格与动画的规则见 `docs/icon-design.md`;画图标或改图标前先读它。操作流程见 `.omp/rules/icon-design.md`(omp:`rule://icon-design`),新增风格或动画见 `.omp/rules/icon-style-motion.md`。
@@ -9,7 +9,7 @@
 
 已有:128 个图标(文件类型、下载状态与设备,四种风格,全部带动画)、10 个状态徽标(`badges.json`)、29 个特效(`effects/`,Web、NSH 与 gpui)、解析校验与 IR(`compiler/`)、FluxDown 图标包(`packages/fluxdown/`)、Web 包(`packages/` 下的 `core`、`react`、`vue`、`svelte`、`solid`、`svg`)、NSH(`crates/nsh/`)、gpui 与 gpui-kit(`crates/gpui/`)、示例(`examples/`)、官网(`site/`)。StencilKit 后端尚未建立,下文对应的目录和包名是约定。
 
-仓库 `github.com/zerx-lab/zerx-icons`,许可证 Apache-2.0;官网 <https://icons.zerx.dev>,Cloudflare Pages 项目 `zerx-icons`。**所有包都没有发布**,写安装说明时用本地路径(见 `site/frameworks.ts`),不写 `npm i @zerx-icons/…` 或 `cargo add zerx-icons-nsh`。
+仓库 `github.com/zerx-lab/zerx-ui`,许可证 Apache-2.0;官网 <https://ui.zerx.dev>,旧域名 `icons.zerx.dev` 指向同一站点;Cloudflare Pages 项目仍叫 `zerx-icons`(项目名不能改)。**所有包都没有发布**,写安装说明时用本地路径(见 `site/frameworks.ts`),不写 `npm i @zerx-icons/…` 或 `cargo add zerx-icons-nsh`。
 
 | 命令 | 作用 |
 |---|---|
@@ -74,7 +74,7 @@
 ## 工程约定
 
 - 编译器与脚本用 TypeScript + Bun;原生适配用 Rust(edition 2024)。不要引入第二套脚本语言。
-- 命名:界面与文档里的产品名写 Zerx Icons;标识符用 npm `@zerx-icons/<target>`、crate `zerx-icons-<target>`。
+- 命名:界面与文档里的产品名写 Zerx UI,Zerx Icons 只指其中的图标包。图标包用 npm `@zerx-icons/<target>`、crate `zerx-icons-<target>`;组件包用 `@zerx-ui/<target>`、`zerx-ui-<target>`。
 - 官网展示的安装命令与代码都由 `site/frameworks.ts` 生成。改动后在一个全新项目里照着执行一遍,不能只看页面。
 - 适配包的 API 遵循所在框架习惯;图标名、默认尺寸与无障碍语义在各框架一致:无 `label` 即装饰性,对读屏隐藏;有 `label` 则作为图像朗读。
 - 新增目标框架 = 一个 emitter + 一个适配包 + 一个示例,不改源和其他 emitter。

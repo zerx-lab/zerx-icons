@@ -87,7 +87,7 @@ const PAGES = [
 function buildHeader(bar: HTMLElement) {
   const current = document.body.dataset["page"];
   const root = current === "home" ? "./" : "../";
-  const wordmark = create("a", "wordmark", "Zerx Icons");
+  const wordmark = create("a", "wordmark", "Zerx UI");
   wordmark.href = root;
   wordmark.translate = false;
   if (current === "home") wordmark.ariaCurrent = "page";

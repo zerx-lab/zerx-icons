@@ -1,26 +1,27 @@
 <p align="center">
-  <a href="https://icons.zerx.dev">
+  <a href="https://ui.zerx.dev">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
-      <img src="docs/assets/hero-light.svg" alt="Zerx Icons" width="100%">
+      <img src="docs/assets/hero-light.svg" alt="Zerx UI" width="100%">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <b>一份图标源，编译到你使用的每个框架。</b>
+  <b>一份源，编译到你使用的每个框架。</b><br>
+  跨框架组件库。目前提供图标与特效，组件随后推出。
 </p>
 
 <p align="center">
-  <a href="https://icons.zerx.dev"><img src="https://img.shields.io/badge/浏览-icons.zerx.dev-2F6BFF?style=flat-square" alt="在 icons.zerx.dev 浏览"></a>
+  <a href="https://ui.zerx.dev"><img src="https://img.shields.io/badge/浏览-ui.zerx.dev-2F6BFF?style=flat-square" alt="在 ui.zerx.dev 浏览"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/许可证-Apache--2.0-2EA56F?style=flat-square" alt="许可证：Apache-2.0"></a>
   <img src="https://img.shields.io/badge/图标-129-F27A1A?style=flat-square" alt="129 个图标">
   <img src="https://img.shields.io/badge/风格-4-8A5CF6?style=flat-square" alt="4 种风格">
 </p>
 
 <p align="center">
-  <a href="https://icons.zerx.dev/icons/">图标</a> ·
-  <a href="https://icons.zerx.dev/docs/">文档</a> ·
+  <a href="https://ui.zerx.dev/icons/">图标</a> ·
+  <a href="https://ui.zerx.dev/docs/">文档</a> ·
   <a href="README.md">English</a> ·
   <b>简体中文</b>
 </p>
@@ -44,7 +45,7 @@
 - **按需打包**：每个图标是独立的模块或常量，没用到的不进产物。
 - **各处一致**：名称、风格与属性在各框架里相同。
 - **自带动画**：每个图标都有悬停动画，并遵守系统的“减少动态效果”设置。
-- **实时特效**：29 个由着色器绘制的粒子、光与材质，用于加载、思考与聆听，支持 Web、NSH 与 gpui。颜色、动态、形状与玻璃罩均可调节，并可跟随声音。[浏览](https://icons.zerx.dev/effects/)
+- **实时特效**：29 个由着色器绘制的粒子、光与材质，用于加载、思考与聆听，支持 Web、NSH 与 gpui。颜色、动态、形状与玻璃罩均可调节，并可跟随声音。[浏览](https://ui.zerx.dev/effects/)
 - **状态徽标**：任意图标可叠加十种徽标之一，例如 `check`、`lock`、`alert`。
 - **编译器把关**：每次构建都校验边距、外轮廓、居中与配色。
 - **无障碍**：图标默认对读屏隐藏，设置 `label` 后才会朗读。
@@ -70,16 +71,16 @@
 把仓库克隆到应用旁边：
 
 ```sh
-git clone https://github.com/zerx-lab/zerx-icons.git
-cd zerx-icons
+git clone https://github.com/zerx-lab/zerx-ui.git
+cd zerx-ui
 bun install
 ```
 
 再到应用目录运行：
 
 ```sh
-bun run --cwd ../zerx-icons pack
-npm i ../zerx-icons/dist/react.tgz
+bun run --cwd ../zerx-ui pack
+npm i ../zerx-ui/dist/react.tgz
 ```
 
 ```jsx
@@ -88,11 +89,11 @@ import { FileImage } from "@zerx-icons/react/color";
 <FileImage size={32} label="图片" />
 ```
 
-其他框架的用法见[文档](https://icons.zerx.dev/docs/)。
+其他框架的用法见[文档](https://ui.zerx.dev/docs/)。
 
 ## 全部图标
 
-<a href="https://icons.zerx.dev/icons/">
+<a href="https://ui.zerx.dev/icons/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/gallery-dark.svg">
     <img src="docs/assets/gallery-light.svg" alt="全部 129 个图标的彩色风格" width="100%">
@@ -121,7 +122,7 @@ flowchart LR
 
 ## 申请图标
 
-用图标或特效表单提一个 [issue](https://github.com/zerx-lab/zerx-icons/issues/new/choose)。符合[规范](CONTRIBUTING.zh-CN.md)的需求会自动实现、评审并合并。
+用图标或特效表单提一个 [issue](https://github.com/zerx-lab/zerx-ui/issues/new/choose)。符合[规范](CONTRIBUTING.zh-CN.md)的需求会自动实现、评审并合并。
 
 ## 许可证
 

@@ -2,7 +2,7 @@
 
 **English** · [简体中文](CONTRIBUTING.zh-CN.md)
 
-Request new icons and effects through an [issue](https://github.com/zerx-lab/zerx-icons/issues/new/choose). You describe what you need; a bot draws, reviews and merges it.
+Request new icons and effects through an [issue](https://github.com/zerx-lab/zerx-ui/issues/new/choose). You describe what you need; a bot draws, reviews and merges it.
 
 ## Making a request
 

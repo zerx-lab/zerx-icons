@@ -5,8 +5,8 @@ import type { Category } from "./data.ts";
 export type Language = "zh" | "en";
 
 const zh = {
-  homeTitle: "Zerx Icons",
-  iconsTitle: "全部图标 · Zerx Icons",
+  homeTitle: "Zerx UI",
+  iconsTitle: "全部图标 · Zerx UI",
   toDark: "深色",
   toLight: "浅色",
   allIcons: "全部图标",
@@ -84,7 +84,7 @@ const zh = {
   motion: "悬停动画",
   play: "播放动画",
 
-  effectsTitle: "特效 · Zerx Icons",
+  effectsTitle: "特效 · Zerx UI",
   material: "材质",
   particle: "粒子",
   light: "光",
@@ -113,12 +113,12 @@ const zh = {
   glassSection: "玻璃罩",
   enableGlass: "开启玻璃罩",
 
-  docsTitle: "文档 · Zerx Icons",
+  docsTitle: "文档 · Zerx UI",
   contents: "目录",
   start: "开始",
   introduction: "介绍",
-  introductionText: "每个图标是一个独立模块，应用只包含用到的图标。各框架的名称、风格与属性一致。",
-  installText: "软件包还没有发布到 npm 和 crates.io，从本地仓库安装。把 zerx-icons 仓库放在应用旁边，先在仓库里安装一次依赖：",
+  introductionText: "Zerx UI 是跨框架组件库，目前提供图标与特效，组件随后推出。每个图标是一个独立模块，应用只包含用到的图标。各框架的名称、风格与属性一致。",
+  installText: "软件包还没有发布到 npm 和 crates.io，从本地仓库安装。把 zerx-ui 仓库放在应用旁边，先在仓库里安装一次依赖：",
   installMore: "再到应用目录运行所用框架的安装命令。bun 与 pnpm 用 add 代替 npm i。",
   naming: "名称",
   namingText: "导出名是图标名的 PascalCase：{example}。每种风格一个入口，同一图标在四个入口里同名。",
@@ -166,8 +166,8 @@ const zh = {
 export type MessageKey = keyof typeof zh;
 
 const en: Record<MessageKey, string> = {
-  homeTitle: "Zerx Icons",
-  iconsTitle: "All icons · Zerx Icons",
+  homeTitle: "Zerx UI",
+  iconsTitle: "All icons · Zerx UI",
   toDark: "Dark",
   toLight: "Light",
   allIcons: "All icons",
@@ -245,7 +245,7 @@ const en: Record<MessageKey, string> = {
   motion: "Hover motion",
   play: "Play motion",
 
-  effectsTitle: "Effects · Zerx Icons",
+  effectsTitle: "Effects · Zerx UI",
   material: "Material",
   particle: "Particle",
   light: "Light",
@@ -274,12 +274,12 @@ const en: Record<MessageKey, string> = {
   glassSection: "Glass shell",
   enableGlass: "Glass shell",
 
-  docsTitle: "Docs · Zerx Icons",
+  docsTitle: "Docs · Zerx UI",
   contents: "Contents",
   start: "Get started",
   introduction: "Introduction",
-  introductionText: "Each icon is its own module, so an app contains only the icons it uses. Names, styles and options are the same in every framework.",
-  installText: "The packages are not on npm or crates.io yet, so install them from a local copy of the repository. Put zerx-icons next to your app and install its dependencies once:",
+  introductionText: "Zerx UI is a cross-framework UI library. Icons and effects are here today; components come next. Each icon is its own module, so an app contains only the icons it uses. Names, styles and options are the same in every framework.",
+  installText: "The packages are not on npm or crates.io yet, so install them from a local copy of the repository. Put zerx-ui next to your app and install its dependencies once:",
   installMore: "Then run the install command of your framework in the app’s folder. With bun or pnpm, use add instead of npm i.",
   naming: "Names",
   namingText: "The export is the icon name in PascalCase: {example}. Each style has its own entry, and an icon has the same name in all four.",

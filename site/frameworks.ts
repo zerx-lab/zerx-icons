@@ -3,7 +3,7 @@ import { pascalCase } from "../compiler/names.ts";
 import type { Style } from "../compiler/svg.ts";
 
 /** 软件包还没有发布,从与应用同级的本地仓库安装。发布后只需改这里的几条命令。 */
-const REPOSITORY = "../zerx-icons";
+const REPOSITORY = "../zerx-ui";
 const installPackage = (id: string) => `bun run --cwd ${REPOSITORY} pack\nnpm i ${REPOSITORY}/dist/${id}.tgz`;
 
 export interface Sample {

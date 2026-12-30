@@ -1,26 +1,27 @@
 <p align="center">
-  <a href="https://icons.zerx.dev">
+  <a href="https://ui.zerx.dev">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
-      <img src="docs/assets/hero-light.svg" alt="Zerx Icons" width="100%">
+      <img src="docs/assets/hero-light.svg" alt="Zerx UI" width="100%">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <b>One icon source, compiled to every framework you use.</b>
+  <b>One source, compiled to every framework you use.</b><br>
+  A cross-framework UI library. Icons and effects are here today; components come next.
 </p>
 
 <p align="center">
-  <a href="https://icons.zerx.dev"><img src="https://img.shields.io/badge/browse-icons.zerx.dev-2F6BFF?style=flat-square" alt="Browse at icons.zerx.dev"></a>
+  <a href="https://ui.zerx.dev"><img src="https://img.shields.io/badge/browse-ui.zerx.dev-2F6BFF?style=flat-square" alt="Browse at ui.zerx.dev"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-2EA56F?style=flat-square" alt="License: Apache-2.0"></a>
   <img src="https://img.shields.io/badge/icons-129-F27A1A?style=flat-square" alt="129 icons">
   <img src="https://img.shields.io/badge/styles-4-8A5CF6?style=flat-square" alt="4 styles">
 </p>
 
 <p align="center">
-  <a href="https://icons.zerx.dev/icons/">Icons</a> ·
-  <a href="https://icons.zerx.dev/docs/">Docs</a> ·
+  <a href="https://ui.zerx.dev/icons/">Icons</a> ·
+  <a href="https://ui.zerx.dev/docs/">Docs</a> ·
   <b>English</b> ·
   <a href="README.zh-CN.md">简体中文</a>
 </p>
@@ -39,12 +40,12 @@
 | `duotone` | A stroke over a light fill | Follows text |
 | `color` | Gradients and depth | Its own palette |
 
-## Why Zerx Icons
+## Why Zerx UI
 
 - **Only what you use.** Each icon is its own module or constant, so the rest stays out of your bundle.
 - **The same everywhere.** Names, styles and options match across frameworks.
 - **Motion built in.** Every icon has a hover animation that respects the system's reduced-motion setting.
-- **Live effects.** 29 shader-drawn particles, lights and materials for loading, thinking and listening, on the Web, NSH and gpui. Each has adjustable color, motion, shape and a glass shell, and can follow sound. [Browse them](https://icons.zerx.dev/effects/).
+- **Live effects.** 29 shader-drawn particles, lights and materials for loading, thinking and listening, on the Web, NSH and gpui. Each has adjustable color, motion, shape and a glass shell, and can follow sound. [Browse them](https://ui.zerx.dev/effects/).
 - **Status badges.** Add one of ten badges, such as `check`, `lock` or `alert`, to any icon.
 - **Checked by the compiler.** Margins, keylines, centering and colors are validated on every build.
 - **Accessible.** An icon is hidden from screen readers until you give it a `label`.
@@ -70,16 +71,16 @@
 Clone the repository next to your app:
 
 ```sh
-git clone https://github.com/zerx-lab/zerx-icons.git
-cd zerx-icons
+git clone https://github.com/zerx-lab/zerx-ui.git
+cd zerx-ui
 bun install
 ```
 
 Then, in your app's folder:
 
 ```sh
-bun run --cwd ../zerx-icons pack
-npm i ../zerx-icons/dist/react.tgz
+bun run --cwd ../zerx-ui pack
+npm i ../zerx-ui/dist/react.tgz
 ```
 
 ```jsx
@@ -88,11 +89,11 @@ import { FileImage } from "@zerx-icons/react/color";
 <FileImage size={32} label="Image" />
 ```
 
-Every other framework is covered in the [docs](https://icons.zerx.dev/docs/).
+Every other framework is covered in the [docs](https://ui.zerx.dev/docs/).
 
 ## All icons
 
-<a href="https://icons.zerx.dev/icons/">
+<a href="https://ui.zerx.dev/icons/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/gallery-dark.svg">
     <img src="docs/assets/gallery-light.svg" alt="All 129 icons in the color style" width="100%">
@@ -121,7 +122,7 @@ Draw in `icons/<name>/` and never edit generated files. Before drawing, read the
 
 ## Request an icon
 
-Open an [issue](https://github.com/zerx-lab/zerx-icons/issues/new/choose) with the icon or effect form. Requests that follow the [rules](CONTRIBUTING.md) are drawn, reviewed and merged automatically.
+Open an [issue](https://github.com/zerx-lab/zerx-ui/issues/new/choose) with the icon or effect form. Requests that follow the [rules](CONTRIBUTING.md) are drawn, reviewed and merged automatically.
 
 ## License
 

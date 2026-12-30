@@ -55,7 +55,7 @@ body:
     attributes:
       label: 确认 / Confirm
       options:
-        - label: 我在[图标库](https://icons.zerx.dev/icons/)里搜过,没有相同含义的图标。 / I searched the library and found no icon with this meaning.
+        - label: 我在[图标库](https://ui.zerx.dev/icons/)里搜过,没有相同含义的图标。 / I searched the library and found no icon with this meaning.
           required: true
         - label: 这不是品牌商标或产品标志。 / This is not a brand or product logo.
           required: true

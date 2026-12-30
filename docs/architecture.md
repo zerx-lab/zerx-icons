@@ -175,7 +175,7 @@ IR 只描述"哪个部件的哪个属性如何随时间变化",由各后端用�
 ## 待定
 
 - 图形来源:完全自绘,还是以 Lucide 等开源集为底。影响许可证声明和视觉辨识度;源规范与 Lucide 网格一致,两条路都可行。
-- npm 组织 `@zerx-icons` 是否可注册。调研时 crates.io 上没有 `zerx-icons`,npm 上没有 `zerx-icons` 与 `@zerx-icons/core`。
+- npm 组织 `@zerx-ui` 与 `@zerx-icons` 是否可注册。2026-12-30 查询时,npm 上没有 `zerx-ui`、`@zerx-ui/core`、`@zerx-ui/react`,crates.io 上没有 `zerx-ui` 与 `zerx-icons`。
 - 3D 离线渲染工具(Blender 无界面模式或其他)。
 
 ## 参考

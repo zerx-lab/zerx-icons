@@ -95,7 +95,7 @@
       },
     },
     "site": {
-      "name": "@zerx-icons/site",
+      "name": "@zerx-ui/site",
       "dependencies": {
         "@fontsource-variable/host-grotesk": "^6.0.0",
       },
@@ -276,8 +276,6 @@
 
     "@zerx-icons/react": ["@zerx-icons/react@workspace:packages/react"],
 
-    "@zerx-icons/site": ["@zerx-icons/site@workspace:site"],
-
     "@zerx-icons/solid": ["@zerx-icons/solid@workspace:packages/solid"],
 
     "@zerx-icons/svelte": ["@zerx-icons/svelte@workspace:packages/svelte"],
@@ -285,6 +283,8 @@
     "@zerx-icons/svg": ["@zerx-icons/svg@workspace:packages/svg"],
 
     "@zerx-icons/vue": ["@zerx-icons/vue@workspace:packages/vue"],
+
+    "@zerx-ui/site": ["@zerx-ui/site@workspace:site"],
 
     "acorn": ["acorn@8.19.2", "", { "bin": { "acorn": "bin/acorn" } }, "sha512-UlXz1bm+5jr58+6wbIbp2doUeFW8j+aQzLQjdP5o3jymYJ4GzQcYgqEKrMXG+4GSaQ3UB6pF6TmtxQwLmLq6gA=="],
 

@@ -38,7 +38,7 @@ function hero(theme: Theme): string {
   const [columns, rows, tile, gap] = [7, 4, 76, 12];
   const left = WIDTH - 44 - columns * tile - (columns - 1) * gap;
   const step = icons.length / (columns * rows);
-  let body = label("Zerx Icons", 56, 186, 72, 700, theme.ink);
+  let body = label("Zerx UI", 56, 186, 72, 700, theme.ink);
   body += label(`${icons.length} icons · ${STYLES.length} styles · 24 × 24 grid`, 60, 232, 22, 400, theme.quiet);
   STYLES.forEach((style, index) => {
     body += place(named("file-image"), style, 60 + index * 60, 264, 40);
@@ -49,7 +49,7 @@ function hero(theme: Theme): string {
     const y = 44 + Math.floor(index / columns) * (tile + gap);
     body += `<rect x="${x}" y="${y}" width="${tile}" height="${tile}" rx="18" fill="${theme.tile}"/>${place(icon, "color", x + 16, y + 16, 44)}`;
   }
-  return frame(88 + rows * tile + (rows - 1) * gap, "Zerx Icons", theme, body);
+  return frame(88 + rows * tile + (rows - 1) * gap, "Zerx UI", theme, body);
 }
 
 /** 同一组图标的四种风格,每行一种。 */

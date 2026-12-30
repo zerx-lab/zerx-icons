@@ -69,7 +69,7 @@ section(
   "install",
   () => caption("installHeading"),
   create("p", "", caption("installText")),
-  codeBlock("git clone https://github.com/zerx-lab/zerx-icons.git\ncd zerx-icons\nbun install").node,
+  codeBlock("git clone https://github.com/zerx-lab/zerx-ui.git\ncd zerx-ui\nbun install").node,
   create("p", "", caption("installMore")),
 );
 section(
