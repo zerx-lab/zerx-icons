@@ -15,13 +15,31 @@
 main > section + section {
   margin-block-start: clamp(20px, 2.4vw, 32px);
 }
-h2 {
+h2,
+h3 {
   font-weight: 620;
 }
+.caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
 
-/* ───────── 首屏 ───────── */
+  .quiet {
+    color: var(--quiet);
+    font-weight: 420;
+  }
+}
+a:hover > .caption > span:first-child {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
 
-.hero {
+/* ───────── 首屏,以及图标与特效两节:左侧文字,右侧实物 ───────── */
+
+.hero,
+.feature {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   gap: clamp(32px, 5vw, 80px);
@@ -36,10 +54,16 @@ h2 {
   gap: 24px;
 
   h1 {
-    font-size: clamp(2.5rem, 1rem + 4.4vw, 4.5rem);
+    /* 上限按两栏时最长的一行定,英文标题不折行。 */
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
     font-weight: 620;
     line-height: 1.12;
     letter-spacing: -0.04em;
+  }
+  h2 {
+    font-size: clamp(2rem, 1rem + 2.6vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
   }
   p {
     max-inline-size: 34em;
@@ -61,6 +85,65 @@ h2 {
   .install {
     inline-size: min(100%, 520px);
     margin-block-start: 8px;
+  }
+}
+.parts {
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+
+  li {
+    display: grid;
+  }
+  a,
+  .planned {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 20px;
+    padding: 16px 20px 20px;
+    text-decoration: none;
+  }
+  a:focus-visible {
+    outline-offset: -3px;
+  }
+  .planned {
+    grid-column: 1 / -1;
+  }
+  canvas {
+    place-self: center;
+    inline-size: min(100%, 220px);
+    aspect-ratio: 1;
+  }
+}
+/* 每行一种风格,每列一个图标。 */
+.specimen {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  place-items: center;
+
+  svg {
+    inline-size: min(100%, 40px);
+    block-size: auto;
+    aspect-ratio: 1;
+  }
+}
+.blueprint {
+  inline-size: 100%;
+  block-size: auto;
+  fill: var(--page);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+
+  .guides {
+    stroke: var(--rule);
+    stroke-width: 1;
+  }
+  .current {
+    fill: var(--tile);
+    stroke: none;
+  }
+  .bars {
+    stroke: var(--quiet);
+    stroke-width: 4;
   }
 }
 .heading-icon {
@@ -98,6 +181,10 @@ h2 {
   a svg {
     inline-size: 38%;
     block-size: 38%;
+  }
+  canvas {
+    inline-size: 76%;
+    aspect-ratio: 1;
   }
 }
 .subject {
@@ -159,7 +246,7 @@ h2 {
 .matrix {
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
 
-  h2 {
+  h3 {
     grid-column: 1 / -1;
     padding: 24px;
     font-size: 1.5rem;
@@ -355,38 +442,13 @@ h2 {
   a:focus-visible {
     outline-offset: -3px;
   }
-  a:hover .caption span:first-child {
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
-  }
-  .caption,
   .samples {
     display: flex;
     justify-content: space-between;
   }
-  .caption {
-    font-weight: 560;
-    font-variant-numeric: tabular-nums;
-  }
-  .quiet {
-    color: var(--quiet);
-    font-weight: 420;
-  }
   svg {
     inline-size: 32px;
     block-size: 32px;
-  }
-  .effects {
-    grid-column: 1 / -1;
-
-    .samples {
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-    canvas {
-      inline-size: 80px;
-      block-size: 80px;
-    }
   }
 }
 
@@ -406,7 +468,8 @@ footer {
   }
 }
 @media (max-width: 860px) {
-  .hero {
+  .hero,
+  .feature {
     grid-template-columns: minmax(0, 1fr);
   }
   .showcase .choices {
@@ -414,8 +477,14 @@ footer {
   }
 }
 @media (max-width: 560px) {
-  .tiles {
+  .tiles:not(.live) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .parts :is(a, .planned) {
+    padding: 12px 14px 16px;
+  }
+  .specimen {
+    gap: 12px;
   }
   .facts {
     grid-template-columns: minmax(0, 1fr);
@@ -424,7 +493,7 @@ footer {
   .matrix {
     grid-template-columns: 88px minmax(0, 1fr);
 
-    h2 {
+    h3 {
       padding: 20px 16px;
     }
   }

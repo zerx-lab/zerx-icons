@@ -22,18 +22,63 @@
         <div class="intro">
           <h1>
             <span data-i18n="headingFirst"></span>
-            <span class="heading-icon" id="heading-icon" aria-hidden="true"></span>
             <br />
             <span data-i18n="headingSecond"></span>
           </h1>
-          <p id="lede"></p>
+          <p data-i18n="homeLede"></p>
+          <a class="button primary" href="docs/" data-i18n="getStarted"></a>
+          <div class="install" id="install"></div>
+        </div>
+
+        <ul class="cells parts">
+          <li>
+            <a href="icons/">
+              <span class="caption"><span data-i18n="icons"></span><span class="quiet" id="icon-count"></span></span>
+              <span class="specimen" id="specimen" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li>
+            <a href="effects/">
+              <span class="caption"><span data-i18n="effects"></span><span class="quiet" id="effect-count"></span></span>
+              <canvas id="hero-effect" aria-hidden="true"></canvas>
+            </a>
+          </li>
+          <li class="planned">
+            <span class="caption"><span data-i18n="components"></span><span class="quiet" data-i18n="inDevelopment"></span></span>
+            <!-- 组件还没有实现,只画线框。 -->
+            <svg class="blueprint" viewBox="0 0 640 176" aria-hidden="true">
+              <path class="guides" d="M0 32H640M0 72H640M0 108H640M0 148H640M24 0V176M288 0V176M440 0V176M616 0V176" />
+              <rect x="24" y="32" width="120" height="40" />
+              <rect x="168" y="32" width="120" height="40" rx="20" />
+              <rect x="320" y="32" width="72" height="40" rx="20" />
+              <circle cx="372" cy="52" r="13" />
+              <rect x="24" y="108" width="264" height="40" />
+              <path d="M40 118V138" />
+              <rect x="320" y="114" width="28" height="28" />
+              <path d="M327 128L332 133L341 123" />
+              <circle cx="378" cy="128" r="14" />
+              <circle cx="378" cy="128" r="5" />
+              <rect class="sheet" x="440" y="20" width="176" height="136" />
+              <rect class="current" x="446" y="58" width="164" height="30" />
+              <path class="bars" d="M62 52H106M206 52H250M52 128H132M458 42H530M458 73H556M458 104H514M458 135H540" />
+            </svg>
+          </li>
+        </ul>
+      </section>
+
+      <section class="feature">
+        <div class="intro">
+          <h2>
+            <span data-i18n="icons"></span>
+            <span class="heading-icon" id="heading-icon" aria-hidden="true"></span>
+          </h2>
+          <p id="icons-lede"></p>
           <search>
             <form action="icons/">
               <input class="search" type="search" name="q" autocomplete="off" spellcheck="false" data-i18n-label="searchAll" data-i18n-placeholder="searchAll" />
             </form>
           </search>
-          <a class="button primary" href="icons/" data-i18n="browse"></a>
-          <div class="install" id="install"></div>
+          <a class="button" href="icons/" data-i18n="browse"></a>
         </div>
 
         <div class="showcase">
@@ -50,7 +95,7 @@
       </section>
 
       <section class="cells matrix">
-        <h2 data-i18n="sameShape"></h2>
+        <h3 data-i18n="sameShape"></h3>
         <dl class="methods" id="methods"></dl>
         <div class="compare" id="compare">
           <div class="chart on-light" aria-hidden="true"></div>
@@ -61,12 +106,12 @@
 
       <section class="cells facts">
         <div>
-          <h2 data-i18n="sizes"></h2>
+          <h3 data-i18n="sizes"></h3>
           <p data-i18n="sizesNote"></p>
           <div class="figure sizes" id="sizes" aria-hidden="true"></div>
         </div>
         <div id="tint">
-          <h2 data-i18n="tint"></h2>
+          <h3 data-i18n="tint"></h3>
           <p data-i18n="tintNote"></p>
           <div class="figure tinted" id="tinted" aria-hidden="true"></div>
           <fieldset class="swatches" id="swatches">
@@ -74,20 +119,29 @@
           </fieldset>
         </div>
         <div>
-          <h2 data-i18n="keylines"></h2>
+          <h3 data-i18n="keylines"></h3>
           <p data-i18n="keylinesNote"></p>
           <div class="figure keylines" id="keylines" aria-hidden="true"></div>
         </div>
         <div>
-          <h2 data-i18n="palette"></h2>
+          <h3 data-i18n="palette"></h3>
           <p data-i18n="paletteNote"></p>
           <div class="figure palette" id="palette" aria-hidden="true"></div>
         </div>
       </section>
 
       <section>
-        <h2 class="heading" data-i18n="categories"></h2>
+        <h3 class="heading" data-i18n="categories"></h3>
         <ul class="cells categories" id="categories"></ul>
+      </section>
+
+      <section class="feature">
+        <div class="intro">
+          <h2 data-i18n="effects"></h2>
+          <p id="effects-lede"></p>
+          <a class="button" href="effects/" data-i18n="browseEffects"></a>
+        </div>
+        <div class="cells tiles live" id="effects"></div>
       </section>
     </main>
 
