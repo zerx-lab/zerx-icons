@@ -3,6 +3,7 @@
 跨框架组件库,由图标库 Zerx Icons 扩展而来。目前只有图标与特效,组件尚未建立。图标部分:一份图标源,编译到 Web、NSH(nsh.dev)、StencilKit(tern 自研)、gpui / gpui-kit。后续支持 3D 图标。
 选型依据、各框架限制与路线图见 `docs/architecture.md`;改源格式、IR 或后端前先读它。
 特效(粒子、光、材质)的源格式、设计规则与各目标的限制见 `docs/effects.md`;改 `effects/` 前先读它。
+组件的交互手感、决定权边界、开发流程与验收见 `docs/component-design.md`;写组件、交互原语或动效 token 前先读它。操作流程见 `.omp/rules/component-design.md`(omp:`rule://component-design`)。
 图标的隐喻、容器、配色、边距、居中,以及新风格与动画的规则见 `docs/icon-design.md`;画图标或改图标前先读它。操作流程见 `.omp/rules/icon-design.md`(omp:`rule://icon-design`),新增风格或动画见 `.omp/rules/icon-style-motion.md`。
 
 ## 当前状态
@@ -65,6 +66,14 @@
 - 源是受限的 GLSL,一份编译到 Web(原样)、NSH 与 gpui(WGSL);不为某个目标单独写着色器。
 - 独立入口 `effects`,不与图标共用属性。
 - 改动后除 `bun run check` 外还要在 `crates/nsh` 跑 `cargo test`、在 `crates/gpui` 跑 `cargo test --features effects`:WGSL 能否编译、光晕是否出界只在那里检查。
+
+## 组件
+
+- 手感只来自公用原语与动效 token。组件里不写时长、曲线、弹簧参数,不直接调用框架的动画 API。
+- 每个组件先写 `components/<name>/craft.md`(手感记录),再写代码;各框架的实现以它为准。实现放 `packages/ui-<target>/` 与 `crates/ui-<target>/`。
+- 标杆组件 `Button`、`Menu`、`Dialog` 经用户试用确认后,才批量开发其他组件。
+- 改 token 数值、原语行为或放宽检查,先征得用户同意。
+- 手感反馈要写回原语、token 或规范,不只改一个组件。AI 不自行宣布"手感流畅"。
 
 ## 3D 图标
 
