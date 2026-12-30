@@ -1,7 +1,7 @@
 // 「全部图标」页的数据:一份只含文字的索引,加上按风格切片的 SVG。
 // 索引一次取完,用来搜索;SVG 只取看得见的那几片,图标再多首屏也不变重。
 import type { Icon, IconMeta } from "../compiler/ir.ts";
-import { webSvg } from "../compiler/emit/web.ts";
+import { motionSvg } from "../compiler/motion-css.ts";
 import { CATEGORIES } from "../compiler/ir.ts";
 import { serializeSvg, STYLES, type Style } from "../compiler/svg.ts";
 
@@ -47,7 +47,7 @@ export function ordered(icons: readonly Icon[]): Icon[] {
 }
 
 export function markup(icon: Icon, style: Style): string | null {
-  return icon.svg[style] ? serializeSvg(webSvg(icon, style).moving, "zx-", true) : null;
+  return icon.svg[style] ? serializeSvg(motionSvg(icon, style).moving, "zx-", true) : null;
 }
 
 /** 取自彩色版第一条渐变:浅色主题用深端,深色主题用浅端。 */
