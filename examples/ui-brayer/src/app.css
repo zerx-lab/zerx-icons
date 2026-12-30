@@ -1,0 +1,65 @@
+body {
+	margin: 0;
+	font-size: 14px;
+}
+
+/* 示例居中;比视口高时从顶部排,整块可以滚动。Brayer 的 margin: auto 在溢出时会算成负值、切掉顶部,
+   所以竖直方向用 min-height 加 justify-content 居中。 */
+#stage {
+	display: flex;
+	flex: 1;
+	min-width: 0;
+	overflow: auto;
+
+	> .demo {
+		display: flex;
+		flex-direction: column;
+		flex-shrink: 0;
+		/* 默认的 stretch 会把高度定死在视口高,内容比它高时居中会切掉顶部。 */
+		align-self: flex-start;
+		justify-content: center;
+		min-height: 100%;
+		margin: 0 auto;
+		padding: 16px;
+		max-width: 100%;
+		box-sizing: border-box;
+	}
+}
+
+#stage.solo {
+	height: 100vh;
+}
+
+.shell {
+	display: flex;
+	height: 100vh;
+
+	> nav {
+		display: flex;
+		flex-direction: column;
+		flex: none;
+		gap: 2px;
+		width: 220px;
+		padding: 8px;
+		overflow: auto;
+		border-right: 1px solid var(--zx-border);
+
+		> button {
+			border: 0;
+			padding: 6px 10px;
+			border-radius: var(--zx-radius-item);
+			background: transparent;
+			color: var(--zx-muted-foreground);
+			font: inherit;
+			text-align: left;
+
+			&[aria-current='page'] {
+				color: var(--zx-foreground);
+			}
+
+			&:focus-visible {
+				outline: 1px solid var(--zx-focus-ring);
+			}
+		}
+	}
+}

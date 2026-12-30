@@ -1,0 +1,88 @@
+/* 依赖 button.css。手感记录见 components/toolbar/craft.md。 */
+
+/* 外框圆角 = 项圆角 + 4px 内边距 + 1px 边框;直角时保持 1,胶囊时全圆。 */
+:root,
+[data-zx-radius='rounded'] {
+	--zx-toolbar-radius: 13px;
+}
+
+[data-zx-radius='sharp'] {
+	--zx-toolbar-radius: 1px;
+}
+
+[data-zx-radius='pill'] {
+	--zx-toolbar-radius: 9999px;
+}
+
+:root,
+[data-zx-size='default'] {
+	--zx-toolbar-separator: 20px;
+}
+
+[data-zx-size='compact'] {
+	--zx-toolbar-separator: 16px;
+}
+
+.zx-toolbar {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	align-self: center;
+	gap: 2px;
+	max-width: 100%;
+	font-family: var(--zx-font-sans);
+
+	&[data-orientation='vertical'] {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	&[data-variant='outline'] {
+		padding: 4px;
+		border: 1px solid var(--zx-border);
+		border-radius: var(--zx-toolbar-radius);
+	}
+
+	> .zx-highlight {
+		border-radius: var(--zx-radius-control);
+	}
+}
+
+.zx-toolbar-group {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+}
+
+.zx-toolbar[data-orientation='vertical'] .zx-toolbar-group {
+	flex-direction: column;
+	align-items: stretch;
+}
+
+.zx-toolbar-separator {
+	flex: none;
+	align-self: center;
+	width: 1px;
+	height: var(--zx-toolbar-separator);
+	margin: 0 4px;
+	background-color: var(--zx-border);
+}
+
+.zx-toolbar[data-orientation='vertical'] .zx-toolbar-separator {
+	width: var(--zx-toolbar-separator);
+	height: 1px;
+	margin: 4px 0;
+}
+
+/* 悬停底只有整条共用的那一层;按下与保持态仍由按钮自己画。 */
+.zx-toolbar .zx-button[data-toolbar-item]:hover:where(:not([data-pressed], [data-active], [aria-expanded='true'])) {
+	--zx-button-bg: transparent;
+}
+
+.zx-toolbar .zx-button[data-toolbar-item]:is([data-highlighted], [data-active], [aria-expanded='true']) {
+	color: var(--zx-foreground);
+}
+
+.zx-toolbar .zx-button[data-toolbar-item][data-highlighted] > [data-part='content'] > [data-part$='icon'] > svg {
+	stroke-width: 1.3333;
+}

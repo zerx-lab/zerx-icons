@@ -1,0 +1,494 @@
+/* 依赖 base.css。手感记录见 components/calendar/craft.md。 */
+@import "./button.css";
+
+:root,
+[data-zx-size="default"] {
+  --zx-calendar-cell-default: 36px;
+}
+[data-zx-size="compact"] {
+  --zx-calendar-cell-default: 32px;
+}
+
+.zx-calendar {
+  --zx-calendar-size: var(--zx-calendar-cell, var(--zx-calendar-cell-default));
+  --zx-calendar-week: round(down, calc(var(--zx-calendar-size) * 0.8), 1px);
+  --zx-calendar-wn: calc(var(--zx-calendar-size) * 0.75);
+  --zx-calendar-radius: var(--zx-radius-item);
+  --zx-calendar-ring-radius: var(--zx-radius-focus);
+  --zx-calendar-columns: repeat(7, var(--zx-calendar-size));
+
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  padding: 8px;
+  color: var(--zx-foreground);
+  font-family: var(--zx-font-sans);
+  font-size: var(--zx-fs-body);
+  line-height: var(--zx-lh-body);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+:root[data-zx-radius="pill"] .zx-calendar,
+[data-zx-radius="pill"] .zx-calendar {
+  --zx-calendar-radius: 9999px;
+  --zx-calendar-ring-radius: 9999px;
+}
+[data-zx-radius="sharp"] .zx-calendar {
+  --zx-calendar-ring-radius: 3px;
+}
+.zx-calendar[data-week-numbers] {
+  --zx-calendar-columns: var(--zx-calendar-wn) repeat(7, var(--zx-calendar-size));
+}
+.zx-calendar[data-fill] {
+  display: block;
+  width: 100%;
+  --zx-calendar-columns: repeat(7, minmax(0, 1fr));
+}
+.zx-calendar[data-fill][data-week-numbers] {
+  --zx-calendar-columns: var(--zx-calendar-wn) repeat(7, minmax(0, 1fr));
+}
+
+/* ── 布局 ── */
+.zx-calendar [data-part="months"] {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
+  row-gap: 16px;
+}
+.zx-calendar[data-layout="vertical"] [data-part="months"] {
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+.zx-calendar [data-part="month"] {
+  display: flex;
+  flex-direction: column;
+}
+.zx-calendar[data-fill] [data-part="month"] {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.zx-calendar[data-layout="vertical"][data-fill] [data-part="month"] {
+  flex-basis: auto;
+}
+
+/* ── 标题 ── */
+.zx-calendar [data-part="caption"] {
+  display: grid;
+  align-items: center;
+  height: var(--zx-calendar-size);
+  margin-bottom: 4px;
+  padding-inline-start: 8px;
+  text-align: start;
+  font-weight: var(--zx-fw-semibold);
+  font-variation-settings: "opsz" var(--zx-opsz-semibold);
+}
+.zx-calendar [data-part="title"] {
+  grid-area: 1 / 1;
+  text-box: trim-both cap alphabetic;
+  white-space: nowrap;
+}
+.zx-calendar[data-layout="horizontal"] [data-part="caption"] {
+  padding-inline: 0;
+  text-align: center;
+}
+.zx-calendar[data-week-numbers] [data-part="caption"] {
+  padding-inline-start: calc(var(--zx-calendar-wn) + 8px);
+}
+.zx-calendar[data-layout="horizontal"][data-week-numbers] [data-part="caption"] {
+  padding-inline-start: var(--zx-calendar-wn);
+}
+/* 滑动中的标题只在箭头一侧被遮住;遮罩比标题宽三倍,跨槽滑动的标题不会被裁掉。 */
+.zx-calendar[data-sliding]:not([data-layout="vertical"]) [data-part="caption"] {
+  --zx-calendar-arrows: calc(var(--zx-calendar-size) * 2 + 8px);
+  --zx-calendar-caption-mask: linear-gradient(
+    to left,
+    transparent calc(100% / 3 + var(--zx-calendar-arrows)),
+    #000 calc(100% / 3 + var(--zx-calendar-arrows) + 24px)
+  );
+  -webkit-mask: var(--zx-calendar-caption-mask) center / 300% 100% no-repeat no-clip;
+  mask: var(--zx-calendar-caption-mask) center / 300% 100% no-repeat no-clip;
+}
+.zx-calendar[data-sliding]:not([data-layout="vertical"]):dir(rtl) [data-part="caption"],
+.zx-calendar[data-sliding][data-layout="horizontal"] [data-part="sticky-weekdays"] + [data-part="month"] [data-part="caption"] {
+  --zx-calendar-caption-mask: linear-gradient(
+    to right,
+    transparent calc(100% / 3 + var(--zx-calendar-arrows)),
+    #000 calc(100% / 3 + var(--zx-calendar-arrows) + 24px)
+  );
+}
+.zx-calendar[data-sliding][data-layout="horizontal"]:dir(rtl) [data-part="sticky-weekdays"] + [data-part="month"] [data-part="caption"] {
+  --zx-calendar-caption-mask: linear-gradient(
+    to left,
+    transparent calc(100% / 3 + var(--zx-calendar-arrows)),
+    #000 calc(100% / 3 + var(--zx-calendar-arrows) + 24px)
+  );
+}
+.zx-calendar[data-sliding][data-layout="horizontal"] [data-part="caption"] {
+  --zx-calendar-arrows: var(--zx-calendar-size);
+}
+.zx-calendar[data-sliding][data-layout="horizontal"][data-week-numbers] [data-part="caption"] {
+  --zx-calendar-arrows: calc(var(--zx-calendar-size) + var(--zx-calendar-wn));
+}
+
+/* ── 翻页按钮 ── */
+.zx-calendar [data-part="nav"] {
+  position: absolute;
+  top: 8px;
+  inset-inline: 8px;
+  z-index: 4;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+.zx-calendar[data-layout="horizontal"] [data-part="nav"] {
+  justify-content: space-between;
+}
+.zx-calendar[data-layout="horizontal"][data-week-numbers] [data-part="nav"] {
+  inset-inline-start: calc(8px + var(--zx-calendar-wn));
+}
+.zx-calendar [data-part="nav"] .zx-button {
+  --zx-button-hover: transparent;
+  width: var(--zx-calendar-column, var(--zx-calendar-size));
+  max-width: var(--zx-calendar-size);
+  height: var(--zx-calendar-size);
+  border-radius: var(--zx-radius-item);
+  color: var(--zx-muted-foreground);
+  pointer-events: auto;
+}
+.zx-calendar [data-part="nav"] .zx-button:hover {
+  color: var(--zx-foreground);
+}
+/* 铺满时每个箭头占一个日列并居中。 */
+.zx-calendar[data-fill] [data-part="nav"] .zx-button {
+  margin-inline: max(0px, calc((var(--zx-calendar-column, var(--zx-calendar-size)) - var(--zx-calendar-size)) / 2));
+}
+.zx-calendar [data-part="nav"] .zx-button[data-disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+.zx-calendar [data-part="nav"] svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 1.5;
+}
+.zx-calendar [data-part="nav"] .zx-button:hover svg {
+  stroke-width: 2;
+}
+.zx-calendar [data-direction="previous"] svg {
+  rotate: 180deg;
+}
+.zx-calendar:dir(rtl) [data-direction="previous"] svg {
+  rotate: 0deg;
+}
+.zx-calendar:dir(rtl) [data-direction="next"] svg {
+  rotate: 180deg;
+}
+.zx-calendar[data-layout="vertical"] [data-part="nav"] [data-direction="previous"] svg {
+  rotate: -90deg;
+}
+.zx-calendar[data-layout="vertical"] [data-part="nav"] [data-direction="next"] svg {
+  rotate: 90deg;
+}
+/* 名字不叫 highlight,base.css 的通用定位管不到它:不脱离文档流就会占掉一个弹性槽位,把箭头挤到中间。 */
+.zx-calendar [data-part="nav-highlight"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  background: var(--zx-hover);
+  border-radius: var(--zx-radius-item);
+  pointer-events: none;
+}
+
+/* ── 周网格 ── */
+.zx-calendar [data-part="clip"] {
+  display: grid;
+  align-items: start;
+}
+.zx-calendar[data-sliding]:not([data-layout="vertical"]) [data-part="clip"] {
+  clip-path: inset(0 -100vw);
+}
+.zx-calendar[data-sliding] {
+  overflow: clip;
+}
+.zx-calendar[data-sliding]:not([data-layout="vertical"]) {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8px, #000 calc(100% - 8px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8px, #000 calc(100% - 8px), transparent);
+}
+.zx-calendar[data-fill] [data-part="week"] {
+  height: auto;
+}
+.zx-calendar[data-layout="horizontal"]:not([data-fill]) [data-part="body"] {
+  min-height: calc(var(--zx-calendar-size) * var(--zx-calendar-rows));
+}
+.zx-calendar [data-part="weeks"] {
+  grid-area: 1 / 1;
+}
+.zx-calendar [data-part="weekdays"],
+.zx-calendar [data-part="week"],
+.zx-calendar [data-part="sticky-weekdays"] {
+  display: grid;
+  grid-template-columns: var(--zx-calendar-columns);
+}
+.zx-calendar [data-part="weekdays"],
+.zx-calendar [data-part="sticky-weekdays"] {
+  height: var(--zx-calendar-week);
+  align-items: center;
+  color: var(--zx-muted-foreground);
+  font-size: var(--zx-fs-caption);
+  line-height: var(--zx-lh-caption);
+}
+.zx-calendar [data-part="week"] {
+  height: var(--zx-calendar-size);
+}
+.zx-calendar [data-part="week-number"] {
+  align-self: center;
+  color: var(--zx-muted-foreground);
+  font-size: var(--zx-fs-caption);
+  opacity: 0.6;
+}
+.zx-calendar [data-part="sticky-weekdays"] {
+  display: none;
+}
+.zx-calendar[data-layout="vertical"] [data-part="sticky-weekdays"] {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: grid;
+  margin-block: calc(var(--zx-calendar-size) + 4px) -16px;
+  background: var(--zx-calendar-surface, var(--zx-background));
+}
+.zx-calendar[data-layout="vertical"] [data-part="weekdays"] {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.zx-calendar[data-layout="vertical"] [data-part="sticky-weekdays"] + [data-part="month"] [data-part="caption"] {
+  margin-top: calc(var(--zx-calendar-week) * -1 - var(--zx-calendar-size) - 4px);
+  margin-bottom: calc(var(--zx-calendar-week) + 4px);
+}
+/*
+ * 竖向翻月时的遮罩,三层:标题行在箭头处开一个柔边缺口;粘住的星期行保持清晰;
+ * 星期行下 16px 起淡入,底部多留 24px 给淡出。`--zx-calendar-head` 是星期行底边的位置,由行为写入。
+ */
+.zx-calendar[data-layout="vertical"][data-sliding] [data-part="months"] {
+  --zx-calendar-hole: calc(var(--zx-calendar-size) * 2 + 8px);
+  --zx-calendar-hole-to: to right;
+  padding-block-end: 24px;
+  margin-block-end: -24px;
+  --zx-calendar-slide-mask:
+    linear-gradient(var(--zx-calendar-hole-to), #000 calc(100% - var(--zx-calendar-hole) - 24px), transparent calc(100% - var(--zx-calendar-hole))) 0 0 /
+      100% calc(var(--zx-calendar-head) - var(--zx-calendar-week)) no-repeat,
+    linear-gradient(#000, #000) 0 calc(var(--zx-calendar-head) - var(--zx-calendar-week)) / 100% var(--zx-calendar-week) no-repeat,
+    linear-gradient(
+      transparent calc(var(--zx-calendar-head) + 16px),
+      #000 calc(var(--zx-calendar-head) + 16px + var(--zx-calendar-size) / 4),
+      #000 calc(100% - 24px),
+      transparent
+    );
+  -webkit-mask: var(--zx-calendar-slide-mask);
+  mask: var(--zx-calendar-slide-mask);
+}
+.zx-calendar[data-layout="vertical"][data-sliding]:dir(rtl) [data-part="months"] {
+  --zx-calendar-hole-to: to left;
+}
+
+/* ── 单元格:范围带在下,高亮居中,日按钮在上 ── */
+.zx-calendar [data-part="cell"] {
+  position: relative;
+  height: var(--zx-calendar-size);
+}
+.zx-calendar[data-fill] [data-part="cell"] {
+  aspect-ratio: 1;
+  height: auto;
+  max-height: var(--zx-calendar-size);
+  width: 100%;
+}
+.zx-calendar [data-part="band"],
+.zx-calendar [data-part="ghost"] {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 0;
+  background: var(--zx-hover);
+  pointer-events: none;
+}
+.zx-calendar [data-start="center"] {
+  inset-inline-start: 50%;
+}
+.zx-calendar [data-end="center"] {
+  inset-inline-end: 50%;
+}
+.zx-calendar [data-round-top-start] {
+  border-start-start-radius: 2px;
+}
+.zx-calendar [data-round-bottom-start] {
+  border-end-start-radius: 2px;
+}
+.zx-calendar [data-round-top-end] {
+  border-start-end-radius: 2px;
+}
+.zx-calendar [data-round-bottom-end] {
+  border-end-end-radius: 2px;
+}
+.zx-calendar [data-part="ghost"] {
+  animation: zx-calendar-ghost var(--zx-exit-moderate) var(--zx-ease-exit) forwards;
+}
+.zx-calendar [data-part="ghost"][data-solid]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--zx-calendar-radius);
+  background: var(--zx-foreground);
+}
+/* 端点格的色带只有半格,实心块仍盖满整格。 */
+.zx-calendar [data-part="ghost"][data-solid][data-start="center"]::after {
+  inset-inline-start: -100%;
+}
+.zx-calendar [data-part="ghost"][data-solid][data-end="center"]::after {
+  inset-inline-end: -100%;
+}
+@keyframes zx-calendar-ghost {
+  to {
+    opacity: 0;
+  }
+}
+
+.zx-calendar [data-part="day"] {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--zx-calendar-radius);
+  cursor: pointer;
+  outline: none;
+  font-weight: var(--zx-fw-normal);
+  font-variation-settings: "opsz" var(--zx-opsz-normal);
+  transition:
+    color var(--zx-time-color) var(--zx-curve-color),
+    background-color var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-calendar[data-picking] [data-part="day"] {
+  transition: color var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-calendar [data-part="day"][data-commit] {
+  transition: none;
+}
+.zx-calendar [data-part="number"],
+.zx-calendar [data-part="detail"] {
+  text-box: trim-both cap alphabetic;
+  white-space: nowrap;
+}
+.zx-calendar [data-part="day"][data-outside] {
+  color: color-mix(in srgb, var(--zx-muted-foreground) 60%, transparent);
+}
+.zx-calendar [data-part="day"][data-disabled] {
+  color: color-mix(in srgb, var(--zx-muted-foreground) 50%, transparent);
+  cursor: default;
+}
+.zx-calendar [data-part="day"][data-booked] [data-part="number"] {
+  text-decoration: line-through;
+}
+.zx-calendar [data-part="day"][data-today] {
+  font-weight: var(--zx-fw-semibold);
+  font-variation-settings: "opsz" var(--zx-opsz-semibold);
+}
+.zx-calendar [data-part="day"][data-today]:not([data-has-detail])::after {
+  content: "";
+  position: absolute;
+  bottom: 14%;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentcolor;
+}
+.zx-calendar [data-part="day"][data-selected] {
+  background: var(--zx-foreground);
+  color: var(--zx-background);
+}
+.zx-calendar [data-part="day"][data-candidate] {
+  color: var(--zx-background);
+}
+.zx-calendar [data-part="detail"] {
+  color: var(--zx-muted-foreground);
+  font-size: var(--zx-fs-caption);
+  font-weight: var(--zx-fw-normal);
+  font-variation-settings: "opsz" var(--zx-opsz-normal);
+}
+.zx-calendar [data-part="detail"][data-tone="success"] {
+  color: var(--zx-success);
+}
+.zx-calendar [data-part="detail"][data-tone="destructive"] {
+  color: var(--zx-destructive);
+}
+.zx-calendar [data-selected] [data-part="detail"],
+.zx-calendar [data-candidate] [data-part="detail"],
+.zx-calendar [data-disabled] [data-part="detail"] {
+  color: inherit;
+}
+
+/* ── 三个覆盖层 ── */
+.zx-calendar [data-part="months"] > [data-part="highlight"] {
+  z-index: 1;
+  background: transparent;
+}
+.zx-calendar [data-part="highlight"]::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: var(--zx-calendar-radius);
+  background: var(--zx-hover);
+  box-shadow: 0 0 0 1px var(--zx-hover);
+  transition:
+    box-shadow var(--zx-time-press-release) var(--zx-curve-press-release),
+    background-color var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-calendar [data-part="highlight"][data-solid]::before {
+  background: var(--zx-foreground);
+  box-shadow: 0 0 0 1px var(--zx-foreground);
+}
+.zx-calendar [data-part="months"]:has([data-part="day"][data-pressed]) > [data-part="highlight"]::before {
+  box-shadow: 0 0 0 0 var(--zx-active);
+  background: var(--zx-active);
+  transition-duration: var(--zx-enter-fast), var(--zx-time-color);
+}
+.zx-calendar [data-part="months"]:has([data-part="day"][data-pressed]) > [data-part="highlight"][data-solid]::before {
+  background: var(--zx-foreground);
+}
+.zx-calendar [data-part="inner-ring"],
+.zx-calendar [data-part="focus-ring"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.zx-calendar [data-part="inner-ring"] {
+  z-index: 3;
+}
+.zx-calendar [data-part="inner-ring"]::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border: 1px solid var(--zx-background);
+  border-radius: calc(var(--zx-calendar-radius) - 1px);
+  opacity: 0.4;
+  transition: opacity var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-calendar [data-part="months"]:has([data-part="day"][data-pressed]) > [data-part="inner-ring"]::before {
+  opacity: 1;
+}
+.zx-calendar [data-part="focus-ring"] {
+  z-index: 3;
+  border: 1px solid var(--zx-focus-ring);
+  border-radius: var(--zx-calendar-ring-radius);
+}

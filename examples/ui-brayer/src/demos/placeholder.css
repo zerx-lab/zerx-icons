@@ -1,0 +1,79 @@
+.ph {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 16px;
+	width: 280px;
+	font-size: 13px;
+}
+
+.ph button {
+	border: 0;
+	margin: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	cursor: default;
+}
+
+.ph button:focus-visible {
+	outline: 1px solid var(--zx-focus-ring);
+}
+
+.ph-tabs {
+	display: flex;
+	gap: 2px;
+}
+
+.ph-tab {
+	height: 32px;
+	padding: 0 12px;
+	border-radius: var(--zx-radius-item);
+}
+
+.ph-menu {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	width: 100%;
+}
+
+.ph-item {
+	height: 32px;
+	padding: 0 12px;
+	border-radius: var(--zx-radius-item);
+	text-align: left;
+}
+
+.ph-actions {
+	position: relative;
+	display: flex;
+	gap: 8px;
+}
+
+.ph-button {
+	height: 32px;
+	padding: 0 14px;
+	border-radius: var(--zx-radius-control);
+
+	> .zx-press-surface {
+		border: 1px solid var(--zx-border);
+	}
+}
+
+.ph-popup {
+	position: absolute;
+	top: 40px;
+	right: 0;
+	z-index: 1;
+	padding: 10px 12px;
+	border-radius: var(--zx-radius-container);
+	white-space: nowrap;
+}
+
+.ph-note {
+	margin: 0;
+	padding: 4px 0;
+	color: var(--zx-muted-foreground);
+	text-align: center;
+}

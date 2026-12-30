@@ -1,0 +1,95 @@
+{
+  "title": "Dialog",
+  "group": "navigation",
+  "description": {
+    "en": "A centered panel over a dimmed page, in three widths, that fades and scales in and leaves faster than it came.",
+    "zh": "压暗页面后居中弹出的面板,三种宽度,淡入放大进场,退场更快。"
+  },
+  "parts": [
+    {
+      "name": "Dialog",
+      "props": [
+        { "name": "open", "type": "boolean", "description": { "en": "Controlled open state.", "zh": "受控的打开状态。" } },
+        { "name": "defaultOpen", "type": "boolean", "default": "false", "description": { "en": "Initial open state when uncontrolled.", "zh": "非受控时的初始打开状态。" } },
+        { "name": "onOpenChange", "type": "(open: boolean) => void", "description": { "en": "Called when the dialog asks to open or close.", "zh": "对话框请求打开或关闭时调用。" } },
+        { "name": "modal", "type": "boolean", "default": "true", "description": { "en": "Traps focus, locks page scroll and hides the rest of the page from assistive tech while open.", "zh": "打开时困住焦点、锁定页面滚动,并对读屏隐藏页面其余部分。" } },
+        { "name": "children", "type": "node", "description": { "en": "Trigger and content parts.", "zh": "触发器与内容部件。" } }
+      ]
+    },
+    {
+      "name": "DialogTrigger",
+      "props": [
+        { "name": "asChild", "type": "boolean", "default": "false", "description": { "en": "Puts the trigger behavior on the single child element instead of rendering a button.", "zh": "把触发行为合并到唯一子元素上,不另外渲染按钮。" } },
+        { "name": "children", "type": "node", "description": { "en": "The control, or its label.", "zh": "触发控件,或按钮文字。" } }
+      ]
+    },
+    {
+      "name": "DialogContent",
+      "props": [
+        { "name": "size", "type": "\"sm\" | \"lg\" | \"xl\"", "default": "\"sm\"", "description": { "en": "Maximum width: 400, 540 or 880. The compact size step narrows them to 360, 480 and 800.", "zh": "最大宽度:400、540、880;compact 尺寸下为 360、480、800。" } },
+        { "name": "position", "type": "\"center\" | \"top\"", "default": "\"center\"", "description": { "en": "Centered, or pinned 12% of the viewport height from the top so the top edge stays put while the content height changes.", "zh": "居中,或固定在距视口顶部 12% 高度处,内容高度变化时顶边不动。" } },
+        { "name": "showCloseButton", "type": "boolean", "default": "true", "description": { "en": "Shows the close button in the top corner.", "zh": "是否显示右上角关闭按钮。" } },
+        { "name": "contained", "type": "boolean", "default": "false", "description": { "en": "Renders the backdrop and panel inside the nearest positioned ancestor instead of over the window. Usually paired with modal set to false.", "zh": "把 scrim 和面板画在最近的已定位祖先内,而不是覆盖整个窗口;通常配合 modal={false}。" } },
+        { "name": "children", "type": "node", "description": { "en": "Panel content.", "zh": "面板内容。" } }
+      ]
+    },
+    {
+      "name": "DialogHeader",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "Title and description, stacked.", "zh": "标题与说明,纵向排列。" } }
+      ]
+    },
+    {
+      "name": "DialogTitle",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "Heading that names the dialog. Every dialog needs one, hidden if necessary.", "zh": "给对话框命名的标题。每个对话框都要有,不需要显示时视觉隐藏。" } }
+      ]
+    },
+    {
+      "name": "DialogDescription",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "Supporting text under the title.", "zh": "标题下的说明文字。" } }
+      ]
+    },
+    {
+      "name": "DialogFooter",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "Actions, aligned to the end of the row.", "zh": "操作按钮,靠行尾对齐。" } }
+      ]
+    },
+    {
+      "name": "DialogClose",
+      "props": [
+        { "name": "asChild", "type": "boolean", "default": "false", "description": { "en": "Puts the close behavior on the single child element instead of rendering a button.", "zh": "把关闭行为合并到唯一子元素上,不另外渲染按钮。" } },
+        { "name": "children", "type": "node", "description": { "en": "The control, or its label.", "zh": "关闭控件,或按钮文字。" } }
+      ]
+    }
+  ],
+  "demos": [
+    {
+      "id": "basic",
+      "title": { "en": "Basic", "zh": "基本用法" },
+      "description": { "en": "A title, one line of explanation, and Cancel and Create in the footer.", "zh": "标题、一行说明,底部是 Cancel 和 Create。" },
+      "height": 360
+    },
+    {
+      "id": "sizes",
+      "title": { "en": "Sizes", "zh": "尺寸" },
+      "description": { "en": "Three buttons open the small, large and extra large widths.", "zh": "三个按钮分别打开 sm、lg、xl 三种宽度。" },
+      "height": 360
+    },
+    {
+      "id": "with-sidebar",
+      "title": { "en": "With a sidebar", "zh": "带侧栏" },
+      "description": { "en": "A settings dialog: sections in a sidebar on the left, a scrolling panel on the right, and a select in place of the sidebar on narrow screens.", "zh": "设置对话框:左侧栏列分区,右侧面板滚动;窄屏时用 Select 代替侧栏。" },
+      "height": 704
+    }
+  ],
+  "playground": [
+    { "prop": "size", "label": { "en": "Width", "zh": "宽度" }, "control": "select", "options": ["sm", "lg", "xl"], "default": "sm" },
+    { "prop": "position", "label": { "en": "Position", "zh": "位置" }, "control": "select", "options": ["center", "top"], "default": "center" },
+    { "prop": "showCloseButton", "label": { "en": "Close button", "zh": "关闭按钮" }, "control": "switch", "default": true },
+    { "prop": "modal", "label": { "en": "Modal", "zh": "模态" }, "control": "switch", "default": true }
+  ],
+  "showcase": { "demo": "basic", "span": 1 }
+}

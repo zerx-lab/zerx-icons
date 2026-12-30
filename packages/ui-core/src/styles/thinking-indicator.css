@@ -1,0 +1,82 @@
+/* 依赖 base.css。手感记录见 components/thinking-indicator/craft.md。 */
+@import "./shimmer.css";
+
+:root,
+[data-zx-size="default"] {
+  --zx-thinking-glyph: 20px;
+}
+
+[data-zx-size="compact"] {
+  --zx-thinking-glyph: 18px;
+}
+
+.zx-thinking-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: var(--zx-fs-body);
+  line-height: var(--zx-lh-body);
+  font-weight: var(--zx-fw-normal);
+  font-variation-settings: "opsz" var(--zx-opsz-normal);
+}
+
+.zx-thinking-indicator [data-part="sr"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.zx-thinking-indicator [data-part="glyph"] {
+  flex-shrink: 0;
+  inline-size: var(--zx-thinking-glyph);
+  block-size: var(--zx-thinking-glyph);
+  color: var(--zx-muted-foreground);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 所有词叠在一格,最长的词撑开宽度,换词不推动旁边内容。 */
+.zx-thinking-indicator [data-part="words"] {
+  display: inline-grid;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.zx-thinking-indicator [data-part="word"] {
+  grid-area: 1 / 1;
+  justify-self: start;
+  opacity: 0;
+  translate: 0 80%;
+}
+
+.zx-thinking-indicator [data-part="word"][data-state="active"] {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity var(--zx-time-word-in) var(--zx-curve-word-in),
+    translate var(--zx-time-word-in) var(--zx-curve-word-in);
+}
+
+.zx-thinking-indicator [data-part="word"][data-state="exit"] {
+  translate: 0 -80%;
+  transition:
+    opacity var(--zx-time-word-out) var(--zx-curve-word-out),
+    translate var(--zx-time-word-out) var(--zx-curve-word-out);
+}
+
+.zx-thinking-indicator [data-zx-shimmer] {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zx-thinking-indicator [data-part="word"][data-state] {
+    transition: none;
+  }
+}

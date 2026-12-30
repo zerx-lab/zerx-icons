@@ -1,0 +1,1204 @@
+{
+  "title": "Sidebar",
+  "group": "navigation",
+  "description": {
+    "en": "An app sidebar built from parts: resizable, collapsible to nothing with an optional peek, and a drawer on small screens.",
+    "zh": "由部件组合的应用侧栏:可拖动改宽、整列收起并可临时浮出,小屏上是抽屉。"
+  },
+  "parts": [
+    {
+      "name": "SidebarProvider",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": {
+            "en": "Controlled desktop open state.",
+            "zh": "受控的桌面展开状态。"
+          }
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "default": "true",
+          "description": {
+            "en": "Initial state when uncontrolled. Read the sidebar_state cookie on the server to restore it.",
+            "zh": "非受控时的初始状态;服务端读 sidebar_state cookie 可恢复上次状态。"
+          }
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": {
+            "en": "Called when the trigger, rail or shortcut toggles the sidebar.",
+            "zh": "触发按钮、拖动条或快捷键切换时调用。"
+          }
+        },
+        {
+          "name": "persist",
+          "type": "boolean",
+          "default": "true",
+          "description": {
+            "en": "Stores the desktop state in the sidebar_state cookie for 7 days.",
+            "zh": "把桌面状态写入 sidebar_state cookie,保留 7 天。"
+          }
+        },
+        {
+          "name": "peek",
+          "type": "\"none\" | \"hover\" | \"click\"",
+          "default": "\"none\"",
+          "description": {
+            "en": "Lets the collapsed edge float the sidebar over the page without pinning it.",
+            "zh": "收起时能否从边缘把侧栏临时浮出,不固定。"
+          }
+        },
+        {
+          "name": "shortcut",
+          "type": "string | null",
+          "description": {
+            "en": "Bare key that toggles the sidebar; null turns it off. Defaults to [ on the left and ] on the right.",
+            "zh": "切换侧栏的单键,null 关闭;默认左栏 [、右栏 ]。"
+          }
+        },
+        {
+          "name": "mobileBreakpoint",
+          "type": "number",
+          "default": "768",
+          "description": {
+            "en": "Viewport width below which the sidebar becomes a modal drawer.",
+            "zh": "视口小于该宽度时侧栏变为模态抽屉。"
+          }
+        },
+        {
+          "name": "width",
+          "type": "string",
+          "default": "\"16rem\"",
+          "description": {
+            "en": "Width of the desktop sidebar.",
+            "zh": "桌面侧栏宽度。"
+          }
+        },
+        {
+          "name": "widthMobile",
+          "type": "string",
+          "default": "\"18rem\"",
+          "description": {
+            "en": "Width of the drawer.",
+            "zh": "抽屉宽度。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Sidebar and SidebarInset.",
+            "zh": "Sidebar 与 SidebarInset。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sidebar",
+      "props": [
+        {
+          "name": "side",
+          "type": "\"left\" | \"right\"",
+          "default": "\"left\"",
+          "description": {
+            "en": "Edge the sidebar sits on.",
+            "zh": "侧栏所在的一侧。"
+          }
+        },
+        {
+          "name": "variant",
+          "type": "\"sidebar\" | \"floating\" | \"inset\"",
+          "default": "\"sidebar\"",
+          "description": {
+            "en": "Flat column, floating card, or a column beside an inset content card.",
+            "zh": "平直侧栏、浮起卡片,或让主内容成为内嵌卡片。"
+          }
+        },
+        {
+          "name": "collapsible",
+          "type": "\"offcanvas\" | \"none\"",
+          "default": "\"offcanvas\"",
+          "description": {
+            "en": "Slides fully away, or stays as a static column. There is no icon-only mode.",
+            "zh": "整列滑出,或固定不收;没有纯图标模式。"
+          }
+        },
+        {
+          "name": "rail",
+          "type": "boolean",
+          "default": "true",
+          "description": {
+            "en": "Shows the edge handle for resizing and collapsing.",
+            "zh": "是否显示用于改宽和收起的边缘拖动条。"
+          }
+        },
+        {
+          "name": "railTooltipOpen",
+          "type": "boolean",
+          "description": {
+            "en": "Pins the handle's tooltip open or closed; unset follows hover.",
+            "zh": "把拖动条的 tooltip 固定为显示或隐藏;不传则随悬停。"
+          }
+        },
+        {
+          "name": "bordered",
+          "type": "boolean",
+          "default": "true",
+          "description": {
+            "en": "Inner edge border of the sidebar variant.",
+            "zh": "sidebar 外观的内侧边线。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Header, content and footer.",
+            "zh": "Header、Content 与 Footer。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SidebarTrigger",
+      "props": [
+        {
+          "name": "size",
+          "type": "\"icon\" | \"icon-compact\"",
+          "description": {
+            "en": "Button size; follows the size setting by default.",
+            "zh": "按钮尺寸,默认随尺寸档。"
+          }
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "description": {
+            "en": "Called before the sidebar toggles.",
+            "zh": "切换前调用。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Replaces the panel icon.",
+            "zh": "替换默认的面板图标。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SidebarRail",
+      "props": [
+        {
+          "name": "tooltipOpen",
+          "type": "boolean",
+          "description": {
+            "en": "Pins the tooltip open or closed.",
+            "zh": "固定 tooltip 显示或隐藏。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SidebarInset",
+      "props": [
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Main content beside the sidebar.",
+            "zh": "侧栏旁的主内容。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SidebarInput",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "description": {
+            "en": "Controlled text.",
+            "zh": "受控文字。"
+          }
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": {
+            "en": "Initial text when uncontrolled.",
+            "zh": "非受控初始文字。"
+          }
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": {
+            "en": "Called on each edit.",
+            "zh": "每次输入时调用。"
+          }
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "description": {
+            "en": "Hint shown while empty.",
+            "zh": "空时的提示文字。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SidebarHeader",
+      "props": [
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Fixed top area.",
+            "zh": "固定在顶部的区域。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SidebarContent",
+      "props": [
+        {
+          "name": "viewportClassName",
+          "type": "string",
+          "description": {
+            "en": "Web only. Extra classes for the scrolling viewport.",
+            "zh": "仅 Web。滚动视口的附加类名。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Scrolling groups.",
+            "zh": "可滚动的分组内容。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SidebarFooter",
+      "props": [
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Fixed bottom area.",
+            "zh": "固定在底部的区域。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SidebarSeparator",
+      "props": []
+    },
+    {
+      "name": "SidebarGroup",
+      "props": [
+        {
+          "name": "collapsible",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Turns the label into a toggle for everything after it.",
+            "zh": "让分组标签可以折叠其后的全部内容。"
+          }
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": {
+            "en": "Controlled open state of a collapsible group.",
+            "zh": "可折叠分组的受控展开状态。"
+          }
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "default": "true",
+          "description": {
+            "en": "Initial state when uncontrolled.",
+            "zh": "非受控时的初始状态。"
+          }
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": {
+            "en": "Called when the group is toggled.",
+            "zh": "分组开合时调用。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Label, actions and menu.",
+            "zh": "标签、动作与菜单。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SidebarGroupLabel",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Renders the single child element, such as a link, in place of the default tag.",
+            "zh": "用唯一子元素(如链接)代替默认标签。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Section name.",
+            "zh": "分区名称。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SidebarGroupAction",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": {
+            "en": "Accessible name of the icon button.",
+            "zh": "图标按钮的可访问名称。"
+          }
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "description": {
+            "en": "Called on press.",
+            "zh": "点按时调用。"
+          }
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Renders the single child element, such as a link, in place of the default tag.",
+            "zh": "用唯一子元素(如链接)代替默认标签。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Icon.",
+            "zh": "图标。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SidebarGroupActions",
+      "props": [
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "One to three group actions on the label row.",
+            "zh": "标签行上的 1 到 3 个动作。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SidebarGroupContent",
+      "props": [
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Wrapper for a group's body.",
+            "zh": "分组主体容器。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SidebarMenu",
+      "props": [
+        {
+          "name": "size",
+          "type": "\"default\" | \"compact\"",
+          "description": {
+            "en": "Pins the rows to one size step.",
+            "zh": "固定菜单行的尺寸档。"
+          }
+        },
+        {
+          "name": "focusRing",
+          "type": "boolean",
+          "default": "true",
+          "description": {
+            "en": "Draws the travelling keyboard ring; off, keyboard focus moves only the hover fill.",
+            "zh": "是否画随焦点移动的 ring;关闭后键盘焦点只移动悬停底。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Menu items.",
+            "zh": "菜单项。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SidebarMenuItem",
+      "props": [
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "A button with its badge, actions and sub-menu.",
+            "zh": "按钮及其徽标、动作和子菜单。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SidebarMenuButton",
+      "props": [
+        {
+          "name": "isActive",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Marks the current row.",
+            "zh": "标记当前行。"
+          }
+        },
+        {
+          "name": "icon",
+          "type": "node",
+          "description": {
+            "en": "Leading icon; its stroke thickens while the row is lit.",
+            "zh": "前置图标,行点亮时描边加粗。"
+          }
+        },
+        {
+          "name": "status",
+          "type": "\"active\" | \"unread\" | \"idle\"",
+          "description": {
+            "en": "Status dot in place of an icon. Active also marks the row current.",
+            "zh": "用状态点代替图标;active 同时视为当前行。"
+          }
+        },
+        {
+          "name": "dot",
+          "type": "\"filled\" | \"ring\"",
+          "description": {
+            "en": "Visual-only dot that overrides the one from status.",
+            "zh": "只管外观的圆点,覆盖 status 推出的样式。"
+          }
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"sm\" | \"lg\"",
+          "default": "\"default\"",
+          "description": {
+            "en": "Row height: 32, 28 or 48px; default follows the size setting.",
+            "zh": "行高 32、28、48px;default 随尺寸档。"
+          }
+        },
+        {
+          "name": "variant",
+          "type": "\"default\" | \"outline\"",
+          "default": "\"default\"",
+          "description": {
+            "en": "Outlined row for standalone use.",
+            "zh": "独立使用时的描边样式。"
+          }
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Dimmed and skipped by hover and keyboard.",
+            "zh": "变淡,悬停与键盘跳过。"
+          }
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "description": {
+            "en": "Called on press.",
+            "zh": "点按时调用。"
+          }
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Renders the single child element, such as a link, in place of the default tag.",
+            "zh": "用唯一子元素(如链接)代替默认标签。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Label and trailing elements.",
+            "zh": "标签与尾部元素。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SidebarMenuAction",
+      "props": [
+        {
+          "name": "showOnHover",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Hidden until its row is hovered or focused.",
+            "zh": "行悬停或聚焦时才显示。"
+          }
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": {
+            "en": "Accessible name.",
+            "zh": "可访问名称。"
+          }
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "description": {
+            "en": "Called on press; does not trigger the row.",
+            "zh": "点按时调用,不触发行。"
+          }
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Renders the single child element, such as a link, in place of the default tag.",
+            "zh": "用唯一子元素(如链接)代替默认标签。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Icon.",
+            "zh": "图标。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SidebarMenuActions",
+      "props": [
+        {
+          "name": "showOnHover",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Hides the whole cluster until the row is hovered or focused.",
+            "zh": "整簇在行悬停或聚焦时才显示。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Two or three actions.",
+            "zh": "两到三个动作。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SidebarMenuBadge",
+      "props": [
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Trailing count.",
+            "zh": "行尾计数。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SidebarMenuSkeleton",
+      "props": [
+        {
+          "name": "showIcon",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Adds an icon placeholder.",
+            "zh": "带图标占位。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SidebarMenuSub",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "true",
+          "description": {
+            "en": "Expands or collapses the sub-menu.",
+            "zh": "子菜单展开或收起。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Sub items.",
+            "zh": "子项。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SidebarMenuSubItem",
+      "props": [
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "A sub button with its badge and actions.",
+            "zh": "子按钮及其徽标与动作。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SidebarMenuSubButton",
+      "props": [
+        {
+          "name": "href",
+          "type": "string",
+          "description": {
+            "en": "Link target.",
+            "zh": "链接地址。"
+          }
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "default": "\"md\"",
+          "description": {
+            "en": "Row height: 24 or 28px.",
+            "zh": "行高 24 或 28px。"
+          }
+        },
+        {
+          "name": "icon",
+          "type": "node",
+          "description": {
+            "en": "Leading icon.",
+            "zh": "前置图标。"
+          }
+        },
+        {
+          "name": "isActive",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Marks the current page.",
+            "zh": "标记当前页。"
+          }
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "description": {
+            "en": "Called on press.",
+            "zh": "点按时调用。"
+          }
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Renders the single child element, such as a link, in place of the default tag.",
+            "zh": "用唯一子元素(如链接)代替默认标签。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Label.",
+            "zh": "标签。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "useSidebar",
+      "props": []
+    }
+  ],
+  "demos": [
+    {
+      "id": "layout-sidebar",
+      "title": {
+        "en": "Sidebar layout",
+        "zh": "默认布局"
+      },
+      "description": {
+        "en": "The default column with a bordered edge beside the page.",
+        "zh": "默认的带边线侧栏,旁边是页面。"
+      },
+      "height": 560
+    },
+    {
+      "id": "layout-floating",
+      "title": {
+        "en": "Floating layout",
+        "zh": "浮起布局"
+      },
+      "description": {
+        "en": "The sidebar as a raised card.",
+        "zh": "侧栏是一张浮起的卡片。"
+      },
+      "height": 560
+    },
+    {
+      "id": "layout-inset",
+      "title": {
+        "en": "Inset layout",
+        "zh": "内嵌布局"
+      },
+      "description": {
+        "en": "The content becomes the card and the sidebar sits on the page.",
+        "zh": "主内容成为卡片,侧栏直接贴在页面上。"
+      },
+      "height": 560
+    },
+    {
+      "id": "nesting",
+      "title": {
+        "en": "Nesting",
+        "zh": "嵌套"
+      },
+      "description": {
+        "en": "Rows that open a second level of links, one open at a time.",
+        "zh": "行可展开第二级链接,一次展开一个。"
+      },
+      "height": 560
+    },
+    {
+      "id": "actions-and-badges",
+      "title": {
+        "en": "Actions and badges",
+        "zh": "动作与徽标"
+      },
+      "description": {
+        "en": "Status dots, counts, section actions and up to three row actions revealed on hover.",
+        "zh": "状态点、计数、分区动作,以及悬停显示的最多三个行动作。"
+      },
+      "height": 560
+    },
+    {
+      "id": "header-footer-vertical",
+      "title": {
+        "en": "Stacked header and footer",
+        "zh": "纵向头尾"
+      },
+      "description": {
+        "en": "Brand row, search and actions each take a full row.",
+        "zh": "品牌行、搜索与操作各占一行。"
+      },
+      "height": 560
+    },
+    {
+      "id": "header-footer-horizontal",
+      "title": {
+        "en": "Compact header and footer",
+        "zh": "横向头尾"
+      },
+      "description": {
+        "en": "The same controls folded into icon buttons, with a callout card above the user row.",
+        "zh": "同样的控件收成图标按钮,用户行上方有一张提示卡。"
+      },
+      "height": 560
+    },
+    {
+      "id": "callout-inlines",
+      "title": {
+        "en": "Stacked inline callouts",
+        "zh": "叠放的行式提示"
+      },
+      "description": {
+        "en": "A pile of small cards that fans out on hover; dismissing one brings up the next.",
+        "zh": "一叠小卡片,悬停展开,关掉一张顶上下一张。"
+      },
+      "height": 560
+    },
+    {
+      "id": "callout-banners",
+      "title": {
+        "en": "Stacked banner callouts",
+        "zh": "叠放的横幅提示"
+      },
+      "description": {
+        "en": "The same pile with image cards, promoted one at a time.",
+        "zh": "带图卡片的堆叠,逐张顶上。"
+      },
+      "height": 560
+    },
+    {
+      "id": "peek-hover",
+      "title": {
+        "en": "Resize, collapse and peek on hover",
+        "zh": "拖动、收起与悬停预览"
+      },
+      "description": {
+        "en": "Drag the edge to resize, click it or press [ to collapse, then hover the edge to float the sidebar.",
+        "zh": "拖边缘改宽,点它或按 [ 收起,再悬停边缘让侧栏浮出。"
+      },
+      "height": 560
+    },
+    {
+      "id": "peek-click",
+      "title": {
+        "en": "Peek on click",
+        "zh": "点击预览"
+      },
+      "description": {
+        "en": "Starts collapsed; clicking the edge floats the sidebar.",
+        "zh": "初始收起,点边缘浮出侧栏。"
+      },
+      "height": 560
+    },
+    {
+      "id": "in-dialog",
+      "title": {
+        "en": "Inside a dialog",
+        "zh": "放在对话框里"
+      },
+      "description": {
+        "en": "A settings dialog using a static sidebar, swapped for a select on narrow screens.",
+        "zh": "设置对话框里用固定侧栏,窄屏换成 Select。"
+      },
+      "height": 720
+    },
+    {
+      "id": "no-icon-rail",
+      "title": {
+        "en": "Why there is no icon rail",
+        "zh": "为什么没有图标窄栏"
+      },
+      "description": {
+        "en": "A looping comparison: hunting through icon tooltips versus peeking the full sidebar.",
+        "zh": "循环对比:在图标上逐个找提示,与直接浮出完整侧栏。"
+      },
+      "height": 420
+    },
+    {
+      "id": "alignment",
+      "title": {
+        "en": "Shared alignment",
+        "zh": "对齐"
+      },
+      "description": {
+        "en": "Every trailing icon from header to footer on the same columns, with 24px buttons and 16px icons.",
+        "zh": "从页头到页脚的尾部图标落在同几条竖线上:24px 按钮、16px 图标。"
+      },
+      "height": 560
+    }
+  ],
+  "playground": [
+    {
+      "prop": "variant",
+      "label": {
+        "en": "Design",
+        "zh": "外观"
+      },
+      "control": "select",
+      "options": [
+        "sidebar",
+        "floating",
+        "inset"
+      ],
+      "default": "inset"
+    },
+    {
+      "prop": "side",
+      "label": {
+        "en": "Side",
+        "zh": "位置"
+      },
+      "control": "select",
+      "options": [
+        "left",
+        "right"
+      ],
+      "default": "left"
+    },
+    {
+      "prop": "peek",
+      "label": {
+        "en": "Collapsed behavior",
+        "zh": "收起后"
+      },
+      "control": "select",
+      "options": [
+        "none",
+        "hover",
+        "click"
+      ],
+      "default": "none"
+    },
+    {
+      "prop": "state",
+      "label": {
+        "en": "State",
+        "zh": "状态"
+      },
+      "control": "select",
+      "options": [
+        "opened",
+        "closed",
+        "loading"
+      ],
+      "default": "opened"
+    },
+    {
+      "prop": "headerPrimary",
+      "label": {
+        "en": "Header element",
+        "zh": "页头主元素"
+      },
+      "control": "select",
+      "options": [
+        "dropdown",
+        "logo",
+        "none"
+      ],
+      "default": "dropdown"
+    },
+    {
+      "prop": "headerStack",
+      "label": {
+        "en": "Header stacking",
+        "zh": "页头排列"
+      },
+      "control": "select",
+      "options": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "vertical"
+    },
+    {
+      "prop": "headerActions",
+      "label": {
+        "en": "Header actions",
+        "zh": "页头动作数"
+      },
+      "control": "select",
+      "options": [
+        "0",
+        "1",
+        "2"
+      ],
+      "default": "1"
+    },
+    {
+      "prop": "sectionsCollapsible",
+      "label": {
+        "en": "Collapsible sections",
+        "zh": "分区可折叠"
+      },
+      "control": "switch",
+      "default": true
+    },
+    {
+      "prop": "sectionActions",
+      "label": {
+        "en": "Section actions",
+        "zh": "分区动作数"
+      },
+      "control": "select",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "default": "1"
+    },
+    {
+      "prop": "level1",
+      "label": {
+        "en": "First level",
+        "zh": "一级内容"
+      },
+      "control": "select",
+      "options": [
+        "menu",
+        "threads"
+      ],
+      "default": "threads"
+    },
+    {
+      "prop": "level1Children",
+      "label": {
+        "en": "Has children",
+        "zh": "一级有子项"
+      },
+      "control": "switch",
+      "default": false
+    },
+    {
+      "prop": "level1Actions",
+      "label": {
+        "en": "Row actions",
+        "zh": "一级动作数"
+      },
+      "control": "select",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "default": "1"
+    },
+    {
+      "prop": "level1Badges",
+      "label": {
+        "en": "Row badges",
+        "zh": "一级徽标"
+      },
+      "control": "switch",
+      "default": false
+    },
+    {
+      "prop": "level2Icon",
+      "label": {
+        "en": "Sub-row icons",
+        "zh": "子项图标"
+      },
+      "control": "switch",
+      "default": true
+    },
+    {
+      "prop": "level2Actions",
+      "label": {
+        "en": "Sub-row actions",
+        "zh": "子项动作数"
+      },
+      "control": "select",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "default": "1"
+    },
+    {
+      "prop": "level2Badges",
+      "label": {
+        "en": "Sub-row badges",
+        "zh": "子项徽标"
+      },
+      "control": "switch",
+      "default": true
+    },
+    {
+      "prop": "footerPrimary",
+      "label": {
+        "en": "Footer element",
+        "zh": "页脚主元素"
+      },
+      "control": "select",
+      "options": [
+        "dropdown",
+        "none"
+      ],
+      "default": "dropdown"
+    },
+    {
+      "prop": "footerStack",
+      "label": {
+        "en": "Footer stacking",
+        "zh": "页脚排列"
+      },
+      "control": "select",
+      "options": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal"
+    },
+    {
+      "prop": "footerActions",
+      "label": {
+        "en": "Footer actions",
+        "zh": "页脚动作数"
+      },
+      "control": "select",
+      "options": [
+        "0",
+        "1",
+        "2"
+      ],
+      "default": "2"
+    },
+    {
+      "prop": "footerCallout",
+      "label": {
+        "en": "Callout",
+        "zh": "提示卡"
+      },
+      "control": "select",
+      "options": [
+        "none",
+        "inline",
+        "banner"
+      ],
+      "default": "none"
+    }
+  ],
+  "showcase": {
+    "demo": "layout-inset",
+    "span": 2
+  }
+}

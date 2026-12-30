@@ -1,0 +1,51 @@
+{
+  "title": "InputGroup",
+  "group": "input",
+  "description": {
+    "en": "A stack of labelled text fields that respond together to the pointer and show validation inline.",
+    "zh": "纵向排列的带标签文本字段组,统一响应指针,就地显示校验结果。"
+  },
+  "parts": [
+    {
+      "name": "InputGroup",
+      "props": [
+        { "name": "size", "type": "\"default\" | \"compact\"", "description": { "en": "Fixes every field in the group to one size step.", "zh": "把组内所有字段固定到同一尺寸档。" } },
+        { "name": "children", "type": "node", "description": { "en": "InputField parts.", "zh": "若干 InputField。" } }
+      ]
+    },
+    {
+      "name": "InputField",
+      "props": [
+        { "name": "label", "type": "string", "description": { "en": "Label above the input.", "zh": "输入框上方的标签。" } },
+        { "name": "labelHidden", "type": "boolean", "default": "false", "description": { "en": "Hides the label visually but keeps it for assistive technology, for inline fields whose placeholder says enough.", "zh": "视觉上隐藏标签但保留给辅助技术,用于占位文字已足够说明的行内字段。" } },
+        { "name": "value", "type": "string", "description": { "en": "The controlled value.", "zh": "受控值。" } },
+        { "name": "defaultValue", "type": "string", "description": { "en": "The starting value when uncontrolled.", "zh": "非受控时的初始值。" } },
+        { "name": "onValueChange", "type": "(value: string) => void", "description": { "en": "Called on every edit.", "zh": "每次编辑时调用。" } },
+        { "name": "placeholder", "type": "string", "description": { "en": "Hint shown while the field is empty.", "zh": "空值时的提示文字。" } },
+        { "name": "icon", "type": "node", "description": { "en": "Leading icon. It brightens while the field is hovered or focused.", "zh": "前置图标,字段悬停或聚焦时变亮。" } },
+        { "name": "error", "type": "string", "description": { "en": "Error message under the input. A non-empty value marks the field invalid.", "zh": "输入框下方的错误信息。非空时字段视为无效。" } },
+        { "name": "disabled", "type": "boolean", "default": "false", "description": { "en": "Dims the field and ignores input.", "zh": "变淡并忽略输入。" } },
+        { "name": "readOnly", "type": "boolean", "default": "false", "description": { "en": "The value can be selected but not edited.", "zh": "可选中,不可编辑。" } },
+        { "name": "required", "type": "boolean", "default": "false", "description": { "en": "Native required constraint.", "zh": "原生必填约束。" } },
+        { "name": "type", "type": "string", "default": "\"text\"", "description": { "en": "Native input type, such as email or password.", "zh": "原生类型,如 email、password。" } },
+        { "name": "id", "type": "string", "description": { "en": "Id of the input. Generated when omitted.", "zh": "input 的 id,不传则自动生成。" } },
+        { "name": "name", "type": "string", "description": { "en": "Name used when a form is submitted.", "zh": "表单提交时的字段名。" } },
+        { "name": "autoComplete", "type": "string", "description": { "en": "Native autofill hint.", "zh": "原生自动填充提示。" } }
+      ]
+    }
+  ],
+  "demos": [
+    { "id": "basic", "title": { "en": "Basic", "zh": "基本用法" }, "description": { "en": "A single search field with an icon.", "zh": "带图标的单个搜索字段。" }, "height": 180 },
+    { "id": "multiple-fields", "title": { "en": "Multiple Fields", "zh": "多个字段" }, "description": { "en": "A name and an email field sharing one hover scope.", "zh": "姓名与邮箱两个字段在同一组内。" }, "height": 240 },
+    { "id": "error-state", "title": { "en": "Error State", "zh": "错误状态" }, "description": { "en": "A red ring and message that give way to the focus ring while editing.", "zh": "红色内环与错误信息;编辑时内环让位给焦点色。" }, "height": 200 }
+  ],
+  "playground": [
+    { "prop": "size", "label": { "en": "Size", "zh": "尺寸" }, "control": "select", "options": ["default", "compact"], "default": "default" },
+    { "prop": "label", "label": { "en": "Label", "zh": "标签" }, "control": "text", "default": "Email" },
+    { "prop": "placeholder", "label": { "en": "Placeholder", "zh": "占位文字" }, "control": "text", "default": "you@example.com" },
+    { "prop": "error", "label": { "en": "Error", "zh": "错误信息" }, "control": "text", "default": "" },
+    { "prop": "labelHidden", "label": { "en": "Hide label", "zh": "隐藏标签" }, "control": "switch", "default": false },
+    { "prop": "disabled", "label": { "en": "Disabled", "zh": "禁用" }, "control": "switch", "default": false }
+  ],
+  "showcase": { "demo": "multiple-fields", "span": 1 }
+}

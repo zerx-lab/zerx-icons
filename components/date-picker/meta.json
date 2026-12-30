@@ -1,0 +1,77 @@
+{
+  "title": "Date Picker",
+  "group": "date-color",
+  "description": {
+    "en": "Outline or ghost trigger for a date, a range, or a date with times: a calendar popover with presets, and time slot lists that show each duration.",
+    "zh": "边框或无边框触发器,用来选日期、日期范围或日期加时间:弹出带预设的日历,时间列表会显示每一项的时长。"
+  },
+  "parts": [
+    {
+      "name": "DatePicker",
+      "props": [
+        { "name": "mode", "type": "\"single\" | \"range\"", "default": "\"single\"", "description": { "en": "One date, or a start and an end.", "zh": "单个日期,或起止两端。" } },
+        { "name": "value", "type": "string | { from: string; to?: string } | null", "description": { "en": "Controlled date (YYYY-MM-DD) or range; null when empty.", "zh": "受控的日期(YYYY-MM-DD)或范围,空值用 null。" } },
+        { "name": "defaultValue", "type": "string | { from: string; to?: string }", "description": { "en": "Initial value when uncontrolled.", "zh": "非受控时的初始值。" } },
+        { "name": "onValueChange", "type": "(value: string | { from: string; to?: string } | null) => void", "description": { "en": "Runs on a pick, a complete range, or a clear.", "zh": "选定日期、选完整个范围或清除时触发。" } },
+        { "name": "presets", "type": "{ label: string; range: { from: string; to: string } }[]", "description": { "en": "Range mode: named shortcuts shown with the calendar.", "zh": "范围模式:和日历一起显示的命名快捷范围。" } },
+        { "name": "variant", "type": "\"outline\" | \"ghost\"", "default": "\"outline\"", "description": { "en": "A bordered field like Select, or inline text.", "zh": "像 Select 一样的带边框字段,或行内文字。" } },
+        { "name": "size", "type": "\"default\" | \"compact\"", "description": { "en": "Pins the trigger and popovers to one size step.", "zh": "触发器和弹层固定使用某一档尺寸。" } },
+        { "name": "placeholder", "type": "string", "default": "\"Pick a date\" (range: \"Pick dates\")", "description": { "en": "Shown while nothing is picked.", "zh": "未选择时显示的文字。" } },
+        { "name": "disabled", "type": "boolean", "default": "false", "description": { "en": "Disables the whole picker. Use disabledDays to block dates.", "zh": "禁用整个选择器;禁用部分日期用 disabledDays。" } },
+        { "name": "clearable", "type": "boolean", "default": "true", "description": { "en": "Outline variant: a clear button once there is a value.", "zh": "outline 样式下,有值时显示清除按钮。" } },
+        { "name": "fitLabel", "type": "boolean", "default": "false", "description": { "en": "Size the date to the current label instead of the widest possible one.", "zh": "日期部分按当前文字定宽,而不是预留最宽的宽度。" } },
+        { "name": "typeable", "type": "boolean", "default": "false", "description": { "en": "Let the date be typed (\"Nov 4\", \"11/4\", \"2026-11-04\", \"today\", \"Nov 4 → Nov 11\").", "zh": "允许键入日期(\"Nov 4\"、\"11/4\"、\"2026-11-04\"、\"today\"、\"Nov 4 → Nov 11\")。" } },
+        { "name": "open", "type": "boolean", "description": { "en": "Controlled state of the date popover.", "zh": "受控的日期弹层开合状态。" } },
+        { "name": "defaultOpen", "type": "boolean", "default": "false", "description": { "en": "Initial open state when uncontrolled.", "zh": "非受控时的初始开合状态。" } },
+        { "name": "onOpenChange", "type": "(open: boolean) => void", "description": { "en": "Runs when the date popover opens or closes.", "zh": "日期弹层开合时触发。" } },
+        { "name": "time", "type": "string | null", "description": { "en": "One time as \"HH:mm\". Passing it, even null, shows the time field.", "zh": "单个时间(\"HH:mm\");只要传了(含 null)就显示时间框。" } },
+        { "name": "defaultTime", "type": "string | null", "description": { "en": "Initial time when uncontrolled; also shows the time field.", "zh": "非受控时的初始时间,同样会显示时间框。" } },
+        { "name": "onTimeChange", "type": "(time: string | null) => void", "description": { "en": "Runs when a time is picked, typed or cleared.", "zh": "选择、键入或清除时间时触发。" } },
+        { "name": "timeRange", "type": "{ start: string; end: string } | null", "description": { "en": "Start and end time on the same day, with the duration shown.", "zh": "同一天内的开始与结束时间,并显示时长。" } },
+        { "name": "defaultTimeRange", "type": "{ start: string; end: string } | null", "description": { "en": "Initial time range when uncontrolled.", "zh": "非受控时的初始时间段。" } },
+        { "name": "onTimeRangeChange", "type": "(range: { start: string; end: string } | null) => void", "description": { "en": "Runs when either time changes. Moving the start keeps the duration.", "zh": "任一时间变化时触发;改开始时间时保持时长。" } },
+        { "name": "step", "type": "number", "default": "15", "description": { "en": "Minutes between time slots.", "zh": "时间列表的间隔分钟数。" } },
+        { "name": "hourCycle", "type": "12 | 24", "description": { "en": "Overrides the locale's clock. Values stay \"HH:mm\".", "zh": "覆盖 locale 的时制;值始终是 \"HH:mm\"。" } },
+        { "name": "locale", "type": "string", "description": { "en": "BCP 47 locale for labels, times and the calendar. Unset: system locale for labels, en-US calendar.", "zh": "标签、时间和日历使用的 BCP 47 locale;不传时标签用系统 locale,日历用 en-US。" } },
+        { "name": "numberOfMonths", "type": "1 | 2", "default": "1 (range: 2)", "description": { "en": "Months in the popover.", "zh": "弹层里显示的月数。" } },
+        { "name": "orientation", "type": "\"auto\" | \"horizontal\" | \"vertical\"", "default": "\"auto\"", "description": { "en": "Two months side by side or stacked.", "zh": "双月并排或堆叠。" } },
+        { "name": "booked", "type": "DateMatcher | DateMatcher[]", "description": { "en": "Calendar: taken days, struck through. Same matchers as Calendar.", "zh": "日历中的已订日期,加删除线;匹配规则同 Calendar。" } },
+        { "name": "available", "type": "DateMatcher | DateMatcher[]", "description": { "en": "Calendar: only these days are open.", "zh": "日历中只开放这些日期。" } },
+        { "name": "disabledDays", "type": "DateMatcher | DateMatcher[]", "description": { "en": "Calendar: days that can't be picked.", "zh": "日历中不可选的日期。" } },
+        { "name": "dayDetail", "type": "(date: string) => string | { text: string; tone: \"muted\" | \"success\" | \"destructive\" } | null", "description": { "en": "Calendar: a short line under each day number.", "zh": "日历中每个日期下的一行短内容。" } },
+        { "name": "cellSize", "type": "number", "default": "36 (compact 32)", "description": { "en": "Calendar day cell size in px.", "zh": "日历格子边长(px)。" } },
+        { "name": "showWeekNumber", "type": "boolean", "default": "false", "description": { "en": "Calendar week number column.", "zh": "日历显示周数列。" } },
+        { "name": "weekStartsOn", "type": "0 | 1 | 2 | 3 | 4 | 5 | 6", "description": { "en": "First day of the week, 0 is Sunday.", "zh": "每周起始日,0 表示周日。" } },
+        { "name": "name", "type": "string", "description": { "en": "Web: submits with a form in ISO 8601; ranges are joined by \"/\".", "zh": "Web:以 ISO 8601 随表单提交,范围用 \"/\" 连接。" } },
+        { "name": "id", "type": "string", "description": { "en": "Id of the date trigger, for a label.", "zh": "日期触发器的 id,供 label 关联。" } },
+        { "name": "ariaLabel", "type": "string", "description": { "en": "Names the group and is read before the date.", "zh": "组的名称,朗读日期前先读它。" } }
+      ]
+    }
+  ],
+  "demos": [
+    { "id": "date", "title": { "en": "Date", "zh": "单个日期" }, "description": { "en": "Opens on the selected day, or today. Pick one and it closes.", "zh": "打开时定位到选中日或今天,选中后自动关闭。" }, "height": 420 },
+    { "id": "range-presets", "title": { "en": "Range with presets", "zh": "带预设的范围" }, "description": { "en": "Pick a start and an end, or a preset. It closes once the end is set; Escape mid-pick restores the previous range.", "zh": "选起止两端或直接点预设;终点确定后关闭,选到一半按 Escape 恢复原范围。" }, "height": 460 },
+    { "id": "event-time", "title": { "en": "Date and time range", "zh": "日期与时间段" }, "description": { "en": "Type 1130 or 11:30am in a time, or arrow through the slots. The end list shows the duration from the start.", "zh": "时间框里可键入 1130 或 11:30am,也可用方向键选;结束时间列表显示距开始的时长。" }, "height": 420 },
+    { "id": "single-time", "title": { "en": "One time", "zh": "单个时间" }, "description": { "en": "`time` takes one time instead, with `step` setting the minutes between slots.", "zh": "用 `time` 只选一个时间,`step` 控制列表间隔。" }, "height": 420 },
+    { "id": "booked-days", "title": { "en": "Booked days", "zh": "已订日期" }, "description": { "en": "Booked nights and past days are blocked inside the popover.", "zh": "弹层里的日历屏蔽已订和过去的日期。" }, "height": 460 }
+  ],
+  "playground": [
+    { "prop": "variant", "label": { "en": "Design", "zh": "样式" }, "control": "select", "options": ["outline", "ghost"], "default": "ghost" },
+    { "prop": "mode", "label": { "en": "Mode", "zh": "模式" }, "control": "select", "options": ["single", "range"], "default": "single" },
+    { "prop": "time", "label": { "en": "Time", "zh": "时间" }, "control": "select", "options": ["none", "time", "timeRange"], "default": "timeRange" },
+    { "prop": "step", "label": { "en": "Step", "zh": "间隔" }, "control": "select", "options": ["15", "30", "60"], "default": "15" },
+    { "prop": "hourCycle", "label": { "en": "Clock", "zh": "时制" }, "control": "select", "options": ["auto", "12", "24"], "default": "auto" },
+    { "prop": "presets", "label": { "en": "Presets", "zh": "预设" }, "control": "switch", "default": false },
+    { "prop": "numberOfMonths", "label": { "en": "Months", "zh": "月数" }, "control": "select", "options": ["1", "2"], "default": "2" },
+    { "prop": "orientation", "label": { "en": "Orientation", "zh": "排列方向" }, "control": "select", "options": ["auto", "horizontal", "vertical"], "default": "auto" },
+    { "prop": "days", "label": { "en": "Days", "zh": "可选日期" }, "control": "select", "options": ["all", "booked"], "default": "all" },
+    { "prop": "showWeekNumber", "label": { "en": "Week numbers", "zh": "周数" }, "control": "switch", "default": false },
+    { "prop": "size", "label": { "en": "Size", "zh": "尺寸" }, "control": "select", "options": ["auto", "default", "compact"], "default": "auto" },
+    { "prop": "clearable", "label": { "en": "Clearable", "zh": "可清除" }, "control": "switch", "default": true },
+    { "prop": "typeable", "label": { "en": "Typeable", "zh": "可键入" }, "control": "switch", "default": false },
+    { "prop": "fitLabel", "label": { "en": "Fit label", "zh": "贴合文字宽度" }, "control": "switch", "default": false },
+    { "prop": "placeholder", "label": { "en": "Placeholder", "zh": "占位文字" }, "control": "text", "default": "" },
+    { "prop": "disabled", "label": { "en": "Disabled", "zh": "禁用" }, "control": "switch", "default": false }
+  ],
+  "showcase": { "demo": "date", "span": 1 }
+}

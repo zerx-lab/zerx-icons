@@ -1,0 +1,7 @@
+/* 依赖 base.css。手感记录见 components/context-menu/craft.md。弹层与行的样式在 menu.css。 */
+@import "./menu.css";
+
+/* 触发区只是一个块级容器,外观由使用者决定;打开期间带 `data-open`。 */
+:where(.zx-context-menu) {
+  display: block;
+}

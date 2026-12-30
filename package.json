@@ -6,14 +6,19 @@
   "workspaces": [
     "packages/*",
     "site",
-    "examples/web"
+    "examples/web",
+    "examples/ui-react",
+    "examples/ui-vue",
+    "examples/ui-svelte",
+    "examples/ui-solid"
   ],
   "scripts": {
     "build": "bun compiler/cli.ts build",
     "check": "tsc --noEmit && bun compiler/cli.ts check",
+    "check:ui": "bun run --filter './packages/ui-*' check && bun run --filter './examples/ui-*' check",
     "pack": "bun compiler/pack.ts",
     "preview": "bun run --cwd site dev",
-    "build:site": "bun run --cwd site build",
+    "build:site": "bun run --filter './examples/ui-*' build && bun run --cwd site build",
     "readme": "bun site/readme.ts",
     "sheet": "bun site/sheet.ts"
   },

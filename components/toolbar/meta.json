@@ -1,0 +1,103 @@
+{
+  "title": "Toolbar",
+  "group": "navigation",
+  "description": {
+    "en": "A row or column of controls with a single tab stop. Arrow keys move between them and one highlight follows the pointer.",
+    "zh": "横排或竖排的一组控件,只占一个 Tab 停靠点;方向键在项间移动,一个高亮跟随指针。"
+  },
+  "parts": [
+    {
+      "name": "Toolbar",
+      "props": [
+        { "name": "label", "type": "string", "description": { "en": "Accessible name of the toolbar. Every toolbar needs one.", "zh": "工具栏的可访问名称,必填。" } },
+        { "name": "orientation", "type": "\"horizontal\" | \"vertical\"", "default": "\"horizontal\"", "description": { "en": "Stacking direction and which arrow keys move focus.", "zh": "排列方向,同时决定用哪组方向键。" } },
+        { "name": "loop", "type": "boolean", "default": "true", "description": { "en": "Arrowing past either end wraps to the other.", "zh": "方向键越过端点时是否绕到另一端。" } },
+        { "name": "variant", "type": "\"outline\" | \"ghost\"", "default": "\"outline\"", "description": { "en": "A hairline frame around the items, or none for use inside another surface.", "zh": "带细线外框,或无外框用于别的表面内部。" } },
+        { "name": "size", "type": "\"default\" | \"compact\"", "description": { "en": "Pins every item to 36px or 28px. Follows the surrounding setting when omitted.", "zh": "把所有项固定为 36px 或 28px;不传则跟随外层设置。" } },
+        { "name": "tooltipSide", "type": "\"top\" | \"right\" | \"bottom\" | \"left\"", "description": { "en": "The side every tooltip opens on. Top for horizontal toolbars and right for vertical ones by default.", "zh": "所有 tooltip 出现的一侧;默认横向在上、纵向在右。" } },
+        { "name": "children", "type": "node", "description": { "en": "Buttons, toggles, groups and separators.", "zh": "按钮、开关、分组与分隔线。" } }
+      ]
+    },
+    {
+      "name": "ToolbarButton",
+      "props": [
+        { "name": "label", "type": "string", "description": { "en": "Makes it an icon button: its accessible name and tooltip, with the icon as children. Omit for a text button.", "zh": "给了即为图标按钮:作可访问名称和 tooltip,children 放图标;文字按钮不给。" } },
+        { "name": "shortcut", "type": "string | string[]", "description": { "en": "Key caps in an icon button's tooltip or at the end of a text button. Display only.", "zh": "图标按钮显示在 tooltip 里,文字按钮显示在末尾;只显示不绑定。" } },
+        { "name": "leadingIcon", "type": "node", "description": { "en": "Icon before the label of a text button.", "zh": "文字按钮标签前的图标。" } },
+        { "name": "trailingIcon", "type": "node", "description": { "en": "Icon after the label of a text button.", "zh": "文字按钮标签后的图标。" } },
+        { "name": "loading", "type": "boolean", "default": "false", "description": { "en": "Shows the button's busy state.", "zh": "显示按钮的忙碌状态。" } },
+        { "name": "disabled", "type": "boolean", "default": "false", "description": { "en": "Dimmed, not clickable, and skipped by the arrow keys.", "zh": "变淡、不可点,方向键跳过。" } },
+        { "name": "onClick", "type": "() => void", "description": { "en": "Called on press.", "zh": "点按时调用。" } },
+        { "name": "asChild", "type": "boolean", "default": "false", "description": { "en": "Renders the single child element, such as a link, as the item.", "zh": "把唯一子元素(如链接)渲染成工具栏项。" } },
+        { "name": "children", "type": "node", "description": { "en": "Label text, or the icon of an icon button.", "zh": "按钮文字,或图标按钮的图标。" } }
+      ]
+    },
+    {
+      "name": "ToolbarToggle",
+      "props": [
+        { "name": "pressed", "type": "boolean", "description": { "en": "Controlled pressed state outside a typed group.", "zh": "不在带 type 的组里时的受控按下状态。" } },
+        { "name": "defaultPressed", "type": "boolean", "default": "false", "description": { "en": "Initial pressed state when uncontrolled.", "zh": "非受控时的初始状态。" } },
+        { "name": "onPressedChange", "type": "(pressed: boolean) => void", "description": { "en": "Called with the new state on each press.", "zh": "每次点按时传入新状态。" } },
+        { "name": "value", "type": "string", "description": { "en": "Its value inside a group that has a type.", "zh": "在带 type 的组里代表的值。" } },
+        { "name": "label", "type": "string", "description": { "en": "Accessible name and tooltip of an icon toggle.", "zh": "图标开关的可访问名称与 tooltip。" } },
+        { "name": "shortcut", "type": "string | string[]", "description": { "en": "Key caps in the tooltip or at the end of the label.", "zh": "显示在 tooltip 或标签末尾的快捷键。" } },
+        { "name": "disabled", "type": "boolean", "default": "false", "description": { "en": "Dimmed, not clickable, and skipped by the arrow keys.", "zh": "变淡、不可点,方向键跳过。" } },
+        { "name": "onClick", "type": "() => void", "description": { "en": "Called on press, before the state changes.", "zh": "点按时调用,在状态变化之前。" } },
+        { "name": "children", "type": "node", "description": { "en": "Icon or label text.", "zh": "图标或文字。" } }
+      ]
+    },
+    {
+      "name": "ToolbarGroup",
+      "props": [
+        { "name": "type", "type": "\"single\" | \"multiple\"", "description": { "en": "Makes the toggles share one value: single acts as a radio group that never empties, multiple allows any number.", "zh": "让组内开关共享一个值:single 是不会清空的单选组,multiple 任意多选。" } },
+        { "name": "value", "type": "string | string[]", "description": { "en": "Controlled value: a string for single, an array for multiple.", "zh": "受控值:single 传字符串,multiple 传数组。" } },
+        { "name": "defaultValue", "type": "string | string[]", "description": { "en": "Initial value when uncontrolled.", "zh": "非受控时的初始值。" } },
+        { "name": "onValueChange", "type": "(value: string | string[]) => void", "description": { "en": "Called with the new value.", "zh": "值变化时调用。" } },
+        { "name": "label", "type": "string", "description": { "en": "Accessible name of the group, such as Alignment.", "zh": "组的可访问名称,例如 Alignment。" } },
+        { "name": "children", "type": "node", "description": { "en": "Items in the group.", "zh": "组内的项。" } }
+      ]
+    },
+    {
+      "name": "ToolbarSeparator",
+      "props": []
+    }
+  ],
+  "demos": [
+    {
+      "id": "basic",
+      "title": { "en": "Basic", "zh": "基本用法" },
+      "description": { "en": "A formatting bar: undo and redo, style toggles, an alignment group and a link button.", "zh": "格式工具栏:撤销重做、样式开关、对齐单选组和链接按钮。" },
+      "height": 160
+    },
+    {
+      "id": "text-and-menus",
+      "title": { "en": "Text buttons and menus", "zh": "文字按钮与菜单" },
+      "description": { "en": "Labeled buttons, one with a shortcut, and one that opens a dropdown.", "zh": "带文字的按钮,一个带快捷键,一个打开下拉菜单。" },
+      "height": 260
+    },
+    {
+      "id": "vertical",
+      "title": { "en": "Vertical", "zh": "竖向" },
+      "description": { "en": "A tool column where exactly one tool is selected, with tooltips to the right.", "zh": "竖排工具栏,恰好选中一个工具,tooltip 在右侧。" },
+      "height": 280
+    },
+    {
+      "id": "ghost",
+      "title": { "en": "Ghost", "zh": "无边框" },
+      "description": { "en": "The same kind of bar without the frame.", "zh": "不带外框的工具栏。" },
+      "height": 160
+    },
+    {
+      "id": "disabled",
+      "title": { "en": "Disabled items", "zh": "禁用项" },
+      "description": { "en": "A disabled redo button that neither hover nor the arrow keys reach.", "zh": "Redo 被禁用,悬停和方向键都跳过它。" },
+      "height": 160
+    }
+  ],
+  "playground": [
+    { "prop": "orientation", "label": { "en": "Orientation", "zh": "方向" }, "control": "select", "options": ["horizontal", "vertical"], "default": "horizontal" },
+    { "prop": "variant", "label": { "en": "Variant", "zh": "样式" }, "control": "select", "options": ["outline", "ghost"], "default": "outline" },
+    { "prop": "loop", "label": { "en": "Loop", "zh": "首尾循环" }, "control": "switch", "default": true }
+  ],
+  "showcase": { "demo": "basic", "span": 2 }
+}

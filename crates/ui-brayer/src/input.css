@@ -1,0 +1,168 @@
+/* 手感记录见 components/input/craft.md。 */
+
+/* 步进按钮的尺寸与内缩没有对应的 token;和 token 一样按最近的 data-zx-size 继承。 */
+:root,
+[data-zx-size='default'] {
+	--zx-input-step: 28px;
+	--zx-input-step-inset: 4px;
+}
+
+[data-zx-size='compact'] {
+	--zx-input-step: 24px;
+	--zx-input-step-inset: 2px;
+}
+
+/* 尺寸用 :where 写成零特异性,使用者的类名能直接覆盖。 */
+:where(.zx-input[data-part='input']) {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	height: var(--zx-control);
+	margin: 0;
+	padding: 0 var(--zx-pad-control);
+	border-radius: var(--zx-radius-control);
+	font-family: inherit;
+	font-size: var(--zx-fs-body);
+	line-height: var(--zx-lh-body);
+	font-weight: var(--zx-fw-normal);
+	font-variation-settings: 'opsz' var(--zx-opsz-normal);
+}
+
+/* ---- 颜色:顺序决定优先级,悬停 < invalid < 聚焦 ---- */
+
+.zx-input[data-part='input'] {
+	border: 1px solid var(--zx-border);
+	background-color: transparent;
+	color: var(--zx-foreground);
+	outline: none;
+	transition:
+		background-color var(--zx-time-color) var(--zx-curve-color),
+		border-color var(--zx-time-color) var(--zx-curve-color);
+
+	&::placeholder {
+		color: var(--zx-muted-foreground);
+	}
+
+	&::selection {
+		background: light-dark(
+			color-mix(in oklab, var(--zx-accent) 25%, transparent),
+			color-mix(in oklab, var(--zx-accent) 40%, transparent)
+		);
+	}
+}
+
+/* 框架里触屏从不产生 :hover,不需要 (hover: hover)。 */
+.zx-input[data-part='input']:hover {
+	background-color: var(--zx-hover);
+}
+
+.zx-input[data-part='input'][aria-invalid='true'] {
+	border-color: color-mix(in oklab, var(--zx-destructive) 50%, transparent);
+}
+
+.zx-input[data-part='input']:focus {
+	border-color: color-mix(in oklab, var(--zx-foreground) 40%, transparent);
+	background-color: transparent;
+}
+
+.zx-input[data-part='input']:disabled {
+	opacity: 0.5;
+	pointer-events: none;
+}
+
+/* ---- file 与 number 的外层 ---- */
+
+:where(.zx-input[data-part='input-file'], .zx-input[data-part='input-number']) {
+	position: relative;
+	display: block;
+	width: 100%;
+}
+
+/* ---- file ---- */
+
+.zx-input[data-part='input-file'] > [data-part='input-icon'] {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	inset-inline-start: var(--zx-pad-control);
+	display: flex;
+	align-items: center;
+	color: var(--zx-muted-foreground);
+	pointer-events: none;
+	transition: color var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-input[data-part='input-file'] > .zx-input[data-part='input'] {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding-inline-start: calc(var(--zx-pad-control) + var(--zx-icon) + var(--zx-gap));
+	color: var(--zx-muted-foreground);
+	text-align: start;
+	white-space: nowrap;
+	overflow: hidden;
+	cursor: pointer;
+
+	> [data-part='file-button'] {
+		flex: none;
+		color: var(--zx-foreground);
+	}
+
+	> [data-part='file-name'] {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+}
+
+.zx-input[data-part='input-file'][data-filled] > :is([data-part='input-icon'], .zx-input[data-part='input']) {
+	color: var(--zx-foreground);
+}
+
+.zx-input[data-part='input-file']:has(> :disabled) > [data-part='input-icon'] {
+	opacity: 0.5;
+}
+
+/* ---- number ---- */
+
+.zx-input[data-part='input-number'] > .zx-input[data-part='input'] {
+	padding-inline-end: calc(var(--zx-input-step-inset) + 2 * var(--zx-input-step) + var(--zx-gap));
+}
+
+.zx-input [data-part='input-steps'] {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	inset-inline-end: var(--zx-input-step-inset);
+	display: flex;
+	align-items: center;
+}
+
+.zx-input [data-part='input-step'] {
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	width: var(--zx-input-step);
+	height: var(--zx-input-step);
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: max(0px, calc(var(--zx-radius-control) - var(--zx-input-step-inset)));
+	background-color: transparent;
+	color: var(--zx-muted-foreground);
+	cursor: pointer;
+	transition:
+		color var(--zx-time-color) var(--zx-curve-color),
+		background-color var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-input [data-part='input-step']:hover {
+	background-color: var(--zx-hover);
+	color: var(--zx-foreground);
+}
+
+/* 锁住时只是点不动,外观不变淡。 */
+.zx-input [data-part='input-step']:disabled {
+	pointer-events: none;
+}

@@ -1,0 +1,31 @@
+[package]
+name = "zerx-ui-gpui"
+version = "0.1.0"
+edition = "2024"
+description = "Zerx UI 组件库,用于 gpui 与 gpui-kit 应用"
+license = "Apache-2.0"
+repository = "https://github.com/zerx-lab/zerx-ui"
+keywords = ["gpui", "gpui-kit", "ui", "components"]
+include = ["/Cargo.toml", "/src/**", "/fonts/*.ttf", "/fonts/*.txt"]
+
+[dependencies]
+# 只用引擎与无样式的 gpui-base;不开 `component`(带样式的组件库)、`assets` 和 `web-threads`(需要跨源隔离)。
+gpui-kit = { version = "1.2.0", default-features = false, features = ["gpui-pre", "x11"] }
+zerx-icons-gpui = { path = "../gpui", default-features = false, features = ["gpui-pre"] }
+# 动效时钟的时间类型,与 gpui 的执行器时钟同一个。
+web-time = "1.1"
+# 系统 locale(日期标签)。
+sys-locale = "0.3"
+
+[target.'cfg(not(target_family = "wasm"))'.dependencies]
+# 本地今天与当前时刻。
+jiff = "0.2"
+
+[target.'cfg(target_family = "wasm")'.dependencies]
+js-sys = "0.3"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+sys-locale = { version = "0.3", features = ["js"] }
+
+[dev-dependencies]
+gpui-kit = { version = "1.2.0", default-features = false, features = ["gpui-pre", "x11", "test-support"] }

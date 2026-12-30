@@ -1,0 +1,88 @@
+{
+  "title": "Accordion",
+  "group": "navigation",
+  "description": {
+    "en": "Rows that expand to show their content. In a group, one hover highlight glides across the rows.",
+    "zh": "可展开的行。分组使用时,一个悬停高亮在各行之间滑动。"
+  },
+  "parts": [
+    {
+      "name": "Accordion",
+      "props": [
+        { "name": "type", "type": "\"single\" | \"multiple\"", "default": "\"single\"", "description": { "en": "Whether one item or any number can be open.", "zh": "同时只能开一个,还是任意个。" } },
+        { "name": "collapsible", "type": "boolean", "default": "true", "description": { "en": "In single mode, lets the open item be closed.", "zh": "single 模式下能否收起已展开的项。" } },
+        { "name": "value", "type": "string | string[]", "description": { "en": "Controlled open item or items.", "zh": "受控的展开项。" } },
+        { "name": "defaultValue", "type": "string | string[]", "description": { "en": "Items open at first when uncontrolled.", "zh": "非受控时初始展开的项。" } },
+        { "name": "onValueChange", "type": "(value: string | string[]) => void", "description": { "en": "Called with the new open value: a string in single mode, an array in multiple.", "zh": "展开状态变化时调用:single 传字符串,multiple 传数组。" } },
+        { "name": "size", "type": "\"default\" | \"compact\"", "description": { "en": "Pins the rows to one size step. Follows the surrounding setting when omitted.", "zh": "固定各行的尺寸档;不传则跟随外层设置。" } },
+        { "name": "children", "type": "node", "description": { "en": "AccordionItem parts. Each row hovers on its own.", "zh": "若干 AccordionItem,每行独立悬停。" } }
+      ]
+    },
+    {
+      "name": "AccordionGroup",
+      "props": [
+        { "name": "type", "type": "\"single\" | \"multiple\"", "default": "\"single\"", "description": { "en": "Whether one item or any number can be open.", "zh": "同时只能开一个,还是任意个。" } },
+        { "name": "collapsible", "type": "boolean", "default": "true", "description": { "en": "In single mode, lets the open item be closed.", "zh": "single 模式下能否收起已展开的项。" } },
+        { "name": "value", "type": "string | string[]", "description": { "en": "Controlled open item or items.", "zh": "受控的展开项。" } },
+        { "name": "defaultValue", "type": "string | string[]", "description": { "en": "Items open at first when uncontrolled.", "zh": "非受控时初始展开的项。" } },
+        { "name": "onValueChange", "type": "(value: string | string[]) => void", "description": { "en": "Called with the new open value: a string in single mode, an array in multiple.", "zh": "展开状态变化时调用:single 传字符串,multiple 传数组。" } },
+        { "name": "highlight", "type": "\"item\" | \"trigger\"", "default": "\"item\"", "description": { "en": "What an open item tints: the row and its panel, or only the row while hovered.", "zh": "展开项如何着色:整行连同面板,还是仅悬停时的触发行。" } },
+        { "name": "size", "type": "\"default\" | \"compact\"", "description": { "en": "Pins the rows to one size step. Follows the surrounding setting when omitted.", "zh": "固定各行的尺寸档;不传则跟随外层设置。" } },
+        { "name": "children", "type": "node", "description": { "en": "AccordionItem parts sharing one highlight.", "zh": "共用一个高亮的若干 AccordionItem。" } }
+      ]
+    },
+    {
+      "name": "AccordionItem",
+      "props": [
+        { "name": "value", "type": "string", "description": { "en": "Identifies the item.", "zh": "该项的标识。" } },
+        { "name": "disabled", "type": "boolean", "default": "false", "description": { "en": "Cannot be opened or closed, and is skipped by hover and the keyboard.", "zh": "不能开合,悬停与键盘都跳过。" } },
+        { "name": "highlight", "type": "\"item\" | \"trigger\"", "default": "\"item\"", "description": { "en": "Same as on the group; only used outside a group.", "zh": "含义同分组;只在独立使用时生效。" } },
+        { "name": "children", "type": "node", "description": { "en": "One trigger and one content.", "zh": "一个触发行与一个内容区。" } }
+      ]
+    },
+    {
+      "name": "AccordionTrigger",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "Row label.", "zh": "行标签。" } }
+      ]
+    },
+    {
+      "name": "AccordionContent",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "Content revealed when the item is open.", "zh": "展开后显示的内容。" } }
+      ]
+    }
+  ],
+  "demos": [
+    {
+      "id": "standalone",
+      "title": { "en": "Standalone", "zh": "单个使用" },
+      "description": { "en": "One collapsible row with its own hover fill.", "zh": "单个可折叠行,自带悬停底色。" },
+      "height": 200
+    },
+    {
+      "id": "single-expand",
+      "title": { "en": "One at a time", "zh": "单项展开" },
+      "description": { "en": "Four grouped rows with a shared highlight; opening one closes the other.", "zh": "四行一组共用高亮,展开一个会收起另一个。" },
+      "height": 360
+    },
+    {
+      "id": "multiple-expand",
+      "title": { "en": "Several at once", "zh": "多项展开" },
+      "description": { "en": "Three rows that open and close independently, two open at first.", "zh": "三行各自开合,初始展开两个。" },
+      "height": 360
+    },
+    {
+      "id": "row-highlight",
+      "title": { "en": "Row highlight", "zh": "仅高亮触发行" },
+      "description": { "en": "Open items keep no tint; the fill shows on the row under the pointer.", "zh": "展开项不常驻底色,指针所在行才着色。" },
+      "height": 320
+    }
+  ],
+  "playground": [
+    { "prop": "type", "label": { "en": "Expand", "zh": "展开方式" }, "control": "select", "options": ["single", "multiple"], "default": "single" },
+    { "prop": "collapsible", "label": { "en": "Collapsible", "zh": "允许全部收起" }, "control": "switch", "default": true },
+    { "prop": "highlight", "label": { "en": "Highlight", "zh": "高亮范围" }, "control": "select", "options": ["item", "trigger"], "default": "item" }
+  ],
+  "showcase": { "demo": "single-expand", "span": 1 }
+}

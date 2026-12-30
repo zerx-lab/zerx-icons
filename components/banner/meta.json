@@ -1,0 +1,98 @@
+{
+  "title": "Banner",
+  "group": "actions",
+  "description": {
+    "en": "Status message with one colored icon, a title, an optional description and up to three actions. Opening and closing move the content below smoothly.",
+    "zh": "状态消息:一个彩色图标、标题、可选描述和最多三个操作。出现和关闭时下方内容平滑移动。"
+  },
+  "parts": [
+    {
+      "name": "Banner",
+      "props": [
+        { "name": "status", "type": "'default' | 'info' | 'success' | 'warning' | 'error'", "default": "'default'", "description": { "en": "Sets the color and icon.", "zh": "决定颜色和图标。" } },
+        { "name": "contrast", "type": "'low' | 'high'", "default": "'low'", "description": { "en": "low colors only the icon; high washes the banner in the status color.", "zh": "low 只给图标着色;high 整条铺状态色的浅底。" } },
+        { "name": "variant", "type": "'inline' | 'fixed'", "default": "'inline'", "description": { "en": "fixed is an edge-to-edge bar that sticks to the top.", "zh": "fixed 为通栏并吸附在顶部。" } },
+        { "name": "icon", "type": "node", "description": { "en": "Replaces the status icon.", "zh": "替换状态图标。" } },
+        { "name": "dismissible", "type": "boolean", "default": "false", "description": { "en": "Shows a close button.", "zh": "显示关闭按钮。" } },
+        { "name": "dismissLabel", "type": "string", "default": "'Dismiss'", "description": { "en": "Accessible name of the close button.", "zh": "关闭按钮的可访问名称。" } },
+        { "name": "open", "type": "boolean", "description": { "en": "Controlled visibility.", "zh": "受控的显隐状态。" } },
+        { "name": "defaultOpen", "type": "boolean", "default": "true", "description": { "en": "Initial visibility when uncontrolled.", "zh": "非受控时的初始显隐。" } },
+        { "name": "onOpenChange", "type": "(open: boolean) => void", "description": { "en": "Called when the banner asks to close.", "zh": "横幅请求关闭时调用。" } },
+        { "name": "onDismiss", "type": "() => void", "description": { "en": "Called when the close button is pressed.", "zh": "按下关闭按钮时调用。" } },
+        { "name": "size", "type": "'default' | 'compact'", "description": { "en": "Omitted, follows the surrounding size setting.", "zh": "不传时跟随外层尺寸设置。" } },
+        { "name": "role", "type": "string", "description": { "en": "Defaults to alert for warning and error, status otherwise.", "zh": "warning 和 error 默认 alert,其余默认 status。" } },
+        { "name": "motion", "type": "BannerMotion", "description": { "en": "Replaces the appear and dismiss timing and scale values for this banner.", "zh": "替换本条横幅出现和关闭的时序与缩放值。" } },
+        { "name": "children", "type": "node", "description": { "en": "BannerTitle, BannerDescription and BannerActions.", "zh": "BannerTitle、BannerDescription、BannerActions。" } }
+      ]
+    },
+    {
+      "name": "BannerTitle",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "The message.", "zh": "消息内容。" } }
+      ]
+    },
+    {
+      "name": "BannerDescription",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "Text under the title; moves the actions below the text.", "zh": "标题下的说明;有它时操作区移到文字下方。" } }
+      ]
+    },
+    {
+      "name": "BannerActions",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "Up to three BannerAction. Write the primary one first.", "zh": "最多三个 BannerAction,primary 写在最前。" } }
+      ]
+    },
+    {
+      "name": "BannerAction",
+      "props": [
+        { "name": "variant", "type": "'primary' | 'secondary' | 'ghost'", "default": "'secondary'", "description": { "en": "Button style; also decides its position.", "zh": "按钮样式,同时决定排列位置。" } },
+        { "name": "href", "type": "string", "description": { "en": "Renders a link.", "zh": "渲染为链接。" } },
+        { "name": "external", "type": "boolean", "default": "false", "description": { "en": "Opens the link in a new tab.", "zh": "在新标签页打开链接。" } },
+        { "name": "loading", "type": "boolean", "default": "false", "description": { "en": "Shows a spinner, as on Button.", "zh": "显示 spinner,同 Button。" } },
+        { "name": "disabled", "type": "boolean", "default": "false", "description": { "en": "Disables the action.", "zh": "禁用该操作。" } },
+        { "name": "leadingIcon", "type": "node", "description": { "en": "Icon before the label.", "zh": "文字前的图标。" } },
+        { "name": "trailingIcon", "type": "node", "description": { "en": "Icon after the label.", "zh": "文字后的图标。" } },
+        { "name": "onClick", "type": "() => void", "description": { "en": "Click handler.", "zh": "点击回调。" } },
+        { "name": "children", "type": "node", "description": { "en": "Label.", "zh": "按钮文字。" } }
+      ]
+    },
+    {
+      "name": "Confirmation",
+      "props": [
+        { "name": "title", "type": "node", "description": { "en": "A question that Approve and Deny answer.", "zh": "能用批准或拒绝回答的问题。" } },
+        { "name": "description", "type": "node", "description": { "en": "What approving does.", "zh": "批准后会做什么。" } },
+        { "name": "icon", "type": "node", "description": { "en": "Icon naming the action, instead of the info icon.", "zh": "表示操作的图标,代替 info 图标。" } },
+        { "name": "state", "type": "'requested' | 'approved' | 'denied'", "default": "'requested'", "description": { "en": "requested shows the buttons; the others show the answer in the same place.", "zh": "requested 显示按钮,其余在原位显示结果。" } },
+        { "name": "onApprove", "type": "() => void", "description": { "en": "Called when Approve is pressed.", "zh": "点批准时调用。" } },
+        { "name": "onDeny", "type": "() => void", "description": { "en": "Called when Deny is pressed.", "zh": "点拒绝时调用。" } },
+        { "name": "approveLabel", "type": "string", "default": "'Approve'", "description": { "en": "Primary button label.", "zh": "主按钮文字。" } },
+        { "name": "denyLabel", "type": "string", "default": "'Deny'", "description": { "en": "Ghost button label.", "zh": "幽灵按钮文字。" } },
+        { "name": "approvedLabel", "type": "string", "default": "'Approved'", "description": { "en": "Shown once approved.", "zh": "批准后显示的文字。" } },
+        { "name": "deniedLabel", "type": "string", "default": "'Denied'", "description": { "en": "Shown once denied.", "zh": "拒绝后显示的文字。" } },
+        { "name": "status", "type": "'default' | 'info' | 'success' | 'warning' | 'error'", "default": "'default'", "description": { "en": "As on Banner; warning with high contrast suits destructive commands.", "zh": "同 Banner;危险命令可用 warning 配 high。" } },
+        { "name": "contrast", "type": "'low' | 'high'", "default": "'low'", "description": { "en": "As on Banner.", "zh": "同 Banner。" } },
+        { "name": "size", "type": "'default' | 'compact'", "description": { "en": "Omitted, follows the surrounding size setting.", "zh": "不传时跟随外层尺寸设置。" } }
+      ]
+    }
+  ],
+  "demos": [
+    { "id": "statuses", "title": { "en": "Statuses", "zh": "状态" }, "description": { "en": "Five statuses in two contrasts.", "zh": "五种状态,两档对比度。" }, "height": 420 },
+    { "id": "actions", "title": { "en": "Actions", "zh": "操作" }, "description": { "en": "Actions trail a lone title and drop under a description.", "zh": "只有标题时操作跟在后面,有描述时排到下方。" }, "height": 300 },
+    { "id": "fixed", "title": { "en": "Fixed", "zh": "吸顶" }, "description": { "en": "A bar under the header that stays while content scrolls and slides away when closed.", "zh": "页头下的通栏,内容滚动时保持不动,关闭时滑走。" }, "height": 360 },
+    { "id": "icon", "title": { "en": "Custom icon", "zh": "自定义图标" }, "description": { "en": "Any icon, drawn in the status color.", "zh": "任意图标,按状态色绘制。" }, "height": 140 },
+    { "id": "confirmation", "title": { "en": "Confirmation", "zh": "确认" }, "description": { "en": "A yes or no question; the answer replaces the buttons without changing the height.", "zh": "是或否的确认;结果替换按钮,高度不变。" }, "height": 240 },
+    { "id": "confirmation-ai-sdk", "title": { "en": "Tool approval", "zh": "工具调用审批" }, "description": { "en": "Driving a confirmation from an AI SDK tool approval.", "zh": "用 AI SDK 的工具审批状态驱动确认条。" }, "height": 180 }
+  ],
+  "playground": [
+    { "prop": "variant", "label": { "en": "Variant", "zh": "形态" }, "control": "select", "options": ["inline", "fixed"], "default": "inline" },
+    { "prop": "status", "label": { "en": "Status", "zh": "状态" }, "control": "select", "options": ["default", "info", "success", "warning", "error"], "default": "success" },
+    { "prop": "contrast", "label": { "en": "Contrast", "zh": "对比度" }, "control": "select", "options": ["low", "high"], "default": "low" },
+    { "prop": "description", "label": { "en": "Description", "zh": "描述" }, "control": "switch", "default": true },
+    { "prop": "primaryAction", "label": { "en": "Primary action", "zh": "主操作" }, "control": "switch", "default": true },
+    { "prop": "secondaryAction", "label": { "en": "Secondary action", "zh": "次操作" }, "control": "switch", "default": true },
+    { "prop": "ghostAction", "label": { "en": "Ghost action", "zh": "幽灵操作" }, "control": "switch", "default": false },
+    { "prop": "dismissible", "label": { "en": "Dismissible", "zh": "可关闭" }, "control": "switch", "default": true }
+  ],
+  "showcase": { "demo": "actions", "span": 2 }
+}

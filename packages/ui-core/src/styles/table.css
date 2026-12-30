@@ -1,0 +1,138 @@
+/* 依赖 base.css。手感记录见 components/table/craft.md。 */
+
+:root,
+[data-zx-size="default"] {
+  --zx-table-cell-py: 8px;
+  --zx-table-cell-px: 12px;
+}
+[data-zx-size="compact"] {
+  --zx-table-cell-py: 5px;
+  --zx-table-cell-px: 10px;
+}
+
+.zx-table {
+  position: relative;
+  isolation: isolate;
+  inline-size: 100%;
+  font-family: var(--zx-font-sans);
+  font-size: var(--zx-fs-body);
+  line-height: var(--zx-lh-body);
+}
+
+.zx-table > [data-part="table"] {
+  position: relative;
+  z-index: 10;
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.zx-table :is([data-part="head"], [data-part="cell"]) {
+  padding: var(--zx-table-cell-py) var(--zx-table-cell-px);
+  border-block-end: 1px solid color-mix(in oklab, var(--zx-neutral) 40%, transparent);
+  text-align: start;
+  vertical-align: middle;
+  font-optical-sizing: auto;
+  transition:
+    color var(--zx-time-color) var(--zx-curve-color),
+    border-color var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-table [data-part="head"] {
+  color: var(--zx-foreground);
+  font-weight: var(--zx-fw-semibold);
+  font-variation-settings: "opsz" var(--zx-opsz-semibold);
+}
+.zx-table [data-part="cell"] {
+  color: var(--zx-muted-foreground);
+  font-weight: var(--zx-fw-normal);
+  font-variation-settings: "opsz" var(--zx-opsz-normal);
+}
+.zx-table [data-part="row"][data-highlighted] > [data-part="cell"] {
+  color: var(--zx-foreground);
+}
+/* 定宽列里放不下的内容:长串在任意处换行,`nowrap` 的出省略号。 */
+.zx-table [data-part="cell"][data-clamped] {
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-overflow: ellipsis;
+}
+.zx-table :is([data-part="head"], [data-part="cell"])[data-align="center"] {
+  text-align: center;
+}
+.zx-table :is([data-part="head"], [data-part="cell"])[data-align="end"] {
+  text-align: end;
+}
+
+/* 行高亮就是焦点标记,行和行里的控件都不画环;没有 `index` 的行不亮高亮,保留焦点环。 */
+.zx-table [data-part="row"][data-index]:focus-visible,
+.zx-table [data-part="row"][data-index] :focus-visible {
+  outline: none;
+}
+
+/* ── 分隔线 ── */
+/* 选中行和它的上一行(含表头行)去掉底边,连续选中看起来是一整块。 */
+.zx-table [data-part="row"][data-selected] > *,
+.zx-table [data-part="row"]:has(+ [data-part="row"][data-selected]) > *,
+.zx-table [data-part="header"]:has(+ [data-part="body"] > [data-part="row"]:first-child[data-selected])
+  > [data-part="row"]:last-child:not([data-keep-rule])
+  > * {
+  border-block-end-color: transparent;
+}
+/* 高亮盖到的线当帧隐藏,离开后淡回。 */
+.zx-table [data-part="row"][data-rule-hidden] > * {
+  border-block-end-color: transparent;
+  transition-property: color;
+}
+.zx-table[data-rules-instant] :is([data-part="head"], [data-part="cell"]) {
+  transition-property: color;
+}
+
+/* ── 表头高亮 ── */
+.zx-table > [data-part="head-highlight"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* 停在表头底线上方。 */
+  clip-path: inset(0 0 1px 0 round var(--zx-radius-item));
+  background: var(--zx-hover);
+  pointer-events: none;
+  transition: background-color var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-table > [data-part="head-highlight"]:is([data-pressed], [data-open]) {
+  background: var(--zx-active);
+}
+.zx-table[data-head-hidden] > [data-part="head-highlight"] {
+  visibility: hidden;
+}
+
+/* ── 空状态 ── */
+.zx-table [data-part="empty"] {
+  padding: 0;
+  block-size: calc(
+    var(--zx-table-empty-rows, 3) * (var(--zx-lh-body) + 2 * var(--zx-table-cell-py) + 1px)
+  );
+  border-block-end: 1px solid color-mix(in oklab, var(--zx-neutral) 40%, transparent);
+  vertical-align: middle;
+}
+.zx-table [data-part="empty-content"] {
+  position: sticky;
+  inset-inline-start: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 16px 12px;
+  text-align: center;
+}
+.zx-table [data-part="empty-title"] {
+  color: var(--zx-foreground);
+  font-weight: var(--zx-fw-semibold);
+  font-variation-settings: "opsz" var(--zx-opsz-semibold);
+}
+.zx-table [data-part="empty-description"] {
+  color: var(--zx-muted-foreground);
+}
+.zx-table [data-part="empty-action"] {
+  margin-block-start: 8px;
+}

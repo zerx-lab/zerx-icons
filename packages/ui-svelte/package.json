@@ -1,0 +1,40 @@
+{
+  "name": "@zerx-ui/svelte",
+  "version": "0.1.0",
+  "description": "Zerx UI 的 Svelte 组件",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "src"
+  ],
+  "exports": {
+    ".": {
+      "svelte": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./adapter": "./src/adapter.svelte.ts",
+    "./*": {
+      "svelte": "./src/*.ts",
+      "default": "./src/*.ts"
+    }
+  },
+  "scripts": {
+    "check": "svelte-check --tsconfig ./tsconfig.json"
+  },
+  "dependencies": {
+    "@zerx-ui/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "svelte": ">=5.29"
+  },
+  "devDependencies": {
+    "@sveltejs/package": "^3.0.3",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.6"
+  }
+}

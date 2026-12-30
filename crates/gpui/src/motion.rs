@@ -12,10 +12,9 @@ pub use duotone::ZerxDuotoneMotion;
 pub use line::ZerxLineMotion;
 pub use solid::ZerxSolidMotion;
 
-use std::{
-    fmt::Write,
-    time::{Duration, Instant},
-};
+use std::{fmt::Write, time::Duration};
+
+use web_time::Instant;
 
 use crate::Art;
 

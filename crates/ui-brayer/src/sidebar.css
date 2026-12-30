@@ -1,0 +1,1384 @@
+/* 依赖 base.css、button.css、menu.css。手感记录见 components/sidebar/craft.md。 */
+
+/* 行高没有对应的 token。 */
+:root,
+[data-zx-size='default'] {
+	--zx-sidebar-row: 32px;
+	--zx-sidebar-sub-row: 28px;
+	--zx-sidebar-input: 32px;
+	--zx-sidebar-icon: 16px;
+}
+
+[data-zx-size='compact'] {
+	--zx-sidebar-row: 28px;
+	--zx-sidebar-sub-row: 24px;
+	--zx-sidebar-input: 28px;
+	--zx-sidebar-icon: 14px;
+}
+
+.zx-sidebar-provider,
+.zx-sidebar-drawer {
+	box-sizing: border-box;
+	font-family: var(--zx-font-sans);
+	font-size: var(--zx-fs-body);
+	line-height: var(--zx-lh-body);
+	color: var(--zx-foreground);
+}
+
+/* ── Provider 与主内容 ─────────────────────────────────────── */
+
+.zx-sidebar-provider {
+	position: relative;
+	display: flex;
+	width: 100%;
+	min-height: var(--sidebar-height, 100vh);
+	overflow-x: clip;
+}
+
+.zx-sidebar-inset {
+	position: relative;
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.zx-sidebar-provider[data-variant='inset'] > .zx-sidebar-inset {
+	margin: 8px;
+	overflow: clip;
+	border-radius: var(--zx-radius-container);
+	background: var(--zx-surface-2);
+	box-shadow: var(--zx-shadow-2);
+	transition: margin var(--zx-enter-fast) var(--zx-ease-fast);
+}
+
+.zx-sidebar-provider[data-variant='inset'][data-side='left'][data-expanded] > .zx-sidebar-inset {
+	margin-left: 0;
+}
+
+.zx-sidebar-provider[data-variant='inset'][data-side='right'][data-expanded] > .zx-sidebar-inset {
+	margin-right: 0;
+}
+
+/* ── 桌面列 ────────────────────────────────────────────────── */
+
+.zx-sidebar-root {
+	position: sticky;
+	top: 0;
+	align-self: flex-start;
+	flex: none;
+	box-sizing: border-box;
+	width: var(--sidebar-width);
+	height: var(--sidebar-height, 100vh);
+	z-index: var(--zx-z-sticky);
+	transition: width var(--zx-enter-slow) var(--zx-ease-slow);
+
+	&[data-side='right'] {
+		order: 1;
+	}
+
+	&[data-state='collapsed'] {
+		width: 0;
+		transition: width var(--zx-exit-slow) var(--zx-ease-exit);
+	}
+
+	/* 拖到阈值内外翻转时弹过去。 */
+	&[data-flip] {
+		transition: width var(--zx-enter-moderate) var(--zx-ease-moderate);
+	}
+
+	&[data-flip][data-state='collapsed'] {
+		transition: width var(--zx-exit-moderate) var(--zx-ease-exit);
+	}
+
+	&[data-dragging]:not([data-flip]) {
+		transition: none;
+	}
+
+	&[data-collapsible='none'] {
+		position: relative;
+		align-self: stretch;
+		height: var(--sidebar-height, auto);
+		z-index: auto;
+	}
+
+	/* 变回桌面列时淡入。 */
+	&[data-returned] {
+		transition:
+			width var(--zx-enter-slow) var(--zx-ease-slow),
+			opacity var(--zx-enter-slow) var(--zx-ease-slow);
+	}
+
+	&.closing {
+		width: 0;
+		opacity: 0;
+		transition:
+			width var(--zx-exit-slow) var(--zx-ease-exit),
+			opacity var(--zx-exit-slow) var(--zx-ease-exit);
+	}
+}
+
+@starting-style {
+	.zx-sidebar-root[data-returned] {
+		width: 0;
+		opacity: 0;
+	}
+}
+
+.zx-sidebar-clip {
+	position: absolute;
+	inset: 0;
+	overflow: clip;
+}
+
+.zx-sidebar-root[data-peek] > .zx-sidebar-clip {
+	overflow: visible;
+}
+
+.zx-sidebar-panel {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	right: 0;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	width: var(--sidebar-width);
+	min-height: 0;
+}
+
+.zx-sidebar-root[data-side='right'] > .zx-sidebar-clip > .zx-sidebar-panel {
+	right: auto;
+	left: 0;
+}
+
+.zx-sidebar-root[data-collapsible='none'] > .zx-sidebar-clip > .zx-sidebar-panel {
+	right: 0;
+	left: 0;
+}
+
+.zx-sidebar-card {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+	min-height: 0;
+}
+
+.zx-sidebar-root[data-variant='sidebar'][data-bordered][data-side='left'] > .zx-sidebar-clip > .zx-sidebar-panel {
+	border-right: 1px solid var(--zx-border);
+}
+
+.zx-sidebar-root[data-variant='sidebar'][data-bordered][data-side='right'] > .zx-sidebar-clip > .zx-sidebar-panel {
+	border-left: 1px solid var(--zx-border);
+}
+
+.zx-sidebar-root[data-variant='floating'] > .zx-sidebar-clip > .zx-sidebar-panel {
+	padding: 8px;
+
+	> .zx-sidebar-card {
+		border-radius: var(--zx-radius-container);
+		box-shadow: var(--zx-shadow-3);
+	}
+}
+
+.zx-sidebar-root[data-variant='inset'] > .zx-sidebar-clip > .zx-sidebar-panel {
+	padding: 8px 0;
+}
+
+/* 表面级别的底色只给卡片外观与浮层,其余透明。 */
+.zx-sidebar-root:not([data-variant='floating'], [data-peek='entering'], [data-peek='open'], [data-peek='closing']) .zx-sidebar-card {
+	background-color: transparent;
+}
+
+/* 浮层:从边缘浮出;固定展开途中(pinning)只保持贴外缘、不裁切。 */
+.zx-sidebar-root:is([data-peek='entering'], [data-peek='open'], [data-peek='closing']) {
+	z-index: var(--zx-z-modal);
+}
+
+.zx-sidebar-root[data-peek][data-side='left'] > .zx-sidebar-clip > .zx-sidebar-panel {
+	right: auto;
+	left: 0;
+}
+
+.zx-sidebar-root[data-peek][data-side='right'] > .zx-sidebar-clip > .zx-sidebar-panel {
+	right: 0;
+	left: auto;
+}
+
+.zx-sidebar-root:is([data-peek='entering'], [data-peek='open'], [data-peek='closing']) > .zx-sidebar-clip > .zx-sidebar-panel {
+	top: 8px;
+	bottom: 8px;
+	width: calc(var(--sidebar-width) - 8px);
+	padding: 0;
+	border: 0;
+}
+
+.zx-sidebar-root[data-variant='floating']:is([data-peek='entering'], [data-peek='open'], [data-peek='closing'])[data-side='left'] > .zx-sidebar-clip > .zx-sidebar-panel {
+	left: 8px;
+	width: calc(var(--sidebar-width) - 16px);
+}
+
+.zx-sidebar-root[data-variant='floating']:is([data-peek='entering'], [data-peek='open'], [data-peek='closing'])[data-side='right'] > .zx-sidebar-clip > .zx-sidebar-panel {
+	right: 8px;
+	width: calc(var(--sidebar-width) - 16px);
+}
+
+.zx-sidebar-root:is([data-peek='entering'], [data-peek='open'], [data-peek='closing']) > .zx-sidebar-clip > .zx-sidebar-panel > .zx-sidebar-card {
+	overflow: clip;
+	border-radius: var(--zx-radius-container);
+	box-shadow: var(--zx-shadow-3);
+}
+
+.zx-sidebar-root[data-side='left'] > .zx-sidebar-clip > .zx-sidebar-panel:is(.closing, [data-peek-off]) {
+	translate: -108% 0;
+}
+
+.zx-sidebar-root[data-side='right'] > .zx-sidebar-clip > .zx-sidebar-panel:is(.closing, [data-peek-off]) {
+	translate: 108% 0;
+}
+
+.zx-sidebar-root[data-peek='open'] > .zx-sidebar-clip > .zx-sidebar-panel {
+	transition: translate var(--zx-enter-moderate) var(--zx-ease-moderate);
+}
+
+.zx-sidebar-root[data-peek='closing'] > .zx-sidebar-clip > .zx-sidebar-panel {
+	transition: translate var(--zx-exit-moderate) var(--zx-ease-exit);
+}
+
+/* ── 窄边条与拖动条 ────────────────────────────────────────── */
+
+.zx-sidebar-peek-edge {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	width: 12px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+	outline: none;
+
+	&::after {
+		content: '';
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: 0;
+		width: 1px;
+		background: var(--zx-border);
+		opacity: 0;
+		transition: opacity var(--zx-enter-fast) var(--zx-ease-fast);
+	}
+
+	&:is(:hover, :focus-visible)::after {
+		opacity: 1;
+	}
+}
+
+.zx-sidebar-root[data-side='right'] > .zx-sidebar-peek-edge {
+	right: 0;
+	left: auto;
+
+	&::after {
+		right: 0;
+		left: auto;
+	}
+}
+
+.zx-sidebar-root[data-state='expanded'] > .zx-sidebar-peek-edge {
+	display: none;
+}
+
+.zx-sidebar-rail {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	right: 0;
+	z-index: 1;
+	width: 8px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	cursor: col-resize;
+	touch-action: none;
+	outline: none;
+
+	&::after {
+		content: '';
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		right: 0;
+		width: 1px;
+		background: color-mix(in srgb, var(--zx-foreground) 25%, transparent);
+		opacity: 0;
+		transition: opacity var(--zx-enter-fast) var(--zx-ease-fast);
+	}
+
+	&:is(:hover, [data-lit])::after {
+		opacity: 1;
+	}
+}
+
+.zx-sidebar-root[data-dragging] .zx-sidebar-rail::after {
+	opacity: 1;
+}
+
+.zx-sidebar-root[data-side='right'] .zx-sidebar-rail {
+	right: auto;
+	left: 0;
+
+	&::after {
+		right: auto;
+		left: 0;
+	}
+}
+
+.zx-sidebar-root[data-peek] .zx-sidebar-rail {
+	display: none;
+}
+
+/* floating:抓取条内移 4px,骑在卡片边上。 */
+.zx-sidebar-root[data-variant='floating'] .zx-sidebar-rail {
+	right: 4px;
+
+	&::after {
+		right: auto;
+		left: 4px;
+	}
+}
+
+.zx-sidebar-root[data-variant='floating'][data-side='right'] .zx-sidebar-rail {
+	right: auto;
+	left: 4px;
+}
+
+.zx-sidebar-root:is([data-variant='floating'], [data-variant='inset']) .zx-sidebar-rail::after {
+	top: 8px;
+	bottom: 8px;
+	mask-image: linear-gradient(
+		to bottom,
+		transparent var(--zx-radius-container),
+		#000 calc(var(--zx-radius-container) + 24px),
+		#000 calc(100% - var(--zx-radius-container) - 24px),
+		transparent calc(100% - var(--zx-radius-container))
+	);
+}
+
+.zx-sidebar-rail-tip {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	white-space: nowrap;
+
+	> span {
+		display: flex;
+		align-items: center;
+		gap: 0.25em;
+	}
+
+	.zx-sidebar-rail-bold {
+		font-weight: var(--zx-fw-semibold);
+		font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+	}
+
+	.zx-kbd-group {
+		margin-inline-start: calc(6px - 0.25em);
+	}
+}
+
+.zx-sidebar-trigger[data-side='right'] svg {
+	scale: -1 1;
+}
+
+/* ── 窄屏抽屉 ──────────────────────────────────────────────── */
+
+.zx-sidebar-drawer-root {
+	position: fixed;
+	inset: 0;
+	z-index: var(--zx-z-modal);
+}
+
+.zx-sidebar-scrim {
+	position: fixed;
+	inset: 0;
+	background: light-dark(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.8));
+}
+
+.zx-sidebar-drawer {
+	position: fixed;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	display: flex;
+	flex-direction: column;
+	width: var(--sidebar-width-mobile);
+	max-width: 100vw;
+	box-shadow: var(--zx-shadow-3);
+	outline: none;
+
+	&[data-side='right'] {
+		right: 0;
+		left: auto;
+	}
+}
+
+/* 抽屉从屏外整块平移进出,不淡。 */
+.zx-sidebar-drawer.zx-presence.closing {
+	opacity: 1;
+	translate: -100% 0;
+}
+
+.zx-sidebar-drawer.zx-presence[data-side='right'].closing {
+	translate: 100% 0;
+}
+
+@starting-style {
+	.zx-sidebar-drawer.zx-presence {
+		opacity: 1;
+		translate: -100% 0;
+	}
+
+	.zx-sidebar-drawer.zx-presence[data-side='right'] {
+		translate: 100% 0;
+	}
+}
+
+/* ── 分区 ──────────────────────────────────────────────────── */
+
+.zx-sidebar-header,
+.zx-sidebar-footer {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+	padding: 8px;
+}
+
+.zx-sidebar-footer {
+	margin-top: auto;
+}
+
+.zx-sidebar-separator {
+	flex: none;
+	height: 1px;
+	margin: 0 8px;
+	background: var(--zx-border);
+}
+
+.zx-sidebar-input {
+	box-sizing: border-box;
+	width: 100%;
+	height: var(--zx-sidebar-input);
+	flex: none;
+	margin: 0;
+	padding: 0 12px;
+	border: 0;
+	border-radius: var(--zx-radius-control);
+	background: transparent;
+	color: var(--zx-foreground);
+	font: inherit;
+	outline: none;
+	transition:
+		background-color var(--zx-enter-fast) var(--zx-ease-fast),
+		box-shadow var(--zx-enter-fast) var(--zx-ease-fast);
+
+	&::placeholder {
+		color: var(--zx-muted-foreground);
+	}
+
+	&:hover {
+		background: color-mix(in srgb, var(--zx-muted) 50%, transparent);
+		box-shadow: 0 0 0 1px var(--zx-border);
+	}
+
+	&:focus {
+		background: var(--zx-surface-3);
+		box-shadow: 0 0 0 1px var(--zx-border);
+	}
+
+	&:focus-visible {
+		box-shadow: 0 0 0 1px var(--zx-focus-ring);
+	}
+}
+
+.zx-sidebar-content {
+	position: relative;
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+	min-height: 0;
+
+	&::before,
+	&::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		z-index: 1;
+		height: 1px;
+		background: var(--zx-border);
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	&::before {
+		top: 0;
+	}
+
+	&::after {
+		bottom: 0;
+	}
+}
+
+/* 滚出内容后画分隔线:有 Header 才画顶线,有 Footer 才画底线。 */
+.zx-sidebar-header ~ .zx-sidebar-content[data-more-above]::before,
+.zx-sidebar-content[data-more-below][data-has-footer]::after {
+	opacity: 1;
+}
+
+.zx-sidebar-viewport {
+	flex: 1;
+	min-height: 0;
+	overflow: hidden auto;
+	overscroll-behavior: contain;
+	scrollbar-width: thin;
+	scrollbar-color: var(--zx-border) transparent;
+}
+
+.zx-sidebar-viewport[data-more-above] {
+	mask-image: linear-gradient(to bottom, transparent, #000 48px);
+}
+
+.zx-sidebar-viewport[data-more-below] {
+	mask-image: linear-gradient(to top, transparent, #000 48px);
+}
+
+.zx-sidebar-viewport[data-more-above][data-more-below] {
+	mask-image: linear-gradient(to bottom, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+}
+
+.zx-sidebar-drawer .zx-sidebar-viewport {
+	mask-image: none;
+}
+
+.zx-sidebar-root[data-variant='inset'] .zx-sidebar-content::before,
+.zx-sidebar-root[data-variant='inset'] .zx-sidebar-content::after,
+.zx-sidebar-drawer .zx-sidebar-content::before,
+.zx-sidebar-drawer .zx-sidebar-content::after {
+	left: 8px;
+	right: 8px;
+}
+
+/* ── 分组 ──────────────────────────────────────────────────── */
+
+.zx-sidebar-group {
+	position: relative;
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	min-width: 0;
+	padding: 8px;
+}
+
+.zx-sidebar-group-body {
+	display: contents;
+}
+
+.zx-sidebar-group-header {
+	min-width: 0;
+}
+
+.zx-sidebar-group-label {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 8px;
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	height: 32px;
+	margin: 0;
+	padding: 0 8px;
+	border: 0;
+	border-radius: var(--zx-radius-item);
+	background: none;
+	color: var(--zx-muted-foreground);
+	font: inherit;
+	font-size: var(--zx-fs-caption);
+	line-height: var(--zx-lh-caption);
+	text-align: start;
+	text-decoration: none;
+	outline: none;
+
+	&:is(button, a) {
+		cursor: pointer;
+	}
+
+	&:focus-visible {
+		outline: 1px solid var(--zx-focus-ring);
+		outline-offset: -1px;
+	}
+}
+
+.zx-sidebar-group-text {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zx-sidebar-group-header[data-actions='1'] > .zx-sidebar-group-label {
+	padding-inline-end: 34px;
+}
+
+.zx-sidebar-group-header[data-actions='2'] > .zx-sidebar-group-label {
+	padding-inline-end: 62px;
+}
+
+.zx-sidebar-group-header[data-actions='3'] > .zx-sidebar-group-label {
+	padding-inline-end: 90px;
+}
+
+/* 展开且静止时槽宽为 0,不占位;宽度不做过渡。 */
+.zx-sidebar-group-chevron {
+	order: 1;
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 0;
+	height: 24px;
+	margin-inline-start: auto;
+	overflow: hidden;
+
+	> svg {
+		flex: none;
+		width: var(--zx-sidebar-icon);
+		height: var(--zx-sidebar-icon);
+		transition: rotate var(--zx-enter-fast) var(--zx-ease-fast);
+	}
+}
+
+.zx-sidebar-group-label[aria-expanded='true'] > .zx-sidebar-group-chevron > svg {
+	rotate: 90deg;
+}
+
+.zx-sidebar-group-header:is(:hover, :focus-within) .zx-sidebar-group-chevron,
+.zx-sidebar-group-header:has([aria-haspopup][aria-expanded='true']) .zx-sidebar-group-chevron,
+.zx-sidebar-group[data-state='closed'] > .zx-sidebar-group-header .zx-sidebar-group-chevron {
+	width: 24px;
+}
+
+.zx-sidebar-collapse-content {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+/* 分区与行内的 24px 动作按钮。 */
+.zx-sidebar-action {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--zx-radius-item);
+	background: transparent;
+	color: var(--zx-muted-foreground);
+	cursor: pointer;
+	outline: none;
+	transition:
+		background-color var(--zx-enter-fast) var(--zx-ease-fast),
+		color var(--zx-enter-fast) var(--zx-ease-fast),
+		opacity var(--zx-enter-fast) var(--zx-ease-fast);
+
+	&:is(:hover, [aria-expanded='true']) {
+		background: var(--zx-hover);
+		color: var(--zx-foreground);
+	}
+
+	&:focus-visible {
+		outline: 1px solid var(--zx-focus-ring);
+	}
+
+	svg {
+		width: var(--zx-sidebar-icon);
+		height: var(--zx-sidebar-icon);
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1;
+	}
+
+	&:is(:hover, [aria-expanded='true']) svg {
+		stroke-width: 1.33;
+	}
+}
+
+.zx-sidebar-action-cluster {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 4px;
+}
+
+.zx-sidebar-group-header > .zx-sidebar-action,
+.zx-sidebar-group-header > .zx-menu-root > .zx-sidebar-action {
+	position: absolute;
+	top: 12px;
+	inset-inline-end: 14px;
+}
+
+.zx-sidebar-group-header > .zx-sidebar-action-cluster {
+	position: absolute;
+	top: 8px;
+	inset-inline-end: 14px;
+	height: 32px;
+}
+
+/* ── 菜单 ──────────────────────────────────────────────────── */
+
+.zx-sidebar-menu {
+	position: relative;
+	flex: none;
+	min-width: 0;
+	user-select: none;
+
+	ul {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	> .zx-indicator,
+	.zx-sidebar-sub-list > .zx-indicator {
+		background: var(--zx-active);
+		border-radius: var(--zx-radius-item);
+	}
+}
+
+.zx-sidebar-focus-ring {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 1;
+	outline: 1px solid var(--zx-focus-ring);
+	outline-offset: 1px;
+	border-radius: calc(var(--zx-radius-focus) - 2px);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity var(--zx-exit-fast) var(--zx-ease-exit);
+
+	&[data-state='on'] {
+		opacity: 1;
+		transition: opacity var(--zx-enter-fast) var(--zx-ease-fast);
+	}
+
+	&[data-state='on'][data-motion='glide'] {
+		transition:
+			opacity var(--zx-enter-fast) var(--zx-ease-fast),
+			translate var(--zx-enter-fast) var(--zx-ease-fast),
+			width var(--zx-enter-fast) var(--zx-ease-fast),
+			height var(--zx-enter-fast) var(--zx-ease-fast);
+	}
+}
+
+.zx-sidebar-item {
+	position: relative;
+	display: block;
+	min-width: 0;
+	--zx-sidebar-item-row: var(--zx-sidebar-row);
+
+	&[data-row='sm'] {
+		--zx-sidebar-item-row: 28px;
+	}
+
+	&[data-row='lg'] {
+		--zx-sidebar-item-row: 48px;
+	}
+
+	&[data-row='sub'] {
+		--zx-sidebar-item-row: var(--zx-sidebar-sub-row);
+	}
+
+	&[data-row='sub-sm'] {
+		--zx-sidebar-item-row: 24px;
+	}
+}
+
+.zx-sidebar-row {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	height: var(--zx-sidebar-item-row, var(--zx-sidebar-row));
+	margin: 0;
+	padding: 0 8px;
+	border: 0;
+	border-radius: var(--zx-radius-item);
+	background: transparent;
+	color: var(--zx-muted-foreground);
+	font: inherit;
+	text-align: start;
+	text-decoration: none;
+	cursor: pointer;
+	outline: none;
+	transition:
+		color var(--zx-enter-fast) var(--zx-ease-fast),
+		padding var(--zx-enter-fast) var(--zx-ease-fast);
+
+	&[data-size='sm'] {
+		font-size: 12px;
+		line-height: 18px;
+	}
+
+	&[data-variant='outline'] {
+		background: var(--zx-background);
+		box-shadow: inset 0 0 0 1px var(--zx-border);
+	}
+
+	&:is([data-highlighted], [aria-current]) {
+		color: var(--zx-foreground);
+	}
+
+	&[data-disabled] {
+		opacity: 0.5;
+		cursor: default;
+	}
+}
+
+.zx-sidebar-icon {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: var(--zx-sidebar-icon);
+	height: var(--zx-sidebar-icon);
+}
+
+.zx-sidebar-row svg {
+	flex: none;
+	width: var(--zx-sidebar-icon);
+	height: var(--zx-sidebar-icon);
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1;
+}
+
+.zx-sidebar-row:is([data-highlighted], [aria-current]) svg {
+	stroke-width: 1.33;
+}
+
+.zx-sidebar-dot {
+	box-sizing: border-box;
+	width: 8px;
+	height: 8px;
+	border-radius: 9999px;
+	background: color-mix(in srgb, var(--zx-muted-foreground) 50%, transparent);
+
+	&[data-dot='ring'] {
+		background: transparent;
+		border: 1px solid color-mix(in srgb, var(--zx-muted-foreground) 50%, transparent);
+	}
+}
+
+.zx-sidebar-row:is([data-highlighted], [aria-current]) .zx-sidebar-dot[data-dot='filled'] {
+	background: color-mix(in srgb, var(--zx-foreground) 60%, transparent);
+}
+
+.zx-sidebar-row:is([data-highlighted], [aria-current]) .zx-sidebar-dot[data-dot='ring'] {
+	border-color: color-mix(in srgb, var(--zx-foreground) 60%, transparent);
+}
+
+/* 文字叠一份不可见的 semibold 副本占宽;裁切盒上下放宽,不削掉字母伸出部分。 */
+.zx-sidebar-label {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	flex: 1;
+	min-width: 0;
+
+	> span {
+		grid-column: 1;
+		grid-row: 1;
+		margin-block: -0.25em;
+		padding-block: 0.25em;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font-weight: var(--zx-fw-normal);
+		font-variation-settings: 'opsz' var(--zx-opsz-normal);
+		transition:
+			font-weight var(--zx-enter-fast) var(--zx-ease-fast),
+			font-variation-settings var(--zx-enter-fast) var(--zx-ease-fast);
+	}
+
+	> [aria-hidden] {
+		visibility: hidden;
+		font-weight: var(--zx-fw-semibold);
+		font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+	}
+}
+
+.zx-sidebar-row[aria-current] > .zx-sidebar-label > span {
+	font-weight: var(--zx-fw-semibold);
+	font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+}
+
+.zx-sidebar-sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* 行尾留白按实际内容算。 */
+.zx-sidebar-item[data-actions='1'] > .zx-sidebar-row,
+.zx-sidebar-item[data-actions='1'] > .zx-menu-root > .zx-sidebar-row {
+	padding-inline-end: 34px;
+}
+
+.zx-sidebar-item[data-actions='2'] > .zx-sidebar-row,
+.zx-sidebar-item[data-actions='2'] > .zx-menu-root > .zx-sidebar-row {
+	padding-inline-end: 62px;
+}
+
+.zx-sidebar-item[data-actions='3'] > .zx-sidebar-row,
+.zx-sidebar-item[data-actions='3'] > .zx-menu-root > .zx-sidebar-row {
+	padding-inline-end: 90px;
+}
+
+.zx-sidebar-item[data-badge] > .zx-sidebar-row {
+	padding-inline-end: 36px;
+}
+
+.zx-sidebar-item[data-badge][data-actions='1'] > .zx-sidebar-row {
+	padding-inline-end: 64px;
+}
+
+.zx-sidebar-item[data-badge][data-actions='2'] > .zx-sidebar-row {
+	padding-inline-end: 92px;
+}
+
+.zx-sidebar-item[data-badge][data-actions='3'] > .zx-sidebar-row {
+	padding-inline-end: 120px;
+}
+
+/* 只随悬停显示的动作:行点亮、聚焦或菜单打开时才占位。 */
+.zx-sidebar-item[data-hover-actions='1']:has(> .zx-sidebar-row:is([data-highlighted], :focus-visible), > [data-show-on-hover]:focus-within, > [data-show-on-hover] [aria-expanded='true'], > .zx-menu-root > [data-show-on-hover]:is(:focus-visible, [aria-expanded='true'])) > .zx-sidebar-row {
+	padding-inline-end: 34px;
+}
+
+.zx-sidebar-item[data-hover-actions='2']:has(> .zx-sidebar-row:is([data-highlighted], :focus-visible), > [data-show-on-hover]:focus-within, > [data-show-on-hover] [aria-expanded='true']) > .zx-sidebar-row {
+	padding-inline-end: 62px;
+}
+
+.zx-sidebar-item[data-hover-actions='3']:has(> .zx-sidebar-row:is([data-highlighted], :focus-visible), > [data-show-on-hover]:focus-within, > [data-show-on-hover] [aria-expanded='true']) > .zx-sidebar-row {
+	padding-inline-end: 90px;
+}
+
+.zx-sidebar-item[data-badge][data-hover-actions='1'] > .zx-sidebar-row:is([data-highlighted], :focus-visible) {
+	padding-inline-end: 64px;
+}
+
+.zx-sidebar-item[data-badge][data-hover-actions='2'] > .zx-sidebar-row:is([data-highlighted], :focus-visible) {
+	padding-inline-end: 92px;
+}
+
+.zx-sidebar-item[data-badge][data-hover-actions='3'] > .zx-sidebar-row:is([data-highlighted], :focus-visible) {
+	padding-inline-end: 120px;
+}
+
+.zx-sidebar-badge {
+	position: absolute;
+	top: calc((var(--zx-sidebar-item-row) - 20px) / 2);
+	inset-inline-end: 8px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-width: 20px;
+	height: 20px;
+	padding: 0 4px;
+	color: var(--zx-muted-foreground);
+	font-size: var(--zx-fs-micro);
+	line-height: var(--zx-lh-micro);
+	font-variant-numeric: tabular-nums;
+	pointer-events: none;
+}
+
+.zx-sidebar-item > .zx-sidebar-row[aria-current] ~ .zx-sidebar-badge {
+	color: var(--zx-foreground);
+	font-weight: var(--zx-fw-semibold);
+	font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+}
+
+.zx-sidebar-item > .zx-sidebar-action,
+.zx-sidebar-item > .zx-menu-root > .zx-sidebar-action,
+.zx-sidebar-item > .zx-sidebar-action-cluster {
+	position: absolute;
+	top: calc((var(--zx-sidebar-item-row) - 24px) / 2);
+	inset-inline-end: 6px;
+}
+
+.zx-sidebar-item[data-badge] > .zx-sidebar-action,
+.zx-sidebar-item[data-badge] > .zx-menu-root > .zx-sidebar-action,
+.zx-sidebar-item[data-badge] > .zx-sidebar-action-cluster {
+	inset-inline-end: 34px;
+}
+
+.zx-sidebar-item > [data-show-on-hover],
+.zx-sidebar-item > .zx-menu-root > [data-show-on-hover] {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.zx-sidebar-item:has(> .zx-sidebar-row:is([data-highlighted], :focus-visible)) > [data-show-on-hover],
+.zx-sidebar-item:has(> .zx-sidebar-row:is([data-highlighted], :focus-visible)) > .zx-menu-root > [data-show-on-hover],
+.zx-sidebar-item > [data-show-on-hover]:is(:hover, :focus-within, [aria-expanded='true']),
+.zx-sidebar-item > .zx-menu-root > [data-show-on-hover]:is(:hover, :focus-visible, [aria-expanded='true']),
+.zx-sidebar-item > [data-show-on-hover]:has([aria-expanded='true']) {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+/* 骨架脉冲。 */
+@keyframes zx-sidebar-pulse {
+	50% {
+		opacity: 0.5;
+	}
+}
+
+.zx-sidebar-skeleton {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: var(--zx-sidebar-row);
+	padding: 0 8px;
+}
+
+.zx-sidebar-skeleton-icon,
+.zx-sidebar-skeleton-text {
+	height: 16px;
+	border-radius: 6px;
+	background: var(--zx-hover);
+	animation: zx-sidebar-pulse var(--zx-time-loop-pulse) var(--zx-curve-loop-pulse) infinite;
+}
+
+.zx-sidebar-skeleton-icon {
+	flex: none;
+	width: 16px;
+}
+
+.zx-sidebar-skeleton-text {
+	flex: 1;
+	max-width: 62%;
+}
+
+.zx-sidebar-item:nth-child(5n + 2) .zx-sidebar-skeleton-text {
+	max-width: 74%;
+}
+
+.zx-sidebar-item:nth-child(5n + 3) .zx-sidebar-skeleton-text {
+	max-width: 55%;
+}
+
+.zx-sidebar-item:nth-child(5n + 4) .zx-sidebar-skeleton-text {
+	max-width: 82%;
+}
+
+.zx-sidebar-item:nth-child(5n) .zx-sidebar-skeleton-text {
+	max-width: 68%;
+}
+
+/* 子菜单:左线对齐父行图标中心,子行文字与父行文字对齐。 */
+.zx-sidebar-sub-list {
+	position: relative;
+	margin-inline-start: 15px;
+	padding-block-start: 2px;
+	padding-inline-start: 8px;
+	border-inline-start: 1px solid var(--zx-border);
+}
+
+/* ── 组合用法 ──────────────────────────────────────────────── */
+
+/* 工作区行:字母方块与收起按钮原位交叉淡化。 */
+.zx-sidebar-workspace {
+	position: relative;
+	min-width: 0;
+	container-type: inline-size;
+
+	.zx-sidebar-row {
+		padding-inline-start: 32px;
+	}
+
+	.zx-sidebar-label > span {
+		color: var(--zx-foreground);
+		font-weight: var(--zx-fw-semibold);
+		font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+	}
+}
+
+.zx-sidebar-workspace-mark,
+.zx-sidebar-workspace-trigger {
+	position: absolute;
+	top: calc(50% - 10px);
+	inset-inline-start: 6px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	transition: opacity var(--zx-enter-fast) var(--zx-ease-fast);
+}
+
+.zx-sidebar-workspace-mark {
+	border-radius: min(var(--zx-radius-item), 6px);
+	background: var(--zx-foreground);
+	color: var(--zx-background);
+	font-size: 10px;
+	font-weight: var(--zx-fw-semibold);
+	font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+	pointer-events: none;
+}
+
+.zx-sidebar-workspace-trigger {
+	opacity: 0;
+	pointer-events: none;
+
+	.zx-button {
+		background: none;
+
+		[data-part='surface'] {
+			display: none;
+		}
+	}
+}
+
+.zx-sidebar-root[data-peek='open'] .zx-sidebar-workspace-mark {
+	opacity: 0;
+}
+
+.zx-sidebar-root[data-peek='open'] .zx-sidebar-workspace-trigger {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+.zx-sidebar-workspace-chevron {
+	display: flex;
+	flex: none;
+}
+
+@container (max-width: 111px) {
+	.zx-sidebar-workspace-chevron {
+		display: none;
+	}
+}
+
+/* 页脚用户行的头像与浅色也看得出是圆的内描边。 */
+.zx-sidebar-avatar {
+	position: relative;
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 20px;
+	height: 20px;
+	margin-inline: -2px;
+	overflow: hidden;
+	border-radius: 9999px;
+	background: var(--zx-muted);
+	font-size: 9px;
+
+	&::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		box-shadow: inset 0 0 0 1px light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.1));
+	}
+}
+
+/* 搜索框:放大镜在左,⌘K 在右,悬停或聚焦时淡入。 */
+.zx-sidebar-search {
+	position: relative;
+	display: flex;
+	align-items: center;
+
+	> .zx-sidebar-input {
+		padding-inline: 32px 48px;
+	}
+
+	> svg {
+		position: absolute;
+		inset-inline-start: 8px;
+		width: var(--zx-sidebar-icon);
+		height: var(--zx-sidebar-icon);
+		color: var(--zx-muted-foreground);
+		pointer-events: none;
+	}
+
+	> .zx-kbd-group {
+		position: absolute;
+		inset-inline-end: 8px;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity var(--zx-enter-fast) var(--zx-ease-fast);
+	}
+
+	&:is(:hover, :focus-within) > .zx-kbd-group {
+		opacity: 1;
+	}
+}
+
+/* 头尾里并排的 24px 图标按钮:与行内动作同一竖轴。 */
+.zx-sidebar-bar {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	min-width: 0;
+	padding-inline-end: 6px;
+
+	> :first-child {
+		flex: 1;
+		min-width: 0;
+	}
+}
+
+/* 父行 chevron:展开且静止时不可见,留白固定,chevron 不横移。 */
+.zx-sidebar-item > .zx-sidebar-row:has(> .zx-sidebar-row-chevron),
+.zx-sidebar-item > .zx-menu-root > .zx-sidebar-row:has(> .zx-sidebar-row-chevron) {
+	padding-inline-end: 8px;
+}
+
+.zx-sidebar-row-chevron {
+	order: 1;
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	translate: 2px 0;
+
+	> svg {
+		transition: rotate var(--zx-enter-fast) var(--zx-ease-fast);
+	}
+
+	&[data-open] > svg {
+		rotate: 90deg;
+	}
+}
+
+.zx-sidebar-row:not([data-highlighted], :focus-visible) > .zx-sidebar-row-chevron[data-open] {
+	opacity: 0;
+}
+
+/* 主区顶栏:浮层出现时淡出。 */
+.zx-sidebar-topbar {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 8px;
+	height: 48px;
+	padding: 0 6px;
+	transition: opacity var(--zx-exit-slow) var(--zx-ease-exit);
+}
+
+.zx-sidebar-provider[data-topbar-hidden] .zx-sidebar-topbar {
+	opacity: 0;
+}
+
+/* 页脚提示卡堆叠。 */
+.zx-sidebar-callouts {
+	position: relative;
+	flex: none;
+	transition: height var(--zx-exit-moderate) var(--zx-ease-exit);
+}
+
+.zx-sidebar-callout {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	box-sizing: border-box;
+	overflow: clip;
+	border-radius: var(--zx-radius-container);
+	box-shadow: var(--zx-shadow-2);
+	transform-origin: bottom center;
+	transition:
+		translate var(--zx-enter-moderate) var(--zx-ease-moderate),
+		scale var(--zx-enter-moderate) var(--zx-ease-moderate),
+		opacity var(--zx-enter-moderate) var(--zx-ease-moderate);
+
+	&:hover {
+		box-shadow: var(--zx-shadow-3);
+	}
+
+	&.closing {
+		opacity: 0;
+		scale: 0.9;
+		transition:
+			scale var(--zx-exit-moderate) var(--zx-ease-exit),
+			opacity var(--zx-exit-moderate) var(--zx-ease-exit);
+	}
+}
+
+@starting-style {
+	.zx-sidebar-callout[data-entering] {
+		opacity: 0;
+		scale: 0.96;
+		translate: 0 14px;
+	}
+}
+
+.zx-sidebar-callout-close {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+}
+
+/* 侧栏里的下拉菜单:比触发行宽 10px、左移 4px,图标与文字落在侧栏行的同两条竖线上。 */
+.zx-menu-popup.zx-sidebar-popup {
+	[data-part='item'] {
+		gap: 8px;
+		padding-inline: 8px 6px;
+	}
+}
+
+.zx-menu-popup.zx-sidebar-popup[data-sidebar-anchored] {
+	width: max(240px, calc(var(--zx-sidebar-anchor, 0px) + 10px)) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zx-sidebar-root,
+	.zx-sidebar-root[data-state],
+	.zx-sidebar-root.closing,
+	.zx-sidebar-root[data-peek] > .zx-sidebar-clip > .zx-sidebar-panel,
+	.zx-sidebar-drawer.zx-presence,
+	.zx-sidebar-callout {
+		transition: none;
+	}
+
+	.zx-sidebar-skeleton-icon,
+	.zx-sidebar-skeleton-text {
+		animation: none;
+	}
+}

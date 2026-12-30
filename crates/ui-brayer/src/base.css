@@ -1,0 +1,300 @@
+/* 表面层级与原语的样式。组件不改这里的过渡,需要换颜色或圆角时用原语的 add_class。 */
+
+:where(:root) {
+	font-family: var(--zx-font-sans);
+	color: var(--zx-foreground);
+	background-color: var(--zx-background);
+}
+
+/* 组件自己写的 `display` 不能盖掉 `hidden`。Brayer 的类名不参与属性选择器,
+   写不出 Web 那样的 `[class^='zx-']` 范围,所以不限组件。 */
+[hidden] {
+	display: none !important;
+}
+
+/* brayer 的 dir 属性只决定文本的 bidi 方向,布局与逻辑属性要靠 direction。 */
+:where([dir='rtl']) { direction: rtl; }
+:where([dir='ltr']) { direction: ltr; }
+
+[data-zx-surface='1'] { background-color: var(--zx-surface-1); }
+[data-zx-surface='2'] { background-color: var(--zx-surface-2); }
+[data-zx-surface='3'] { background-color: var(--zx-surface-3); }
+[data-zx-surface='4'] { background-color: var(--zx-surface-4); }
+[data-zx-surface='5'] { background-color: var(--zx-surface-5); }
+[data-zx-surface='6'] { background-color: var(--zx-surface-6); }
+[data-zx-surface='7'] { background-color: var(--zx-surface-7); }
+[data-zx-surface='8'] { background-color: var(--zx-surface-8); }
+
+[data-zx-shadow='1'] { box-shadow: var(--zx-shadow-1); }
+[data-zx-shadow='2'] { box-shadow: var(--zx-shadow-2); }
+[data-zx-shadow='3'] { box-shadow: var(--zx-shadow-3); }
+[data-zx-shadow='4'] { box-shadow: var(--zx-shadow-4); }
+[data-zx-shadow='5'] { box-shadow: var(--zx-shadow-5); }
+[data-zx-shadow='6'] { box-shadow: var(--zx-shadow-6); }
+[data-zx-shadow='7'] { box-shadow: var(--zx-shadow-7); }
+[data-zx-shadow='8'] { box-shadow: var(--zx-shadow-8); }
+
+/* ---- Highlight / Indicator / Merge ---- */
+
+:where(.zx-highlight-list) {
+	position: relative;
+	isolation: isolate;
+}
+
+.zx-highlight,
+.zx-indicator,
+.zx-merge-block,
+.zx-merge-marker {
+	position: absolute;
+	left: 0;
+	top: 0;
+	z-index: -1;
+	pointer-events: none;
+}
+
+.zx-merge-marker {
+	width: 0;
+	height: 0;
+}
+
+.zx-highlight {
+	border-radius: var(--zx-radius-item);
+	background-color: var(--zx-hover);
+	opacity: 0;
+	transition: opacity var(--zx-exit-fast) var(--zx-ease-exit);
+}
+
+.zx-highlight[data-state='on'] {
+	opacity: 1;
+	transition: opacity var(--zx-enter-fast) var(--zx-ease-fast);
+}
+
+.zx-highlight[data-state='on'][data-motion='glide'] {
+	transition:
+		opacity var(--zx-enter-fast) var(--zx-ease-fast),
+		translate var(--zx-enter-fast) var(--zx-ease-fast),
+		width var(--zx-enter-fast) var(--zx-ease-fast),
+		height var(--zx-enter-fast) var(--zx-ease-fast);
+}
+
+.zx-indicator {
+	border-radius: var(--zx-radius-item);
+	background-color: var(--zx-active);
+	opacity: 0;
+	transition: opacity var(--zx-exit-moderate) var(--zx-ease-exit);
+}
+
+.zx-indicator[data-state='on'] {
+	opacity: 1;
+	transition: opacity var(--zx-enter-fast) var(--zx-ease-fast);
+}
+
+.zx-indicator[data-state='on'][data-motion='glide'] {
+	transition:
+		opacity var(--zx-enter-fast) var(--zx-ease-fast),
+		translate var(--zx-enter-moderate) var(--zx-ease-moderate),
+		width var(--zx-enter-moderate) var(--zx-ease-moderate),
+		height var(--zx-enter-moderate) var(--zx-ease-moderate);
+}
+
+.zx-indicator-underline {
+	border-radius: 0;
+	background-color: transparent;
+
+	&::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		height: 2px;
+		background-color: var(--zx-foreground);
+	}
+}
+
+.zx-merge-block {
+	border-radius: var(--zx-radius-merged);
+	background-color: var(--zx-active);
+	transition:
+		translate var(--zx-enter-moderate) var(--zx-ease-moderate),
+		width var(--zx-enter-moderate) var(--zx-ease-moderate),
+		height var(--zx-enter-moderate) var(--zx-ease-moderate),
+		border-radius var(--zx-enter-moderate) var(--zx-ease-moderate) var(--zx-enter-fast),
+		opacity var(--zx-exit-moderate) var(--zx-ease-exit);
+
+	&.zx-merge-fast {
+		transition:
+			translate var(--zx-enter-fast) var(--zx-ease-fast),
+			width var(--zx-enter-fast) var(--zx-ease-fast),
+			height var(--zx-enter-fast) var(--zx-ease-fast),
+			border-radius var(--zx-enter-fast) var(--zx-ease-fast),
+			opacity var(--zx-exit-moderate) var(--zx-ease-exit);
+	}
+
+	&[data-motion='snap'] {
+		transition: opacity var(--zx-exit-moderate) var(--zx-ease-exit);
+	}
+
+	&[data-zx-flat='top'] {
+		border-top-left-radius: 0;
+		border-top-right-radius: 0;
+	}
+
+	&[data-zx-flat='bottom'] {
+		border-bottom-left-radius: 0;
+		border-bottom-right-radius: 0;
+	}
+
+	&.closing {
+		opacity: 0;
+	}
+}
+
+/* ---- Press ---- */
+
+:where(.zx-press) {
+	position: relative;
+	isolation: isolate;
+}
+
+.zx-press-surface {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: inherit;
+	pointer-events: none;
+	transition: inset var(--zx-time-press-release) var(--zx-curve-press-release);
+}
+
+[data-pressed] > .zx-press-surface {
+	inset: 1px;
+	transition: none;
+}
+
+/* ---- Presence ---- */
+
+.zx-presence {
+	transition:
+		opacity var(--zx-enter-fast) var(--zx-ease-fast),
+		translate var(--zx-enter-fast) var(--zx-ease-fast),
+		scale var(--zx-enter-fast) var(--zx-ease-fast);
+}
+
+.zx-presence[data-zx-tier='moderate'] {
+	transition:
+		opacity var(--zx-enter-moderate) var(--zx-ease-moderate),
+		translate var(--zx-enter-moderate) var(--zx-ease-moderate),
+		scale var(--zx-enter-moderate) var(--zx-ease-moderate);
+}
+
+.zx-presence[data-zx-tier='slow'] {
+	transition:
+		opacity var(--zx-enter-slow) var(--zx-ease-slow),
+		translate var(--zx-enter-slow) var(--zx-ease-slow),
+		scale var(--zx-enter-slow) var(--zx-ease-slow);
+}
+
+.zx-presence.closing {
+	opacity: 0;
+	transition:
+		opacity var(--zx-exit-fast) var(--zx-ease-exit),
+		translate var(--zx-exit-fast) var(--zx-ease-exit),
+		scale var(--zx-exit-fast) var(--zx-ease-exit);
+}
+
+.zx-presence[data-zx-tier='moderate'].closing {
+	transition:
+		opacity var(--zx-exit-moderate) var(--zx-ease-exit),
+		translate var(--zx-exit-moderate) var(--zx-ease-exit),
+		scale var(--zx-exit-moderate) var(--zx-ease-exit);
+}
+
+.zx-presence[data-zx-tier='slow'].closing {
+	transition:
+		opacity var(--zx-exit-slow) var(--zx-ease-exit),
+		translate var(--zx-exit-slow) var(--zx-ease-exit),
+		scale var(--zx-exit-slow) var(--zx-ease-exit);
+}
+
+/* data-side 是弹层相对触发点的方向;没写时按向下展开。 */
+.zx-presence[data-zx-presence='popup'] { transform-origin: top center; }
+.zx-presence[data-zx-presence='popup'][data-side='top'] { transform-origin: bottom center; }
+.zx-presence[data-zx-presence='popup'][data-side='left'] { transform-origin: center right; }
+.zx-presence[data-zx-presence='popup'][data-side='right'] { transform-origin: center left; }
+
+.zx-presence[data-zx-presence='popup'].closing { translate: 0 -4px; scale: 1 0.96; }
+.zx-presence[data-zx-presence='popup'][data-side='top'].closing { translate: 0 4px; }
+.zx-presence[data-zx-presence='popup'][data-side='left'].closing { translate: 4px 0; }
+.zx-presence[data-zx-presence='popup'][data-side='right'].closing { translate: -4px 0; }
+.zx-presence[data-zx-presence='dialog'].closing { scale: 0.97; }
+
+@starting-style {
+	.zx-presence { opacity: 0; }
+	.zx-presence[data-zx-presence='popup'] { translate: 0 -4px; scale: 1 0.96; }
+	.zx-presence[data-zx-presence='popup'][data-side='top'] { translate: 0 4px; }
+	.zx-presence[data-zx-presence='popup'][data-side='left'] { translate: 4px 0; }
+	.zx-presence[data-zx-presence='popup'][data-side='right'] { translate: -4px 0; }
+	.zx-presence[data-zx-presence='dialog'] { scale: 0.97; }
+}
+
+/* ---- Swap ---- */
+
+.zx-swap {
+	display: grid;
+	place-items: center;
+
+	> * {
+		grid-column: 1;
+		grid-row: 1;
+		transition:
+			opacity var(--zx-enter-fast) var(--zx-ease-fast),
+			scale var(--zx-enter-fast) var(--zx-ease-fast),
+			filter var(--zx-enter-fast) var(--zx-ease-fast);
+	}
+
+	> :not([data-active]) {
+		opacity: 0;
+		pointer-events: none;
+		transition:
+			opacity var(--zx-exit-fast) var(--zx-ease-exit),
+			scale var(--zx-exit-fast) var(--zx-ease-exit),
+			filter var(--zx-exit-fast) var(--zx-ease-exit);
+	}
+}
+
+.zx-swap[data-zx-swap='icon'] > :not([data-active]) {
+	scale: 0.6;
+	filter: blur(4px);
+}
+
+/* ---- Collapse ---- */
+
+.zx-collapse {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: 0fr;
+	transition: grid-template-rows var(--zx-exit-fast) var(--zx-ease-exit);
+
+	> * {
+		min-height: 0;
+		opacity: 0;
+		transition: opacity var(--zx-exit-fast) var(--zx-ease-exit);
+	}
+
+	&[data-state='open'] {
+		grid-template-rows: 1fr;
+		transition: grid-template-rows var(--zx-enter-fast) var(--zx-ease-fast);
+
+		> * { opacity: 1; }
+	}
+
+	&[data-state='closed'] > *,
+	&[data-animating] > * {
+		overflow: hidden;
+	}
+}
+
+.zx-collapse[data-zx-tier='moderate'] { transition: grid-template-rows var(--zx-exit-moderate) var(--zx-ease-exit); }
+.zx-collapse[data-zx-tier='moderate'][data-state='open'] { transition: grid-template-rows var(--zx-enter-moderate) var(--zx-ease-moderate); }
+.zx-collapse[data-zx-tier='slow'] { transition: grid-template-rows var(--zx-exit-slow) var(--zx-ease-exit); }
+.zx-collapse[data-zx-tier='slow'][data-state='open'] { transition: grid-template-rows var(--zx-enter-slow) var(--zx-ease-slow); }

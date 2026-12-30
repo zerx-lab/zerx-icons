@@ -1,0 +1,142 @@
+/* 依赖 base.css。手感记录见 components/badge/craft.md。 */
+
+/* 高度、padding、gap、圆点没有对应的 token;和 token 一样按最近的 data-zx-size 继承。 */
+:root,
+[data-zx-size="default"] {
+  --zx-badge-height: 24px;
+  --zx-badge-pad: 10px;
+  --zx-badge-gap: 6px;
+  --zx-badge-dot-size: 7px;
+}
+
+[data-zx-size="compact"] {
+  --zx-badge-height: 20px;
+  --zx-badge-pad: 8px;
+  --zx-badge-gap: 4px;
+  --zx-badge-dot-size: 6px;
+}
+
+.zx-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--zx-badge-gap);
+  min-width: 0;
+  max-width: 100%;
+  height: var(--zx-badge-height);
+  padding-inline: var(--zx-badge-pad);
+  border-radius: var(--zx-radius-item);
+  vertical-align: middle;
+  font-size: var(--zx-fs-caption);
+  line-height: var(--zx-lh-caption);
+  font-weight: var(--zx-fw-normal);
+  font-variation-settings: "opsz" var(--zx-opsz-normal);
+  white-space: nowrap;
+}
+
+/* ── 变体 ── */
+.zx-badge[data-variant="solid"] {
+  background-color: var(--zx-badge-tint);
+  color: var(--zx-foreground);
+}
+
+.zx-badge[data-variant="dot"] {
+  border: 1px solid var(--zx-border);
+  color: var(--zx-foreground);
+}
+
+/* 文字色继承所在处。 */
+.zx-badge[data-variant="ghost"] {
+  padding-inline: 0;
+}
+
+/* ── 色板:tint 是浅色底,mark 是圆点 ── */
+/* accent 直接引用品牌色:在任意一层改 --zx-accent 都跟得上。 */
+.zx-badge[data-color="accent"] {
+  --zx-badge-tint: color-mix(in srgb, var(--zx-accent) 15%, var(--zx-background));
+  --zx-badge-mark: var(--zx-accent);
+}
+.zx-badge[data-color="gray"] {
+  --zx-badge-tint: var(--zx-badge-gray-bg);
+  --zx-badge-mark: var(--zx-badge-gray-dot);
+}
+.zx-badge[data-color="red"] {
+  --zx-badge-tint: var(--zx-badge-red-bg);
+  --zx-badge-mark: var(--zx-badge-red-dot);
+}
+.zx-badge[data-color="orange"] {
+  --zx-badge-tint: var(--zx-badge-orange-bg);
+  --zx-badge-mark: var(--zx-badge-orange-dot);
+}
+.zx-badge[data-color="amber"] {
+  --zx-badge-tint: var(--zx-badge-amber-bg);
+  --zx-badge-mark: var(--zx-badge-amber-dot);
+}
+.zx-badge[data-color="yellow"] {
+  --zx-badge-tint: var(--zx-badge-yellow-bg);
+  --zx-badge-mark: var(--zx-badge-yellow-dot);
+}
+.zx-badge[data-color="lime"] {
+  --zx-badge-tint: var(--zx-badge-lime-bg);
+  --zx-badge-mark: var(--zx-badge-lime-dot);
+}
+.zx-badge[data-color="green"] {
+  --zx-badge-tint: var(--zx-badge-green-bg);
+  --zx-badge-mark: var(--zx-badge-green-dot);
+}
+.zx-badge[data-color="emerald"] {
+  --zx-badge-tint: var(--zx-badge-emerald-bg);
+  --zx-badge-mark: var(--zx-badge-emerald-dot);
+}
+.zx-badge[data-color="teal"] {
+  --zx-badge-tint: var(--zx-badge-teal-bg);
+  --zx-badge-mark: var(--zx-badge-teal-dot);
+}
+.zx-badge[data-color="cyan"] {
+  --zx-badge-tint: var(--zx-badge-cyan-bg);
+  --zx-badge-mark: var(--zx-badge-cyan-dot);
+}
+.zx-badge[data-color="blue"] {
+  --zx-badge-tint: var(--zx-badge-blue-bg);
+  --zx-badge-mark: var(--zx-badge-blue-dot);
+}
+.zx-badge[data-color="indigo"] {
+  --zx-badge-tint: var(--zx-badge-indigo-bg);
+  --zx-badge-mark: var(--zx-badge-indigo-dot);
+}
+.zx-badge[data-color="violet"] {
+  --zx-badge-tint: var(--zx-badge-violet-bg);
+  --zx-badge-mark: var(--zx-badge-violet-dot);
+}
+.zx-badge[data-color="purple"] {
+  --zx-badge-tint: var(--zx-badge-purple-bg);
+  --zx-badge-mark: var(--zx-badge-purple-dot);
+}
+.zx-badge[data-color="fuchsia"] {
+  --zx-badge-tint: var(--zx-badge-fuchsia-bg);
+  --zx-badge-mark: var(--zx-badge-fuchsia-dot);
+}
+.zx-badge[data-color="pink"] {
+  --zx-badge-tint: var(--zx-badge-pink-bg);
+  --zx-badge-mark: var(--zx-badge-pink-dot);
+}
+.zx-badge[data-color="rose"] {
+  --zx-badge-tint: var(--zx-badge-rose-bg);
+  --zx-badge-mark: var(--zx-badge-rose-dot);
+}
+
+/* ── 部件 ── */
+.zx-badge > [data-part="dot"] {
+  flex-shrink: 0;
+  width: var(--zx-badge-dot-size);
+  height: var(--zx-badge-dot-size);
+  border-radius: 50%;
+  background-color: var(--zx-badge-mark);
+}
+
+/* 只裁横向:`overflow: hidden` 会切掉下伸部。 */
+.zx-badge > [data-part="label"] {
+  min-width: 0;
+  overflow-x: clip;
+  text-overflow: ellipsis;
+  text-box: trim-both cap alphabetic;
+}

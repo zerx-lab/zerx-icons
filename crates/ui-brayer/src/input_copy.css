@@ -1,0 +1,179 @@
+/* 手感记录见 components/input-copy/craft.md。 */
+
+/* 上下内边距没有对应的 token;和 token 一样按最近的 data-zx-size 继承。 */
+:root,
+[data-zx-size='default'] {
+	--zx-input-copy-pad: 8px;
+}
+
+[data-zx-size='compact'] {
+	--zx-input-copy-pad: 4px;
+}
+
+:where(.zx-input-copy) {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	width: 100%;
+	min-width: 0;
+	font-size: var(--zx-fs-body);
+	line-height: var(--zx-lh-body);
+	font-weight: var(--zx-fw-normal);
+	font-variation-settings: 'opsz' var(--zx-opsz-normal);
+}
+
+.zx-input-copy[data-disabled] {
+	opacity: 0.5;
+	pointer-events: none;
+}
+
+.zx-input-copy [data-part='input-copy-label'] {
+	color: var(--zx-muted-foreground);
+}
+
+.zx-input-copy[data-align='left'] :is([data-part='input-copy-label'], [data-part='input-copy-value']) {
+	padding-inline-start: 4px;
+}
+
+.zx-input-copy [data-part='input-copy-button'] {
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--zx-radius-control);
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	outline: none;
+	cursor: pointer;
+	transition: box-shadow var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-input-copy [data-part='input-copy-button']:focus-visible {
+	box-shadow: 0 0 0 1px var(--zx-focus-ring);
+}
+
+/* 按下是复制,不是开始选字。 */
+.zx-input-copy [data-part='input-copy-value'] {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	padding-top: var(--zx-input-copy-pad);
+	padding-bottom: var(--zx-input-copy-pad);
+	font-family: var(--zx-font-mono);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	user-select: none;
+}
+
+.zx-input-copy [data-part='input-copy-mark'] {
+	background-color: transparent;
+	color: var(--zx-foreground);
+	transition: background-color var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-input-copy [data-part='input-copy-action'] {
+	display: flex;
+	flex: none;
+	align-items: center;
+	padding: var(--zx-input-copy-pad) 6px;
+	color: var(--zx-muted-foreground);
+	user-select: none;
+	transition: color var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-input-copy [data-part='input-copy-swap'] {
+	justify-items: start;
+	align-items: center;
+	height: var(--zx-lh-body);
+}
+
+.zx-input-copy [data-part='swap-item'] {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+
+	> svg {
+		flex: none;
+		fill: none;
+		stroke: currentColor;
+		width: 14px;
+		height: 14px;
+
+		> path { transition: stroke-width var(--zx-time-color) var(--zx-curve-color); }
+	}
+}
+
+.zx-input-copy [data-part='swap-item'][data-item='copied'] > svg {
+	stroke-width: 1.5;
+}
+
+.zx-input-copy[data-variant='button'] [data-part='swap-item'][data-item='copied'] > svg {
+	stroke-width: 2;
+}
+
+/* 对号的路径长约 17。 */
+.zx-input-copy [data-part='swap-item'] > svg[data-draw] > path {
+	stroke-dasharray: 17;
+	animation: zx-input-copy-draw var(--zx-enter-fast) var(--zx-ease-exit) both;
+}
+
+.zx-input-copy [data-part='swap-item'] > svg[data-replay] {
+	animation: zx-input-copy-replay var(--zx-enter-fast) var(--zx-ease-fast) both;
+}
+
+@keyframes zx-input-copy-draw {
+	from { stroke-dashoffset: 17; }
+	to { stroke-dashoffset: 0; }
+}
+
+@keyframes zx-input-copy-replay {
+	from { opacity: 0; scale: 0.6; }
+	to { opacity: 1; scale: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zx-input-copy [data-part='swap-item'] > svg[data-draw] > path,
+	.zx-input-copy [data-part='swap-item'] > svg[data-replay] {
+		animation: none;
+	}
+
+	.zx-input-copy [data-part='swap-item']:not([data-active]) {
+		scale: 1;
+		filter: none;
+	}
+}
+
+/* 每组文字下垫一份 Copied 占宽,切换时行宽不变。 */
+.zx-input-copy [data-part='input-copy-text'] {
+	display: inline-grid;
+	justify-items: start;
+
+	> span {
+		grid-column: 1;
+		grid-row: 1;
+	}
+
+	> [data-part='input-copy-sizer'] { visibility: hidden; }
+}
+
+.zx-input-copy [data-part='input-copy-button']:hover [data-part='input-copy-mark'] {
+	background-color: color-mix(in oklab, var(--zx-accent) 20%, transparent);
+}
+
+.zx-input-copy [data-part='input-copy-button']:hover [data-part='input-copy-action'] {
+	color: var(--zx-foreground);
+}
+
+.zx-input-copy [data-part='input-copy-button']:hover [data-part='swap-item'] > svg {
+	stroke-width: 2;
+}
+
+.zx-input-copy [data-part='input-copy-button']:hover [data-part='swap-item'][data-item='idle'] > svg {
+	stroke-width: 1.3333;
+}

@@ -1,0 +1,4 @@
+# The fork's toolchain: the framework uses nightly features.
+[toolchain]
+channel = "nightly-2026-12-13"
+components = ["rustfmt", "clippy", "rust-src"]

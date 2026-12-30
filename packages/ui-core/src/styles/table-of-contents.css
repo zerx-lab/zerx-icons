@@ -1,0 +1,171 @@
+/* 依赖 base.css。手感记录见 components/table-of-contents/craft.md。 */
+
+/* 行高与间距没有对应的 token;行为从这里读它们。 */
+:root,
+[data-zx-size="default"] {
+  --zx-toc-row: 28px;
+  --zx-toc-pitch: 10px;
+  --zx-toc-row-pad: 8px;
+  --zx-toc-indent: 12px;
+  --zx-toc-gap: 2px;
+  --zx-toc-pad: 4px;
+}
+[data-zx-size="compact"] {
+  --zx-toc-row: 24px;
+  --zx-toc-pitch: 8px;
+  --zx-toc-row-pad: 6px;
+  --zx-toc-indent: 10px;
+}
+
+.zx-toc {
+  position: relative;
+  flex: none;
+  width: 16px;
+  z-index: var(--zx-z-sticky);
+  font-family: var(--zx-font-sans);
+  font-size: var(--zx-fs-body);
+  line-height: var(--zx-lh-body);
+  text-align: start;
+}
+.zx-toc[data-state="open"] {
+  z-index: var(--zx-z-popover);
+}
+/* 可命中区四周各外扩 8px。 */
+.zx-toc::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  cursor: pointer;
+}
+
+.zx-toc [data-part="panel"] {
+  position: absolute;
+  top: 0;
+  left: calc(-1 * (var(--zx-toc-pad) + var(--zx-toc-row-pad)));
+  width: max-content;
+  min-width: 128px;
+  max-width: min(280px, 100vw - 32px);
+  pointer-events: none;
+}
+.zx-toc[data-side="right"] [data-part="panel"] {
+  left: auto;
+  right: calc(-1 * (var(--zx-toc-pad) + var(--zx-toc-row-pad)));
+}
+.zx-toc[data-state="open"] [data-part="panel"] {
+  pointer-events: auto;
+}
+
+.zx-toc [data-part="surface"] {
+  position: absolute;
+  inset: 0;
+  border-radius: min(var(--zx-radius-container), 12px);
+  background: var(--zx-surface-3);
+  box-shadow: var(--zx-shadow-3);
+  opacity: 0;
+}
+.zx-toc [data-part="viewport"] {
+  position: relative;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  border-radius: min(var(--zx-radius-container), 12px);
+}
+.zx-toc [data-part="viewport"]::-webkit-scrollbar {
+  display: none;
+}
+.zx-toc [data-part="list"] {
+  position: relative;
+  padding: var(--zx-toc-pad);
+}
+.zx-toc [data-part="list"] > [data-part="highlight"] {
+  border-radius: min(var(--zx-radius-item), 8px);
+}
+.zx-toc ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--zx-toc-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zx-toc [data-part="link"] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--zx-toc-row);
+  padding-inline: var(--zx-toc-row-pad);
+  border-radius: min(var(--zx-radius-item), 8px);
+  color: var(--zx-muted-foreground);
+  text-decoration: none;
+  outline: none;
+  transition: color var(--zx-enter-fast) var(--zx-curve-color);
+}
+.zx-toc [data-part="link"]:is([data-highlighted], [aria-current], :focus-visible) {
+  color: var(--zx-foreground);
+}
+/* 焦点由高亮指示,不画环。 */
+.zx-toc [data-zx-item]:focus-visible {
+  outline: none;
+}
+
+.zx-toc [data-part="label"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1;
+  min-width: 0;
+  opacity: 0;
+}
+.zx-toc [data-part="link"][data-level="2"] > [data-part="label"] {
+  padding-inline-start: var(--zx-toc-indent);
+}
+.zx-toc [data-part="link"][data-level="3"] > [data-part="label"] {
+  padding-inline-start: calc(var(--zx-toc-indent) * 2);
+}
+.zx-toc [data-part="label"] > span {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--zx-fw-normal);
+  font-variation-settings: "opsz" var(--zx-opsz-normal);
+  transition:
+    font-weight var(--zx-enter-fast) var(--zx-curve-color),
+    font-variation-settings var(--zx-enter-fast) var(--zx-curve-color);
+}
+.zx-toc [data-part="label"] > [aria-hidden],
+.zx-toc [data-part="link"][aria-current] > [data-part="label"] > span {
+  font-weight: var(--zx-fw-semibold);
+  font-variation-settings: "opsz" var(--zx-opsz-semibold);
+}
+.zx-toc [data-part="label"] > [aria-hidden] {
+  visibility: hidden;
+}
+
+/* 短线就是缩小画的链接:贴轨道外缘对齐,位置与深浅由行为写。 */
+.zx-toc [data-part="bar"] {
+  position: absolute;
+  top: calc(50% - 1px);
+  left: var(--zx-toc-row-pad);
+  width: 16px;
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--zx-foreground);
+  opacity: 0;
+  transform-origin: left center;
+  pointer-events: none;
+}
+.zx-toc[data-side="right"] [data-part="bar"] {
+  left: auto;
+  right: var(--zx-toc-row-pad);
+  transform-origin: right center;
+}
+.zx-toc [data-part="link"][data-level="2"] > [data-part="bar"] {
+  width: 12px;
+}
+.zx-toc [data-part="link"][data-level="3"] > [data-part="bar"] {
+  width: 6px;
+}
+.zx-toc:not([data-state="open"]) [data-part="link"]:focus-visible > [data-part="bar"] {
+  background: var(--zx-focus-ring);
+  opacity: 1 !important;
+}

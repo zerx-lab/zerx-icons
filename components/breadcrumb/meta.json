@@ -1,0 +1,134 @@
+{
+  "title": "Breadcrumb",
+  "group": "navigation",
+  "description": {
+    "en": "The path to the current page, with one hover highlight across every step, optional step menus and a collapsible middle.",
+    "zh": "到当前页的路径:整条共用一个悬停高亮,步骤可带菜单,中间部分可折叠。"
+  },
+  "parts": [
+    {
+      "name": "Breadcrumb",
+      "props": [
+        { "name": "label", "type": "string", "default": "\"Breadcrumb\"", "description": { "en": "Accessible name of the navigation landmark.", "zh": "导航地标的可访问名称。" } },
+        { "name": "size", "type": "\"default\" | \"compact\"", "description": { "en": "Pins the trail to 28px or 24px steps. Follows the surrounding setting when omitted.", "zh": "固定为 28px 或 24px 的步骤;不传则跟随外层设置。" } },
+        { "name": "separator", "type": "node | null", "description": { "en": "Glyph after every step but the last. A chevron by default; null removes it.", "zh": "除末项外每步后的分隔符,默认 chevron;null 去掉。" } },
+        { "name": "children", "type": "node", "description": { "en": "A BreadcrumbList.", "zh": "一个 BreadcrumbList。" } }
+      ]
+    },
+    {
+      "name": "BreadcrumbList",
+      "props": [
+        { "name": "count", "type": "number", "description": { "en": "Steps in the full path, current page included. Setting it turns on overflow collapsing.", "zh": "完整路径的步数(含当前页);给了即启用溢出折叠。" } },
+        { "name": "onHiddenChange", "type": "(hidden: number) => void", "description": { "en": "Reports how many steps to hide, starting from the second, so the path fits.", "zh": "回报为放得下应隐藏几步(从第二步起)。" } },
+        { "name": "children", "type": "node", "description": { "en": "BreadcrumbItem parts.", "zh": "若干 BreadcrumbItem。" } }
+      ]
+    },
+    {
+      "name": "BreadcrumbItem",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "One step: a link, a button or the current page.", "zh": "一个步骤:链接、按钮或当前页。" } }
+      ]
+    },
+    {
+      "name": "BreadcrumbLink",
+      "props": [
+        { "name": "href", "type": "string", "description": { "en": "Where the step goes.", "zh": "跳转地址。" } },
+        { "name": "onClick", "type": "() => void", "description": { "en": "Called when the link is followed.", "zh": "点击链接时调用。" } },
+        { "name": "asChild", "type": "boolean", "default": "false", "description": { "en": "Uses the single child element, such as a router link, as the step.", "zh": "用唯一子元素(如路由链接)作为步骤。" } },
+        { "name": "children", "type": "node", "description": { "en": "Label, optionally with a leading icon. Long text is cut and shown in full in a tooltip.", "zh": "文字,可带前置图标;过长时截断并用 tooltip 显示全名。" } }
+      ]
+    },
+    {
+      "name": "BreadcrumbButton",
+      "props": [
+        { "name": "label", "type": "string", "description": { "en": "Accessible name, needed when the content is only the ellipsis.", "zh": "可访问名称,内容只有省略号时需要。" } },
+        { "name": "onClick", "type": "() => void", "description": { "en": "Called on press.", "zh": "点按时调用。" } },
+        { "name": "disabled", "type": "boolean", "default": "false", "description": { "en": "Dimmed and not clickable.", "zh": "变淡且不可点。" } },
+        { "name": "children", "type": "node", "description": { "en": "Label or ellipsis. Can serve as a dropdown trigger.", "zh": "文字或省略号;可作下拉菜单触发器。" } }
+      ]
+    },
+    {
+      "name": "BreadcrumbPage",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "Name of the current page. It is the one step that shrinks when space runs out.", "zh": "当前页名称;空间不足时只有它收缩。" } }
+      ]
+    },
+    {
+      "name": "BreadcrumbEllipsis",
+      "props": []
+    }
+  ],
+  "demos": [
+    {
+      "id": "basic",
+      "title": { "en": "Basic", "zh": "基本用法" },
+      "description": { "en": "Home, Docs and the current page.", "zh": "Home、Docs 和当前页。" },
+      "height": 120
+    },
+    {
+      "id": "with-icons",
+      "title": { "en": "With icons", "zh": "带图标" },
+      "description": { "en": "An icon-only home link followed by steps with leading icons.", "zh": "首项只有图标,后面的步骤带前置图标。" },
+      "height": 120
+    },
+    {
+      "id": "long-step",
+      "title": { "en": "Long step name", "zh": "超长步骤名" },
+      "description": { "en": "A long middle step is cut at its width cap and named in full on hover.", "zh": "过长的中间步骤按上限截断,悬停显示全名。" },
+      "height": 160
+    },
+    {
+      "id": "step-dropdown",
+      "title": { "en": "Dropdown on a step", "zh": "步骤下拉" },
+      "description": { "en": "A step that switches between sibling sections from a menu opened on hover.", "zh": "悬停打开菜单,在同级分区间切换。" },
+      "height": 260
+    },
+    {
+      "id": "open-on-click",
+      "title": { "en": "Open on click", "zh": "点击打开" },
+      "description": { "en": "Menus that open only on click; the ellipsis says how many steps it hides.", "zh": "菜单只响应点击;省略号的 tooltip 说明藏了几步。" },
+      "height": 260
+    },
+    {
+      "id": "collapsed",
+      "title": { "en": "Collapsed", "zh": "折叠" },
+      "description": { "en": "The middle of the path hidden behind an ellipsis menu.", "zh": "路径中段收进省略号菜单。" },
+      "height": 260
+    },
+    {
+      "id": "collapse-on-overflow",
+      "title": { "en": "Collapse on overflow", "zh": "溢出时折叠" },
+      "description": { "en": "A frame resized from its right edge; middle steps hide and come back as the width changes.", "zh": "拖右边缘改变外框宽度,中间步骤随之隐藏或回来。" },
+      "height": 260
+    },
+    {
+      "id": "expand-in-place",
+      "title": { "en": "Expand in place", "zh": "就地展开" },
+      "description": { "en": "The ellipsis reveals the full path, with a link to collapse it again.", "zh": "点省略号展开完整路径,下方可重新收起。" },
+      "height": 160
+    },
+    {
+      "id": "custom-separator",
+      "title": { "en": "Custom separator", "zh": "自定义分隔符" },
+      "description": { "en": "A slash in place of the chevron.", "zh": "用斜杠代替 chevron。" },
+      "height": 120
+    },
+    {
+      "id": "framework-links",
+      "title": { "en": "Framework links", "zh": "框架链接" },
+      "description": { "en": "Steps rendered by a router's own link element.", "zh": "步骤由路由库自己的链接元素渲染。" },
+      "height": 120
+    }
+  ],
+  "playground": [
+    { "prop": "steps", "label": { "en": "Steps", "zh": "步数" }, "control": "select", "options": ["2", "3", "4", "5", "6"], "default": "6" },
+    { "prop": "collapse", "label": { "en": "Collapse", "zh": "折叠时机" }, "control": "select", "options": ["never", "overflow", "always"], "default": "overflow" },
+    { "prop": "reveal", "label": { "en": "Show hidden steps", "zh": "查看隐藏步骤" }, "control": "select", "options": ["menu", "expand"], "default": "menu" },
+    { "prop": "separator", "label": { "en": "Separator", "zh": "分隔符" }, "control": "select", "options": ["chevron", "slash"], "default": "chevron" },
+    { "prop": "icons", "label": { "en": "Icons", "zh": "图标" }, "control": "switch", "default": false },
+    { "prop": "stepDropdown", "label": { "en": "Dropdown on a step", "zh": "步骤带菜单" }, "control": "switch", "default": true },
+    { "prop": "openOnHover", "label": { "en": "Open menus on hover", "zh": "悬停打开菜单" }, "control": "switch", "default": true },
+    { "prop": "longName", "label": { "en": "Long step name", "zh": "超长步骤名" }, "control": "switch", "default": false }
+  ],
+  "showcase": { "demo": "step-dropdown", "span": 2 }
+}

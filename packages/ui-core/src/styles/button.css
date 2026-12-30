@@ -1,0 +1,254 @@
+/* 依赖 base.css。手感记录见 components/button/craft.md。 */
+@import "./kbd.css";
+
+/* padding 与 gap 没有对应的 token;和 token 一样按最近的 data-zx-size 继承。 */
+:root,
+[data-zx-size="default"] {
+  --zx-button-pad: 16px;
+  --zx-button-pad-icon: 12px;
+  --zx-button-gap: 6px;
+}
+
+[data-zx-size="compact"] {
+  --zx-button-pad: 12px;
+  --zx-button-pad-icon: 8px;
+  --zx-button-gap: 4px;
+}
+
+/* 根只定尺寸和命中区域,底色画在 surface 上。
+   状态规则只换 --zx-button-bg / spread / inset,变体只给四种颜色。 */
+.zx-button {
+  --zx-button-rest: transparent;
+  --zx-button-hover: var(--zx-hover);
+  --zx-button-down: var(--zx-active);
+  --zx-button-held: var(--zx-active);
+  --zx-button-bg: var(--zx-button-rest);
+  --zx-button-edge: var(--zx-button-bg);
+  --zx-button-spread: 1px;
+  --zx-button-inset: 0px;
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--zx-button-gap);
+  height: var(--zx-control);
+  padding-inline: var(--zx-button-pad);
+  border-radius: var(--zx-radius-control);
+  font-size: var(--zx-fs-body);
+  line-height: var(--zx-lh-body);
+  font-weight: var(--zx-fw-normal);
+  font-variation-settings: "opsz" var(--zx-opsz-normal);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: color var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-button[data-leading] {
+  padding-inline-start: var(--zx-button-pad-icon);
+}
+
+.zx-button[data-trailing] {
+  padding-inline-end: var(--zx-button-pad-icon);
+}
+
+.zx-button[data-icon-only] {
+  flex-shrink: 0;
+  width: var(--zx-control);
+  padding-inline: 0;
+}
+
+/* 焦点环贴着按钮外沿。 */
+.zx-button:focus-visible {
+  outline-offset: 0;
+}
+
+/* ── 颜色 ── */
+.zx-button[data-variant="primary"] {
+  --zx-button-rest: var(--zx-foreground);
+  --zx-button-hover: var(--zx-primary-hover);
+  --zx-button-down: var(--zx-primary-active);
+  --zx-button-held: var(--zx-primary-active);
+  color: var(--zx-background);
+}
+
+.zx-button[data-variant="secondary"] {
+  --zx-button-rest: var(--zx-tint);
+  --zx-button-hover: var(--zx-tint-hover);
+  --zx-button-down: var(--zx-tint);
+  --zx-button-held: var(--zx-tint);
+  color: var(--zx-foreground);
+}
+
+.zx-button[data-variant="tertiary"] {
+  --zx-button-edge: var(--zx-border);
+  color: var(--zx-foreground);
+}
+
+.zx-button[data-variant="ghost"] {
+  color: var(--zx-muted-foreground);
+}
+
+.zx-button[data-variant="destructive"] {
+  --zx-button-rest: var(--zx-destructive-tint);
+  --zx-button-hover: var(--zx-destructive-tint-hover);
+  --zx-button-down: var(--zx-destructive-tint);
+  --zx-button-held: var(--zx-destructive-tint-hover);
+  color: var(--zx-destructive-tint-foreground);
+}
+
+/* ── 状态:顺序与特异性决定优先级,悬停 < 按下 < 保持按下 ── */
+@media (hover: hover) {
+  .zx-button:hover:where(:not(:disabled, [aria-disabled="true"])) {
+    --zx-button-bg: var(--zx-button-hover);
+  }
+  .zx-button[data-variant="ghost"]:hover:where(:not(:disabled, [aria-disabled="true"])) {
+    color: var(--zx-foreground);
+  }
+}
+
+.zx-button[data-pressed] {
+  --zx-button-bg: var(--zx-button-down);
+  --zx-button-spread: 0px;
+}
+
+/* tertiary 的环整体内移 1px。 */
+.zx-button[data-variant="tertiary"][data-pressed] {
+  --zx-button-inset: 1px;
+}
+
+/* 打开了弹层(对话框除外,它盖住触发按钮)或 active。 */
+.zx-button:is(
+    [data-active],
+    [aria-haspopup]:not([aria-haspopup="dialog"], [aria-haspopup="false"])[aria-expanded="true"]
+  ) {
+  --zx-button-bg: var(--zx-button-held);
+}
+
+.zx-button:is(:disabled, [aria-disabled="true"]) {
+  pointer-events: none;
+}
+
+/* loading 只是在忙,不变淡。 */
+.zx-button:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) {
+  opacity: 0.5;
+}
+
+/* ── 部件 ── */
+/* 内缩 1px 再用外扩阴影补齐:按下时阴影收到 0,四边各缩 1px,与宽度无关。
+   两个阴影一直声明,才能过渡。 */
+.zx-button > [data-part="surface"] {
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background-color: var(--zx-button-bg);
+  box-shadow:
+    0 0 0 var(--zx-button-spread) var(--zx-button-edge),
+    inset 0 0 0 var(--zx-button-inset) var(--zx-button-edge);
+  transition:
+    box-shadow var(--zx-time-press-release) var(--zx-curve-press-release),
+    background-color var(--zx-enter-fast) ease;
+}
+
+/* 按得快、回得慢。 */
+.zx-button[data-pressed] > [data-part="surface"] {
+  transition-duration: var(--zx-enter-fast);
+}
+
+.zx-button > [data-part="content"] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+}
+
+.zx-button > [data-part="content"] > [data-part="label"] {
+  text-box: trim-both cap alphabetic;
+}
+
+.zx-button > [data-part="content"] > [data-part$="icon"] {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.zx-button > [data-part="content"] > [data-part$="icon"] > svg {
+  width: var(--zx-icon);
+  height: var(--zx-icon);
+  stroke-width: 1.5;
+  transition: stroke-width var(--zx-enter-fast) var(--zx-curve-color);
+}
+
+@media (hover: hover) {
+  .zx-button:hover:where(:not(:disabled, [aria-disabled="true"])) > [data-part="content"] > [data-part$="icon"] > svg {
+    stroke-width: 2;
+  }
+}
+
+/* ── loading:内容留在原位撑住宽度,spinner 叠在上面 ── */
+.zx-button[aria-busy="true"] > [data-part="content"] > :not([data-part="spinner"]) {
+  opacity: 0;
+}
+
+.zx-button > [data-part="content"] > [data-part="spinner"] {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zx-button [data-part="spinner"] > svg {
+  flex-shrink: 0;
+  width: var(--zx-icon);
+  height: var(--zx-icon);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.zx-button [data-part="spinner"] g {
+  transform-origin: center;
+  animation: zx-button-turn var(--zx-time-loop-spin) var(--zx-curve-loop-spin) infinite;
+}
+
+.zx-button [data-part="spinner"] circle {
+  transform-origin: center;
+  rotate: -90deg;
+  animation: zx-button-breathe var(--zx-time-loop-spin) var(--zx-curve-loop-spin) infinite;
+}
+
+@keyframes zx-button-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* 两段对称的弧:转得快时拉长,停顿时缩成两点。dash 放在路径的 25% / 75%,
+   不跨起点(跨过会多出线帽);0.01 而不是 0,否则 Safari 画不出圆点。 */
+@keyframes zx-button-breathe {
+  0%,
+  100% {
+    stroke-dasharray: 0.01 49.99;
+    stroke-dashoffset: -25;
+  }
+  50% {
+    stroke-dasharray: 26 24;
+    stroke-dashoffset: -12;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* 内缩直接到位,底色过渡保留。 */
+  .zx-button > [data-part="surface"] {
+    transition: background-color var(--zx-enter-fast) ease;
+  }
+  .zx-button [data-part="spinner"] :is(g, circle) {
+    animation-duration: calc(var(--zx-time-loop-spin) * 2);
+  }
+}

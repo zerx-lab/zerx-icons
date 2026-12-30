@@ -1,0 +1,714 @@
+{
+  "title": "Command Menu",
+  "group": "menu",
+  "description": {
+    "en": "One field over every action: type, arrow, press Enter. Inline or in a dialog.",
+    "zh": "一个输入框检索全部动作:打字、方向键、回车。可内嵌或放进对话框。"
+  },
+  "parts": [
+    {
+      "name": "CommandMenu",
+      "props": [
+        {
+          "name": "items",
+          "type": "CommandMenuItemData[]",
+          "description": {
+            "en": "The actions.",
+            "zh": "动作数据。"
+          }
+        },
+        {
+          "name": "onSelect",
+          "type": "(item: CommandMenuItemData) => void",
+          "description": {
+            "en": "Called after the row's own onSelect.",
+            "zh": "在行自身的 onSelect 之后调用。"
+          }
+        },
+        {
+          "name": "filter",
+          "type": "(item: CommandMenuItemData, query: string) => boolean",
+          "description": {
+            "en": "Replaces the default match: every word of the query found in label, description or keywords.",
+            "zh": "替换默认匹配:查询中的每个词都出现在标签、说明或关键词里。"
+          }
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "description": {
+            "en": "Controlled field text.",
+            "zh": "受控的输入文字。"
+          }
+        },
+        {
+          "name": "defaultQuery",
+          "type": "string",
+          "default": "\"\"",
+          "description": {
+            "en": "Initial text when uncontrolled.",
+            "zh": "非受控时的初始文字。"
+          }
+        },
+        {
+          "name": "onQueryChange",
+          "type": "(query: string) => void",
+          "description": {
+            "en": "Called as the text changes.",
+            "zh": "文字变化时调用。"
+          }
+        },
+        {
+          "name": "suggestions",
+          "type": "string[]",
+          "description": {
+            "en": "Values listed first while nothing is typed.",
+            "zh": "查询为空时提到最前的行。"
+          }
+        },
+        {
+          "name": "suggestionsLabel",
+          "type": "string",
+          "default": "\"Suggestions\"",
+          "description": {
+            "en": "Heading of the suggested rows.",
+            "zh": "建议段的标题。"
+          }
+        },
+        {
+          "name": "closeOnSelect",
+          "type": "boolean",
+          "default": "true",
+          "description": {
+            "en": "Inside a dialog, close after a pick.",
+            "zh": "在对话框内时,选中后关闭。"
+          }
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"compact\"",
+          "default": "inherited",
+          "description": {
+            "en": "Pins rows and fields to one density step; otherwise inherited from the ancestor setting.",
+            "zh": "固定行与字段的密度档位;不传时继承祖先的设置。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Input, tabs or filters, list and footer.",
+            "zh": "输入行、页签或筛选条、列表和页脚。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CommandMenuItemData",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "description": {
+            "en": "Stable, unique id.",
+            "zh": "稳定唯一标识。"
+          }
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": {
+            "en": "Row text.",
+            "zh": "行文字。"
+          }
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": {
+            "en": "Muted text after the label.",
+            "zh": "标签后的次要文字。"
+          }
+        },
+        {
+          "name": "icon",
+          "type": "node",
+          "description": {
+            "en": "Icon before the label.",
+            "zh": "标签前的图标。"
+          }
+        },
+        {
+          "name": "shortcut",
+          "type": "string",
+          "description": {
+            "en": "Key caps at the row's end, such as mod+n. Display only.",
+            "zh": "行尾按键提示,如 mod+n。只显示。"
+          }
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Greyed out and skipped by arrows and pointer.",
+            "zh": "置灰,方向键和指针跳过。"
+          }
+        },
+        {
+          "name": "destructive",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Draws the row in the destructive color.",
+            "zh": "用 destructive 颜色绘制。"
+          }
+        },
+        {
+          "name": "onSelect",
+          "type": "() => void",
+          "description": {
+            "en": "Run when this row is picked.",
+            "zh": "选中该行时执行。"
+          }
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "description": {
+            "en": "Verb phrase for the footer; defaults to the label.",
+            "zh": "页脚显示的动作名;缺省用标签。"
+          }
+        },
+        {
+          "name": "keywords",
+          "type": "string[]",
+          "description": {
+            "en": "Extra words the filter matches.",
+            "zh": "过滤时额外匹配的词。"
+          }
+        },
+        {
+          "name": "group",
+          "type": "string",
+          "description": {
+            "en": "Heading the row is listed under.",
+            "zh": "所属分组标题。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CommandMenuDialog",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": {
+            "en": "Controlled open state.",
+            "zh": "受控的打开状态。"
+          }
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Initial open state when uncontrolled.",
+            "zh": "非受控时的初始打开状态。"
+          }
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": {
+            "en": "Called as the popup opens and closes.",
+            "zh": "弹层打开或关闭时调用。"
+          }
+        },
+        {
+          "name": "shortcut",
+          "type": "string | null",
+          "default": "\"mod+k\"",
+          "description": {
+            "en": "Key combo that toggles the dialog from anywhere; null binds nothing.",
+            "zh": "全页开合对话框的快捷键;null 不绑定。"
+          }
+        },
+        {
+          "name": "shortcutScope",
+          "type": "Element",
+          "description": {
+            "en": "Web only. Fire only while focus is inside this element.",
+            "zh": "仅 Web。只在焦点位于该元素内时响应。"
+          }
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"Command menu\"",
+          "description": {
+            "en": "Screen reader title.",
+            "zh": "给读屏的标题。"
+          }
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "default": "\"Search for a command to run.\"",
+          "description": {
+            "en": "Screen reader description.",
+            "zh": "给读屏的说明。"
+          }
+        },
+        {
+          "name": "modal",
+          "type": "boolean",
+          "default": "true",
+          "description": {
+            "en": "Trap focus and lock page scrolling.",
+            "zh": "困住焦点并锁定页面滚动。"
+          }
+        },
+        {
+          "name": "container",
+          "type": "Element | null",
+          "description": {
+            "en": "Web only. Where the dialog is mounted.",
+            "zh": "仅 Web。对话框挂载位置。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "A CommandMenu.",
+            "zh": "一个 CommandMenu。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CommandMenuInput",
+      "props": [
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": "\"Type a command or search…\"",
+          "description": {
+            "en": "Placeholder text.",
+            "zh": "占位文字。"
+          }
+        },
+        {
+          "name": "icon",
+          "type": "node | null",
+          "default": "search icon",
+          "description": {
+            "en": "Leading icon; null hides it.",
+            "zh": "前置图标;null 不显示。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CommandMenuTabs",
+      "props": [
+        {
+          "name": "tabs",
+          "type": "{ value: string; label: string; icon?: node }[]",
+          "description": {
+            "en": "The tabs. Left and Right in the field switch them.",
+            "zh": "页签数据。在输入框按左右键切换。"
+          }
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "description": {
+            "en": "Controlled active tab.",
+            "zh": "受控的当前页签。"
+          }
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": {
+            "en": "Initial tab when uncontrolled; the first one otherwise.",
+            "zh": "非受控时的初始页签;缺省为第一个。"
+          }
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": {
+            "en": "Called when the tab changes; derive your items from it.",
+            "zh": "页签变化时调用,据此派生 items。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Controls placed at the end of the tab row, usually CommandMenuFilters.",
+            "zh": "放在页签行末尾的控件,通常是 CommandMenuFilters。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CommandMenuFilters",
+      "props": [
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Compact controls such as borderless Selects or ghost Buttons.",
+            "zh": "紧凑控件,如 borderless Select 或 ghost Button。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CommandMenuList",
+      "props": [
+        {
+          "name": "renderItem",
+          "type": "(item) => node",
+          "description": {
+            "en": "Optional custom row per match. Without it each row shows the item's icon and label.",
+            "zh": "可选的自定义行;不传时每行显示该项的图标和文字。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "CommandMenuEmpty.",
+            "zh": "CommandMenuEmpty。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CommandMenuItem",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "description": {
+            "en": "Stable, unique id.",
+            "zh": "稳定唯一标识。"
+          }
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": {
+            "en": "Row text.",
+            "zh": "行文字。"
+          }
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": {
+            "en": "Muted text after the label.",
+            "zh": "标签后的次要文字。"
+          }
+        },
+        {
+          "name": "icon",
+          "type": "node",
+          "description": {
+            "en": "Icon before the label.",
+            "zh": "标签前的图标。"
+          }
+        },
+        {
+          "name": "shortcut",
+          "type": "string",
+          "description": {
+            "en": "Key caps at the row's end, such as mod+n. Display only.",
+            "zh": "行尾按键提示,如 mod+n。只显示。"
+          }
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Greyed out and skipped by arrows and pointer.",
+            "zh": "置灰,方向键和指针跳过。"
+          }
+        },
+        {
+          "name": "destructive",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Draws the row in the destructive color.",
+            "zh": "用 destructive 颜色绘制。"
+          }
+        },
+        {
+          "name": "onSelect",
+          "type": "() => void",
+          "description": {
+            "en": "Run when this row is picked.",
+            "zh": "选中该行时执行。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Replaces the label area; icon and key caps stay.",
+            "zh": "替换标签区域;图标与键帽保留。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CommandMenuEmpty",
+      "props": [
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Shown when nothing matches.",
+            "zh": "无匹配时显示。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CommandMenuFooter",
+      "props": [
+        {
+          "name": "hints",
+          "type": "{ label: string; keys: string | string[] }[]",
+          "description": {
+            "en": "Replaces the built-in key hints.",
+            "zh": "替换内置的按键提示。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Replaces the whole footer content.",
+            "zh": "整体替换页脚内容。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CommandMenuShortcut",
+      "props": [
+        {
+          "name": "keys",
+          "type": "string | string[]",
+          "description": {
+            "en": "Combo such as mod+k, or a list of keys, drawn as key caps per platform.",
+            "zh": "组合键(如 mod+k)或按键列表,按平台画成键帽。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CommandMenuPlatform",
+      "props": [
+        {
+          "name": "mac",
+          "type": "boolean",
+          "description": {
+            "en": "Web only. Platform assumed for server rendering.",
+            "zh": "仅 Web。服务端渲染时假定的平台。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Content using that assumption.",
+            "zh": "使用该假定的内容。"
+          }
+        }
+      ]
+    }
+  ],
+  "demos": [
+    {
+      "id": "basic",
+      "title": {
+        "en": "Basic",
+        "zh": "基本用法"
+      },
+      "description": {
+        "en": "Grouped actions: type to filter, arrow to move, Enter to run.",
+        "zh": "分组的动作列表:打字过滤,方向键移动,回车执行。"
+      },
+      "height": 440
+    },
+    {
+      "id": "details",
+      "title": {
+        "en": "Descriptions, shortcuts, disabled rows",
+        "zh": "说明、快捷键与禁用行"
+      },
+      "description": {
+        "en": "Rows with muted descriptions, key caps, keyword matching and one disabled entry.",
+        "zh": "带次要说明、键帽、关键词匹配和一个禁用项的行。"
+      },
+      "height": 440
+    },
+    {
+      "id": "suggestions",
+      "title": {
+        "en": "Suggestions",
+        "zh": "建议项"
+      },
+      "description": {
+        "en": "Three recent rows lead until you type, then the groups take over.",
+        "zh": "未输入时三个最近项置顶,开始输入后回到分组。"
+      },
+      "height": 440
+    },
+    {
+      "id": "tabs",
+      "title": {
+        "en": "Tabs",
+        "zh": "页签"
+      },
+      "description": {
+        "en": "Switch tabs by click or with Left and Right in the field.",
+        "zh": "点击页签或在输入框按左右键切换。"
+      },
+      "height": 440
+    },
+    {
+      "id": "filters",
+      "title": {
+        "en": "Filters",
+        "zh": "筛选条"
+      },
+      "description": {
+        "en": "Borderless selects under the field filter by type and sort order.",
+        "zh": "输入行下方的无边框 Select 按类型筛选、切换排序。"
+      },
+      "height": 440
+    },
+    {
+      "id": "dialog",
+      "title": {
+        "en": "Dialog and trigger shortcut",
+        "zh": "对话框与快捷键"
+      },
+      "description": {
+        "en": "A button and mod+p both open the menu in a dialog; a pick or Escape closes it.",
+        "zh": "按钮或 mod+p 在对话框中打开,选中或按 Escape 关闭。"
+      },
+      "height": 560
+    },
+    {
+      "id": "footer-hints",
+      "title": {
+        "en": "Footer hints",
+        "zh": "页脚提示"
+      },
+      "description": {
+        "en": "Default key hints that follow the menu, and a custom set.",
+        "zh": "随菜单状态变化的默认按键提示,以及自定义提示。"
+      },
+      "height": 880
+    },
+    {
+      "id": "custom-rows",
+      "title": {
+        "en": "Custom rows",
+        "zh": "自定义行"
+      },
+      "description": {
+        "en": "Your own row content, with the icon and key caps kept.",
+        "zh": "自定义行内容,保留图标与键帽。"
+      },
+      "height": 440
+    }
+  ],
+  "playground": [
+    {
+      "prop": "shortcut",
+      "label": {
+        "en": "Trigger shortcut",
+        "zh": "唤起快捷键"
+      },
+      "control": "select",
+      "options": [
+        "mod+k",
+        "mod+j",
+        "mod+p",
+        "mod+/"
+      ],
+      "default": "mod+k"
+    },
+    {
+      "prop": "descriptions",
+      "label": {
+        "en": "Descriptions",
+        "zh": "说明文字"
+      },
+      "control": "switch",
+      "default": true
+    },
+    {
+      "prop": "shortcuts",
+      "label": {
+        "en": "Shortcut caps",
+        "zh": "快捷键键帽"
+      },
+      "control": "switch",
+      "default": true
+    },
+    {
+      "prop": "suggestions",
+      "label": {
+        "en": "Suggestions first",
+        "zh": "建议项置顶"
+      },
+      "control": "switch",
+      "default": true
+    },
+    {
+      "prop": "tabs",
+      "label": {
+        "en": "Tabs",
+        "zh": "页签"
+      },
+      "control": "switch",
+      "default": true
+    },
+    {
+      "prop": "filters",
+      "label": {
+        "en": "Filters",
+        "zh": "筛选条"
+      },
+      "control": "switch",
+      "default": false
+    },
+    {
+      "prop": "footer",
+      "label": {
+        "en": "Footer hints",
+        "zh": "页脚提示"
+      },
+      "control": "switch",
+      "default": true
+    }
+  ],
+  "showcase": {
+    "demo": "basic",
+    "span": 2
+  }
+}

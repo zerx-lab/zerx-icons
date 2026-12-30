@@ -1,0 +1,86 @@
+{
+  "title": "Color Picker",
+  "group": "date-color",
+  "description": {
+    "en": "Color picker with HEX, RGB, HSL and OKLCH formats, alpha, optional swatches and a screen eyedropper, as an inline panel or a popover.",
+    "zh": "支持 HEX、RGB、HSL、OKLCH 四种格式和透明度的取色器,可带色板和屏幕取色,可内嵌也可弹出。"
+  },
+  "parts": [
+    {
+      "name": "ColorPicker",
+      "props": [
+        { "name": "value", "type": "string", "description": { "en": "Controlled color: hex (3, 4, 6 or 8 digits), rgb(a), hsl(a) or oklch. Named colors are not read; an unreadable value is ignored.", "zh": "受控颜色:hex(3、4、6 或 8 位)、rgb(a)、hsl(a) 或 oklch。不解析命名色,无法解析的值会被忽略。" } },
+        { "name": "defaultValue", "type": "string", "default": "\"#6B97FF\"", "description": { "en": "Initial color when uncontrolled.", "zh": "非受控时的初始颜色。" } },
+        { "name": "onValueChange", "type": "(value: string, parsed: { h: number; s: number; v: number; a: number; r: number; g: number; b: number; hex: string; rgb: string; hsl: string; oklch: string }) => void", "description": { "en": "Runs on every change with the string in the current format and the color in every format.", "zh": "每次变化时触发,给出当前格式的字符串和各格式的解析结果。" } },
+        { "name": "format", "type": "\"hex\" | \"rgb\" | \"hsl\" | \"oklch\"", "description": { "en": "Controlled format.", "zh": "受控的颜色格式。" } },
+        { "name": "defaultFormat", "type": "\"hex\" | \"rgb\" | \"hsl\" | \"oklch\"", "default": "\"hex\"", "description": { "en": "Initial format when uncontrolled.", "zh": "非受控时的初始格式。" } },
+        { "name": "onFormatChange", "type": "(format: \"hex\" | \"rgb\" | \"hsl\" | \"oklch\") => void", "description": { "en": "Runs when the user switches format.", "zh": "用户切换格式时触发。" } },
+        { "name": "swatches", "type": "(string | { color: string; label?: string })[]", "description": { "en": "Preset colors, any CSS color. A label names the color in a tooltip and to screen readers.", "zh": "预设色板,接受任意 CSS 颜色;label 用于提示气泡和读屏名称。" } },
+        { "name": "hideEyedropper", "type": "boolean", "default": "false", "description": { "en": "Hide the eyedropper. It is already hidden where the platform can't pick from the screen.", "zh": "隐藏屏幕取色按钮;平台不支持时本来就不显示。" } },
+        { "name": "formatOpen", "type": "boolean", "description": { "en": "Controls the format menu; user toggles are ignored.", "zh": "受控的格式菜单开合,忽略用户操作。" } },
+        { "name": "defaultFormatOpen", "type": "boolean", "default": "false", "description": { "en": "Initial open state of the format menu, without taking page focus.", "zh": "格式菜单的初始开合状态,打开时不抢页面焦点。" } },
+        { "name": "size", "type": "\"default\" | \"compact\"", "description": { "en": "Pins one step of the size ladder.", "zh": "固定使用某一档尺寸。" } }
+      ]
+    },
+    {
+      "name": "ColorPickerPopover",
+      "props": [
+        { "name": "value", "type": "string", "description": { "en": "Controlled color, as on ColorPicker.", "zh": "受控颜色,同 ColorPicker。" } },
+        { "name": "defaultValue", "type": "string", "default": "\"#6B97FF\"", "description": { "en": "Initial color when uncontrolled.", "zh": "非受控时的初始颜色。" } },
+        { "name": "onValueChange", "type": "(value: string, parsed: { h: number; s: number; v: number; a: number; r: number; g: number; b: number; hex: string; rgb: string; hsl: string; oklch: string }) => void", "description": { "en": "Runs on every change.", "zh": "每次变化时触发。" } },
+        { "name": "format", "type": "\"hex\" | \"rgb\" | \"hsl\" | \"oklch\"", "description": { "en": "Controlled format.", "zh": "受控的颜色格式。" } },
+        { "name": "defaultFormat", "type": "\"hex\" | \"rgb\" | \"hsl\" | \"oklch\"", "default": "\"hex\"", "description": { "en": "Initial format when uncontrolled.", "zh": "非受控时的初始格式。" } },
+        { "name": "onFormatChange", "type": "(format: \"hex\" | \"rgb\" | \"hsl\" | \"oklch\") => void", "description": { "en": "Runs when the user switches format.", "zh": "用户切换格式时触发。" } },
+        { "name": "swatches", "type": "(string | { color: string; label?: string })[]", "description": { "en": "Preset colors in the panel.", "zh": "面板中的预设色板。" } },
+        { "name": "hideEyedropper", "type": "boolean", "default": "false", "description": { "en": "Hide the eyedropper.", "zh": "隐藏屏幕取色按钮。" } },
+        { "name": "formatOpen", "type": "boolean", "description": { "en": "Controls the format menu.", "zh": "受控的格式菜单开合。" } },
+        { "name": "defaultFormatOpen", "type": "boolean", "default": "false", "description": { "en": "Initial open state of the format menu.", "zh": "格式菜单的初始开合状态。" } },
+        { "name": "size", "type": "\"default\" | \"compact\"", "description": { "en": "Pins the trigger and panel to one size step.", "zh": "触发器和面板固定使用某一档尺寸。" } },
+        { "name": "triggerLabel", "type": "string", "description": { "en": "Label beside the color tile.", "zh": "色块旁的文字标签。" } },
+        { "name": "triggerLabelPosition", "type": "\"left\" | \"right\"", "default": "\"left\"", "description": { "en": "Which side of the tile the label sits on.", "zh": "标签在色块的哪一侧。" } },
+        { "name": "triggerShowValue", "type": "boolean", "default": "true", "description": { "en": "Show the 6-digit hex next to the tile.", "zh": "在色块旁显示 6 位 hex。" } },
+        { "name": "triggerShowRemove", "type": "boolean", "default": "false", "description": { "en": "Add a remove button to the trigger that doesn't open the panel.", "zh": "触发器内加一个移除按钮,点它不打开面板。" } },
+        { "name": "onTriggerRemove", "type": "() => void", "description": { "en": "Runs when the remove button is pressed.", "zh": "点移除按钮时触发。" } },
+        { "name": "open", "type": "boolean", "description": { "en": "Controlled open state; trigger presses only report through onOpenChange.", "zh": "受控的开合状态,点触发器只通过 onOpenChange 上报。" } },
+        { "name": "defaultOpen", "type": "boolean", "default": "false", "description": { "en": "Initial open state when uncontrolled.", "zh": "非受控时的初始开合状态。" } },
+        { "name": "onOpenChange", "type": "(open: boolean) => void", "description": { "en": "Runs when the panel should open or close.", "zh": "面板需要开合时触发。" } }
+      ]
+    },
+    {
+      "name": "ColorSwatch",
+      "props": [
+        { "name": "color", "type": "string", "description": { "en": "Any CSS color, painted over a checkerboard.", "zh": "任意 CSS 颜色,绘制在棋盘格上。" } },
+        { "name": "size", "type": "number", "default": "28", "description": { "en": "Edge length in px.", "zh": "边长(px)。" } },
+        { "name": "selected", "type": "boolean", "default": "false", "description": { "en": "Draws the accent ring outside a 2px gap.", "zh": "在 2px 间隙外画强调色圆环。" } },
+        { "name": "onClick", "type": "() => void", "description": { "en": "Runs when the swatch is pressed.", "zh": "点击色板时触发。" } }
+      ]
+    },
+    {
+      "name": "ColorTile",
+      "props": [
+        { "name": "color", "type": "string", "description": { "en": "Color to show over a checkerboard.", "zh": "在棋盘格上展示的颜色。" } },
+        { "name": "size", "type": "number", "default": "24", "description": { "en": "Edge length in px.", "zh": "边长(px)。" } }
+      ]
+    }
+  ],
+  "demos": [
+    { "id": "basic", "title": { "en": "Default", "zh": "默认" }, "description": { "en": "The inline panel starting from a blue.", "zh": "从一个蓝色开始的内嵌面板。" }, "height": 480 },
+    { "id": "popover", "title": { "en": "Popover", "zh": "弹出式" }, "description": { "en": "A labelled tile trigger that opens the same panel.", "zh": "带标签的色块触发器,点开同一个面板。" }, "height": 480 },
+    { "id": "swatches", "title": { "en": "With swatches", "zh": "带色板" }, "description": { "en": "Preset colors under the fields, including a translucent one.", "zh": "输入框下方的预设色板,含一个半透明色。" }, "height": 500 },
+    { "id": "oklch", "title": { "en": "OKLCH format", "zh": "OKLCH 格式" }, "description": { "en": "Starts with the OKLCH channel fields.", "zh": "初始显示 OKLCH 通道输入框。" }, "height": 480 },
+    { "id": "controlled", "title": { "en": "Controlled", "zh": "受控" }, "description": { "en": "The value is held outside and printed under the panel.", "zh": "颜色值由外部保存,并显示在面板下方。" }, "height": 500 },
+    { "id": "removable", "title": { "en": "Removable trigger", "zh": "可移除的触发器" }, "description": { "en": "A remove button inside the trigger drops the fill; another button adds it back.", "zh": "触发器内的按钮移除填充色,另一个按钮可重新添加。" }, "height": 480 }
+  ],
+  "playground": [
+    { "prop": "popover", "label": { "en": "Popover", "zh": "弹出式" }, "control": "switch", "default": false },
+    { "prop": "format", "label": { "en": "Format", "zh": "格式" }, "control": "select", "options": ["hex", "rgb", "hsl", "oklch"], "default": "hex" },
+    { "prop": "swatches", "label": { "en": "Swatches", "zh": "色板" }, "control": "switch", "default": false },
+    { "prop": "hideEyedropper", "label": { "en": "Hide eyedropper", "zh": "隐藏取色按钮" }, "control": "switch", "default": false },
+    { "prop": "size", "label": { "en": "Size", "zh": "尺寸" }, "control": "select", "options": ["auto", "default", "compact"], "default": "auto" },
+    { "prop": "triggerLabel", "label": { "en": "Trigger label", "zh": "触发器标签" }, "control": "text", "default": "Fill" },
+    { "prop": "triggerLabelPosition", "label": { "en": "Label position", "zh": "标签位置" }, "control": "select", "options": ["left", "right"], "default": "left" },
+    { "prop": "triggerShowValue", "label": { "en": "Show value", "zh": "显示色值" }, "control": "switch", "default": true },
+    { "prop": "triggerShowRemove", "label": { "en": "Remove button", "zh": "移除按钮" }, "control": "switch", "default": false }
+  ],
+  "showcase": { "demo": "basic", "span": 1 }
+}

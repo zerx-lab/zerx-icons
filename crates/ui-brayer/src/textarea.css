@@ -1,0 +1,66 @@
+/* 手感记录见 components/textarea/craft.md。 */
+
+/* 尺寸用 :where 写成零特异性,使用者的类名能直接覆盖(比如最大高)。 */
+:where(.zx-textarea) {
+	/* 与同档 Input 的首行文字位置相同。 */
+	--zx-textarea-pad: calc((var(--zx-control) - 2px - var(--zx-lh-body)) / 2);
+
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	margin: 0;
+	/* 3 到 10 行。 */
+	field-sizing: content;
+	min-height: calc(3 * var(--zx-lh-body) + 2 * var(--zx-textarea-pad) + 2px);
+	max-height: calc(10 * var(--zx-lh-body) + 2 * var(--zx-textarea-pad) + 2px);
+	padding: var(--zx-textarea-pad) var(--zx-pad-control);
+	overflow-y: auto;
+	border-radius: min(var(--zx-radius-control), 16px);
+	font-family: inherit;
+	font-size: var(--zx-fs-body);
+	line-height: var(--zx-lh-body);
+	font-weight: var(--zx-fw-normal);
+	font-variation-settings: 'opsz' var(--zx-opsz-normal);
+}
+
+/* ---- 颜色:顺序决定优先级,悬停 < invalid < 聚焦 ---- */
+
+.zx-textarea {
+	border: 1px solid var(--zx-border);
+	background-color: transparent;
+	color: var(--zx-foreground);
+	outline: none;
+	transition:
+		background-color var(--zx-time-color) var(--zx-curve-color),
+		border-color var(--zx-time-color) var(--zx-curve-color);
+
+	&::placeholder {
+		color: var(--zx-muted-foreground);
+	}
+
+	&::selection {
+		background: light-dark(
+			color-mix(in oklab, var(--zx-accent) 25%, transparent),
+			color-mix(in oklab, var(--zx-accent) 40%, transparent)
+		);
+	}
+}
+
+.zx-textarea:hover {
+	background-color: var(--zx-hover);
+}
+
+.zx-textarea[aria-invalid='true'] {
+	border-color: color-mix(in oklab, var(--zx-destructive) 50%, transparent);
+}
+
+.zx-textarea:focus {
+	border-color: color-mix(in oklab, var(--zx-foreground) 40%, transparent);
+	background-color: transparent;
+}
+
+.zx-textarea:disabled {
+	opacity: 0.5;
+	pointer-events: none;
+}

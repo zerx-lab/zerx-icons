@@ -1,0 +1,42 @@
+/* 依赖 base.css。DatePicker 与 ColorPickerPopover 的弹层外壳。 */
+.zx-popover-shield {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--zx-z-popover) - 1);
+  pointer-events: none;
+}
+.zx-popover-shield[data-active] {
+  pointer-events: auto;
+}
+
+.zx-popover-positioner {
+  width: max-content;
+  z-index: var(--zx-z-popover);
+}
+
+.zx-popover {
+  border-radius: min(var(--zx-radius-container), 12px);
+  background: var(--zx-surface-3);
+  box-shadow: var(--zx-shadow-3);
+  color: var(--zx-foreground);
+  font-family: var(--zx-font-sans);
+}
+[data-zx-radius="sharp"] .zx-popover,
+.zx-popover-positioner[data-zx-radius="sharp"] .zx-popover {
+  border-radius: 1px;
+}
+.zx-popover[data-surface="4"] {
+  background: var(--zx-surface-4);
+}
+.zx-popover[data-surface="5"] {
+  background: var(--zx-surface-5);
+}
+.zx-popover[data-surface="6"] {
+  background: var(--zx-surface-6);
+}
+.zx-popover[data-surface="7"] {
+  background: var(--zx-surface-7);
+}
+.zx-popover[data-surface="8"] {
+  background: var(--zx-surface-8);
+}

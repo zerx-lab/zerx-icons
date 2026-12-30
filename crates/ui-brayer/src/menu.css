@@ -1,0 +1,447 @@
+/* 菜单引擎,手感记录见 components/dropdown/craft.md。进退场来自 presence 原语,色块来自 highlight、indicator、merge。 */
+
+:root,
+[data-zx-size='default'] {
+	--zx-menu-input: 24px;
+}
+
+[data-zx-size='compact'] {
+	--zx-menu-input: 20px;
+}
+
+.zx-menu-root {
+	display: contents;
+}
+
+.zx-menu-shield {
+	position: fixed;
+	left: 0;
+	top: 0;
+	width: 100vw;
+	height: 100vh;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+}
+
+/* 转发滚轮时让命中测试穿过去。 */
+.zx-menu-shield-pass {
+	pointer-events: none;
+}
+
+.zx-menu-group {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.zx-menu {
+	/* pill 时弹层和行仍按 rounded 取值,sharp 时跟着变直角。 */
+	--zx-menu-radius: min(var(--zx-radius-item), 8px);
+
+	box-sizing: border-box;
+	overflow: hidden;
+	border-radius: min(var(--zx-radius-container), 12px);
+	color: var(--zx-foreground);
+	font-family: var(--zx-font-sans);
+	letter-spacing: normal;
+	text-align: start;
+
+	&:not([hidden]) {
+		display: flex;
+		flex-direction: column;
+	}
+}
+
+:where(.zx-menu) .zx-highlight,
+:where(.zx-menu) .zx-indicator,
+:where(.zx-menu) .zx-merge-block {
+	border-radius: var(--zx-menu-radius);
+}
+
+.zx-menu-popup {
+	position: fixed;
+	z-index: var(--zx-z-popover);
+	max-height: 480px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	outline: none;
+}
+
+/* 左右两侧只做缩放,不平移。 */
+.zx-menu-popup.zx-presence[data-zx-presence='popup'][data-side='left'].closing,
+.zx-menu-popup.zx-presence[data-zx-presence='popup'][data-side='right'].closing {
+	translate: none;
+}
+
+@starting-style {
+	.zx-menu-popup.zx-presence[data-zx-presence='popup'][data-side='left'],
+	.zx-menu-popup.zx-presence[data-zx-presence='popup'][data-side='right'] {
+		translate: none;
+	}
+}
+
+.zx-menu-body {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	min-height: 0;
+}
+
+.zx-menu-list {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	box-sizing: border-box;
+	min-height: var(--zx-menu-keep, 0px);
+	padding: 4px;
+	overflow-x: hidden;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: none;
+	/* 键盘移动时停在渐隐区之外。 */
+	scroll-padding: 32px 0;
+}
+
+.zx-menu-rows {
+	display: flex;
+	flex-direction: column;
+	flex: 1 0 auto;
+	gap: 2px;
+}
+
+.zx-menu-item {
+	position: relative;
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: var(--zx-gap);
+	box-sizing: border-box;
+	height: var(--zx-control);
+	padding: 0 var(--zx-pad-row);
+	border-radius: var(--zx-menu-radius);
+	color: var(--zx-muted-foreground);
+	font-size: var(--zx-fs-body);
+	line-height: var(--zx-lh-body);
+	font-weight: var(--zx-fw-normal);
+	font-variation-settings: 'opsz' var(--zx-opsz-normal);
+	white-space: nowrap;
+	outline: none;
+	cursor: pointer;
+	user-select: none;
+	transition:
+		color var(--zx-time-color) var(--zx-curve-color),
+		font-weight var(--zx-time-color) var(--zx-curve-color),
+		font-variation-settings var(--zx-time-color) var(--zx-curve-color);
+
+	&[data-highlighted],
+	&[data-checked] {
+		color: var(--zx-foreground);
+	}
+
+	&[data-checked] {
+		font-weight: var(--zx-fw-semibold);
+		font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+	}
+
+	&[data-destructive] {
+		color: color-mix(in srgb, var(--zx-destructive) 80%, transparent);
+	}
+
+	&[data-destructive][data-highlighted] {
+		color: var(--zx-destructive);
+	}
+
+	&[data-disabled] {
+		opacity: 0.5;
+		pointer-events: none;
+		cursor: default;
+	}
+}
+
+.zx-menu-leading {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+}
+
+/* 图标是 16 网格:线宽 1 和 4/3 相当于 24 网格上的 1.5 和 2。描边颜色要写在 svg 上,否则画不出来。 */
+.zx-menu-icon,
+.zx-menu-arrow,
+.zx-menu-search-icon {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: var(--zx-icon);
+	height: var(--zx-icon);
+
+	> svg {
+		width: var(--zx-icon);
+		height: var(--zx-icon);
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1;
+		transition: stroke-width var(--zx-time-color) var(--zx-curve-color);
+	}
+}
+
+.zx-menu-item[data-highlighted] > .zx-menu-icon > svg,
+.zx-menu-item[data-checked] > .zx-menu-icon > svg,
+.zx-menu-item[data-highlighted] > .zx-menu-arrow > svg {
+	stroke-width: 1.3333;
+}
+
+.zx-menu-arrow {
+	margin-inline-start: auto;
+}
+
+[dir='rtl'] .zx-menu-arrow {
+	scale: -1 1;
+}
+
+.zx-menu-content {
+	display: flex;
+	flex: 1 1 0;
+	align-items: center;
+	min-width: 0;
+}
+
+.zx-menu-trailing {
+	display: flex;
+	flex-shrink: 0;
+}
+
+.zx-menu-text {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	flex: 0 1 auto;
+	min-width: 0;
+}
+
+.zx-menu-label-text,
+.zx-menu-sizer {
+	grid-column: 1;
+	grid-row: 1;
+	/* 裁剪框比按大写字高裁过的文字盒上下各多 0.25em,g 和 Å 不被切。 */
+	margin: -0.25em 0;
+	padding: 0.25em 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	text-box: trim-both cap alphabetic;
+}
+
+.zx-menu-sizer {
+	visibility: hidden;
+	font-weight: var(--zx-fw-semibold);
+	font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+}
+
+.zx-menu-check {
+	flex-shrink: 0;
+	width: var(--zx-icon);
+	height: var(--zx-icon);
+	margin-inline-start: auto;
+	fill: none;
+	stroke: var(--zx-foreground);
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-dasharray: 1;
+	stroke-dashoffset: 1;
+	/* 擦完再隐藏,免得圆头在起点留下一个点。 */
+	opacity: 0;
+	transition:
+		stroke-dashoffset var(--zx-time-retract) var(--zx-curve-retract),
+		opacity 0s linear var(--zx-time-retract);
+}
+
+.zx-menu-item[data-checked] > .zx-menu-check {
+	stroke-dashoffset: 0;
+	opacity: 1;
+	transition: stroke-dashoffset var(--zx-enter-fast) var(--zx-ease-exit);
+}
+
+.zx-menu-shortcut {
+	display: flex;
+	flex-shrink: 0;
+	margin-inline-start: auto;
+}
+
+.zx-menu-label {
+	flex-shrink: 0;
+	padding: 6px 8px;
+	color: var(--zx-muted-foreground);
+	font-size: var(--zx-fs-caption);
+	line-height: var(--zx-lh-caption);
+	user-select: none;
+}
+
+.zx-menu-separator {
+	flex-shrink: 0;
+	height: 1px;
+	margin: 4px -4px;
+	background-color: color-mix(in oklab, var(--zx-border) 60%, transparent);
+}
+
+.zx-menu-empty {
+	margin: auto 0;
+	padding: 24px 8px;
+	color: var(--zx-muted-foreground);
+	font-size: var(--zx-fs-body);
+	line-height: var(--zx-lh-body);
+	text-align: center;
+}
+
+.zx-menu-ring {
+	position: absolute;
+	left: 0;
+	top: 0;
+	box-sizing: border-box;
+	border: 1px solid var(--zx-focus-ring);
+	border-radius: min(var(--zx-radius-focus), 10px);
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity var(--zx-exit-fast) var(--zx-ease-exit);
+
+	&[data-state='on'] {
+		opacity: 1;
+		transition: opacity var(--zx-enter-fast) var(--zx-ease-fast);
+	}
+
+	&[data-state='on'][data-motion='glide'] {
+		transition:
+			opacity var(--zx-enter-fast) var(--zx-ease-fast),
+			translate var(--zx-enter-fast) var(--zx-ease-fast),
+			width var(--zx-enter-fast) var(--zx-ease-fast),
+			height var(--zx-enter-fast) var(--zx-ease-fast);
+	}
+}
+
+/* ---- 搜索框 ---- */
+
+.zx-menu-search {
+	flex-shrink: 0;
+	padding: 4px;
+	border-bottom: 1px solid color-mix(in oklab, var(--zx-border) 60%, transparent);
+}
+
+.zx-menu-search-field {
+	display: flex;
+	align-items: center;
+	gap: var(--zx-gap);
+	box-sizing: border-box;
+	height: var(--zx-control);
+	padding: 0 var(--zx-pad-row);
+	border-radius: var(--zx-menu-radius);
+	cursor: text;
+	transition: background-color var(--zx-time-color) var(--zx-curve-color);
+
+	&:hover {
+		background-color: var(--zx-hover);
+	}
+
+	&:focus-within {
+		background-color: transparent;
+	}
+}
+
+.zx-menu-search-icon {
+	color: var(--zx-muted-foreground);
+	transition: color var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-menu-search-field:hover > .zx-menu-search-icon,
+.zx-menu-search-field:focus-within > .zx-menu-search-icon {
+	color: var(--zx-foreground);
+}
+
+.zx-menu-search-field:focus-within > .zx-menu-search-icon > svg {
+	stroke-width: 1.3333;
+}
+
+.zx-menu-search-input {
+	flex: 1 1 auto;
+	min-width: 0;
+	height: var(--zx-menu-input);
+	margin: 0;
+	padding: 0;
+	border: 0;
+	outline: none;
+	background: transparent;
+	color: var(--zx-foreground);
+	font-family: inherit;
+	font-size: var(--zx-fs-body);
+	line-height: var(--zx-menu-input);
+
+	&::placeholder {
+		color: var(--zx-muted-foreground);
+	}
+}
+
+/* ---- 滚动条 ---- */
+
+.zx-menu-track {
+	position: absolute;
+	top: 4px;
+	right: 2px;
+	bottom: 4px;
+	width: 10px;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity var(--zx-exit-moderate) var(--zx-ease-exit);
+
+	&[data-overflow][data-visible] {
+		opacity: 1;
+		pointer-events: auto;
+		transition: opacity var(--zx-enter-moderate) var(--zx-ease-moderate);
+	}
+}
+
+[dir='rtl'] .zx-menu-track {
+	right: auto;
+	left: 2px;
+}
+
+.zx-menu-thumb {
+	position: absolute;
+	top: 0;
+	left: 3px;
+	width: 4px;
+	border-radius: 3px;
+	background-color: rgb(var(--zx-overlay) / 0.08);
+	transition:
+		left var(--zx-time-color) var(--zx-curve-color),
+		width var(--zx-time-color) var(--zx-curve-color),
+		background-color var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-menu-track:hover > .zx-menu-thumb {
+	left: 2px;
+	width: 6px;
+	background-color: rgb(var(--zx-overlay) / 0.12);
+}
+
+.zx-menu-track:active > .zx-menu-thumb {
+	background-color: rgb(var(--zx-overlay) / 0.16);
+}
+
+/* 位移与缩放框架会直接跳到终值:退场时连终值也去掉,只剩淡出。勾线描画同样不播,换成淡入淡出。 */
+@media (prefers-reduced-motion: reduce) {
+	.zx-menu-popup.zx-presence[data-zx-presence='popup'].closing {
+		translate: none;
+		scale: none;
+	}
+
+	.zx-menu-check {
+		transition: opacity var(--zx-exit-fast) var(--zx-ease-exit);
+	}
+
+	.zx-menu-item[data-checked] > .zx-menu-check {
+		transition: opacity var(--zx-enter-fast) var(--zx-ease-exit);
+	}
+}

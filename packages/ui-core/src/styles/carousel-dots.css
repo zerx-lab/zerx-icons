@@ -1,0 +1,70 @@
+/* 依赖 base.css。手感记录见 components/carousel-dots/craft.md。 */
+
+/* 点是全圆的,只有 sharp 时变直角;和 token 一样按最近的 data-zx-radius 继承。 */
+:root,
+[data-zx-radius="rounded"],
+[data-zx-radius="pill"] {
+  --zx-carousel-radius: 9999px;
+}
+
+[data-zx-radius="sharp"] {
+  --zx-carousel-radius: 0px;
+}
+
+.zx-carousel-dots {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.zx-carousel-dots > [data-part="highlight"] {
+  border-radius: var(--zx-carousel-radius);
+}
+
+/* 按钮之间无缝:高亮在点间滑动从不熄灭。 */
+.zx-carousel-dots > [data-part="dot"] {
+  flex-shrink: 0;
+  display: block;
+  padding: 6px;
+  border-radius: var(--zx-carousel-radius);
+  cursor: pointer;
+}
+
+.zx-carousel-dots > [data-part="dot"]:focus-visible {
+  outline-offset: 0;
+}
+
+/* 例外 M6:胶囊用 width 做动画,相邻点随之让位,这就是要表达的变化;scale 会压扁圆头。 */
+.zx-carousel-dots > [data-part="dot"] > [data-part="track"] {
+  position: relative;
+  display: block;
+  width: 6px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--zx-carousel-radius);
+  background: color-mix(in oklab, var(--zx-foreground), transparent 85%);
+  transition: width var(--zx-enter-moderate) var(--zx-ease-moderate);
+}
+
+.zx-carousel-dots > [data-part="dot"][aria-current] > [data-part="track"] {
+  width: 24px;
+}
+
+/* 与胶囊等大的圆头条,平移进场:进度 0 时正好露出一个 6px 圆点,前缘始终是半圆。 */
+.zx-carousel-dots > [data-part="dot"] > [data-part="track"] > [data-part="fill"] {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in oklab, var(--zx-foreground), transparent 60%);
+  translate: calc((var(--zx-carousel-progress, 1) - 1) * (100% - 6px)) 0;
+}
+
+.zx-carousel-dots > [data-part="dot"] > [data-part="track"] > [data-part="fill"]:dir(rtl) {
+  translate: calc((1 - var(--zx-carousel-progress, 1)) * (100% - 6px)) 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zx-carousel-dots > [data-part="dot"] > [data-part="track"] {
+    transition: none;
+  }
+}

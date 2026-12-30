@@ -1,0 +1,85 @@
+/* 依赖 base.css 与 button.css。手感记录见 components/toolbar/craft.md。 */
+
+/* 外框圆角 = 项圆角 + 4px 内边距 + 1px 边框;直角时保持 1,胶囊时全圆。 */
+:root,
+[data-zx-radius="rounded"] {
+  --zx-toolbar-radius: 13px;
+}
+[data-zx-radius="sharp"] {
+  --zx-toolbar-radius: 1px;
+}
+[data-zx-radius="pill"] {
+  --zx-toolbar-radius: 9999px;
+}
+
+:root,
+[data-zx-size="default"] {
+  --zx-toolbar-separator: 20px;
+}
+[data-zx-size="compact"] {
+  --zx-toolbar-separator: 16px;
+}
+
+.zx-toolbar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--zx-font-sans);
+}
+.zx-toolbar[data-orientation="vertical"] {
+  flex-direction: column;
+  align-items: stretch;
+}
+.zx-toolbar[data-variant="outline"] {
+  padding: 4px;
+  border: 1px solid var(--zx-border);
+  border-radius: var(--zx-toolbar-radius);
+}
+
+.zx-toolbar > [data-part="highlight"] {
+  border-radius: var(--zx-radius-control);
+}
+
+.zx-toolbar [data-part="group"] {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.zx-toolbar[data-orientation="vertical"] [data-part="group"] {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.zx-toolbar [data-part="separator"] {
+  flex: none;
+  align-self: center;
+  width: 1px;
+  height: var(--zx-toolbar-separator);
+  margin-inline: 4px;
+  background: var(--zx-border);
+}
+.zx-toolbar[data-orientation="vertical"] [data-part="separator"] {
+  width: var(--zx-toolbar-separator);
+  height: 1px;
+  margin: 4px 0;
+}
+
+/* 悬停底只有整条共用的那一层;按下与保持态仍由按钮自己画。 */
+@media (hover: hover) {
+  .zx-toolbar [data-toolbar-item]:hover:where(:not([data-pressed], [data-active], [aria-expanded="true"])) {
+    --zx-button-bg: transparent;
+  }
+}
+
+.zx-toolbar [data-toolbar-item]:is([data-highlighted], [data-active], [aria-expanded="true"]) {
+  color: var(--zx-foreground);
+}
+.zx-toolbar [data-toolbar-item][data-highlighted] > [data-part="content"] > [data-part$="icon"] > svg {
+  stroke-width: 2;
+}
+
+/* 图标按钮走 `leadingIcon`,尺寸跟着外层走;空的文字部件不占位。 */
+.zx-toolbar [data-toolbar-item][data-icon-only] [data-part="label"]:empty {
+  display: none;
+}

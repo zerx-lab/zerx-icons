@@ -1,0 +1,202 @@
+/* 依赖 base.css。手感记录见 components/table-of-contents/craft.md。 */
+
+/* 行高与间距没有对应的 token;组件里的几何常量与这里一致。 */
+:root,
+[data-zx-size='default'] {
+	--zx-toc-row: 28px;
+	--zx-toc-row-pad: 8px;
+	--zx-toc-indent: 12px;
+}
+
+[data-zx-size='compact'] {
+	--zx-toc-row: 24px;
+	--zx-toc-row-pad: 6px;
+	--zx-toc-indent: 10px;
+}
+
+.zx-toc {
+	position: relative;
+	flex: none;
+	width: 16px;
+	z-index: var(--zx-z-sticky);
+	font-family: var(--zx-font-sans);
+	font-size: var(--zx-fs-body);
+	line-height: var(--zx-lh-body);
+	text-align: start;
+}
+
+.zx-toc[data-state='open'] {
+	z-index: var(--zx-z-popover);
+}
+
+/* 可命中区四周各外扩 8px。 */
+.zx-toc-hit {
+	position: absolute;
+	inset: -8px;
+	cursor: pointer;
+}
+
+.zx-toc-panel {
+	position: absolute;
+	top: 0;
+	left: calc(-1 * (4px + var(--zx-toc-row-pad)));
+	width: max-content;
+	min-width: 128px;
+	max-width: 280px;
+	pointer-events: none;
+	transition:
+		scale var(--zx-exit-moderate) var(--zx-ease-exit),
+		translate var(--zx-exit-moderate) var(--zx-ease-exit);
+}
+
+.zx-toc[data-side='right'] .zx-toc-panel {
+	left: auto;
+	right: calc(-1 * (4px + var(--zx-toc-row-pad)));
+}
+
+.zx-toc[data-expanded] .zx-toc-panel {
+	pointer-events: auto;
+	transition:
+		scale var(--zx-enter-moderate) var(--zx-ease-moderate),
+		translate var(--zx-enter-moderate) var(--zx-ease-moderate);
+}
+
+.zx-toc-surface {
+	position: absolute;
+	inset: 0;
+	border-radius: min(var(--zx-radius-container), 12px);
+	opacity: 0;
+	transition: opacity var(--zx-exit-moderate) var(--zx-ease-exit);
+}
+
+.zx-toc[data-expanded] .zx-toc-surface {
+	opacity: 1;
+	transition: opacity var(--zx-enter-fast) var(--zx-ease-fast);
+}
+
+.zx-toc-viewport {
+	position: relative;
+	overscroll-behavior: contain;
+	scrollbar-width: none;
+	border-radius: min(var(--zx-radius-container), 12px);
+}
+
+.zx-toc-list {
+	position: relative;
+	padding: 4px;
+
+	> .zx-highlight {
+		border-radius: min(var(--zx-radius-item), 8px);
+	}
+}
+
+.zx-toc-list > ul {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zx-toc-link {
+	position: relative;
+	display: flex;
+	align-items: center;
+	height: var(--zx-toc-row);
+	padding-inline: var(--zx-toc-row-pad);
+	border-radius: min(var(--zx-radius-item), 8px);
+	color: var(--zx-muted-foreground);
+	text-decoration: none;
+	outline: none;
+	transition: color var(--zx-enter-fast) var(--zx-curve-color);
+}
+
+.zx-toc-link:is([data-highlighted], [aria-current], :focus-visible) {
+	color: var(--zx-foreground);
+}
+
+.zx-toc-label {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	flex: 1;
+	min-width: 0;
+	opacity: 0;
+	transition: opacity var(--zx-exit-moderate) var(--zx-ease-exit);
+
+	> span {
+		grid-column: 1;
+		grid-row: 1;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font-weight: var(--zx-fw-normal);
+		font-variation-settings: 'opsz' var(--zx-opsz-normal);
+		transition:
+			font-weight var(--zx-enter-fast) var(--zx-curve-color),
+			font-variation-settings var(--zx-enter-fast) var(--zx-curve-color);
+	}
+}
+
+.zx-toc[data-expanded] .zx-toc-label {
+	opacity: 1;
+	transition: opacity var(--zx-enter-fast) var(--zx-ease-fast);
+}
+
+.zx-toc-link[data-level='2'] > .zx-toc-label {
+	padding-inline-start: var(--zx-toc-indent);
+}
+
+.zx-toc-link[data-level='3'] > .zx-toc-label {
+	padding-inline-start: calc(var(--zx-toc-indent) * 2);
+}
+
+.zx-toc-label > [aria-hidden],
+.zx-toc-link[aria-current] > .zx-toc-label > span {
+	font-weight: var(--zx-fw-semibold);
+	font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+}
+
+.zx-toc-label > [aria-hidden] {
+	visibility: hidden;
+}
+
+/* 短线画在面板之外的轨道层上,展开时整层淡出,不跟着面板缩放。 */
+.zx-toc-rail {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	transition: opacity var(--zx-enter-fast) var(--zx-ease-fast) var(--zx-exit-fast);
+}
+
+.zx-toc[data-expanded] .zx-toc-rail {
+	opacity: 0;
+	transition: opacity var(--zx-exit-fast) var(--zx-ease-exit);
+}
+
+.zx-toc-bar {
+	position: absolute;
+	left: 0;
+	width: 16px;
+	height: 2px;
+	border-radius: 9999px;
+	background: var(--zx-foreground);
+
+	&[data-level='2'] {
+		width: 12px;
+	}
+
+	&[data-level='3'] {
+		width: 6px;
+	}
+
+	&[data-focus] {
+		background: var(--zx-focus-ring);
+		opacity: 1 !important;
+	}
+}
+
+.zx-toc[data-side='right'] .zx-toc-bar {
+	left: auto;
+	right: 0;
+}

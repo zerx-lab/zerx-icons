@@ -1,0 +1,254 @@
+/* 依赖 base.css。手感记录见 components/accordion/craft.md。 */
+
+/* 内边距与间距没有对应的 token;和 token 一样按最近的 data-zx-size 继承。 */
+:root,
+[data-zx-size="default"] {
+  --zx-accordion-pad-x: 12px;
+  --zx-accordion-pad-y: 8px;
+  --zx-accordion-gap: 8px;
+  --zx-accordion-pad-bottom: 12px;
+}
+
+[data-zx-size="compact"] {
+  --zx-accordion-pad-x: 10px;
+  --zx-accordion-pad-y: 4px;
+  --zx-accordion-gap: 4px;
+  --zx-accordion-pad-bottom: 10px;
+}
+
+.zx-accordion {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  inline-size: 288px;
+  max-inline-size: 100%;
+  font-family: var(--zx-font-sans);
+  font-size: var(--zx-fs-body);
+  line-height: var(--zx-lh-body);
+  text-align: start;
+}
+
+.zx-accordion > [data-part="item"] {
+  position: relative;
+}
+.zx-accordion > [data-part="item"][data-disabled] {
+  opacity: 0.5;
+}
+
+/* 展开项的中性底:高亮在它上面,文字在高亮上面。 */
+.zx-accordion > [data-part="item"] > [data-part="tint"] {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--zx-radius-item);
+  background: light-dark(
+    color-mix(in srgb, var(--zx-neutral) 20%, transparent),
+    color-mix(in srgb, var(--zx-neutral) 12%, transparent)
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--zx-exit-moderate) var(--zx-ease-exit);
+}
+.zx-accordion > [data-part="item"][data-highlight="item"][data-state="open"] > [data-part="tint"] {
+  opacity: 1;
+}
+
+.zx-accordion > [data-part="highlight"] {
+  z-index: 1;
+}
+
+.zx-accordion > [data-part="item"] > [data-part="header"] {
+  display: flex;
+  margin: 0;
+  font: inherit;
+}
+
+.zx-accordion > [data-part="item"] > [data-part="header"] > [data-part="trigger"] {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--zx-accordion-gap);
+  min-width: 0;
+  padding: var(--zx-accordion-pad-y) var(--zx-accordion-pad-x);
+  border-radius: var(--zx-radius-item);
+  color: var(--zx-muted-foreground);
+  text-align: start;
+  cursor: pointer;
+  outline-offset: 0;
+  -webkit-user-select: none;
+  user-select: none;
+  transition:
+    color var(--zx-enter-fast) var(--zx-curve-color),
+    background-color var(--zx-exit-fast) var(--zx-ease-exit);
+}
+.zx-accordion > [data-part="item"] > [data-part="header"] > [data-part="trigger"][aria-disabled="true"] {
+  cursor: default;
+}
+/* 分组:环是整组共用的那一个。 */
+.zx-accordion[data-group] > [data-part="item"] > [data-part="header"] > [data-part="trigger"]:focus-visible {
+  outline: none;
+}
+
+.zx-accordion > [data-part="item"][data-state="open"] > [data-part="header"] > [data-part="trigger"] {
+  color: var(--zx-foreground);
+}
+.zx-accordion[data-group]
+  > [data-part="item"]
+  > [data-part="header"]
+  > [data-part="trigger"][data-highlighted] {
+  color: var(--zx-foreground);
+}
+
+/* 独立使用:本行自己的悬停底,进快出快,不跨行滑动。 */
+@media (hover: hover) {
+  .zx-accordion:not([data-group])
+    > [data-part="item"]
+    > [data-part="header"]
+    > [data-part="trigger"]:hover:not([aria-disabled="true"]) {
+    color: var(--zx-foreground);
+    background-color: var(--zx-hover);
+    transition-duration: var(--zx-enter-fast);
+  }
+}
+
+/* highlight="trigger":展开项只在指针停在它的触发行上时着色。 */
+.zx-accordion
+  > [data-part="item"][data-highlight="trigger"][data-state="open"]
+  > [data-part="header"]
+  > [data-part="trigger"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: light-dark(
+    color-mix(in srgb, var(--zx-neutral) 20%, transparent),
+    color-mix(in srgb, var(--zx-neutral) 12%, transparent)
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--zx-exit-fast) var(--zx-ease-exit);
+}
+.zx-accordion[data-group]
+  > [data-part="item"][data-highlight="trigger"][data-state="open"]
+  > [data-part="header"]
+  > [data-part="trigger"][data-highlighted]::before {
+  opacity: 1;
+  transition-duration: var(--zx-enter-fast);
+}
+@media (hover: hover) {
+  .zx-accordion:not([data-group])
+    > [data-part="item"][data-highlight="trigger"][data-state="open"]
+    > [data-part="header"]
+    > [data-part="trigger"]:hover::before {
+    opacity: 1;
+    transition-duration: var(--zx-enter-fast);
+  }
+}
+
+/* 两份文字叠在同一格,按 semibold 预留宽度,变粗时不重排。 */
+.zx-accordion > [data-part="item"] > [data-part="header"] > [data-part="trigger"] > [data-part="label"] {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.zx-accordion > [data-part="item"] > [data-part="header"] > [data-part="trigger"] > [data-part="label"] > span {
+  grid-area: 1 / 1;
+  font-weight: var(--zx-fw-normal);
+  font-variation-settings: "opsz" var(--zx-opsz-normal);
+  transition:
+    font-weight var(--zx-enter-fast) var(--zx-curve-color),
+    font-variation-settings var(--zx-enter-fast) var(--zx-curve-color);
+}
+.zx-accordion > [data-part="item"] > [data-part="header"] > [data-part="trigger"] > [data-part="label"] > [aria-hidden] {
+  visibility: hidden;
+  font-weight: var(--zx-fw-semibold);
+  font-variation-settings: "opsz" var(--zx-opsz-semibold);
+}
+.zx-accordion
+  > [data-part="item"][data-state="open"]
+  > [data-part="header"]
+  > [data-part="trigger"]
+  > [data-part="label"]
+  > :not([aria-hidden]) {
+  font-weight: var(--zx-fw-semibold);
+  font-variation-settings: "opsz" var(--zx-opsz-semibold);
+}
+
+.zx-accordion > [data-part="item"] > [data-part="header"] > [data-part="trigger"] > [data-part="chevron"] {
+  display: inline-flex;
+  flex: none;
+  transition: rotate var(--zx-enter-fast) var(--zx-ease-fast);
+}
+.zx-accordion > [data-part="item"] > [data-part="header"] > [data-part="trigger"] > [data-part="chevron"] > svg {
+  width: var(--zx-icon);
+  height: var(--zx-icon);
+  stroke-width: 1.5;
+  transition: stroke-width var(--zx-enter-fast) var(--zx-curve-color);
+}
+.zx-accordion > [data-part="item"][data-state="open"] > [data-part="header"] > [data-part="trigger"] > [data-part="chevron"] {
+  rotate: 90deg;
+}
+.zx-accordion > [data-part="item"][data-state="open"] > [data-part="header"] > [data-part="trigger"] > [data-part="chevron"] > svg,
+.zx-accordion > [data-part="item"] > [data-part="header"] > [data-part="trigger"][data-highlighted] > [data-part="chevron"] > svg {
+  stroke-width: 2;
+}
+@media (hover: hover) {
+  .zx-accordion:not([data-group])
+    > [data-part="item"]
+    > [data-part="header"]
+    > [data-part="trigger"]:hover
+    > [data-part="chevron"]
+    > svg {
+    stroke-width: 2;
+  }
+}
+/* RTL:收起时指向左,展开时逆时针转向下。 */
+.zx-accordion > [data-part="item"] > [data-part="header"] > [data-part="trigger"] > [data-part="chevron"]:dir(rtl) {
+  rotate: 180deg;
+}
+.zx-accordion
+  > [data-part="item"][data-state="open"]
+  > [data-part="header"]
+  > [data-part="trigger"]
+  > [data-part="chevron"]:dir(rtl) {
+  rotate: 90deg;
+}
+
+.zx-accordion > [data-part="item"] > [data-part="panel"] {
+  position: relative;
+  z-index: 2;
+}
+/* 行为接手之前(服务端渲染),收起的面板不占位。 */
+.zx-accordion > [data-part="item"][data-state="closed"] > [data-part="panel"]:not([data-zx-ready]) {
+  display: none;
+}
+.zx-accordion > [data-part="item"] > [data-part="panel"] > [data-part="collapse-content"] > [data-part="body"] {
+  padding: 4px var(--zx-accordion-pad-x) var(--zx-accordion-pad-bottom);
+  color: var(--zx-muted-foreground);
+}
+
+/* 整组一个焦点环,尺寸由行为写成行的大小,四边各大 2px。 */
+.zx-accordion > [data-part="focus-ring"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  box-sizing: content-box;
+  margin: -2px;
+  padding: 1px;
+  border: 1px solid var(--zx-focus-ring);
+  border-radius: var(--zx-radius-focus);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zx-accordion > [data-part="item"] > [data-part="header"] > [data-part="trigger"] > [data-part="chevron"] {
+    transition: none;
+  }
+}

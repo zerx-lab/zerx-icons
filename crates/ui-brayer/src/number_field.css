@@ -1,0 +1,188 @@
+/* 手感记录见 components/number-field/craft.md。 */
+
+/* 步进按钮的尺寸与内缩没有对应的 token;和 token 一样按最近的 data-zx-size 继承。 */
+:root,
+[data-zx-size='default'] {
+	--zx-number-step: 28px;
+	--zx-number-inset: 4px;
+}
+
+[data-zx-size='compact'] {
+	--zx-number-step: 24px;
+	--zx-number-inset: 2px;
+}
+
+:where(.zx-number-field) {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	width: 100%;
+	min-width: 0;
+	font-weight: var(--zx-fw-normal);
+	font-variation-settings: 'opsz' var(--zx-opsz-normal);
+}
+
+.zx-number-field [data-part='number-field-group'] {
+	position: relative;
+}
+
+:where(.zx-number-field [data-part='number-field-input']) {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	height: var(--zx-control);
+	margin: 0;
+	padding: 0 var(--zx-pad-control);
+	border-radius: var(--zx-radius-control);
+	font-family: inherit;
+	font-size: var(--zx-fs-body);
+	line-height: var(--zx-lh-body);
+	font-variant-numeric: tabular-nums;
+}
+
+:where(.zx-number-field[data-steppers] [data-part='number-field-input']) {
+	padding-inline-end: calc(var(--zx-number-inset) + 2 * var(--zx-number-step) + var(--zx-gap));
+}
+
+/* ---- 颜色:顺序决定优先级,悬停 < invalid < 聚焦 ---- */
+
+.zx-number-field [data-part='number-field-input'] {
+	border: 1px solid var(--zx-border);
+	background-color: transparent;
+	color: var(--zx-foreground);
+	outline: none;
+	transition:
+		background-color var(--zx-time-color) var(--zx-curve-color),
+		border-color var(--zx-time-color) var(--zx-curve-color);
+
+	&::placeholder {
+		color: var(--zx-muted-foreground);
+	}
+
+	&::selection {
+		background: light-dark(
+			color-mix(in oklab, var(--zx-accent) 25%, transparent),
+			color-mix(in oklab, var(--zx-accent) 40%, transparent)
+		);
+	}
+}
+
+.zx-number-field [data-part='number-field-input']:hover {
+	background-color: var(--zx-hover);
+}
+
+.zx-number-field [data-part='number-field-input'][aria-invalid='true'] {
+	border-color: color-mix(in oklab, var(--zx-destructive) 50%, transparent);
+}
+
+.zx-number-field [data-part='number-field-input']:focus {
+	border-color: color-mix(in oklab, var(--zx-foreground) 40%, transparent);
+	background-color: transparent;
+}
+
+.zx-number-field [data-part='number-field-input']:disabled {
+	opacity: 0.5;
+	pointer-events: none;
+}
+
+/* ---- 步进按钮 ---- */
+
+.zx-number-field [data-part='number-field-steppers'] {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	inset-inline-end: var(--zx-number-inset);
+	display: flex;
+	align-items: center;
+}
+
+.zx-number-field :is([data-part='number-field-decrement'], [data-part='number-field-increment']) {
+	position: relative;
+	display: grid;
+	flex: none;
+	place-items: center;
+	box-sizing: border-box;
+	width: var(--zx-number-step);
+	height: var(--zx-number-step);
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: max(0px, calc(var(--zx-radius-control) - var(--zx-number-inset)));
+	background-color: transparent;
+	color: var(--zx-muted-foreground);
+	cursor: pointer;
+	touch-action: none;
+	user-select: none;
+	transition:
+		color var(--zx-time-color) var(--zx-curve-color),
+		background-color var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-number-field .zx-number-field-highlight {
+	border-radius: max(0px, calc(var(--zx-radius-control) - var(--zx-number-inset)));
+}
+
+.zx-number-field :is([data-part='number-field-decrement'], [data-part='number-field-increment']):hover {
+	color: var(--zx-foreground);
+}
+
+.zx-number-field :is([data-part='number-field-decrement'], [data-part='number-field-increment'])[data-pressed] {
+	background-color: var(--zx-active);
+}
+
+.zx-number-field :is([data-part='number-field-decrement'], [data-part='number-field-increment']):disabled {
+	opacity: 0.5;
+	pointer-events: none;
+}
+
+/* ---- 拖动标签 ---- */
+
+.zx-number-field [data-part='number-field-scrub'] {
+	display: inline-grid;
+	align-self: flex-start;
+	max-width: 100%;
+	margin: 0;
+	color: var(--zx-muted-foreground);
+	font-size: var(--zx-fs-body);
+	line-height: var(--zx-lh-body);
+	cursor: ew-resize;
+	touch-action: pan-y;
+	user-select: none;
+	transition: color var(--zx-time-color) var(--zx-curve-color);
+
+	> span {
+		grid-column: 1;
+		grid-row: 1;
+	}
+
+	> [data-part='number-field-scrub-sizer'] {
+		visibility: hidden;
+		font-weight: var(--zx-fw-semibold);
+		font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+	}
+
+	> [data-part='number-field-scrub-text'] {
+		transition:
+			font-weight var(--zx-time-color) var(--zx-curve-color),
+			font-variation-settings var(--zx-time-color) var(--zx-curve-color);
+	}
+}
+
+.zx-number-field [data-part='number-field-scrub']:not([data-disabled]):hover {
+	color: var(--zx-foreground);
+}
+
+.zx-number-field [data-part='number-field-scrub'][data-scrubbing] {
+	color: var(--zx-foreground);
+
+	> [data-part='number-field-scrub-text'] {
+		font-weight: var(--zx-fw-semibold);
+		font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+	}
+}
+
+.zx-number-field [data-part='number-field-scrub'][data-disabled] {
+	opacity: 0.5;
+	cursor: default;
+}

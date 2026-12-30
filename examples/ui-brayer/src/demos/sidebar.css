@@ -1,0 +1,104 @@
+/* 预览框高度固定:整页布局缩进一个定高框里。 */
+.zx-sidebar-provider.demo-sidebar {
+	height: 560px;
+	overflow: hidden;
+	--sidebar-height: 560px;
+}
+
+.zx-sidebar-provider.demo-sidebar.demo-sidebar-short {
+	height: 300px;
+	--sidebar-height: 300px;
+}
+
+/* 设置对话框左栏里的导航。 */
+.zx-sidebar-provider.demo-sidebar-settings {
+	flex: 1;
+	min-height: 0;
+	--sidebar-height: 100%;
+}
+
+.demo-sidebar-note {
+	margin: 0;
+	color: var(--zx-muted-foreground);
+}
+
+.demo-sidebar-blocks {
+	display: grid;
+	gap: 12px;
+	padding: 8px 16px 16px;
+}
+
+.demo-sidebar-blocks > div {
+	border-radius: var(--zx-radius-container);
+	background: var(--zx-hover);
+}
+
+.demo-sidebar-banner {
+	height: 72px;
+	background: linear-gradient(135deg, var(--zx-accent), color-mix(in oklab, var(--zx-accent) 20%, transparent));
+}
+
+.demo-sidebar-callout {
+	padding: 8px 36px 8px 12px;
+}
+
+.demo-sidebar-callout-title {
+	font-weight: var(--zx-fw-semibold);
+	font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+}
+
+.demo-sidebar-callout-body {
+	color: var(--zx-muted-foreground);
+	font-size: var(--zx-fs-caption);
+	line-height: var(--zx-lh-caption);
+}
+
+/* 没有菜单时是不可交互的标志行。 */
+.demo-sidebar-logo {
+	display: flex;
+	align-items: center;
+	height: 32px;
+	padding-inline-start: 32px;
+	font-weight: var(--zx-fw-semibold);
+	font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+}
+
+/* 图标栏与浮出侧栏的对照。 */
+.demo-sidebar-compare {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 24px;
+	width: 100%;
+	height: 380px;
+	padding: 16px;
+	box-sizing: border-box;
+	font-size: var(--zx-fs-body);
+	line-height: var(--zx-lh-body);
+}
+
+.demo-sidebar-compare > div {
+	min-width: 0;
+}
+
+.demo-sidebar-compare p {
+	margin: 0 0 8px;
+	color: var(--zx-muted-foreground);
+}
+
+.demo-sidebar-box {
+	height: 300px;
+	overflow: hidden;
+	border-radius: var(--zx-radius-container);
+	box-shadow: var(--zx-shadow-2);
+}
+
+.demo-sidebar-rail {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	width: 52px;
+	height: 100%;
+	padding: 8px;
+	box-sizing: border-box;
+}

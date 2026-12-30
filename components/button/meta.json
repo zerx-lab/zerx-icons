@@ -1,0 +1,47 @@
+{
+  "title": "Button",
+  "group": "actions",
+  "description": {
+    "en": "Button with five variants, two sizes, a loading state, icons and shortcut caps. Pressing pulls every edge in by 1px.",
+    "zh": "按钮:五种样式、两档尺寸,支持加载状态、图标和快捷键键帽。按下时四边各内缩 1px。"
+  },
+  "parts": [
+    {
+      "name": "Button",
+      "props": [
+        { "name": "variant", "type": "'primary' | 'secondary' | 'tertiary' | 'ghost' | 'destructive'", "default": "'primary'", "description": { "en": "Visual style.", "zh": "样式。" } },
+        { "name": "size", "type": "'default' | 'compact' | 'icon' | 'icon-compact'", "description": { "en": "36px or 28px tall; the icon sizes are square. Omitted, follows the surrounding size setting.", "zh": "高 36px 或 28px,icon 两档为正方形。不传时跟随外层尺寸设置。" } },
+        { "name": "loading", "type": "boolean", "default": "false", "description": { "en": "Shows a spinner over the content and blocks clicks. The width does not change.", "zh": "在内容上显示 spinner 并禁止点击,按钮宽度不变。" } },
+        { "name": "active", "type": "boolean", "default": "false", "description": { "en": "Holds the pressed colors, for a button that has something open.", "zh": "保持按下的颜色,用于由它打开了内容的按钮。" } },
+        { "name": "disabled", "type": "boolean", "default": "false", "description": { "en": "Dims the button and blocks interaction.", "zh": "变淡并禁止交互。" } },
+        { "name": "leadingIcon", "type": "node", "description": { "en": "Icon before the label. Ignored by icon sizes.", "zh": "文字前的图标。icon 尺寸忽略。" } },
+        { "name": "trailingIcon", "type": "node", "description": { "en": "Icon after the label. Ignored by icon sizes.", "zh": "文字后的图标。icon 尺寸忽略。" } },
+        { "name": "shortcut", "type": "string | string[]", "description": { "en": "Key caps after the label, shown as written. Display only; bind the keys yourself. Ignored by icon sizes.", "zh": "文字后的快捷键键帽,按所写显示。只负责显示,按键需自行绑定。icon 尺寸忽略。" } },
+        { "name": "href", "type": "string", "description": { "en": "Renders a link that looks like the button.", "zh": "渲染为外观相同的链接。" } },
+        { "name": "external", "type": "boolean", "default": "false", "description": { "en": "Opens href in a new tab.", "zh": "在新标签页打开 href。" } },
+        { "name": "type", "type": "'button' | 'submit' | 'reset'", "default": "'button'", "description": { "en": "Native button type.", "zh": "原生按钮类型。" } },
+        { "name": "label", "type": "string", "description": { "en": "Accessible name. Required for icon-only buttons.", "zh": "可访问名称。仅图标按钮必填。" } },
+        { "name": "children", "type": "node", "description": { "en": "The label, or the icon for icon sizes.", "zh": "按钮文字;icon 尺寸时为图标。" } },
+        { "name": "onClick", "type": "() => void", "description": { "en": "Called on click, Enter or Space.", "zh": "点击、Enter 或 Space 时调用。" } }
+      ]
+    }
+  ],
+  "demos": [
+    { "id": "variants", "title": { "en": "Variants", "zh": "样式" }, "description": { "en": "All five variants, inline and stretched to full width.", "zh": "五种样式,行内排列与拉满宽度两种。" }, "height": 360 },
+    { "id": "icons", "title": { "en": "With icons", "zh": "带图标" }, "description": { "en": "Leading and trailing icons sit 4px closer to the edge and thicken on hover.", "zh": "前后图标离边缘近 4px,悬停时线条变粗。" }, "height": 160 },
+    { "id": "shortcut", "title": { "en": "Keyboard shortcut", "zh": "快捷键" }, "description": { "en": "Key caps after the label take the place of a trailing icon.", "zh": "文字后的键帽占用后置图标的位置。" }, "height": 160 },
+    { "id": "loading", "title": { "en": "Loading and disabled", "zh": "加载与禁用" }, "description": { "en": "Loading keeps the width and full strength; disabled is dimmed.", "zh": "加载时宽度和浓度不变,禁用时变淡。" }, "height": 160 }
+  ],
+  "playground": [
+    { "prop": "variant", "label": { "en": "Variant", "zh": "样式" }, "control": "select", "options": ["primary", "secondary", "tertiary", "ghost", "destructive"], "default": "primary" },
+    { "prop": "size", "label": { "en": "Size", "zh": "尺寸" }, "control": "select", "options": ["default", "compact"], "default": "default" },
+    { "prop": "label", "label": { "en": "Label", "zh": "文字" }, "control": "text", "default": "Get started" },
+    { "prop": "iconOnly", "label": { "en": "Icon only", "zh": "仅图标" }, "control": "switch", "default": false },
+    { "prop": "leadingIcon", "label": { "en": "Leading icon", "zh": "前置图标" }, "control": "switch", "default": false },
+    { "prop": "trailing", "label": { "en": "Trailing", "zh": "尾部" }, "control": "select", "options": ["none", "icon", "shortcut"], "default": "none" },
+    { "prop": "loading", "label": { "en": "Loading", "zh": "加载中" }, "control": "switch", "default": false },
+    { "prop": "active", "label": { "en": "Active", "zh": "保持按下" }, "control": "switch", "default": false },
+    { "prop": "disabled", "label": { "en": "Disabled", "zh": "禁用" }, "control": "switch", "default": false }
+  ],
+  "showcase": { "demo": "variants", "span": 2 }
+}

@@ -1,0 +1,345 @@
+/* 依赖 base.css。手感记录见 components/thinking-steps/craft.md。 */
+@import "./shimmer.css";
+
+:root,
+[data-zx-size="default"] {
+  --zx-thinking-steps-pad-inline: 12px;
+  --zx-thinking-steps-pad-block: 8px;
+  --zx-thinking-steps-chevron: 16px;
+  --zx-thinking-steps-icon: 14px;
+}
+
+[data-zx-size="compact"] {
+  --zx-thinking-steps-pad-inline: 10px;
+  --zx-thinking-steps-pad-block: 6px;
+  --zx-thinking-steps-chevron: 14px;
+  --zx-thinking-steps-icon: 12px;
+}
+
+.zx-thinking-steps {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  inline-size: 320px;
+  max-inline-size: 100%;
+  font-size: var(--zx-fs-body);
+  line-height: var(--zx-lh-body);
+  font-weight: var(--zx-fw-normal);
+  font-variation-settings: "opsz" var(--zx-opsz-normal);
+}
+
+/* ── 标题行 ── */
+.zx-thinking-steps [data-part="header"] {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  max-inline-size: 100%;
+  padding: var(--zx-thinking-steps-pad-block) var(--zx-thinking-steps-pad-inline);
+  border-radius: var(--zx-radius-item);
+  color: var(--zx-muted-foreground);
+  text-align: start;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: color var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-thinking-steps [data-part="header"]:focus-visible {
+  outline-offset: 0;
+}
+
+.zx-thinking-steps [data-part="header"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--zx-hover);
+  opacity: 0;
+  transition: opacity var(--zx-exit-fast) var(--zx-ease-exit);
+}
+
+.zx-thinking-steps [data-part="header"][aria-expanded="true"] {
+  color: var(--zx-foreground);
+}
+
+@media (hover: hover) {
+  .zx-thinking-steps [data-part="header"]:hover {
+    color: var(--zx-foreground);
+  }
+  .zx-thinking-steps [data-part="header"]:hover::before {
+    opacity: 1;
+    transition: opacity var(--zx-enter-fast) var(--zx-ease-fast);
+  }
+  .zx-thinking-steps [data-part="header"]:hover > [data-part="chevron"] {
+    stroke-width: 2;
+  }
+}
+
+.zx-thinking-steps [data-part="label"] {
+  display: grid;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.zx-thinking-steps [data-part="label"] > span {
+  grid-area: 1 / 1;
+  justify-self: start;
+  transition:
+    font-weight var(--zx-time-color) var(--zx-curve-color),
+    font-variation-settings var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-thinking-steps [data-part="sizer"] {
+  visibility: hidden;
+}
+
+.zx-thinking-steps [data-part="sizer"],
+.zx-thinking-steps [data-part="header"][aria-expanded="true"] [data-part="title"] {
+  font-weight: var(--zx-fw-semibold);
+  font-variation-settings: "opsz" var(--zx-opsz-semibold);
+}
+
+.zx-thinking-steps [data-part="meta"] {
+  flex-shrink: 0;
+  color: var(--zx-muted-foreground);
+  font-weight: var(--zx-fw-normal);
+  font-variation-settings: "opsz" var(--zx-opsz-normal);
+  font-variant-numeric: tabular-nums;
+}
+
+.zx-thinking-steps [data-part="chevron"] {
+  flex-shrink: 0;
+  inline-size: var(--zx-thinking-steps-chevron);
+  block-size: var(--zx-thinking-steps-chevron);
+  stroke-width: 1.5;
+  transition:
+    rotate var(--zx-enter-fast) var(--zx-ease-fast),
+    stroke-width var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-thinking-steps [data-part="header"][aria-expanded="true"] > [data-part="chevron"] {
+  rotate: 90deg;
+  stroke-width: 2;
+}
+
+.zx-thinking-steps [data-part="chevron"]:dir(rtl) {
+  scale: -1 1;
+}
+
+.zx-thinking-steps [data-part="header"][aria-expanded="true"] > [data-part="chevron"]:dir(rtl) {
+  rotate: -90deg;
+}
+
+/* ── 面板 ── */
+.zx-thinking-steps [data-part="panel"] {
+  align-self: stretch;
+}
+
+.zx-thinking-steps [data-part="content"] {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 12px 12px;
+  color: var(--zx-muted-foreground);
+  overflow-wrap: anywhere;
+}
+
+/* ── 步骤 ── */
+.zx-thinking-steps [data-part="step"] [data-part="body"] {
+  display: flex;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: var(--zx-radius-item);
+}
+
+.zx-thinking-steps [data-part="rail"] {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  inline-size: 14px;
+  padding-block-start: 2px;
+  color: var(--zx-muted-foreground);
+}
+
+.zx-thinking-steps [data-part="icon"] {
+  display: inline-flex;
+}
+
+.zx-thinking-steps [data-part="icon"] > svg {
+  inline-size: var(--zx-thinking-steps-icon);
+  block-size: var(--zx-thinking-steps-icon);
+  stroke-width: 1.5;
+}
+
+.zx-thinking-steps [data-part="dot"] {
+  display: grid;
+  place-items: center;
+  inline-size: 14px;
+  block-size: 14px;
+}
+
+.zx-thinking-steps [data-part="dot"]::before {
+  content: "";
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--zx-muted-foreground) 60%, transparent);
+}
+
+.zx-thinking-steps [data-part="connector"] {
+  flex: 1;
+  inline-size: 1px;
+  margin-block-start: 4px;
+  background: color-mix(in srgb, var(--zx-border) 60%, transparent);
+}
+
+.zx-thinking-steps [data-part="column"] {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-inline-size: 0;
+}
+
+.zx-thinking-steps [data-part="line"] {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.zx-thinking-steps [data-part="step-label"] {
+  min-inline-size: 0;
+  color: var(--zx-foreground);
+  font-weight: var(--zx-fw-semibold);
+  font-variation-settings: "opsz" var(--zx-opsz-semibold);
+  overflow-wrap: anywhere;
+}
+
+.zx-thinking-steps [data-status="upcoming"] [data-part="step-label"] {
+  color: var(--zx-muted-foreground);
+  font-weight: var(--zx-fw-normal);
+  font-variation-settings: "opsz" var(--zx-opsz-normal);
+}
+
+.zx-thinking-steps [data-status="upcoming"] [data-part="rail"] > :not([data-part="connector"]) {
+  opacity: 0.6;
+}
+
+.zx-thinking-steps [data-status="error"] :is([data-part="step-label"], [data-part="icon"]) {
+  color: var(--zx-destructive);
+}
+
+.zx-thinking-steps [data-part="link"] {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 2px;
+  border-radius: 4px;
+}
+
+.zx-thinking-steps [data-part="link"]:focus-visible {
+  outline-offset: 0;
+}
+
+@media (hover: hover) {
+  .zx-thinking-steps [data-part="link"]:hover {
+    text-decoration: underline;
+  }
+}
+
+.zx-thinking-steps [data-part="sr"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.zx-thinking-steps [data-part="description"] {
+  color: var(--zx-muted-foreground);
+  overflow-wrap: anywhere;
+}
+
+/* ── 二级折叠 ── */
+.zx-thinking-steps [data-part="details"] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-block-start: 4px;
+  margin-inline-start: -12px;
+}
+
+.zx-thinking-steps [data-part="details"] > [data-part="header"] {
+  gap: 6px;
+  padding: 4px 12px;
+}
+
+.zx-thinking-steps [data-part="details"] [data-part="content"] {
+  gap: 2px;
+  padding-block-start: 2px;
+}
+
+.zx-thinking-steps [data-part="detail"] {
+  font-size: var(--zx-fs-caption);
+  line-height: var(--zx-lh-caption);
+}
+
+/* ── 来源与图片 ── */
+.zx-thinking-steps [data-part="sources"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block-start: 4px;
+}
+
+.zx-thinking-steps [data-part="source"] {
+  display: inline-flex;
+  max-inline-size: 100%;
+}
+
+.zx-thinking-steps [data-part="figure"] {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-block-start: 6px;
+}
+
+.zx-thinking-steps [data-part="frame"] {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 200px;
+  overflow: hidden;
+  border-radius: var(--zx-radius-container);
+}
+
+.zx-thinking-steps [data-part="frame"] > img {
+  display: block;
+  inline-size: 100%;
+  object-fit: cover;
+}
+
+.zx-thinking-steps [data-part="frame"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.1));
+  pointer-events: none;
+}
+
+.zx-thinking-steps [data-part="caption"] {
+  color: var(--zx-muted-foreground);
+  font-size: var(--zx-fs-caption);
+  line-height: var(--zx-lh-caption);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zx-thinking-steps [data-part="chevron"] {
+    transition: none;
+  }
+}

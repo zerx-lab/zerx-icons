@@ -1,0 +1,339 @@
+/* 依赖 base.css。手感记录见 components/combobox/craft.md。弹层与行的样式在 menu.css。 */
+@import "./menu.css";
+
+/* 字段尺寸没有对应的 token;和 token 一样按最近的 data-zx-size 继承。 */
+:root,
+[data-zx-size="default"] {
+  --zx-combobox-min: 160px;
+  --zx-combobox-pad: 10px;
+  --zx-combobox-line: 24px;
+  --zx-combobox-button: 24px;
+  --zx-combobox-chip: 24px;
+  --zx-combobox-remove: 20px;
+  --zx-combobox-remove-icon: 12px;
+  --zx-combobox-hit: -6px;
+}
+
+[data-zx-size="compact"] {
+  --zx-combobox-min: 128px;
+  --zx-combobox-pad: 8px;
+  --zx-combobox-line: 20px;
+  --zx-combobox-button: 20px;
+  --zx-combobox-chip: 20px;
+  --zx-combobox-remove: 16px;
+  --zx-combobox-remove-icon: 10px;
+  --zx-combobox-hit: -4px;
+}
+
+/* ── 字段 ── */
+.zx-combobox {
+  /* rounded 6、pill 全圆、sharp 1:按圆角档换算,不另设属性选择器。 */
+  --zx-combobox-round: clamp(1px, calc((var(--zx-radius-item) - 8px) * 999 + 6px), 9999px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: var(--zx-combobox-min);
+  max-inline-size: 100%;
+  font-family: var(--zx-font-sans);
+  text-align: start;
+}
+
+.zx-combobox [data-part="control"] {
+  --zx-combobox-ring: var(--zx-border);
+  display: flex;
+  align-items: center;
+  gap: var(--zx-gap);
+  min-block-size: var(--zx-control);
+  padding-inline: var(--zx-combobox-pad);
+  border-radius: var(--zx-radius-control);
+  box-shadow: inset 0 0 0 1px var(--zx-combobox-ring);
+  color: var(--zx-foreground);
+  cursor: text;
+  transition-property: color, background-color, border-radius, box-shadow, opacity;
+  transition-duration: var(--zx-time-color);
+  transition-timing-function: var(--zx-curve-color);
+}
+.zx-combobox[data-variant="borderless"] [data-part="control"] {
+  --zx-combobox-ring: transparent;
+}
+@media (hover: hover) {
+  .zx-combobox [data-part="control"]:hover {
+    background: color-mix(in oklab, var(--zx-muted) 50%, transparent);
+  }
+  .zx-combobox[data-variant="borderless"] [data-part="control"]:hover {
+    --zx-combobox-ring: var(--zx-border);
+  }
+}
+.zx-combobox [data-part="control"]:focus-within {
+  background: var(--zx-surface-3);
+}
+.zx-combobox[data-variant="borderless"] [data-part="control"]:focus-within {
+  --zx-combobox-ring: var(--zx-border);
+}
+.zx-combobox[data-invalid] [data-part="control"][data-part] {
+  --zx-combobox-ring: color-mix(in oklab, var(--zx-destructive) 50%, transparent);
+}
+.zx-combobox[data-disabled] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.zx-combobox [data-part="control"] > [data-part="icon"] {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: var(--zx-icon);
+  block-size: var(--zx-icon);
+  color: var(--zx-muted-foreground);
+  transition: color var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-combobox [data-part="control"] > [data-part="icon"] svg {
+  inline-size: var(--zx-icon);
+  block-size: var(--zx-icon);
+  stroke-width: 1.5;
+  transition: stroke-width var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-combobox [data-part="control"]:focus-within > [data-part="icon"] {
+  color: var(--zx-foreground);
+}
+.zx-combobox [data-part="control"]:focus-within > [data-part="icon"] svg {
+  stroke-width: 2;
+}
+
+/* 盖掉 Input 自己的字段外观:外框由整个字段画。 */
+.zx-combobox [data-part="control"] input[role="combobox"] {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  inline-size: auto;
+  block-size: var(--zx-combobox-line);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: var(--zx-foreground);
+  font-family: inherit;
+  font-size: var(--zx-fs-body);
+  line-height: var(--zx-combobox-line);
+  text-overflow: ellipsis;
+  /* 整个字段已经变淡。 */
+  opacity: 1;
+}
+.zx-combobox [data-part="control"] input[role="combobox"]::placeholder {
+  color: var(--zx-muted-foreground);
+}
+@media (pointer: coarse) {
+  .zx-combobox [data-part="control"] input[role="combobox"] {
+    font-size: var(--zx-touch-field);
+  }
+}
+
+/* ── 清除与下箭头 ── */
+.zx-combobox :is([data-part="clear"], [data-part="toggle"]) {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: var(--zx-combobox-button);
+  block-size: var(--zx-combobox-button);
+  border-radius: var(--zx-combobox-round);
+  color: var(--zx-muted-foreground);
+  cursor: pointer;
+  transition:
+    color var(--zx-time-color) var(--zx-curve-color),
+    background-color var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-combobox :is([data-part="clear"], [data-part="toggle"]) svg {
+  inline-size: var(--zx-icon);
+  block-size: var(--zx-icon);
+}
+.zx-combobox [data-part="toggle"] svg {
+  stroke-width: 2;
+}
+/* 热区上下撑满字段,左右只外扩 2。 */
+.zx-combobox [data-part="clear"]::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--zx-combobox-hit);
+  inset-inline: -2px;
+}
+.zx-combobox [data-part="clear"][data-empty] {
+  visibility: hidden;
+}
+@media (hover: hover) {
+  .zx-combobox [data-part="clear"]:hover {
+    background: var(--zx-hover);
+    color: var(--zx-foreground);
+  }
+  .zx-combobox [data-part="toggle"]:hover {
+    color: var(--zx-foreground);
+  }
+}
+.zx-combobox [data-part="clear"]:active {
+  background: var(--zx-active);
+}
+
+/* ── chip ── */
+.zx-combobox[data-multiple] [data-part="control"] {
+  padding-block: calc((var(--zx-control) - var(--zx-combobox-chip)) / 2);
+}
+/* 首个 chip 到三边距离相等。 */
+.zx-combobox[data-has-chips]:not([data-has-icon]) [data-part="control"] {
+  padding-inline-start: calc(var(--zx-combobox-pad) - 4px);
+}
+.zx-combobox [data-part="chips"] {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-inline-size: 0;
+}
+.zx-combobox [data-part="chips"] input[role="combobox"] {
+  flex: 1 0 auto;
+  block-size: var(--zx-combobox-chip);
+  min-inline-size: 24px;
+  max-inline-size: 100%;
+}
+.zx-combobox :is([data-part="chip"], [data-part="chip-ghost"]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-inline-size: 100%;
+  block-size: var(--zx-combobox-chip);
+  padding-inline: 8px 2px;
+  border-radius: var(--zx-combobox-round);
+  background: var(--zx-hover);
+  font-size: var(--zx-fs-caption);
+  line-height: var(--zx-lh-caption);
+  transform-origin: left center;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.zx-combobox :is([data-part="chip"], [data-part="chip-ghost"]):dir(rtl) {
+  transform-origin: right center;
+}
+.zx-combobox [data-part="chip-ghost"] {
+  pointer-events: none;
+}
+.zx-combobox [data-part="chip-label"] {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-inline-size: 0;
+}
+.zx-combobox [data-part="chip-remove"] {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: var(--zx-combobox-remove);
+  block-size: var(--zx-combobox-remove);
+  border-radius: var(--zx-combobox-round);
+  color: var(--zx-muted-foreground);
+  cursor: pointer;
+}
+/* 热区达到 chip 全高,不碰到邻居。 */
+.zx-combobox [data-part="chip-remove"]::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+}
+.zx-combobox [data-part="chip-remove"] svg {
+  inline-size: var(--zx-combobox-remove-icon);
+  block-size: var(--zx-combobox-remove-icon);
+}
+@media (hover: hover) {
+  .zx-combobox [data-part="chip-remove"]:hover {
+    color: var(--zx-foreground);
+  }
+}
+.zx-combobox [data-part="chip-remove"]:active {
+  background: var(--zx-active);
+}
+
+.zx-combobox [data-part="error"] {
+  margin-block-start: 4px;
+  padding-inline-start: 12px;
+  color: var(--zx-destructive);
+  font-size: var(--zx-fs-caption);
+  line-height: var(--zx-lh-caption);
+}
+
+/* ── 弹层 ── */
+.zx-combobox-popup [data-part="options"] {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.zx-combobox-popup [data-part="empty"] {
+  padding: 24px 12px;
+}
+/* 实时区域一直在,没内容时不占位。 */
+.zx-combobox-popup [data-part="empty"]:empty {
+  position: absolute;
+  padding: 0;
+}
+.zx-combobox-popup [data-part="list"]:has(> [data-part="empty"]:not(:empty)) {
+  padding: 0;
+}
+.zx-combobox-popup [data-part="options"]:empty {
+  display: none;
+}
+
+/* 带颜色的 chip 与静止时的 Badge 同一套底色。 */
+.zx-combobox [data-part="chip"][data-color="red"] {
+  background-color: var(--zx-badge-red-bg);
+}
+.zx-combobox [data-part="chip"][data-color="orange"] {
+  background-color: var(--zx-badge-orange-bg);
+}
+.zx-combobox [data-part="chip"][data-color="amber"] {
+  background-color: var(--zx-badge-amber-bg);
+}
+.zx-combobox [data-part="chip"][data-color="yellow"] {
+  background-color: var(--zx-badge-yellow-bg);
+}
+.zx-combobox [data-part="chip"][data-color="lime"] {
+  background-color: var(--zx-badge-lime-bg);
+}
+.zx-combobox [data-part="chip"][data-color="green"] {
+  background-color: var(--zx-badge-green-bg);
+}
+.zx-combobox [data-part="chip"][data-color="emerald"] {
+  background-color: var(--zx-badge-emerald-bg);
+}
+.zx-combobox [data-part="chip"][data-color="teal"] {
+  background-color: var(--zx-badge-teal-bg);
+}
+.zx-combobox [data-part="chip"][data-color="cyan"] {
+  background-color: var(--zx-badge-cyan-bg);
+}
+.zx-combobox [data-part="chip"][data-color="blue"] {
+  background-color: var(--zx-badge-blue-bg);
+}
+.zx-combobox [data-part="chip"][data-color="indigo"] {
+  background-color: var(--zx-badge-indigo-bg);
+}
+.zx-combobox [data-part="chip"][data-color="violet"] {
+  background-color: var(--zx-badge-violet-bg);
+}
+.zx-combobox [data-part="chip"][data-color="purple"] {
+  background-color: var(--zx-badge-purple-bg);
+}
+.zx-combobox [data-part="chip"][data-color="fuchsia"] {
+  background-color: var(--zx-badge-fuchsia-bg);
+}
+.zx-combobox [data-part="chip"][data-color="pink"] {
+  background-color: var(--zx-badge-pink-bg);
+}
+.zx-combobox [data-part="chip"][data-color="rose"] {
+  background-color: var(--zx-badge-rose-bg);
+}
+.zx-combobox [data-part="chip"][data-color="gray"] {
+  background-color: var(--zx-badge-gray-bg);
+}
+.zx-combobox [data-part="chip"][data-color="accent"] {
+  background-color: color-mix(in srgb, var(--zx-accent) 15%, var(--zx-background));
+}

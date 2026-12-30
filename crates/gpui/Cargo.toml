@@ -26,6 +26,8 @@ gpui-kit-assets = { version = "1.1.0", default-features = false, optional = true
 image = { version = "0.25.1", default-features = false, optional = true }
 log = { version = "0.4", optional = true }
 pollster = { version = "0.4", optional = true }
+# gpui 执行器时钟的时间类型:原生平台上就是 `std::time::Instant`,wasm 上不是。
+web-time = "1.1"
 wgpu = { version = "31.0.1", default-features = false, features = ["std", "wgsl", "metal", "dx12", "vulkan", "gles"], optional = true }
 
 [dev-dependencies]

@@ -1,0 +1,53 @@
+{
+  "title": "Kbd",
+  "group": "actions",
+  "description": {
+    "en": "Keys and shortcuts in one filled cap, drawn for the reader's platform, with a listener that reads the same syntax.",
+    "zh": "统一样式的键帽与组合键,按用户平台显示;监听函数读取同一种写法。"
+  },
+  "parts": [
+    {
+      "name": "Kbd",
+      "props": [
+        { "name": "tone", "type": "'default' | 'inverted'", "default": "'default'", "description": { "en": "inverted is for dark surfaces such as tooltips and primary buttons.", "zh": "inverted 用于 tooltip、primary 按钮等深色表面。" } },
+        { "name": "children", "type": "node", "description": { "en": "The key. Symbols such as ⌘ and ↵ use the sans font.", "zh": "按键内容。⌘、↵ 等符号使用无衬线字体。" } }
+      ]
+    },
+    {
+      "name": "KbdGroup",
+      "props": [
+        { "name": "keys", "type": "string | string[]", "description": { "en": "\"mod+shift+p\" shows ⌘⇧P on a Mac and Ctrl Shift P elsewhere; \"⌘K\" shows as written; each array entry is one cap.", "zh": "\"mod+shift+p\" 在 Mac 上显示 ⌘⇧P,其他平台显示 Ctrl Shift P;\"⌘K\" 按原样显示;数组每项一个键帽。" } },
+        { "name": "tone", "type": "'default' | 'inverted'", "default": "'default'", "description": { "en": "Applied to every cap.", "zh": "应用到每个键帽。" } }
+      ]
+    },
+    {
+      "name": "ShortcutPlatform",
+      "props": [
+        { "name": "mac", "type": "boolean", "description": { "en": "Platform to draw during server rendering.", "zh": "服务端渲染时按哪个平台显示。" } },
+        { "name": "children", "type": "node", "description": { "en": "Content that uses this platform.", "zh": "使用该平台设置的内容。" } }
+      ]
+    },
+    {
+      "name": "useKeyboardShortcut",
+      "props": [
+        { "name": "shortcut", "type": "string | null", "description": { "en": "Combo in the KbdGroup syntax; null listens for nothing.", "zh": "与 KbdGroup 相同写法的组合键;null 表示不监听。" } },
+        { "name": "handler", "type": "(event: KeyboardEvent) => void", "description": { "en": "Called on the key press; the browser default is prevented.", "zh": "按下时调用,并阻止浏览器默认行为。" } },
+        { "name": "enabled", "type": "boolean", "default": "true", "description": { "en": "Option. Stops listening while false.", "zh": "选项。为 false 时停止监听。" } },
+        { "name": "scope", "type": "element", "description": { "en": "Option. Listen only while focus is inside this element.", "zh": "选项。仅当焦点在该元素内时响应。" } },
+        { "name": "repeat", "type": "boolean", "default": "false", "description": { "en": "Option. Fire again while the key is held.", "zh": "选项。按住时重复触发。" } }
+      ]
+    }
+  ],
+  "demos": [
+    { "id": "key", "title": { "en": "Single key", "zh": "单个按键" }, "description": { "en": "One cap per key.", "zh": "一个键一个键帽。" }, "height": 140 },
+    { "id": "combo", "title": { "en": "Combinations", "zh": "组合键" }, "description": { "en": "One string per shortcut; mod becomes ⌘ or Ctrl.", "zh": "一个字符串描述一组快捷键,mod 显示为 ⌘ 或 Ctrl。" }, "height": 140 },
+    { "id": "prose", "title": { "en": "In a sentence", "zh": "在正文中" }, "description": { "en": "Caps sit inline without changing the line height.", "zh": "键帽嵌在文字里,不改变行高。" }, "height": 160 },
+    { "id": "inverted", "title": { "en": "On a dark surface", "zh": "深色表面" }, "description": { "en": "The inverted cap inside a primary button.", "zh": "primary 按钮里的 inverted 键帽。" }, "height": 160 },
+    { "id": "listen", "title": { "en": "Listening", "zh": "监听按键" }, "description": { "en": "The shown shortcut and the handled one come from the same string.", "zh": "显示和处理的快捷键来自同一个字符串。" }, "height": 200 }
+  ],
+  "playground": [
+    { "prop": "keys", "label": { "en": "Keys", "zh": "按键" }, "control": "text", "default": "mod+shift+p" },
+    { "prop": "tone", "label": { "en": "Tone", "zh": "色调" }, "control": "select", "options": ["default", "inverted"], "default": "default" }
+  ],
+  "showcase": { "demo": "combo", "span": 1 }
+}

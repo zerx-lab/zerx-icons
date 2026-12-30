@@ -1,0 +1,113 @@
+/* 手感记录见 components/thinking-indicator/craft.md。 */
+
+:where(.zx-thinking-indicator) {
+	--zx-thinking-glyph: 20px;
+}
+
+:where([data-zx-size='compact']) :where(.zx-thinking-indicator),
+:where(.zx-thinking-indicator[data-zx-size='compact']) {
+	--zx-thinking-glyph: 18px;
+}
+
+.zx-thinking-indicator {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 12px;
+	font-family: var(--zx-font-sans);
+	font-size: var(--zx-fs-body);
+	line-height: var(--zx-lh-body);
+	font-weight: var(--zx-fw-normal);
+	font-variation-settings: 'opsz' var(--zx-opsz-normal);
+
+	[data-part='sr'] {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	[data-part='glyph'] {
+		flex-shrink: 0;
+		width: var(--zx-thinking-glyph);
+		height: var(--zx-thinking-glyph);
+		color: var(--zx-muted-foreground);
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.5;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+
+		/* 没有动画时(含减少动态效果)的静止图形是无穷号。 */
+		path {
+			d: path('M12 12C14 8.5 19 8.5 19 12C19 15.5 14 15.5 12 12C10 8.5 5 8.5 5 12C5 15.5 10 15.5 12 12Z');
+			animation: zx-thinking-glyph var(--zx-time-loop-glyph) var(--zx-curve-loop-glyph) infinite;
+		}
+	}
+
+	/* 所有词叠在一格,最长的词撑开宽度,换词不推动旁边内容。 */
+	[data-part='words'] {
+		display: inline-grid;
+		overflow: hidden;
+		white-space: nowrap;
+	}
+
+	[data-part='word'] {
+		grid-column: 1;
+		grid-row: 1;
+		justify-self: start;
+		opacity: 0;
+		translate: 0 80%;
+	}
+
+	[data-part='word'][data-state='active'] {
+		opacity: 1;
+		translate: 0 0;
+		transition:
+			opacity var(--zx-time-word-in) var(--zx-curve-word-in),
+			translate var(--zx-time-word-in) var(--zx-curve-word-in);
+	}
+
+	[data-part='word'][data-state='exit'] {
+		translate: 0 -80%;
+		transition:
+			opacity var(--zx-time-word-out) var(--zx-curve-word-out),
+			translate var(--zx-time-word-out) var(--zx-curve-word-out);
+	}
+
+	[data-zx-shimmer] {
+		display: inline-block;
+	}
+}
+
+/* 圆 A、无穷号、圆 B、无穷号、圆 A:每段各自缓入缓出。 */
+@keyframes zx-thinking-glyph {
+	0% {
+		d: path('M12 8C14.21 8 16 9.79 16 12C16 14.21 14.21 16 12 16C9.79 16 8 14.21 8 12C8 9.79 9.79 8 12 8Z');
+	}
+	25% {
+		d: path('M12 12C14 8.5 19 8.5 19 12C19 15.5 14 15.5 12 12C10 8.5 5 8.5 5 12C5 15.5 10 15.5 12 12Z');
+	}
+	50% {
+		d: path('M12 16C14.21 16 16 14.21 16 12C16 9.79 14.21 8 12 8C9.79 8 8 9.79 8 12C8 14.21 9.79 16 12 16Z');
+	}
+	75% {
+		d: path('M12 12C14 8.5 19 8.5 19 12C19 15.5 14 15.5 12 12C10 8.5 5 8.5 5 12C5 15.5 10 15.5 12 12Z');
+	}
+	100% {
+		d: path('M12 8C14.21 8 16 9.79 16 12C16 14.21 14.21 16 12 16C9.79 16 8 14.21 8 12C8 9.79 9.79 8 12 8Z');
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zx-thinking-indicator [data-part='glyph'] path {
+		animation: none;
+	}
+
+	.zx-thinking-indicator [data-part='word'][data-state] {
+		transition: none;
+	}
+}

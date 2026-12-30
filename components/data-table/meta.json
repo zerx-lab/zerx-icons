@@ -1,0 +1,1611 @@
+{
+  "title": "DataTable",
+  "group": "data",
+  "description": {
+    "en": "A table that works like a spreadsheet: sort, filter, select, reorder and edit rows in place, all from the keyboard. Add only the parts you use.",
+    "zh": "像电子表格一样的数据表:排序、筛选、选择、移动、就地编辑,全部支持键盘;用到什么部件就加什么。"
+  },
+  "parts": [
+    {
+      "name": "useDataTable",
+      "props": [
+        {
+          "name": "data",
+          "type": "Row[]",
+          "description": {
+            "en": "The rows. Keep the array stable between changes. In Rust, DataTableState::new takes the same options.",
+            "zh": "行数据。没有变化时保持同一个数组。Rust 中由 DataTableState::new 接收同样的选项。"
+          }
+        },
+        {
+          "name": "columns",
+          "type": "DataTableColumn<Row>[]",
+          "description": {
+            "en": "Column definitions as data. Keep them stable.",
+            "zh": "以数据形式给出的列定义,保持稳定。"
+          }
+        },
+        {
+          "name": "getRowId",
+          "type": "(row: Row, index: number) => string",
+          "description": {
+            "en": "Stable id of a record; defaults to its position. Needed for selection, undo and editing to follow records.",
+            "zh": "记录的稳定 id,默认用序号。选择、撤销和编辑要跟着记录走时必须提供。"
+          }
+        },
+        {
+          "name": "getSubRows",
+          "type": "(row: Row) => Row[] | undefined",
+          "description": {
+            "en": "Gives rows children: a chevron on the first data column, opened with → and closed with ←.",
+            "zh": "给行提供子行:首个数据列出现 chevron,→ 展开、← 收起。"
+          }
+        },
+        {
+          "name": "pageSize",
+          "type": "number",
+          "description": {
+            "en": "Rows per page. Pagination applies even without a DataTablePagination part. Controlled.",
+            "zh": "每页行数。即使没放 DataTablePagination 也按它分页。受控。"
+          }
+        },
+        {
+          "name": "defaultPageSize",
+          "type": "number",
+          "default": "10",
+          "description": {
+            "en": "Initial rows per page.",
+            "zh": "初始每页行数。"
+          }
+        },
+        {
+          "name": "onPageSizeChange",
+          "type": "(pageSize: number) => void",
+          "description": {
+            "en": "The page size changed.",
+            "zh": "每页行数改变。"
+          }
+        },
+        {
+          "name": "pageIndex",
+          "type": "number",
+          "description": {
+            "en": "Current page, from 0. Controlled.",
+            "zh": "当前页,从 0 开始。受控。"
+          }
+        },
+        {
+          "name": "defaultPageIndex",
+          "type": "number",
+          "default": "0",
+          "description": {
+            "en": "Initial page.",
+            "zh": "初始页。"
+          }
+        },
+        {
+          "name": "onPageIndexChange",
+          "type": "(pageIndex: number) => void",
+          "description": {
+            "en": "The page changed. A new search, filter or sort returns to page 0; data changes keep the page.",
+            "zh": "页码改变。搜索、筛选、排序变化回到第 0 页,数据变化保持当前页。"
+          }
+        },
+        {
+          "name": "sorting",
+          "type": "{ id: string; desc: boolean }[]",
+          "description": {
+            "en": "Sort order, most significant first. Controlled.",
+            "zh": "排序条件,靠前的优先。受控。"
+          }
+        },
+        {
+          "name": "defaultSorting",
+          "type": "{ id: string; desc: boolean }[]",
+          "default": "[]",
+          "description": {
+            "en": "Initial sort.",
+            "zh": "初始排序。"
+          }
+        },
+        {
+          "name": "onSortingChange",
+          "type": "(sorting: { id: string; desc: boolean }[]) => void",
+          "description": {
+            "en": "Sorting changed.",
+            "zh": "排序改变。"
+          }
+        },
+        {
+          "name": "columnFilters",
+          "type": "{ id: string; value: DataTableFilterValue }[]",
+          "description": {
+            "en": "Column filters. DataTableFilterValue is { kind: \"text\", query, op? } | { kind: \"options\", values, op?: \"is\" | \"is not\" } | { kind: \"number\", min?, max? } | { kind: \"date\", op?: \"between\" | \"before\" | \"after\", from?, to? }; text ops are is, is not, contains, does not contain, starts with, ends with, is empty, is not empty; dates are YYYY-MM-DD. Controlled.",
+            "zh": "列筛选。DataTableFilterValue 为 text / options / number / date 四种(见类型);text 的 op 有 is、is not、contains、does not contain、starts with、ends with、is empty、is not empty;日期用 YYYY-MM-DD。受控。"
+          }
+        },
+        {
+          "name": "defaultColumnFilters",
+          "type": "{ id: string; value: DataTableFilterValue }[]",
+          "default": "[]",
+          "description": {
+            "en": "Initial column filters.",
+            "zh": "初始列筛选。"
+          }
+        },
+        {
+          "name": "onColumnFiltersChange",
+          "type": "(filters: { id: string; value: DataTableFilterValue }[]) => void",
+          "description": {
+            "en": "Column filters changed.",
+            "zh": "列筛选改变。"
+          }
+        },
+        {
+          "name": "search",
+          "type": "string | { column: string; query: string }",
+          "description": {
+            "en": "Search text, over every column or one. Controlled.",
+            "zh": "搜索内容,搜全部列或单列。受控。"
+          }
+        },
+        {
+          "name": "defaultSearch",
+          "type": "string | { column: string; query: string }",
+          "default": "\"\"",
+          "description": {
+            "en": "Initial search.",
+            "zh": "初始搜索内容。"
+          }
+        },
+        {
+          "name": "onSearchChange",
+          "type": "(search: string | { column: string; query: string }) => void",
+          "description": {
+            "en": "The search changed.",
+            "zh": "搜索内容改变。"
+          }
+        },
+        {
+          "name": "columnVisibility",
+          "type": "Record<string, boolean>",
+          "description": {
+            "en": "Columns set to false are hidden. Controlled.",
+            "zh": "值为 false 的列隐藏。受控。"
+          }
+        },
+        {
+          "name": "defaultColumnVisibility",
+          "type": "Record<string, boolean>",
+          "default": "{}",
+          "description": {
+            "en": "Initial visibility.",
+            "zh": "初始可见性。"
+          }
+        },
+        {
+          "name": "onColumnVisibilityChange",
+          "type": "(visibility: Record<string, boolean>) => void",
+          "description": {
+            "en": "A column was shown or hidden.",
+            "zh": "列被显示或隐藏。"
+          }
+        },
+        {
+          "name": "columnOrder",
+          "type": "string[]",
+          "description": {
+            "en": "Data column ids in order; helper columns stay at their ends. Controlled.",
+            "zh": "数据列 id 的顺序;功能列固定在两端。受控。"
+          }
+        },
+        {
+          "name": "defaultColumnOrder",
+          "type": "string[]",
+          "default": "[]",
+          "description": {
+            "en": "Initial column order.",
+            "zh": "初始列顺序。"
+          }
+        },
+        {
+          "name": "onColumnOrderChange",
+          "type": "(order: string[]) => void",
+          "description": {
+            "en": "Columns were reordered.",
+            "zh": "列顺序改变。"
+          }
+        },
+        {
+          "name": "columnSizing",
+          "type": "Record<string, number>",
+          "description": {
+            "en": "Widths set by resizing, in px. A saved value should list every column. Controlled.",
+            "zh": "调整出来的列宽(px)。要保存时应包含全部列。受控。"
+          }
+        },
+        {
+          "name": "defaultColumnSizing",
+          "type": "Record<string, number>",
+          "default": "{}",
+          "description": {
+            "en": "Initial widths.",
+            "zh": "初始列宽。"
+          }
+        },
+        {
+          "name": "onColumnSizingChange",
+          "type": "(sizing: Record<string, number>) => void",
+          "description": {
+            "en": "A column was resized.",
+            "zh": "列宽改变。"
+          }
+        },
+        {
+          "name": "columnLines",
+          "type": "Record<string, 1 | 2 | \"wrap\">",
+          "description": {
+            "en": "Per-column override of lines, set by the Columns menu's Wrap text switch. Controlled.",
+            "zh": "按列覆盖 lines,Columns 菜单的 Wrap text 开关改的就是它。受控。"
+          }
+        },
+        {
+          "name": "defaultColumnLines",
+          "type": "Record<string, 1 | 2 | \"wrap\">",
+          "default": "{}",
+          "description": {
+            "en": "Initial overrides.",
+            "zh": "初始覆盖值。"
+          }
+        },
+        {
+          "name": "onColumnLinesChange",
+          "type": "(lines: Record<string, 1 | 2 | \"wrap\">) => void",
+          "description": {
+            "en": "The overrides changed.",
+            "zh": "覆盖值改变。"
+          }
+        },
+        {
+          "name": "pinning",
+          "type": "boolean",
+          "default": "true",
+          "description": {
+            "en": "false turns sticky columns off.",
+            "zh": "设为 false 关闭固定列。"
+          }
+        },
+        {
+          "name": "columnPinning",
+          "type": "{ left: string[]; right: string[] }",
+          "description": {
+            "en": "Sticky columns on the start and end sides. Controlled.",
+            "zh": "起始侧和结束侧的固定列。受控。"
+          }
+        },
+        {
+          "name": "defaultColumnPinning",
+          "type": "{ left: string[]; right: string[] }",
+          "description": {
+            "en": "Initial sticky columns: the handle, the boxes and the first data column at the start, the row menu at the end.",
+            "zh": "初始固定列:起始侧为手柄、复选框和首个数据列,结束侧为行菜单。"
+          }
+        },
+        {
+          "name": "onColumnPinningChange",
+          "type": "(pinning: { left: string[]; right: string[] }) => void",
+          "description": {
+            "en": "Sticky columns changed.",
+            "zh": "固定列改变。"
+          }
+        },
+        {
+          "name": "rowSelection",
+          "type": "string[]",
+          "description": {
+            "en": "Ids of selected rows, across pages. Controlled.",
+            "zh": "选中行的 id,跨页。受控。"
+          }
+        },
+        {
+          "name": "defaultRowSelection",
+          "type": "string[]",
+          "default": "[]",
+          "description": {
+            "en": "Initially selected rows.",
+            "zh": "初始选中行。"
+          }
+        },
+        {
+          "name": "onRowSelectionChange",
+          "type": "(ids: string[]) => void",
+          "description": {
+            "en": "The selection changed.",
+            "zh": "选择改变。"
+          }
+        },
+        {
+          "name": "expanded",
+          "type": "string[] | true",
+          "description": {
+            "en": "Ids of open rows, or true for all. Controlled.",
+            "zh": "已展开行的 id,true 表示全部。受控。"
+          }
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "string[] | true",
+          "default": "[]",
+          "description": {
+            "en": "Initially open rows.",
+            "zh": "初始展开的行。"
+          }
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "(expanded: string[] | true) => void",
+          "description": {
+            "en": "A row was opened or closed.",
+            "zh": "行被展开或收起。"
+          }
+        },
+        {
+          "name": "filtersHidden",
+          "type": "boolean",
+          "description": {
+            "en": "The filter chips row is hidden while filters are set. Controlled.",
+            "zh": "有筛选时隐藏 chip 行。受控。"
+          }
+        },
+        {
+          "name": "defaultFiltersHidden",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Starts with the chips row hidden, for a table that opens on a saved view.",
+            "zh": "初始即隐藏 chip 行,用于直接打开某个已存视图。"
+          }
+        },
+        {
+          "name": "onFiltersHiddenChange",
+          "type": "(hidden: boolean) => void",
+          "description": {
+            "en": "The reader showed or hid the chips row with the Filters button. Keep it with their preferences.",
+            "zh": "读者用 Filters 按钮显示或隐藏了 chip 行,可存进偏好设置。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DataTableColumn",
+      "props": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": {
+            "en": "Unique column id; also the key read from the row unless value is given.",
+            "zh": "列的唯一 id;没给 value 时也是从行里取值的键。"
+          }
+        },
+        {
+          "name": "header",
+          "type": "string",
+          "description": {
+            "en": "Header text.",
+            "zh": "表头文字。"
+          }
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": {
+            "en": "Name used in menus and on the dragged header copy when it differs from header.",
+            "zh": "菜单和拖动副本里用的名称,与 header 不同时填写。"
+          }
+        },
+        {
+          "name": "icon",
+          "type": "icon",
+          "description": {
+            "en": "A 14px icon before the header text.",
+            "zh": "表头文字前的 14px 图标。"
+          }
+        },
+        {
+          "name": "type",
+          "type": "\"text\" | \"number\" | \"date\" | \"boolean\" | \"tags\" | \"select\" | \"link\"",
+          "description": {
+            "en": "Value kind: sets how the cell renders, which editor it gets and how it filters. Omitted, the filter kind is inferred from the values. select draws a ghost Badge with a dot when the option has a color.",
+            "zh": "值的类型:决定单元格渲染、编辑器和筛选方式。不写时筛选方式按数据推断。select 在选项带颜色时画带圆点的 ghost Badge。"
+          }
+        },
+        {
+          "name": "value",
+          "type": "(row: Row) => unknown",
+          "description": {
+            "en": "Computes the value used for display, sorting, search and filters.",
+            "zh": "计算用于显示、排序、搜索和筛选的值。"
+          }
+        },
+        {
+          "name": "cell",
+          "type": "slot (row: Row, value: unknown)",
+          "description": {
+            "en": "Custom cell content.",
+            "zh": "自定义单元格内容。"
+          }
+        },
+        {
+          "name": "options",
+          "type": "(string | number | { value: string; label?: string; color?: BadgeColor })[]",
+          "description": {
+            "en": "Choices for select and tags editors, suggestions for number editors, and the values of an options filter.",
+            "zh": "select 和 tags 编辑器的选项、number 编辑器的建议值,也用作选项筛选的取值。"
+          }
+        },
+        {
+          "name": "creatable",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "A tags editor adds what was typed.",
+            "zh": "tags 编辑器允许新建输入的标签。"
+          }
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "description": {
+            "en": "Shown by an empty editor.",
+            "zh": "编辑器为空时的占位文字。"
+          }
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "description": {
+            "en": "For type link: URL template, {value} replaced by the cell's value. Omitted, a value without a scheme gets https://.",
+            "zh": "type 为 link 时的地址模板,{value} 替换为单元格的值;不写时给没有协议的值补 https://。"
+          }
+        },
+        {
+          "name": "editable",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Edits in place once DataTable has onCellEdit.",
+            "zh": "DataTable 提供 onCellEdit 后可就地编辑。"
+          }
+        },
+        {
+          "name": "sortable",
+          "type": "boolean",
+          "default": "true",
+          "description": {
+            "en": "The header sorts.",
+            "zh": "表头可排序。"
+          }
+        },
+        {
+          "name": "filterable",
+          "type": "boolean",
+          "default": "true",
+          "description": {
+            "en": "Offered in the Filter menu.",
+            "zh": "出现在 Filter 菜单里。"
+          }
+        },
+        {
+          "name": "filter",
+          "type": "\"text\" | \"number\" | \"date\" | \"options\"",
+          "description": {
+            "en": "Overrides the filter kind derived from type.",
+            "zh": "覆盖由 type 推出的筛选方式。"
+          }
+        },
+        {
+          "name": "hideable",
+          "type": "boolean",
+          "default": "true",
+          "description": {
+            "en": "Listed in the Columns menu.",
+            "zh": "出现在 Columns 菜单里。"
+          }
+        },
+        {
+          "name": "resizable",
+          "type": "boolean",
+          "default": "true",
+          "description": {
+            "en": "Can be resized when resizeColumns is on.",
+            "zh": "开启 resizeColumns 后可调宽。"
+          }
+        },
+        {
+          "name": "pinnable",
+          "type": "boolean",
+          "default": "true",
+          "description": {
+            "en": "Its header menu can freeze columns up to it.",
+            "zh": "表头菜单可以把列冻结到这一列。"
+          }
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "description": {
+            "en": "Fixed starting width in px; wins over the measured width.",
+            "zh": "固定的初始宽度(px),优先于测量值。"
+          }
+        },
+        {
+          "name": "minWidth",
+          "type": "number",
+          "description": {
+            "en": "Width the column doesn't shrink under.",
+            "zh": "列收缩的下限。"
+          }
+        },
+        {
+          "name": "grow",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Takes the room left over. Without it the last column does.",
+            "zh": "吃掉剩余空间;没有任何列设置时由最后一列承担。"
+          }
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "default": "\"start\"",
+          "description": {
+            "en": "Horizontal alignment of header and cells.",
+            "zh": "表头和单元格的水平对齐。"
+          }
+        },
+        {
+          "name": "lines",
+          "type": "1 | 2 | \"wrap\"",
+          "description": {
+            "en": "Cuts text at one line, stops after two, or lets it run.",
+            "zh": "单行截断、最多两行、或任意换行。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DataTable",
+      "props": [
+        {
+          "name": "table",
+          "type": "DataTableState<Row>",
+          "description": {
+            "en": "The state object returned by useDataTable.",
+            "zh": "useDataTable 返回的状态对象。"
+          }
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"compact\"",
+          "description": {
+            "en": "Pins every row to 36px or 28px.",
+            "zh": "把所有行固定为 36px 或 28px。"
+          }
+        },
+        {
+          "name": "empty",
+          "type": "{ title?: string; description?: string; action?: { label: string; onSelect: () => void } }",
+          "default": "{ title: \"No results\" }",
+          "description": {
+            "en": "What an empty body says. It holds a page of height; with filters set it offers to clear them.",
+            "zh": "表身为空时的内容。占一页高度;有筛选时提供清除按钮。"
+          }
+        },
+        {
+          "name": "onRowClick",
+          "type": "(row: Row) => void",
+          "description": {
+            "en": "Opens a row on click or Space. Clicks on controls inside the row are not forwarded.",
+            "zh": "点击或按 Space 打开行;行内控件上的点击不触发。"
+          }
+        },
+        {
+          "name": "rowHover",
+          "type": "boolean",
+          "description": {
+            "en": "Hover fill on the row under the pointer. Unset, it shows only where a row answers a click (opens, selects, has a menu, moves, edits).",
+            "zh": "指针下的行是否显示底色。不写时只在行能响应点击(打开、选择、菜单、移动、编辑)时显示。"
+          }
+        },
+        {
+          "name": "resizeColumns",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Drag a header's end edge or press ← / → on it; 64px at least, double-click resets.",
+            "zh": "拖表头结束缘或在其上按 ← / → 调宽;下限 64px,双击复位。"
+          }
+        },
+        {
+          "name": "reorderColumns",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Drag a header, or press Alt + ← / → on it, to move its column.",
+            "zh": "拖动表头或按 Alt + ← / → 移动列。"
+          }
+        },
+        {
+          "name": "cellAlign",
+          "type": "\"auto\" | \"center\" | \"top\"",
+          "default": "\"auto\"",
+          "description": {
+            "en": "Vertical placement of cell content; auto goes to the top once a column wraps.",
+            "zh": "单元格内容的垂直位置;auto 在有换行列时顶对齐。"
+          }
+        },
+        {
+          "name": "fill",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Fills a flex column: rows scroll under a sticky header while search and pages stay in view.",
+            "zh": "占满弹性列:行在吸顶表头下滚动,搜索和分页保持可见。"
+          }
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Shows skeleton rows, which crossfade into the data.",
+            "zh": "显示骨架行,数据到达时交叉淡化。"
+          }
+        },
+        {
+          "name": "loadingRows",
+          "type": "number",
+          "description": {
+            "en": "Number of skeleton rows; defaults to the page size.",
+            "zh": "骨架行数,默认每页行数。"
+          }
+        },
+        {
+          "name": "onCellEdit",
+          "type": "(edit: { rowId: string; row: Row; columnId: string; value: unknown }) => void",
+          "description": {
+            "en": "Turns on editable columns and receives every change. Write the value back to your data.",
+            "zh": "开启可编辑列并接收每次改动,把值写回数据。"
+          }
+        },
+        {
+          "name": "onRowReorder",
+          "type": "(move: { rows: Row[]; rowIds: string[]; target: Row; targetId: string; place: \"before\" | \"after\" }) => void",
+          "description": {
+            "en": "Rows move by the handle column or Alt + ↑ / ↓. Apply with moveRows.",
+            "zh": "行可用手柄列或 Alt + ↑ / ↓ 移动,用 moveRows 应用。"
+          }
+        },
+        {
+          "name": "onUndo",
+          "type": "() => void",
+          "description": {
+            "en": "⌘Z / Ctrl+Z while focus is in the table.",
+            "zh": "焦点在表内时的 ⌘Z / Ctrl+Z。"
+          }
+        },
+        {
+          "name": "onRedo",
+          "type": "() => void",
+          "description": {
+            "en": "⇧⌘Z, Ctrl+Shift+Z or Ctrl+Y while focus is in the table.",
+            "zh": "焦点在表内时的 ⇧⌘Z、Ctrl+Shift+Z、Ctrl+Y。"
+          }
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "description": {
+            "en": "Accessible name of the table.",
+            "zh": "表格的可访问名称。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "selectColumn",
+      "props": [
+        {
+          "name": "returns",
+          "type": "DataTableColumn<Row>",
+          "description": {
+            "en": "A 28px first column of checkboxes. The header box selects every row the search and filters leave, on every page.",
+            "zh": "28px 的首列复选框。表头框选中搜索和筛选后剩下的全部行(所有页)。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "rowHandleColumn",
+      "props": [
+        {
+          "name": "returns",
+          "type": "DataTableColumn<Row>",
+          "description": {
+            "en": "A 20px column of drag handles, placed before selectColumn. Rows move once DataTable has onRowReorder.",
+            "zh": "20px 的拖动手柄列,放在 selectColumn 之前;DataTable 提供 onRowReorder 后可移动。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "rowActionsColumn",
+      "props": [
+        {
+          "name": "items",
+          "type": "(row: Row) => { label: string; icon?: icon; destructive?: boolean; disabled?: boolean; onSelect: () => void }[]",
+          "description": {
+            "en": "A row's actions, shown by its ⋯ button, a right-click and Shift + F10.",
+            "zh": "行的操作项,由 ⋯ 按钮、右键和 Shift + F10 打开。"
+          }
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "\"Row actions\"",
+          "description": {
+            "en": "Accessible name of the ⋯ button.",
+            "zh": "⋯ 按钮的可访问名称。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "moveRows",
+      "props": [
+        {
+          "name": "data",
+          "type": "Row[]",
+          "description": {
+            "en": "The current rows.",
+            "zh": "当前数据。"
+          }
+        },
+        {
+          "name": "move",
+          "type": "{ rows: Row[]; target: Row; place: \"before\" | \"after\" }",
+          "description": {
+            "en": "The move reported by onRowReorder. Returns the rows with the moved ones, in order, right before or after the target.",
+            "zh": "onRowReorder 回报的移动。返回把被移动行按原顺序插到目标前或后的新数组。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DataTableTitle",
+      "props": [
+        {
+          "name": "children",
+          "type": "slot",
+          "description": {
+            "en": "The table's name, at the page-title size.",
+            "zh": "表格名称,使用页面标题字号。"
+          }
+        },
+        {
+          "name": "table",
+          "type": "DataTableState<Row>",
+          "description": {
+            "en": "With helper columns, the title steps in to start where the first data column does.",
+            "zh": "有功能列时,标题缩进到与首个数据列对齐。"
+          }
+        },
+        {
+          "name": "as",
+          "type": "\"h1\" | \"h2\" | \"h3\"",
+          "default": "\"h1\"",
+          "description": {
+            "en": "Heading level.",
+            "zh": "标题级别。"
+          }
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"compact\"",
+          "description": {
+            "en": "Pins this part to one size step; omitted, it follows the surrounding setting.",
+            "zh": "把该部件固定到一档尺寸;不写则跟随外层设置。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DataTableSearch",
+      "props": [
+        {
+          "name": "table",
+          "type": "DataTableState<Row>",
+          "description": {
+            "en": "The state object returned by useDataTable.",
+            "zh": "useDataTable 返回的状态对象。"
+          }
+        },
+        {
+          "name": "column",
+          "type": "string",
+          "description": {
+            "en": "The column to search; omitted, all of them.",
+            "zh": "要搜索的列;不写则搜全部。"
+          }
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": "\"Search…\"",
+          "description": {
+            "en": "Also the accessible name.",
+            "zh": "同时用作可访问名称。"
+          }
+        },
+        {
+          "name": "collapsible",
+          "type": "boolean",
+          "default": "true",
+          "description": {
+            "en": "Rests as an icon button that opens into the field.",
+            "zh": "静止时是图标按钮,点击展开为输入框。"
+          }
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "default": "224",
+          "description": {
+            "en": "Width of the open field in px.",
+            "zh": "展开后的宽度(px)。"
+          }
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"compact\"",
+          "description": {
+            "en": "Pins this part to one size step; omitted, it follows the surrounding setting.",
+            "zh": "把该部件固定到一档尺寸;不写则跟随外层设置。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DataTableFilters",
+      "props": [
+        {
+          "name": "table",
+          "type": "DataTableState<Row>",
+          "description": {
+            "en": "The state object returned by useDataTable.",
+            "zh": "useDataTable 返回的状态对象。"
+          }
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"compact\"",
+          "description": {
+            "en": "Pins this part to one size step; omitted, it follows the surrounding setting.",
+            "zh": "把该部件固定到一档尺寸;不写则跟随外层设置。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DataTableFilterChips",
+      "props": [
+        {
+          "name": "table",
+          "type": "DataTableState<Row>",
+          "description": {
+            "en": "The state object returned by useDataTable.",
+            "zh": "useDataTable 返回的状态对象。"
+          }
+        },
+        {
+          "name": "actions",
+          "type": "slot",
+          "description": {
+            "en": "Controls about the table's state, such as Save view, placed after the + button. They never bring the row on their own.",
+            "zh": "放在 + 之后的状态操作(如 Save view);它们不会单独让这一行出现。"
+          }
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"compact\"",
+          "description": {
+            "en": "Pins this part to one size step; omitted, it follows the surrounding setting.",
+            "zh": "把该部件固定到一档尺寸;不写则跟随外层设置。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DataTableViewOptions",
+      "props": [
+        {
+          "name": "table",
+          "type": "DataTableState<Row>",
+          "description": {
+            "en": "The state object returned by useDataTable.",
+            "zh": "useDataTable 返回的状态对象。"
+          }
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "\"Columns\"",
+          "description": {
+            "en": "The button's accessible name, tooltip and menu heading.",
+            "zh": "按钮的可访问名称、tooltip 和菜单小标题。"
+          }
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"compact\"",
+          "description": {
+            "en": "Pins this part to one size step; omitted, it follows the surrounding setting.",
+            "zh": "把该部件固定到一档尺寸;不写则跟随外层设置。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DataTablePagination",
+      "props": [
+        {
+          "name": "table",
+          "type": "DataTableState<Row>",
+          "description": {
+            "en": "The state object returned by useDataTable.",
+            "zh": "useDataTable 返回的状态对象。"
+          }
+        },
+        {
+          "name": "pageSizes",
+          "type": "number[]",
+          "default": "[10, 20, 50]",
+          "description": {
+            "en": "Rows-per-page choices; an empty array hides the select.",
+            "zh": "每页行数选项;空数组隐藏选择器。"
+          }
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"compact\"",
+          "description": {
+            "en": "Pins this part to one size step; omitted, it follows the surrounding setting.",
+            "zh": "把该部件固定到一档尺寸;不写则跟随外层设置。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DataTableSelectionBar",
+      "props": [
+        {
+          "name": "table",
+          "type": "DataTableState<Row>",
+          "description": {
+            "en": "The state object returned by useDataTable.",
+            "zh": "useDataTable 返回的状态对象。"
+          }
+        },
+        {
+          "name": "actions",
+          "type": "CommandMenuItem[] | (rows: Row[]) => CommandMenuItem[]",
+          "description": {
+            "en": "Actions in the command menu, optionally built from the selected rows. An item is { value, label, icon?, destructive?, onSelect }.",
+            "zh": "命令菜单里的操作,可按选中行生成。每项为 { value, label, icon?, destructive?, onSelect }。"
+          }
+        },
+        {
+          "name": "shortcut",
+          "type": "string | null",
+          "default": "\"mod+k\"",
+          "description": {
+            "en": "Opens the actions while rows are selected; null binds nothing.",
+            "zh": "有选中行时打开操作菜单的快捷键;null 不绑定。"
+          }
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "description": {
+            "en": "Placeholder of the menu's field; defaults to \"Act on N rows…\".",
+            "zh": "菜单输入框占位文字,默认 \"Act on N rows…\"。"
+          }
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"compact\"",
+          "description": {
+            "en": "Pins this part to one size step; omitted, it follows the surrounding setting.",
+            "zh": "把该部件固定到一档尺寸;不写则跟随外层设置。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "useDataTableViews",
+      "props": [
+        {
+          "name": "table",
+          "type": "DataTableState<Row>",
+          "description": {
+            "en": "The state object returned by useDataTable.",
+            "zh": "useDataTable 返回的状态对象。"
+          }
+        },
+        {
+          "name": "views",
+          "type": "{ id: string; name: string; state: { columnFilters, search, sorting, columnVisibility } }[]",
+          "description": {
+            "en": "Saved views. Keep them wherever you like. Controlled.",
+            "zh": "已保存的视图,存在哪里由使用方决定。受控。"
+          }
+        },
+        {
+          "name": "defaultViews",
+          "type": "{ id: string; name: string; state: { columnFilters, search, sorting, columnVisibility } }[]",
+          "default": "[]",
+          "description": {
+            "en": "Initial views.",
+            "zh": "初始视图。"
+          }
+        },
+        {
+          "name": "onViewsChange",
+          "type": "(views: DataTableView[]) => void",
+          "description": {
+            "en": "A view was saved, renamed, moved or deleted.",
+            "zh": "视图被保存、改名、移动或删除。"
+          }
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "description": {
+            "en": "Id of the open view; null is the table as it starts. Controlled.",
+            "zh": "打开的视图 id;null 表示初始状态。受控。"
+          }
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | null",
+          "default": "null",
+          "description": {
+            "en": "Initially open view.",
+            "zh": "初始打开的视图。"
+          }
+        },
+        {
+          "name": "onValueChange",
+          "type": "(id: string | null) => void",
+          "description": {
+            "en": "Another view was opened; it applies its state and returns to page 0.",
+            "zh": "打开了另一个视图:应用其状态并回到第 0 页。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DataTableViews",
+      "props": [
+        {
+          "name": "views",
+          "type": "DataTableViewsState",
+          "description": {
+            "en": "What useDataTableViews returns; it also reports whether the table differs from the open view and saves it.",
+            "zh": "useDataTableViews 的返回值;同时提供当前状态是否偏离打开的视图,以及保存方法。"
+          }
+        },
+        {
+          "name": "firstLabel",
+          "type": "string",
+          "default": "\"All\"",
+          "description": {
+            "en": "The fixed first tab.",
+            "zh": "固定的第一个标签。"
+          }
+        },
+        {
+          "name": "onDelete",
+          "type": "(view: DataTableView, restore: () => void) => void",
+          "description": {
+            "en": "A view was deleted; offer restore as an undo.",
+            "zh": "视图被删除;可用 restore 提供撤销。"
+          }
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"compact\"",
+          "description": {
+            "en": "Pins this part to one size step; omitted, it follows the surrounding setting.",
+            "zh": "把该部件固定到一档尺寸;不写则跟随外层设置。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "useUndoableRows",
+      "props": [
+        {
+          "name": "initial",
+          "type": "Row[] | (() => Row[])",
+          "description": {
+            "en": "Starting rows. The hook returns rows, edit, remove, insert, apply, reset, undo, redo, undoTo, stepCount, canUndo, canRedo and lastStep.",
+            "zh": "初始数据。返回 rows、edit、remove、insert、apply、reset、undo、redo、undoTo、stepCount、canUndo、canRedo、lastStep。"
+          }
+        },
+        {
+          "name": "getId",
+          "type": "(row: Row) => string",
+          "description": {
+            "en": "A row's id.",
+            "zh": "行的 id。"
+          }
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "default": "100",
+          "description": {
+            "en": "Steps kept.",
+            "zh": "保留的步数。"
+          }
+        },
+        {
+          "name": "edit",
+          "type": "(id: string, change: Partial<Row>, label?: string) => void",
+          "description": {
+            "en": "Merges a change into a row; typing in the same fields within 1s is one step.",
+            "zh": "把改动合并进一行;1 秒内对同一组字段的连续输入算一步。"
+          }
+        },
+        {
+          "name": "remove",
+          "type": "(ids: string[], label?: string) => void",
+          "description": {
+            "en": "Deletes rows as one step.",
+            "zh": "删除若干行,记为一步。"
+          }
+        },
+        {
+          "name": "insert",
+          "type": "(rows: Row[], index?: number, label?: string) => void",
+          "description": {
+            "en": "Adds rows as one step.",
+            "zh": "插入若干行,记为一步。"
+          }
+        },
+        {
+          "name": "apply",
+          "type": "(label: string, change: (rows: Row[]) => Row[], mergeKey?: string) => void",
+          "description": {
+            "en": "Any change as one step.",
+            "zh": "任意改动记为一步。"
+          }
+        },
+        {
+          "name": "undoTo",
+          "type": "(count: number) => void",
+          "description": {
+            "en": "Goes back to the state at a stepCount read earlier.",
+            "zh": "回到之前读到的 stepCount 时的状态。"
+          }
+        },
+        {
+          "name": "reset",
+          "type": "(rows: Row[]) => void",
+          "description": {
+            "en": "Starts over with new rows and no history.",
+            "zh": "换一批数据并清空历史。"
+          }
+        }
+      ]
+    }
+  ],
+  "demos": [
+    {
+      "id": "selection-and-actions",
+      "title": {
+        "en": "Selection and actions",
+        "zh": "选择与操作"
+      },
+      "description": {
+        "en": "A team list with three people already picked. Act on all of them with ⌘K, right-click a row for its menu, filter a column, and undo a removal with ⌘Z.",
+        "zh": "团队名单,预先选中三人。按 ⌘K 批量操作,右键行打开菜单,按列筛选,删除后用 ⌘Z 找回。"
+      },
+      "height": 560
+    },
+    {
+      "id": "filters",
+      "title": {
+        "en": "Filters",
+        "zh": "筛选"
+      },
+      "description": {
+        "en": "Invoices with four kinds of filter (text, a few values, a number range, a range of days), opening with two chips set.",
+        "zh": "发票表,四种筛选(文本、枚举值、数值区间、日期范围),初始带两个 chip。"
+      },
+      "height": 560
+    },
+    {
+      "id": "saved-views",
+      "title": {
+        "en": "Saved views",
+        "zh": "保存的视图"
+      },
+      "description": {
+        "en": "Name the current filters, sort and visible columns, then switch, rename, reorder and delete views in tabs.",
+        "zh": "把当前筛选、排序和可见列存成命名视图,在标签里切换、改名、排序和删除。"
+      },
+      "height": 460
+    },
+    {
+      "id": "editable-cells",
+      "title": {
+        "en": "Editable cells",
+        "zh": "可编辑单元格"
+      },
+      "description": {
+        "en": "A task list with text, select, number, date, tags and link editors, each one the cell itself.",
+        "zh": "任务表,文本、选项、数字、日期、标签、链接六种编辑器,编辑器就是单元格本身。"
+      },
+      "height": 580
+    },
+    {
+      "id": "column-resize-and-reorder",
+      "title": {
+        "en": "Resizing and reordering columns",
+        "zh": "调整与移动列"
+      },
+      "description": {
+        "en": "Drag an edge to resize and a header to move; the Columns menu hides and reorders too. Opens with one column already moved.",
+        "zh": "拖列缘调宽、拖表头移动,Columns 菜单也能显隐和排序。初始已移动过一列。"
+      },
+      "height": 420
+    },
+    {
+      "id": "frozen-columns",
+      "title": {
+        "en": "Frozen columns",
+        "zh": "固定列"
+      },
+      "description": {
+        "en": "A wide accounts table: boxes and the first column stay at the start, row menus at the end, and a header menu freezes more.",
+        "zh": "很宽的客户表:复选框和首列固定在起始侧,行菜单固定在结束侧,表头菜单可冻结更多列。"
+      },
+      "height": 420
+    },
+    {
+      "id": "row-reorder",
+      "title": {
+        "en": "Reordering rows",
+        "zh": "移动行"
+      },
+      "description": {
+        "en": "A launch checklist with two steps selected: drag a handle or press Alt + ↑ / ↓ to move them together.",
+        "zh": "发布清单,预选两步:拖手柄或按 Alt + ↑ / ↓ 一起移动。"
+      },
+      "height": 420
+    },
+    {
+      "id": "sub-rows",
+      "title": {
+        "en": "Sub-rows",
+        "zh": "子行"
+      },
+      "description": {
+        "en": "Folders that open into files, with a search that keeps the parent of a match.",
+        "zh": "可展开的文件夹树,搜索命中子项时保留父行。"
+      },
+      "height": 560
+    },
+    {
+      "id": "wrapped-text",
+      "title": {
+        "en": "Wrapped text",
+        "zh": "换行文本"
+      },
+      "description": {
+        "en": "A changelog whose summary column wraps; rows read from the top and the column can be resized.",
+        "zh": "更新日志,摘要列换行、行内容顶对齐,列可调宽。"
+      },
+      "height": 500
+    },
+    {
+      "id": "sorting",
+      "title": {
+        "en": "Sorting",
+        "zh": "排序"
+      },
+      "description": {
+        "en": "Payments sorted by amount. Pick a sort in a header's menu, or Shift-click a second header to sort by both.",
+        "zh": "按金额排序的付款表。在表头菜单里选排序,Shift 点第二个表头做多列排序。"
+      },
+      "height": 360
+    },
+    {
+      "id": "search-and-empty",
+      "title": {
+        "en": "Search and empty",
+        "zh": "搜索与空状态"
+      },
+      "description": {
+        "en": "An always-open search over every column; when nothing matches the body keeps its height and says so.",
+        "zh": "常开的全列搜索;无匹配时表身保持高度并给出提示。"
+      },
+      "height": 420
+    },
+    {
+      "id": "loading",
+      "title": {
+        "en": "Loading",
+        "zh": "加载"
+      },
+      "description": {
+        "en": "A table held in loading; a button lands the rows and starts the load again.",
+        "zh": "停在加载态的表格,按钮让数据落地或重新加载。"
+      },
+      "height": 340
+    },
+    {
+      "id": "keyboard-shortcuts",
+      "title": {
+        "en": "Keyboard",
+        "zh": "键盘快捷键"
+      },
+      "description": {
+        "en": "The shortcuts listed in a DataTable themselves: groups as open rows over their keys, searchable, without row hover.",
+        "zh": "用 DataTable 列出全部快捷键:分组是默认展开的父行,可搜索,不显示行悬停。"
+      },
+      "height": 1140
+    }
+  ],
+  "playground": [
+    {
+      "prop": "title",
+      "label": {
+        "en": "Title",
+        "zh": "标题"
+      },
+      "control": "switch",
+      "default": true
+    },
+    {
+      "prop": "search",
+      "label": {
+        "en": "Search",
+        "zh": "搜索"
+      },
+      "control": "select",
+      "options": [
+        "column",
+        "all",
+        "none"
+      ],
+      "default": "column"
+    },
+    {
+      "prop": "filters",
+      "label": {
+        "en": "Filters",
+        "zh": "筛选"
+      },
+      "control": "switch",
+      "default": true
+    },
+    {
+      "prop": "savedViews",
+      "label": {
+        "en": "Saved views",
+        "zh": "保存的视图"
+      },
+      "control": "switch",
+      "default": true
+    },
+    {
+      "prop": "columnsMenu",
+      "label": {
+        "en": "Columns menu",
+        "zh": "Columns 菜单"
+      },
+      "control": "switch",
+      "default": true
+    },
+    {
+      "prop": "newItemButton",
+      "label": {
+        "en": "New item button",
+        "zh": "新建按钮"
+      },
+      "control": "switch",
+      "default": false
+    },
+    {
+      "prop": "headerIcons",
+      "label": {
+        "en": "Header icons",
+        "zh": "表头图标"
+      },
+      "control": "switch",
+      "default": false
+    },
+    {
+      "prop": "resizeColumns",
+      "label": {
+        "en": "Resize columns",
+        "zh": "调整列宽"
+      },
+      "control": "switch",
+      "default": true
+    },
+    {
+      "prop": "reorderColumns",
+      "label": {
+        "en": "Reorder columns",
+        "zh": "移动列"
+      },
+      "control": "switch",
+      "default": true
+    },
+    {
+      "prop": "stickyLeft",
+      "label": {
+        "en": "Sticky left columns",
+        "zh": "起始侧固定列"
+      },
+      "control": "switch",
+      "default": true
+    },
+    {
+      "prop": "stickyRight",
+      "label": {
+        "en": "Sticky right column",
+        "zh": "结束侧固定列"
+      },
+      "control": "switch",
+      "default": true
+    },
+    {
+      "prop": "rowSelection",
+      "label": {
+        "en": "Row selection",
+        "zh": "行选择"
+      },
+      "control": "switch",
+      "default": true
+    },
+    {
+      "prop": "rowActions",
+      "label": {
+        "en": "Row actions",
+        "zh": "行操作"
+      },
+      "control": "switch",
+      "default": true
+    },
+    {
+      "prop": "reorderRows",
+      "label": {
+        "en": "Reorder rows",
+        "zh": "移动行"
+      },
+      "control": "switch",
+      "default": false
+    },
+    {
+      "prop": "subRows",
+      "label": {
+        "en": "Sub-rows",
+        "zh": "子行"
+      },
+      "control": "switch",
+      "default": false
+    },
+    {
+      "prop": "editableCells",
+      "label": {
+        "en": "Editable cells",
+        "zh": "可编辑单元格"
+      },
+      "control": "switch",
+      "default": false
+    },
+    {
+      "prop": "textWrap",
+      "label": {
+        "en": "Text wrap",
+        "zh": "文本换行"
+      },
+      "control": "switch",
+      "default": false
+    },
+    {
+      "prop": "cellAlign",
+      "label": {
+        "en": "Cell alignment",
+        "zh": "单元格对齐"
+      },
+      "control": "select",
+      "options": [
+        "auto",
+        "center",
+        "top"
+      ],
+      "default": "auto"
+    },
+    {
+      "prop": "rowHover",
+      "label": {
+        "en": "Row hover",
+        "zh": "行悬停"
+      },
+      "control": "select",
+      "options": [
+        "auto",
+        "on",
+        "off"
+      ],
+      "default": "auto"
+    },
+    {
+      "prop": "pagination",
+      "label": {
+        "en": "Pagination",
+        "zh": "分页"
+      },
+      "control": "switch",
+      "default": true
+    },
+    {
+      "prop": "pageSize",
+      "label": {
+        "en": "Rows per page",
+        "zh": "每页行数"
+      },
+      "control": "select",
+      "options": [
+        "10",
+        "5",
+        "20",
+        "50"
+      ],
+      "default": "10"
+    },
+    {
+      "prop": "loading",
+      "label": {
+        "en": "Loading",
+        "zh": "加载中"
+      },
+      "control": "switch",
+      "default": false
+    },
+    {
+      "prop": "size",
+      "label": {
+        "en": "Size",
+        "zh": "尺寸"
+      },
+      "control": "select",
+      "options": [
+        "default",
+        "compact"
+      ],
+      "default": "default"
+    }
+  ],
+  "showcase": {
+    "demo": "selection-and-actions",
+    "span": 2
+  }
+}

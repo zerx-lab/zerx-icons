@@ -1,0 +1,534 @@
+/* 手感记录见 components/ask-user-questions/craft.md。 */
+
+/* 窄屏值写在后面的媒体查询里。 */
+:root,
+[data-zx-size='default'] {
+	--zx-ask-inline: 20px;
+	--zx-ask-counter-top: 16px;
+	--zx-ask-counter-bottom: 8px;
+	--zx-ask-end: 12px;
+	--zx-ask-footer-bottom: 8px;
+	--zx-ask-footer-bleed: 12px;
+	--zx-ask-error-pad: 12px;
+	--zx-ask-row: 40px;
+	--zx-ask-row-pad: 6px;
+	--zx-ask-stacked: 56px;
+	--zx-ask-stacked-pad: 8px;
+	--zx-ask-chip: 28px;
+	--zx-ask-chip-inner: 20px;
+	--zx-ask-bleed: 12px;
+	--zx-ask-free-pad: 10px;
+	--zx-ask-free-single: 40px;
+	--zx-ask-arrow: 14px;
+}
+
+[data-zx-size='compact'] {
+	--zx-ask-inline: 16px;
+	--zx-ask-counter-top: 12px;
+	--zx-ask-counter-bottom: 6px;
+	--zx-ask-end: 10px;
+	--zx-ask-footer-bottom: 6px;
+	--zx-ask-footer-bleed: 12px;
+	--zx-ask-error-pad: 12px;
+	--zx-ask-row: 32px;
+	--zx-ask-row-pad: 4px;
+	--zx-ask-stacked: 48px;
+	--zx-ask-stacked-pad: 6px;
+	--zx-ask-chip: 24px;
+	--zx-ask-chip-inner: 18px;
+	--zx-ask-bleed: 10px;
+	--zx-ask-free-pad: 8px;
+	--zx-ask-free-single: 32px;
+	--zx-ask-arrow: 12px;
+}
+
+@media (max-width: 639px) {
+	:root,
+	[data-zx-size='default'] {
+		--zx-ask-inline: 16px;
+		--zx-ask-counter-top: 14px;
+		--zx-ask-end: 10px;
+		--zx-ask-footer-bleed: 8px;
+		--zx-ask-error-pad: 8px;
+	}
+
+	[data-zx-size='compact'] {
+		--zx-ask-inline: 14px;
+		--zx-ask-counter-top: 10px;
+		--zx-ask-end: 8px;
+		--zx-ask-footer-bleed: 8px;
+		--zx-ask-error-pad: 8px;
+	}
+}
+
+.zx-ask-user-questions {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 520px;
+	overflow: hidden;
+	border: 1px solid var(--zx-border);
+	border-radius: var(--zx-radius-container);
+	background: var(--zx-surface-3);
+	color: var(--zx-foreground);
+	font-family: var(--zx-font-sans);
+	font-size: var(--zx-fs-body);
+	line-height: var(--zx-lh-body);
+	font-weight: var(--zx-fw-normal);
+	font-variation-settings: 'opsz' var(--zx-opsz-normal);
+	text-align: start;
+
+	> [data-part='empty'] {
+		margin: 0;
+		padding: 20px;
+		color: var(--zx-muted-foreground);
+	}
+
+	> [data-part='counter'] {
+		padding: var(--zx-ask-counter-top) var(--zx-ask-inline) var(--zx-ask-counter-bottom);
+		color: var(--zx-muted-foreground);
+		font-size: var(--zx-fs-caption);
+		line-height: var(--zx-lh-caption);
+	}
+
+	> [data-part='region'] {
+		overflow: hidden;
+	}
+}
+
+.zx-ask-user-questions [data-part='question'] {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 0 var(--zx-ask-inline) var(--zx-ask-end);
+}
+
+.zx-ask-user-questions:has([data-part='action']) [data-part='question'] {
+	padding-bottom: 4px;
+}
+
+.zx-ask-user-questions [data-part='title'] {
+	margin: 0;
+	font-size: var(--zx-fs-title);
+	line-height: var(--zx-lh-title);
+	font-weight: var(--zx-fw-semibold);
+	font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+	overflow-wrap: anywhere;
+}
+
+/* ---- 行 ---- */
+
+.zx-ask-user-questions [data-part='rows'] {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin: 0 -12px;
+
+	/* 选中行不画悬停高亮,但仍是当前行:提交箭头跟着它。 */
+	&:has(> [data-highlighted][data-selected]) > .zx-highlight {
+		visibility: hidden;
+	}
+
+	> [data-part='item'] {
+		display: flex;
+		flex-shrink: 0;
+		align-items: center;
+		gap: 12px;
+		box-sizing: border-box;
+		min-height: var(--zx-ask-row);
+		padding: var(--zx-ask-row-pad) 6px var(--zx-ask-row-pad) 12px;
+		border-radius: var(--zx-radius-item);
+		outline: none;
+		cursor: pointer;
+		user-select: none;
+	}
+
+	&[data-chip='left'] > [data-part='item'] {
+		gap: 8px;
+		padding-left: 6px;
+	}
+
+	&[data-mode='multi'][data-chip='left'] > [data-part='item'] {
+		padding-right: 12px;
+	}
+
+	&[data-layout='stacked'] > [data-part='item'],
+	> [data-part='item'][data-multiline] {
+		align-items: flex-start;
+	}
+
+	&[data-layout='stacked'] > [data-part='item'] {
+		min-height: var(--zx-ask-stacked);
+		padding-top: var(--zx-ask-stacked-pad);
+		padding-bottom: var(--zx-ask-stacked-pad);
+	}
+}
+
+[dir='rtl'] .zx-ask-user-questions [data-part='rows'] {
+	> [data-part='item'] {
+		padding-right: 12px;
+		padding-left: 6px;
+	}
+
+	&[data-chip='left'] > [data-part='item'] {
+		padding-right: 6px;
+	}
+
+	&[data-mode='multi'][data-chip='left'] > [data-part='item'] {
+		padding-left: 12px;
+	}
+}
+
+.zx-ask-user-questions [data-part='text'] {
+	display: block;
+	flex: 1;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+/* 看不见的 semibold 那层占宽,选中加粗不改换行。 */
+.zx-ask-user-questions [data-part='item'] [data-part='label'] {
+	display: inline-grid;
+	max-width: 100%;
+
+	> span {
+		grid-column: 1;
+		grid-row: 1;
+		transition:
+			font-weight var(--zx-time-color) var(--zx-curve-color),
+			font-variation-settings var(--zx-time-color) var(--zx-curve-color);
+	}
+
+	> [aria-hidden] {
+		visibility: hidden;
+		font-weight: var(--zx-fw-semibold);
+		font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+	}
+}
+
+.zx-ask-user-questions [data-part='item'][data-selected] [data-part='label'] > span {
+	font-weight: var(--zx-fw-semibold);
+	font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+}
+
+.zx-ask-user-questions [data-part='description'] {
+	color: var(--zx-muted-foreground);
+}
+
+.zx-ask-user-questions [data-layout='stacked'] {
+	[data-part='label'] {
+		display: grid;
+		justify-items: start;
+	}
+
+	[data-part='description'] {
+		display: block;
+		margin-top: 2px;
+		font-size: var(--zx-fs-caption);
+		line-height: var(--zx-lh-caption);
+	}
+}
+
+/* ---- 序号与提交箭头 ---- */
+
+.zx-ask-user-questions [data-part='item'] > :is([data-part='slot'], [data-part='end']) {
+	position: relative;
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: var(--zx-ask-chip);
+	height: var(--zx-ask-chip);
+}
+
+.zx-ask-user-questions [data-part='item'] > [data-part='end'] {
+	width: 28px;
+	height: 28px;
+}
+
+.zx-ask-user-questions [data-layout='stacked'] > [data-part='item'] > :is([data-part='slot'], [data-part='end']) {
+	translate: 0 -1px;
+}
+
+.zx-ask-user-questions [data-part='rows'] > [data-part='item'][data-multiline] > :is([data-part='slot'], [data-part='end']) {
+	translate: 0 -5px;
+}
+
+.zx-ask-user-questions [data-part='chip'] {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: var(--zx-ask-chip-inner);
+	height: var(--zx-ask-chip-inner);
+	color: var(--zx-muted-foreground);
+	font-size: var(--zx-fs-micro);
+	line-height: var(--zx-lh-micro);
+	font-variant-numeric: tabular-nums;
+	transition:
+		color var(--zx-time-color) var(--zx-curve-color),
+		background-color var(--zx-time-color) var(--zx-curve-color),
+		border-color var(--zx-time-color) var(--zx-curve-color),
+		opacity var(--zx-enter-fast) var(--zx-ease-exit);
+}
+
+.zx-ask-user-questions [data-mode='single'] [data-selected] [data-part='chip'] {
+	color: var(--zx-foreground);
+	font-weight: var(--zx-fw-semibold);
+	font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+}
+
+.zx-ask-user-questions [data-mode='multi'] [data-part='chip'] {
+	border: 1px solid var(--zx-border);
+	border-radius: var(--zx-radius-item);
+}
+
+.zx-ask-user-questions [data-mode='multi'] [data-selected] [data-part='chip'] {
+	border-color: transparent;
+	background-color: var(--zx-foreground);
+	color: var(--zx-background);
+	font-weight: var(--zx-fw-semibold);
+	font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+}
+
+.zx-ask-user-questions [data-part='arrow'] {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--zx-radius-item);
+	background: var(--zx-foreground);
+	color: var(--zx-background);
+	cursor: pointer;
+	opacity: 0;
+	scale: 0.6;
+	pointer-events: none;
+	transition:
+		opacity var(--zx-exit-fast) var(--zx-ease-exit),
+		scale var(--zx-exit-fast) var(--zx-ease-exit);
+
+	> svg {
+		flex-shrink: 0;
+		width: 14px;
+		height: 14px;
+		stroke: currentColor;
+		/* 图标是 16 网格:1.3333 对应 24 网格的线宽 2。 */
+		stroke-width: 1.3333;
+	}
+
+	&[data-submit] > svg {
+		width: var(--zx-ask-arrow);
+		height: var(--zx-ask-arrow);
+	}
+}
+
+.zx-ask-user-questions [data-part='item'][data-highlighted]:not([data-other]) [data-part='arrow'],
+.zx-ask-user-questions [data-other][data-selected]:is(:hover, :focus-within) [data-part='arrow'] {
+	opacity: 1;
+	scale: 1;
+	transition:
+		opacity var(--zx-enter-fast) var(--zx-ease-fast),
+		scale var(--zx-enter-fast) var(--zx-ease-fast);
+}
+
+.zx-ask-user-questions [data-other][data-selected]:is(:hover, :focus-within) [data-part='arrow'] {
+	pointer-events: auto;
+}
+
+/* 序号在右时箭头盖住序号。 */
+.zx-ask-user-questions [data-mode='single'][data-chip='right'] > [data-part='item'][data-highlighted]:not([data-other]) [data-part='chip'],
+.zx-ask-user-questions [data-mode='single'][data-chip='right'] > [data-other][data-selected]:is(:hover, :focus-within) [data-part='chip'] {
+	opacity: 0;
+}
+
+[dir='rtl'] .zx-ask-user-questions :is([data-part='arrow'], [data-part='leading-icon'], [data-part='trailing-icon']) > svg {
+	scale: -1 1;
+}
+
+/* ---- 文本框(自定义行与自由输入共用) ---- */
+
+.zx-ask-user-questions [data-part='field'] {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	min-height: var(--zx-lh-body);
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	border: 0;
+	border-radius: 0;
+	outline: none;
+	background: transparent;
+	field-sizing: content;
+	color: var(--zx-foreground);
+	font-family: inherit;
+	font-size: var(--zx-fs-body);
+	line-height: var(--zx-lh-body);
+	font-weight: var(--zx-fw-normal);
+	font-variation-settings: 'opsz' var(--zx-opsz-normal);
+	text-align: start;
+	cursor: text;
+	user-select: text;
+
+	&::placeholder {
+		color: var(--zx-muted-foreground);
+	}
+
+	&::selection {
+		background: light-dark(
+			color-mix(in oklab, var(--zx-accent) 25%, transparent),
+			color-mix(in oklab, var(--zx-accent) 40%, transparent)
+		);
+	}
+}
+
+.zx-ask-user-questions [data-other] {
+	transition:
+		background-color var(--zx-enter-fast) var(--zx-ease-fast),
+		box-shadow var(--zx-enter-fast) var(--zx-ease-fast);
+}
+
+.zx-ask-user-questions [data-part='rows'] > [data-other]:not([data-selected]):focus-within {
+	background-color: var(--zx-surface-3);
+	box-shadow: inset 0 0 0 1px var(--zx-border);
+}
+
+/* ---- 自由输入 ---- */
+
+.zx-ask-user-questions [data-part='free'] {
+	box-sizing: border-box;
+	min-height: var(--zx-ask-free-single);
+	margin: 4px calc(-1 * var(--zx-ask-bleed)) 0;
+	padding: var(--zx-ask-free-pad) var(--zx-ask-bleed);
+	border-radius: var(--zx-radius-item);
+	cursor: text;
+	transition:
+		background-color var(--zx-time-color) var(--zx-curve-color),
+		box-shadow var(--zx-time-color) var(--zx-curve-color);
+
+	&[data-multiline] {
+		min-height: 76px;
+	}
+
+	&:hover {
+		background-color: var(--zx-hover);
+	}
+
+	&:focus-within {
+		background-color: var(--zx-surface-3);
+		box-shadow: inset 0 0 0 1px var(--zx-border);
+	}
+}
+
+.zx-ask-user-questions [data-part='free'][data-filled] {
+	background-color: var(--zx-active);
+	box-shadow: none;
+}
+
+/* ---- 页脚 ---- */
+
+.zx-ask-user-questions > [data-part='footer'] {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 4px calc(var(--zx-ask-inline) - var(--zx-ask-footer-bleed)) var(--zx-ask-footer-bottom);
+}
+
+.zx-ask-user-questions > [data-part='footer']:not(:has([data-part='action'])) {
+	display: none;
+}
+
+.zx-ask-user-questions [data-part='footer-middle'] {
+	flex: 1;
+	min-width: 0;
+}
+
+.zx-ask-user-questions [data-part='action'] {
+	display: inline-flex;
+	flex-shrink: 0;
+
+	/* 淡入淡出与补位归 Layout,这里只加缩放。 */
+	&[data-enter] > .zx-button {
+		transition:
+			color var(--zx-time-color) var(--zx-curve-color),
+			scale var(--zx-enter-fast) var(--zx-ease-fast);
+
+		@starting-style {
+			scale: 0.85;
+		}
+	}
+
+	&.zx-layout-leaving > .zx-button {
+		scale: 0.85;
+		transition: scale var(--zx-exit-fast) var(--zx-ease-exit);
+	}
+}
+
+/* 提交按钮文字后是反色键帽,两侧留白与无图标按钮相同。 */
+.zx-ask-user-questions [data-part='action'] > .zx-button[data-variant='primary'] {
+	padding: 0 var(--zx-button-pad);
+
+	[data-part='shortcut'] {
+		margin-left: 2px;
+	}
+
+	.zx-kbd {
+		border-radius: 2px;
+		font-size: var(--zx-fs-micro);
+	}
+}
+
+/* 窄屏没有方向键与快捷键,图标和键帽一起收起。 */
+@media (max-width: 639px) {
+	.zx-ask-user-questions [data-part='action'] :is([data-part='leading-icon'], [data-part='trailing-icon'], [data-part='shortcut']) {
+		display: none;
+	}
+
+	.zx-ask-user-questions [data-part='action'] > .zx-button {
+		padding: 0 var(--zx-button-pad);
+	}
+}
+
+.zx-ask-user-questions [data-part='error'] {
+	margin: 0;
+	padding: 0 var(--zx-ask-error-pad);
+	color: var(--zx-destructive);
+	font-size: var(--zx-fs-caption);
+	line-height: var(--zx-lh-caption);
+	overflow-wrap: anywhere;
+	animation: zx-ask-error var(--zx-enter-fast) var(--zx-ease-fast);
+}
+
+@keyframes zx-ask-error {
+	from {
+		opacity: 0;
+		translate: 0 -2px;
+	}
+}
+
+@keyframes zx-ask-error-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zx-ask-user-questions [data-part='arrow'] {
+		scale: 1;
+	}
+
+	.zx-ask-user-questions [data-part='action'] > .zx-button {
+		scale: 1;
+	}
+
+	.zx-ask-user-questions [data-part='error'] {
+		animation-name: zx-ask-error-fade;
+	}
+}

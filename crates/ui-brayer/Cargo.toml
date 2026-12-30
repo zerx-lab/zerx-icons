@@ -1,0 +1,16 @@
+[package]
+name = "zerx-ui-brayer"
+version = "0.1.0"
+edition = "2024"
+description = "Zerx UI 组件库的 Brayer 实现"
+license = "Apache-2.0"
+repository = "https://github.com/zerx-lab/zerx-ui"
+keywords = ["brayer", "ui", "components"]
+include = ["/Cargo.toml", "/src/**", "/fonts/**"]
+publish = false
+
+[dependencies]
+# 应用必须写同一个 tag:tag 不同就是两份互不相容的 Brayer。
+brayer = { git = "https://github.com/zerx-lab/brayer", tag = "v0.1.2" }
+# 日期与本地时区(框架不提供);`js` 让网页版从浏览器取时间和时区。
+jiff = { version = "0.2", features = ["js"] }

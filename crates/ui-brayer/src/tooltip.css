@@ -1,0 +1,126 @@
+/* Tooltip。淡入淡出与时长来自 presence 原语,这里补位移、外观与组内滑动。 */
+
+.zx-tooltip-scope {
+	display: contents;
+}
+
+.zx-tooltip {
+	position: fixed;
+	z-index: var(--zx-z-tooltip);
+	width: max-content;
+}
+
+.zx-tooltip-through {
+	pointer-events: none;
+}
+
+.zx-tooltip-box {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	box-sizing: border-box;
+	min-height: 24px;
+	padding: 0 8px;
+	color: var(--zx-background);
+	font-family: var(--zx-font-sans);
+	font-size: 12px;
+	line-height: 16px;
+	font-weight: var(--zx-fw-normal);
+	white-space: nowrap;
+
+	/* 从触发器方向长出。 */
+	&[data-side='top'].closing,
+	&[data-side='top'].zx-tooltip-waiting { translate: 0 4px; }
+	&[data-side='bottom'].closing,
+	&[data-side='bottom'].zx-tooltip-waiting { translate: 0 -4px; }
+	&[data-side='left'].closing,
+	&[data-side='left'].zx-tooltip-waiting { translate: 4px 0; }
+	&[data-side='right'].closing,
+	&[data-side='right'].zx-tooltip-waiting { translate: -4px 0; }
+}
+
+/* 定位算好之前不显示,避免从错误的一侧或 (0,0) 飞来。 */
+.zx-tooltip-box.zx-tooltip-waiting {
+	opacity: 0;
+	transition: none;
+}
+
+.zx-tooltip-shape {
+	position: absolute;
+	left: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	z-index: -1;
+	border-radius: var(--zx-radius-item);
+	background-color: var(--zx-foreground);
+	/* M6 的例外:只插值一个脱离文档流的背景块,scale 会把圆角拉变形。 */
+	transition:
+		left var(--zx-enter-fast) var(--zx-ease-fast),
+		top var(--zx-enter-fast) var(--zx-ease-fast),
+		right var(--zx-enter-fast) var(--zx-ease-fast),
+		bottom var(--zx-enter-fast) var(--zx-ease-fast);
+}
+
+.zx-tooltip-label {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	transition:
+		translate var(--zx-enter-fast) var(--zx-ease-fast),
+		opacity var(--zx-enter-fast) var(--zx-ease-fast);
+}
+
+.zx-tooltip-previous {
+	position: absolute;
+	left: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	opacity: 0;
+	pointer-events: none;
+	transition:
+		translate var(--zx-enter-fast) var(--zx-ease-fast),
+		opacity var(--zx-exit-fast) var(--zx-ease-exit);
+}
+
+.zx-tooltip-still { transition: none; }
+
+.zx-tooltip-still > .zx-tooltip-shape,
+.zx-tooltip-still > .zx-tooltip-label,
+.zx-tooltip-still > .zx-tooltip-previous {
+	transition: none;
+}
+
+.zx-tooltip-text {
+	text-box: trim-both cap alphabetic;
+}
+
+/* 快捷键行:键帽上下各收 5px,气泡高度与纯文字一致。 */
+.zx-tooltip-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+
+	> .zx-kbd-group { margin-top: -5px; margin-bottom: -5px; }
+}
+
+/* 富内容:上下 8px;标题行与次要行由使用者给类名。 */
+.zx-tooltip-rich {
+	display: flex;
+	flex-direction: column;
+	padding: 8px 0;
+}
+
+.zx-tooltip-title { font-weight: var(--zx-fw-semibold); }
+.zx-tooltip-muted { color: var(--zx-muted-foreground); }
+
+@media (prefers-reduced-motion: reduce) {
+	.zx-tooltip-box.zx-presence.closing,
+	.zx-tooltip-box.zx-presence.zx-tooltip-waiting { translate: none; }
+}

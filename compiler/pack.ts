@@ -3,6 +3,8 @@
 // 不能直接安装 packages/ 里的目录:core 是工作区依赖,外面解析不到;软链还会带进第二份框架。
 // 因此把 core 放进每个框架包,导入改成相对路径,一个 tgz 就能装。
 // 不用 bundledDependencies:bun 仍会去注册表找它。发布到 npm 后 core 是普通依赖,不需要这一步。
+//
+// 组件库的包(ui-*)不做内联:ui-core 是框架包的普通依赖,安装时两个 tgz 一起装。
 import { mkdir, mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -37,6 +39,24 @@ async function unpack(name: string): Promise<string> {
   return join(directory, "package");
 }
 
+/** Vite 预打包依赖时解析不了 `.svelte.ts` 里的类型标注,所以 Svelte 包发编译后的 JS 与类型声明。 */
+async function packSvelte() {
+  const directory = await unpack("ui-svelte");
+  await $`bunx svelte-package -i src -o ${join(directory, "dist")}`.cwd(join(ROOT, "packages", "ui-svelte")).quiet();
+  await rm(join(directory, "src"), { recursive: true });
+  const manifest = Bun.file(join(directory, "package.json"));
+  const { exports, scripts: _, devDependencies: __, ...content } = await manifest.json();
+  const compiled = Object.fromEntries(
+    Object.entries<string | { default: string }>(exports).map(([entry, target]) => {
+      const path = (typeof target === "string" ? target : target.default).replace("./src/", "./dist/").replace(/\.ts$/, "");
+      return [entry, { types: `${path}.d.ts`, svelte: `${path}.js`, default: `${path}.js` }];
+    }),
+  );
+  await Bun.write(manifest, `${JSON.stringify({ ...content, files: ["dist"], exports: compiled }, null, 2)}\n`);
+  await $`tar -czf ${join(out, "ui-svelte.tgz")} -C ${join(directory, "..")} package`;
+  console.log("dist/ui-svelte.tgz");
+}
+
 try {
   const coreDirectory = await unpack("core");
   for (const name of ["core", "react", "vue", "svelte", "solid", "svg"]) {
@@ -57,6 +77,12 @@ try {
     await $`tar -czf ${join(out, `${name}.tgz`)} -C ${join(directory, "..")} package`;
     console.log(`dist/${name}.tgz`);
   }
+  // `bun pm pack` 会把 `workspace:*` 换成实际版本号。
+  for (const name of ["ui-core", "ui-react", "ui-vue", "ui-solid"]) {
+    await $`bun pm pack --filename ${join(out, `${name}.tgz`)}`.cwd(join(ROOT, "packages", name)).quiet();
+    console.log(`dist/${name}.tgz`);
+  }
+  await packSvelte();
 } finally {
   await rm(work, { recursive: true });
 }

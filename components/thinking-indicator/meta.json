@@ -1,0 +1,24 @@
+{
+  "title": "ThinkingIndicator",
+  "group": "chat",
+  "description": {
+    "en": "A status line with a glyph that morphs between a circle and an infinity sign, and a shimmering word that rotates.",
+    "zh": "思考状态指示:图形在圆与无穷号之间变形,配轮换并带扫光的词语。"
+  },
+  "parts": [
+    {
+      "name": "ThinkingIndicator",
+      "props": [
+        { "name": "showIcon", "type": "boolean", "default": "true", "description": { "en": "Show the morphing glyph before the word.", "zh": "是否在词语前显示变形图形。" } },
+        { "name": "size", "type": "\"default\" | \"compact\"", "default": "inherited", "description": { "en": "Size step; overrides the surrounding size setting.", "zh": "尺寸档,优先于外层的尺寸设置。" } }
+      ]
+    }
+  ],
+  "demos": [
+    { "id": "basic", "title": { "en": "Basic", "zh": "基本用法" }, "description": { "en": "The default indicator.", "zh": "默认样式的指示器。" }, "height": 160 }
+  ],
+  "playground": [
+    { "prop": "showIcon", "label": { "en": "Glyph", "zh": "图形" }, "control": "switch", "default": true }
+  ],
+  "showcase": { "demo": "basic", "span": 1 }
+}

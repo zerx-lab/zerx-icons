@@ -1,0 +1,186 @@
+{
+  "title": "Context Menu",
+  "group": "menu",
+  "description": {
+    "en": "The Dropdown panel, opened where you right-click.",
+    "zh": "在右键位置打开的 Dropdown 面板。"
+  },
+  "parts": [
+    {
+      "name": "ContextMenu",
+      "props": [
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": {
+            "en": "Called as the menu opens and closes.",
+            "zh": "菜单打开或关闭时调用。"
+          }
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Right-clicks keep the platform's own menu.",
+            "zh": "右键保留系统自带菜单。"
+          }
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"compact\"",
+          "default": "inherited",
+          "description": {
+            "en": "Pins rows and fields to one density step; otherwise inherited from the ancestor setting.",
+            "zh": "固定行与字段的密度档位;不传时继承祖先的设置。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "One or more ContextMenuTrigger and one ContextMenuContent.",
+            "zh": "一个或多个 ContextMenuTrigger,加一个 ContextMenuContent。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ContextMenuTrigger",
+      "props": [
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "The area that opens the menu on right-click, Shift+F10 or the Menu key.",
+            "zh": "右键、Shift+F10 或 Menu 键打开菜单的区域。"
+          }
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Puts the trigger behavior on the single child element instead of rendering a block container.",
+            "zh": "把触发行为合并到唯一子元素上,不另外渲染块级容器。"
+          }
+        },
+        {
+          "name": "onOpen",
+          "type": "() => void",
+          "description": {
+            "en": "Called when this area opens the menu; record what was clicked here.",
+            "zh": "本区域打开菜单时调用,可在此记录点的是什么。"
+          }
+        },
+        {
+          "name": "filter",
+          "type": "(target: Element) => boolean",
+          "description": {
+            "en": "Web only. Which right-clicked elements open the menu; text fields always keep the browser's menu.",
+            "zh": "仅 Web。哪些被右键的元素打开菜单;文本输入处始终保留浏览器菜单。"
+          }
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "This area keeps the platform's menu.",
+            "zh": "该区域保留系统菜单。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ContextMenuContent",
+      "props": [
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "The same parts a Dropdown takes: MenuItem, DropdownSub, DropdownSearch, DropdownLabel, DropdownSeparator.",
+            "zh": "与 Dropdown 相同的部件:MenuItem、DropdownSub、DropdownSearch、DropdownLabel、DropdownSeparator。"
+          }
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Checkable rows become checkboxes: the menu stays open and adjacent picks share one background.",
+            "zh": "可选行变为复选行:菜单保持打开,相邻的选中行共用一块背景。"
+          }
+        },
+        {
+          "name": "sideOffset",
+          "type": "number",
+          "default": "2",
+          "description": {
+            "en": "Gap between the pointer and the menu's corner in px.",
+            "zh": "指针与菜单角之间的距离(px)。"
+          }
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "default": "288",
+          "description": {
+            "en": "Panel width in px.",
+            "zh": "面板宽度(px)。"
+          }
+        },
+        {
+          "name": "collisionPadding",
+          "type": "number",
+          "default": "0",
+          "description": {
+            "en": "Minimum distance kept from the window edges in px.",
+            "zh": "与窗口边缘的最小距离(px)。"
+          }
+        }
+      ]
+    }
+  ],
+  "demos": [
+    {
+      "id": "basic",
+      "title": {
+        "en": "Usage",
+        "zh": "基本用法"
+      },
+      "description": {
+        "en": "Right-click the area to open a menu with a submenu at the pointer.",
+        "zh": "在区域内右键,在指针处打开带子菜单的菜单。"
+      },
+      "height": 440
+    },
+    {
+      "id": "filter",
+      "title": {
+        "en": "Pick what opens it",
+        "zh": "限定触发对象"
+      },
+      "description": {
+        "en": "Only the file rows open the menu, and the clicked row stays lit while it is open.",
+        "zh": "只有文件行打开菜单,打开期间被点的行保持点亮。"
+      },
+      "height": 380
+    }
+  ],
+  "playground": [
+    {
+      "prop": "disabled",
+      "label": {
+        "en": "Disabled",
+        "zh": "禁用"
+      },
+      "control": "switch",
+      "default": false
+    }
+  ],
+  "showcase": {
+    "demo": "basic",
+    "span": 1
+  }
+}

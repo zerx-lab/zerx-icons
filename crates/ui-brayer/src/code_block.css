@@ -1,0 +1,216 @@
+/* 手感记录见 components/code-block/craft.md。 */
+
+:root,
+[data-zx-size='default'] {
+	--zx-code-block-header: 36px;
+}
+
+[data-zx-size='compact'] {
+	--zx-code-block-header: 32px;
+}
+
+:where(.zx-code-block) {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	overflow: hidden;
+	background-color: color-mix(in srgb, var(--zx-foreground) 7%, transparent);
+	border-radius: var(--zx-radius-item);
+	color: var(--zx-foreground);
+	font-size: var(--zx-fs-caption);
+	line-height: var(--zx-lh-caption);
+}
+
+.zx-code-block > [data-part='header'] {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	height: var(--zx-code-block-header);
+	padding-inline: 1em 6px;
+}
+
+.zx-code-block [data-part='title'] {
+	min-width: 0;
+	overflow: hidden;
+	color: var(--zx-muted-foreground);
+	font-weight: var(--zx-fw-normal);
+	font-variation-settings: 'opsz' var(--zx-opsz-normal);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zx-code-block .zx-button[data-part='copy'] {
+	flex: none;
+	width: 24px;
+	height: 24px;
+	min-width: 0;
+	padding: 0;
+}
+
+.zx-code-block[data-headerless] > .zx-button[data-part='copy'] {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	z-index: 1;
+}
+
+.zx-code-block [data-part='copy-swap'] {
+	width: 14px;
+	height: 14px;
+}
+
+.zx-code-block [data-part='copy-swap'] > [data-part='swap-item'] {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 14px;
+	height: 14px;
+}
+
+/* 图标的线宽以 16 网格的 viewBox 计:1 对应 1.5,1.3333 对应 2。 */
+.zx-code-block [data-part='copy-swap'] .zx-glyph {
+	width: 14px;
+	height: 14px;
+	stroke-width: 1;
+
+	> path { transition: stroke-width var(--zx-enter-fast) var(--zx-curve-color); }
+}
+
+.zx-code-block [data-part='copy']:hover [data-part='copy-swap'] .zx-glyph {
+	stroke-width: 1.3333;
+}
+
+.zx-code-block [data-result] > svg {
+	width: 14px;
+	height: 11.2px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+}
+
+/* 对号的路径长约 17。 */
+.zx-code-block [data-result] > svg[data-draw] > path {
+	stroke-dasharray: 17;
+	animation: zx-code-draw var(--zx-enter-fast) var(--zx-ease-exit) both;
+}
+
+@keyframes zx-code-draw {
+	from { stroke-dashoffset: 17; }
+	to { stroke-dashoffset: 0; }
+}
+
+.zx-code-block > [data-part='sr'] {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* 代码区固定从左到右(元素上写着 dir="ltr")。 */
+.zx-code-block > [data-part='body'] {
+	box-sizing: border-box;
+	overflow: auto;
+	overscroll-behavior-x: contain;
+	padding-block: 0.75em;
+	font-family: var(--zx-font-mono);
+	font-weight: 400;
+	outline: none;
+	scrollbar-width: thin;
+	scrollbar-color: rgb(var(--zx-overlay) / 8%) transparent;
+}
+
+.zx-code-block > [data-part='header'] ~ [data-part='body'] {
+	padding-top: 0;
+}
+
+.zx-code-block > [data-part='body']:focus-visible {
+	outline: 1px solid var(--zx-focus-ring);
+	outline-offset: -1px;
+}
+
+.zx-code-block [data-part='pre'] {
+	box-sizing: border-box;
+	width: max-content;
+	min-width: 100%;
+	margin: 0;
+	padding: 0 1em;
+	background: transparent;
+	font-family: inherit;
+	font-size: inherit;
+	line-height: inherit;
+	white-space: pre;
+}
+
+.zx-code-block [data-part='code'] {
+	display: block;
+	font-family: inherit;
+	font-size: inherit;
+}
+
+.zx-code-block[data-headerless] [data-part='pre'] {
+	padding-right: 40px;
+}
+
+/* 自己搭的内容:沿用本块的字体与换行。 */
+.zx-code-block > [data-part='body'] > pre:not([data-part='pre']) {
+	margin: 0;
+	padding-block: 0;
+	background: transparent !important;
+	font-family: inherit;
+}
+
+.zx-code-block[data-wrap] [data-part='pre'] {
+	width: auto;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.zx-code-block [data-part='line'] {
+	display: flex;
+	min-height: var(--zx-lh-caption);
+}
+
+.zx-code-block [data-part='number'] {
+	flex: none;
+	box-sizing: content-box;
+	margin-right: 16px;
+	color: var(--zx-muted-foreground);
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+	user-select: none;
+}
+
+.zx-code-block [data-part='text'] {
+	flex: 1;
+	min-width: 0;
+}
+
+.zx-code-block [data-token='keyword'] { color: var(--zx-code-keyword); }
+.zx-code-block [data-token='string'] { color: var(--zx-code-string); }
+.zx-code-block [data-token='comment'] { color: var(--zx-code-comment); }
+.zx-code-block [data-token='number'] { color: var(--zx-code-number); }
+.zx-code-block [data-token='constant'] { color: var(--zx-code-constant); }
+.zx-code-block [data-token='property'] { color: var(--zx-code-property); }
+.zx-code-block [data-token='function'] { color: var(--zx-code-function); }
+.zx-code-block [data-token='type'] { color: var(--zx-code-type); }
+.zx-code-block [data-token='attribute'] { color: var(--zx-code-attribute); }
+.zx-code-block [data-token='tag'] { color: var(--zx-code-tag); }
+.zx-code-block [data-token='variable'] { color: var(--zx-code-variable); }
+
+@media (prefers-reduced-motion: reduce) {
+	.zx-code-block [data-result] > svg[data-draw] > path {
+		animation: none;
+	}
+
+	.zx-code-block [data-part='swap-item']:not([data-active]) {
+		scale: 1;
+		filter: none;
+	}
+}

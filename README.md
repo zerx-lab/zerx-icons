@@ -9,7 +9,7 @@
 
 <p align="center">
   <b>One source, compiled to every framework you use.</b><br>
-  A cross-framework UI library. Icons and effects are here today; components come next.
+  A cross-framework UI library: components, icons and effects with one look and feel in React, Vue, Svelte, Solid, GPUI Kit, NSH and Brayer.
 </p>
 
 <p align="center">

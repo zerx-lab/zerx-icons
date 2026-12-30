@@ -1,0 +1,592 @@
+/* ColorPicker,手感记录见 components/color-picker/craft.md。弹层外壳在 popover.css。 */
+
+:root,
+[data-zx-size='default'] {
+	--zx-color-pad: 12px;
+	--zx-color-item-gap: 8px;
+	--zx-color-item-pad: 8px 12px;
+	--zx-color-tile: 20px;
+	--zx-color-trigger-pad: 8px;
+	--zx-color-trigger-gap: 8px;
+	--zx-color-x: 28px;
+}
+
+[data-zx-size='compact'] {
+	--zx-color-pad: 10px;
+	--zx-color-item-gap: 4px;
+	--zx-color-item-pad: 6px 10px;
+	--zx-color-tile: 16px;
+	--zx-color-trigger-pad: 6px;
+	--zx-color-trigger-gap: 4px;
+	--zx-color-x: 24px;
+}
+
+.zx-color-picker {
+	--zx-color-radius: var(--zx-radius-control);
+	--zx-color-hue-track: linear-gradient(to right, hsl(0 100% 50%), hsl(60 100% 50%), hsl(120 100% 50%), hsl(180 100% 50%), hsl(240 100% 50%), hsl(300 100% 50%), hsl(360 100% 50%));
+	--zx-color-alpha-track:
+		linear-gradient(to right, rgb(var(--zx-color-rgb) / 0), rgb(var(--zx-color-rgb)) 98%),
+		conic-gradient(var(--zx-checker-a) 25%, var(--zx-checker-b) 0 50%, var(--zx-checker-a) 0 75%, var(--zx-checker-b) 0) 0 0 / 8px 8px;
+
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	box-sizing: border-box;
+	width: 280px;
+	padding: 12px;
+	border-radius: 12px;
+	box-shadow: var(--zx-shadow-1);
+	color: var(--zx-foreground);
+	font-family: var(--zx-font-sans);
+	font-size: var(--zx-fs-body);
+	line-height: var(--zx-lh-body);
+	font-variant-numeric: tabular-nums;
+	text-align: start;
+	/* 拖动方块、滑轨和数值框时不选中面板里的文字。 */
+	user-select: none;
+}
+
+.zx-color-picker [data-part='input'] {
+	user-select: text;
+}
+
+[dir='rtl'] .zx-color-picker {
+	--zx-color-hue-track: linear-gradient(to left, hsl(0 100% 50%), hsl(60 100% 50%), hsl(120 100% 50%), hsl(180 100% 50%), hsl(240 100% 50%), hsl(300 100% 50%), hsl(360 100% 50%));
+	--zx-color-alpha-track:
+		linear-gradient(to left, rgb(var(--zx-color-rgb) / 0), rgb(var(--zx-color-rgb)) 98%),
+		conic-gradient(var(--zx-checker-a) 25%, var(--zx-checker-b) 0 50%, var(--zx-checker-a) 0 75%, var(--zx-checker-b) 0) 0 0 / 8px 8px;
+}
+
+.zx-color-picker[data-popover] {
+	background: transparent;
+	box-shadow: none;
+}
+
+[data-zx-radius='pill'] .zx-color-picker,
+[data-zx-radius='pill'] .zx-color-popover {
+	border-radius: 24px;
+}
+
+[data-zx-radius='sharp'] .zx-color-picker {
+	border-radius: 1px;
+}
+
+.zx-color-popover {
+	border-radius: 12px;
+}
+
+.zx-color-popover-root {
+	display: inline-flex;
+}
+
+/* ── 色彩方块 ── */
+.zx-color-picker [data-part='square'] {
+	position: relative;
+	flex: none;
+	height: 156px;
+	outline: none;
+	background:
+		linear-gradient(to top, #000, transparent),
+		linear-gradient(to right, #fff, hsl(var(--zx-color-hue) 100% 50%));
+	cursor: none;
+	touch-action: none;
+}
+
+[data-zx-radius='pill'] .zx-color-picker [data-part='square'] {
+	border-radius: 12px;
+}
+
+.zx-color-picker [data-part='square']:focus-visible:not([data-pointer]) {
+	outline: 2px solid var(--zx-focus-ring);
+	outline-offset: 0;
+}
+
+/* 只认方块自己的两个圆:滑轨里的拇指同样叫 thumb。 */
+.zx-color-picker [data-part='square'] > :is([data-part='thumb'], [data-part='ghost']) {
+	position: absolute;
+	box-sizing: border-box;
+	width: 18px;
+	height: 18px;
+	margin: -9px 0 0 -9px;
+	border-radius: 50%;
+	pointer-events: none;
+}
+
+.zx-color-picker [data-part='square'] > [data-part='thumb'] {
+	left: calc(var(--zx-color-s) * 100%);
+	top: calc((1 - var(--zx-color-v)) * 100%);
+	border: 1px solid #fff;
+	background: rgb(var(--zx-color-rgb));
+	box-shadow: 0 0 0 1px #000;
+}
+
+.zx-color-picker [data-part='square'] > [data-part='ghost'] {
+	display: none;
+	left: calc(var(--zx-ghost-x) * 100%);
+	top: calc(var(--zx-ghost-y) * 100%);
+	border: 2px solid rgb(255 255 255 / 0.55);
+	box-shadow: 0 0 0 1px rgb(0 0 0 / 0.2);
+}
+
+.zx-color-picker [data-part='square'] > [data-part='ghost'][data-shown] {
+	display: block;
+}
+
+[data-zx-radius='sharp'] .zx-color-picker [data-part='square'] > * {
+	border-radius: 0;
+}
+
+/*
+ * 滑轨只要轨道和悬停气泡:气泡跟着指针所在的步值走,要用滑条的默认数值位置,
+ * 这里把旁边那个数值和它带来的外距去掉。两条滑轨不隔面板间距,第二条再上移 1px。
+ */
+.zx-color-picker .zx-slider[data-design][data-value-position] {
+	margin-block-end: 0;
+}
+
+.zx-color-picker .zx-slider[data-design] > [data-part='value'] {
+	display: none;
+}
+
+/* 色相轨边框透明,透明度轨没有边框(有边框时棋盘格在左端露出一条深边)。 */
+.zx-color-picker .zx-slider [data-part='track'] {
+	border-color: transparent;
+}
+
+.zx-color-picker .zx-slider[data-part='alpha'] [data-part='track'] {
+	border-width: 0;
+}
+
+.zx-color-picker .zx-slider[data-part='alpha'] {
+	margin-top: -9px;
+}
+
+/* ── 格式与取色器 ── */
+.zx-color-picker [data-part='row'] {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+}
+
+.zx-color-picker [data-part='format'] {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--zx-color-item-gap);
+	box-sizing: border-box;
+	width: 100%;
+	height: var(--zx-control);
+	margin: 0;
+	padding: 0;
+	padding-inline: var(--zx-color-pad);
+	border: 0;
+	border-radius: var(--zx-color-radius);
+	background: transparent;
+	color: var(--zx-muted-foreground);
+	font: inherit;
+	line-height: inherit;
+	outline: none;
+	cursor: pointer;
+	transition:
+		color var(--zx-time-color) var(--zx-curve-color),
+		background-color var(--zx-time-color) var(--zx-curve-color);
+
+	svg {
+		width: 14px;
+		height: 14px;
+		transition: rotate var(--zx-enter-moderate) var(--zx-ease-moderate);
+	}
+
+	&[aria-expanded='true'] svg {
+		rotate: 180deg;
+	}
+
+	&:hover {
+		background: var(--zx-hover);
+		color: var(--zx-foreground);
+	}
+
+	&:active,
+	&[aria-expanded='true'] {
+		background: var(--zx-active);
+		color: var(--zx-foreground);
+	}
+
+	&:focus-visible {
+		outline: 1px solid var(--zx-focus-ring);
+		outline-offset: -1px;
+	}
+}
+
+/* 选中只靠常驻底色和字重,不画勾。 */
+.zx-color-format-menu .zx-menu-check {
+	display: none;
+}
+
+.zx-color-format-menu .zx-menu-item {
+	height: auto;
+	padding: var(--zx-color-item-pad);
+}
+
+/* ── 通道输入 ── */
+.zx-color-picker [data-part='fields'] {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 4px;
+}
+
+.zx-color-picker [data-part='fields'][data-format='hex'] {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px;
+}
+
+.zx-color-picker [data-part='hex'],
+.zx-color-picker [data-part='channel'] {
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	min-width: 0;
+	height: var(--zx-control);
+	border-radius: var(--zx-color-radius);
+	transition: background-color var(--zx-time-color) var(--zx-curve-color);
+
+	&:hover {
+		background: var(--zx-hover);
+	}
+
+	&:active {
+		background: var(--zx-active);
+	}
+
+	&:focus-within {
+		outline: 1px solid var(--zx-focus-ring);
+		outline-offset: -1px;
+	}
+}
+
+.zx-color-picker [data-part='hex'] {
+	padding-inline: 8px;
+}
+
+.zx-color-picker [data-part='input'] {
+	box-sizing: border-box;
+	width: 100%;
+	height: 100%;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-variant-numeric: tabular-nums;
+	outline: none;
+	text-align: center;
+	cursor: ew-resize;
+}
+
+/* 整个数值框都能横向拖;触屏上纵向照常滚页面。 */
+.zx-color-picker [data-part='channel'] [data-part='input'] {
+	padding-inline: 8px;
+	touch-action: pan-y;
+}
+
+.zx-color-picker [data-part='input']:focus {
+	cursor: text;
+}
+
+.zx-color-picker [data-part='input'][data-scrubbing] {
+	cursor: ew-resize;
+}
+
+.zx-color-picker [data-part='hex'] [data-part='input'] {
+	text-align: start;
+	cursor: text;
+	text-transform: uppercase;
+}
+
+.zx-color-picker [data-part='hex'] > span {
+	margin-inline-end: 4px;
+	color: var(--zx-muted-foreground);
+	font-size: var(--zx-fs-caption);
+}
+
+/* ── 色板 ── */
+.zx-color-picker [data-part='swatches'] {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	margin: -4px;
+}
+
+.zx-color-picker [data-part='swatches'] > .zx-highlight {
+	background: transparent;
+}
+
+.zx-color-picker [data-part='swatches'] > .zx-highlight::before {
+	content: '';
+	position: absolute;
+	inset: 3px;
+	border-radius: 9px;
+	background: var(--zx-hover);
+	box-shadow: 0 0 0 1px var(--zx-hover);
+	transition: box-shadow var(--zx-time-press-release) var(--zx-curve-press-release);
+}
+
+.zx-color-picker [data-part='swatches']:has([data-pressed]:not([data-active])) > .zx-highlight::before {
+	background: var(--zx-active);
+	box-shadow: 0 0 0 0 var(--zx-active);
+}
+
+[data-zx-radius='pill'] .zx-color-picker [data-part='swatches'] > .zx-highlight::before {
+	border-radius: 9999px;
+}
+
+[data-zx-radius='sharp'] .zx-color-picker [data-part='swatches'] > .zx-highlight::before {
+	border-radius: 0;
+}
+
+.zx-color-picker [data-part='swatch'] {
+	--zx-swatch-radius: 12px;
+	--zx-swatch-inset: 2px;
+
+	position: relative;
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 36px;
+	height: 36px;
+	margin: 0;
+	padding: 4px;
+	border: 0;
+	border-radius: var(--zx-swatch-radius);
+	background: transparent;
+	outline: none;
+	cursor: pointer;
+
+	&::before {
+		content: '';
+		position: absolute;
+		inset: var(--zx-swatch-inset);
+		border-radius: max(0px, calc(var(--zx-swatch-radius) - var(--zx-swatch-inset)));
+		background: var(--zx-foreground);
+		opacity: 0;
+		transition:
+			opacity var(--zx-time-color) var(--zx-curve-color),
+			inset var(--zx-time-color) var(--zx-curve-color);
+	}
+
+	&[data-active]::before {
+		opacity: 1;
+	}
+
+	&[data-active]:hover::before {
+		opacity: 0.8;
+	}
+
+	&[data-active][data-pressed] {
+		--zx-swatch-inset: 3px;
+	}
+
+	&[data-active][data-pressed]::before {
+		opacity: 1;
+	}
+
+	&:focus-visible {
+		outline: 1px solid var(--zx-focus-ring);
+		outline-offset: -1px;
+	}
+}
+
+[data-zx-radius='pill'] .zx-color-picker [data-part='swatch'] {
+	--zx-swatch-radius: 24px;
+}
+
+[data-zx-radius='sharp'] .zx-color-picker [data-part='swatch'] {
+	--zx-swatch-radius: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	/* 按下只换颜色,不缩。 */
+	.zx-color-picker [data-part='swatch'][data-active][data-pressed] {
+		--zx-swatch-inset: 2px;
+	}
+
+	.zx-color-picker [data-part='swatches']:has([data-pressed]:not([data-active])) > .zx-highlight::before {
+		box-shadow: 0 0 0 1px var(--zx-active);
+	}
+}
+
+.zx-color-picker [data-part='chip'],
+.zx-color-tile,
+.zx-color-swatch {
+	position: relative;
+	display: block;
+	flex: none;
+	box-sizing: border-box;
+	border-radius: var(--zx-radius-control);
+	background: conic-gradient(var(--zx-checker-a) 25%, var(--zx-checker-b) 0 50%, var(--zx-checker-a) 0 75%, var(--zx-checker-b) 0) 0 0 / 8px 8px;
+	box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.25);
+}
+
+/* 颜色单独一层,盖在内描边之上:只有半透明色才透出描边。 */
+.zx-color-picker [data-part='chip']::after,
+.zx-color-tile::after,
+.zx-color-swatch::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: var(--zx-swatch);
+}
+
+.zx-color-picker [data-part='chip'] {
+	width: 28px;
+	height: 28px;
+}
+
+.zx-color-tile,
+.zx-color-swatch {
+	width: var(--zx-swatch-size);
+	height: var(--zx-swatch-size);
+}
+
+.zx-color-swatch {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	outline: none;
+	cursor: pointer;
+	transition: box-shadow var(--zx-time-color) var(--zx-curve-color);
+
+	&:hover {
+		box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.25), 0 0 0 2px var(--zx-background), 0 0 0 4px rgb(127 127 127 / 0.4);
+	}
+
+	&:focus-visible {
+		outline: 1px solid var(--zx-focus-ring);
+		outline-offset: 5px;
+	}
+
+	&[data-selected] {
+		box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.25), 0 0 0 2px var(--zx-background), 0 0 0 4px var(--zx-accent);
+	}
+}
+
+/* ── 触发器 ── */
+.zx-color-trigger {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--zx-color-trigger-gap);
+	box-sizing: border-box;
+	height: var(--zx-control);
+	margin: 0;
+	padding: 0;
+	padding-inline: var(--zx-color-trigger-pad);
+	border: 1px solid var(--zx-border);
+	border-radius: var(--zx-radius-control);
+	background: transparent;
+	color: var(--zx-foreground);
+	font-family: var(--zx-font-sans);
+	font-size: var(--zx-fs-body);
+	font-variant-numeric: tabular-nums;
+	line-height: var(--zx-lh-body);
+	white-space: nowrap;
+	outline: none;
+	cursor: pointer;
+	user-select: none;
+	transition: background-color var(--zx-time-color) var(--zx-curve-color);
+
+	&:hover {
+		background: var(--zx-hover);
+	}
+
+	&[data-open] {
+		background: var(--zx-active);
+	}
+
+	&:focus-visible {
+		outline: 1px solid var(--zx-focus-ring);
+		outline-offset: -1px;
+	}
+
+	.zx-color-tile {
+		width: var(--zx-color-tile);
+		height: var(--zx-color-tile);
+	}
+
+	[data-part='label'] {
+		padding-inline: 4px;
+		color: var(--zx-muted-foreground);
+	}
+}
+
+.zx-color-field {
+	--zx-color-segment: 5px;
+
+	position: relative;
+	display: inline-flex;
+	align-items: stretch;
+	box-sizing: border-box;
+	height: var(--zx-control);
+	padding: 2px;
+	border: 1px solid var(--zx-border);
+	border-radius: var(--zx-radius-control);
+
+	> .zx-highlight {
+		border-radius: var(--zx-color-segment);
+	}
+
+	.zx-color-trigger,
+	[data-part='remove'] {
+		position: relative;
+		height: auto;
+		border: 0;
+		border-radius: var(--zx-color-segment);
+		background: transparent;
+	}
+
+	.zx-color-trigger {
+		padding-inline: calc(var(--zx-color-trigger-pad) - 2px);
+	}
+
+	.zx-color-trigger[data-open] {
+		background: var(--zx-active);
+	}
+
+	[data-part='remove'] {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--zx-color-x);
+		margin: 0;
+		padding: 0;
+		color: var(--zx-muted-foreground);
+		outline: none;
+		cursor: pointer;
+
+		&:hover {
+			color: var(--zx-foreground);
+		}
+
+		&:focus-visible {
+			outline: 1px solid var(--zx-focus-ring);
+			outline-offset: -1px;
+		}
+
+		svg {
+			width: 14px;
+			height: 14px;
+		}
+	}
+}
+
+[data-zx-radius='pill'] .zx-color-field {
+	--zx-color-segment: 17px;
+}
+
+[data-zx-radius='sharp'] .zx-color-field {
+	--zx-color-segment: 0px;
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Tabs",
+  "group": "selection",
+  "description": {
+    "en": "Tabs with a pill that glides to the selected one and a fainter pill that follows the pointer.",
+    "zh": "标签页:选中药丸滑向当前项,淡一些的药丸跟随指针。"
+  },
+  "parts": [
+    {
+      "name": "Tabs",
+      "props": [
+        { "name": "value", "type": "string", "description": { "en": "Controlled value of the selected tab.", "zh": "受控的选中 tab value。" } },
+        { "name": "defaultValue", "type": "string", "description": { "en": "Initially selected tab when uncontrolled. Without it the first tab is selected.", "zh": "非受控时的初始选中项,不传则选第一个。" } },
+        { "name": "onValueChange", "type": "(value: string) => void", "description": { "en": "Called when a tab is selected by click, Enter or Space.", "zh": "点击、Enter 或 Space 选中 tab 时调用。" } },
+        { "name": "activeLabel", "type": "boolean", "default": "false", "description": { "en": "Only the selected tab shows its label; the others show just their icon. Tabs need icons.", "zh": "只有选中项显示文字,其他只显示图标。需要给 tab 配图标。" } },
+        { "name": "size", "type": "\"default\" | \"compact\"", "description": { "en": "36px or 28px tabs. Without it, follows the surrounding size setting.", "zh": "tab 高 36px 或 28px。不传时跟随外层尺寸设置。" } },
+        { "name": "children", "type": "node", "description": { "en": "A TabsList and its TabsPanels.", "zh": "一个 TabsList 和对应的 TabsPanel。" } }
+      ]
+    },
+    {
+      "name": "TabsList",
+      "props": [
+        { "name": "ariaLabel", "type": "string", "description": { "en": "Accessible name of the tab list.", "zh": "tab 列表的无障碍名称。" } },
+        { "name": "children", "type": "node", "description": { "en": "TabsItem buttons.", "zh": "TabsItem 按钮。" } }
+      ]
+    },
+    {
+      "name": "TabsItem",
+      "props": [
+        { "name": "value", "type": "string", "description": { "en": "Links the tab to its panel. Must be unique.", "zh": "关联到对应面板,须唯一。" } },
+        { "name": "label", "type": "string", "description": { "en": "Tab text, kept as the accessible name when collapsed.", "zh": "tab 文字;收起时仍作为无障碍名称。" } },
+        { "name": "icon", "type": "node", "description": { "en": "Icon before the label.", "zh": "文字前的图标。" } }
+      ]
+    },
+    {
+      "name": "TabsPanel",
+      "props": [
+        { "name": "value", "type": "string", "description": { "en": "Value of the tab that shows this panel.", "zh": "显示本面板的 tab value。" } },
+        { "name": "children", "type": "node", "description": { "en": "Content, rendered only while selected.", "zh": "面板内容,仅选中时渲染。" } }
+      ]
+    }
+  ],
+  "demos": [
+    { "id": "basic", "title": { "en": "Basic", "zh": "基本用法" }, "description": { "en": "Text tabs, each with its own panel.", "zh": "纯文字标签,每个对应一个面板。" }, "height": 180 },
+    { "id": "with-icons", "title": { "en": "With icons", "zh": "带图标" }, "description": { "en": "An icon before each label; its stroke thickens when hovered or selected.", "zh": "文字前带图标,悬停或选中时图标描边加粗。" }, "height": 180 },
+    { "id": "active-label", "title": { "en": "Label on the selected tab only", "zh": "仅选中项显示文字" }, "description": { "en": "Unselected tabs fold down to their icon.", "zh": "未选中的标签收成只剩图标。" }, "height": 180 }
+  ],
+  "playground": [
+    { "prop": "activeLabel", "label": { "en": "Label on selected only", "zh": "仅选中项显示文字" }, "control": "switch", "default": false },
+    { "prop": "size", "label": { "en": "Size", "zh": "尺寸" }, "control": "select", "options": ["default", "compact"], "default": "default" }
+  ],
+  "showcase": { "demo": "with-icons", "span": 2 }
+}

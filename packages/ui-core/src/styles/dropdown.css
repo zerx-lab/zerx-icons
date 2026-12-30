@@ -1,0 +1,16 @@
+/* 依赖 base.css。手感记录见 components/dropdown/craft.md。弹层与行的样式在 menu.css。 */
+@import "./menu.css";
+
+/* ── 常驻面板 ── */
+.zx-dropdown {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  inline-size: 288px;
+  max-inline-size: 100%;
+  padding: 4px;
+}
+.zx-dropdown [data-zx-item]:focus-visible {
+  outline: none;
+}

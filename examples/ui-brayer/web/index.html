@@ -1,0 +1,100 @@
+<!doctype html>
+<!-- 官网嵌入用的单示例页,build.ts 填好文件名后写进 dist/。
+     查询串:component、demo、theme、accent、radius、size、props(JSON);协议见 docs/components.md。 -->
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>Zerx UI · Brayer</title>
+	<link rel="icon" href="data:,">
+	<link rel="modulepreload" href="./@JS@">
+	<style>
+		:root { color-scheme: light dark; }
+		html, body { margin: 0; height: 100%; overflow: hidden; }
+		body { background: light-dark(#FAFAFA, #171717); color: light-dark(#171717, #F5F5F5); }
+		canvas { display: block; width: 100%; height: 100%; outline: none; }
+		#status { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; font: 14px system-ui; text-align: center; }
+	</style>
+</head>
+<body>
+	<canvas tabindex="0"></canvas>
+	<div id="status" role="status">Loading…</div>
+	<script type="module">
+		import init, { mount, configure } from "./@JS@";
+
+		const canvas = document.querySelector("canvas");
+		const status = document.getElementById("status");
+		const query = new URLSearchParams(location.search);
+		const embedded = window.parent !== window;
+		const post = message => {
+			if (embedded) window.parent.postMessage(message, "*");
+		};
+		const fail = text => {
+			status.textContent = text;
+			document.body.append(status);
+			post({ type: "zerx:error", message: text });
+		};
+
+		const config = {};
+		for (const key of ["theme", "accent", "radius", "size"]) {
+			if (query.has(key)) config[key] = query.get(key);
+		}
+		if (config.theme) document.documentElement.style.colorScheme = config.theme;
+
+		// 模块还没载入时到达的消息先攒着。
+		let pending = [];
+		const send = message => {
+			if (pending) {
+				pending.push(message);
+				return;
+			}
+			try {
+				configure(JSON.stringify(message));
+			} catch (err) {
+				fail(`Invalid zerx:config message: ${err.message ?? err}`);
+			}
+		};
+		window.addEventListener("message", ({ source, data }) => {
+			if (source !== window.parent || data?.type !== "zerx:config") return;
+			if (data.config?.theme) document.documentElement.style.colorScheme = data.config.theme;
+			send({ config: data.config, props: data.props });
+		});
+
+		async function load() {
+			const response = await fetch(new URL("./@WASM@", import.meta.url));
+			if (!response.ok) throw new Error(`${response.url} answered ${response.status}`);
+			const body = response.body.pipeThrough(new DecompressionStream("gzip"));
+			// instantiateStreaming 只认这个 Content-Type。
+			await init({ module_or_path: new Response(body, { headers: { "Content-Type": "application/wasm" } }) });
+		}
+
+		canvas.addEventListener("stencil-crash", event => fail(`The preview stopped: ${event.detail}`));
+
+		if (!navigator.gpu) {
+			fail(isSecureContext
+				? "This browser has no WebGPU, which the Brayer preview draws with."
+				: "Browsers offer WebGPU only over HTTPS or on localhost.");
+		} else {
+			try {
+				await load();
+				const queued = pending;
+				pending = null;
+				queued.forEach(send);
+				// 页面持有句柄:被回收的话应用就卸载了。
+				window.preview = await mount(canvas, [
+					query.get("component") ?? "",
+					query.get("demo") ?? "",
+					JSON.stringify(config),
+					query.get("props") ?? "",
+				]);
+				status.remove();
+				post({ type: "zerx:ready" });
+			} catch (err) {
+				fail(`The preview could not start: ${err.message ?? err}`);
+				throw err;
+			}
+		}
+	</script>
+</body>
+</html>

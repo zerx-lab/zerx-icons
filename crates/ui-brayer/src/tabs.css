@@ -1,0 +1,131 @@
+/* 依赖 choice.css。手感记录见 components/tabs/craft.md。 */
+
+:root,
+[data-zx-size='default'] {
+	--zx-tabs-label-inset: 8px;
+}
+
+[data-zx-size='compact'] {
+	--zx-tabs-label-inset: 6px;
+}
+
+.zx-tabs {
+	display: contents;
+}
+
+/* 内外边距一正一负:给外扩 2px 的焦点环留地方,不被滚动裁掉,又不改变外部布局。 */
+.zx-tabs-list {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	align-self: flex-start;
+	gap: 2px;
+	width: max-content;
+	max-width: calc(100% + 8px);
+	box-sizing: border-box;
+	margin: -4px;
+	padding: 4px;
+	overflow-x: auto;
+	overflow-y: hidden;
+	scrollbar-width: none;
+	scroll-padding: 0 32px;
+	font-family: var(--zx-font-sans);
+	user-select: none;
+
+	> .zx-tabs-highlight {
+		background-color: color-mix(in oklab, var(--zx-active) 40%, transparent);
+	}
+}
+
+.zx-tab {
+	position: relative;
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	gap: var(--zx-gap);
+	box-sizing: border-box;
+	height: var(--zx-control);
+	padding: 0 var(--zx-pad-control);
+	border-radius: var(--zx-radius-item);
+	outline: none;
+	color: var(--zx-muted-foreground);
+	font-size: var(--zx-fs-body);
+	line-height: var(--zx-lh-body);
+	white-space: nowrap;
+	cursor: pointer;
+	transition: color var(--zx-time-color) var(--zx-curve-color);
+
+	&[data-highlighted],
+	&[data-selected],
+	&:focus-visible {
+		color: var(--zx-foreground);
+	}
+
+	> [data-part='icon'] {
+		display: flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		width: var(--zx-icon);
+		height: var(--zx-icon);
+
+		/* 图标是 16 网格:1 对应 Web 版的 1.5,1.3333 对应 2。 */
+		svg {
+			width: var(--zx-icon);
+			height: var(--zx-icon);
+			fill: none;
+			stroke: currentColor;
+			stroke-width: 1;
+			transition: stroke-width var(--zx-time-color) var(--zx-curve-color);
+		}
+	}
+
+	&[data-highlighted] > [data-part='icon'] svg,
+	&[data-selected] > [data-part='icon'] svg,
+	&:focus-visible > [data-part='icon'] svg {
+		stroke-width: 1.3333;
+	}
+
+	/* 上下各让 4px,横向裁切时不削掉下伸笔画。 */
+	> [data-part='label'] {
+		display: block;
+		flex-shrink: 0;
+		margin: -4px 0;
+		padding: 4px 0;
+		overflow: hidden;
+
+		> .zx-stack {
+			width: max-content;
+		}
+	}
+
+	&[data-selected] .zx-stack > span {
+		font-weight: var(--zx-fw-semibold);
+		font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+	}
+}
+
+/* activeLabel:间距由文字层的起始外边距给,收起时和宽度一起归零。 */
+.zx-tabs-list[data-active-label] > .zx-tab {
+	gap: 0;
+
+	> [data-part='label'][data-state] {
+		transition:
+			width var(--zx-enter-fast) var(--zx-ease-fast),
+			margin-inline-start var(--zx-enter-fast) var(--zx-ease-fast),
+			opacity var(--zx-exit-fast) var(--zx-ease-exit);
+	}
+
+	> [data-part='label'][data-state='open'] {
+		margin-inline-start: var(--zx-tabs-label-inset);
+	}
+
+	> [data-part='label'][data-state='closed'] {
+		opacity: 0;
+	}
+}
+
+.zx-tabs-panel {
+	outline: none;
+}

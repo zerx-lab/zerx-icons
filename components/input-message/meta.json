@@ -1,0 +1,126 @@
+{
+  "title": "InputMessage",
+  "group": "chat",
+  "description": {
+    "en": "A chat composer with an auto-growing field, attachments, suggested prompts, a send/stop button, a message queue and a transcript scroller.",
+    "zh": "聊天输入框:文本框自动增高,支持附件、建议提示、发送/停止切换、消息排队,并附带对话区滚动管理。"
+  },
+  "parts": [
+    {
+      "name": "InputMessage",
+      "props": [
+        { "name": "size", "type": "\"default\" | \"compact\"", "default": "inherited", "description": { "en": "Size step; overrides the surrounding size setting.", "zh": "尺寸档,优先于外层的尺寸设置。" } },
+        { "name": "value", "type": "string", "description": { "en": "Controlled draft text.", "zh": "受控的草稿文本。" } },
+        { "name": "defaultValue", "type": "string", "default": "\"\"", "description": { "en": "Initial draft when uncontrolled.", "zh": "非受控时的初始草稿。" } },
+        { "name": "onValueChange", "type": "(value: string) => void", "description": { "en": "Fires whenever the draft changes.", "zh": "草稿变化时触发。" } },
+        { "name": "onSend", "type": "(value: string, files: File[], meta?: { queuedId?: string }) => void", "description": { "en": "Fires on Enter, the send button, or when a queued message is dispatched (then meta.queuedId is set). The value is trimmed.", "zh": "按 Enter、点发送按钮或队列消息出队时触发;出队时带 meta.queuedId。传入的文本已去首尾空白。" } },
+        { "name": "placeholder", "type": "string", "default": "\"Ask anything…\"", "description": { "en": "Placeholder for an empty draft.", "zh": "草稿为空时的占位文字。" } },
+        { "name": "label", "type": "string", "default": "\"Message\"", "description": { "en": "Accessible name of the text field.", "zh": "文本框的无障碍名称。" } },
+        { "name": "leftSlot", "type": "node", "description": { "en": "Content at the start of the action row.", "zh": "操作行起始侧的内容。" } },
+        { "name": "rightSlot", "type": "node", "description": { "en": "Content before the built-in send button.", "zh": "内置发送按钮之前的内容。" } },
+        { "name": "disabled", "type": "boolean", "default": "false", "description": { "en": "Disables typing, sending and file drop.", "zh": "停用输入、发送和拖放。" } },
+        { "name": "minRows", "type": "number", "default": "1", "description": { "en": "Rows shown before the field grows.", "zh": "增高前显示的行数。" } },
+        { "name": "maxRows", "type": "number", "default": "8", "description": { "en": "Height cap in line heights; beyond it the field scrolls.", "zh": "以行高为单位的高度上限,超出后滚动。" } },
+        { "name": "clickToFocus", "type": "boolean", "default": "true", "description": { "en": "Clicking empty space in the composer focuses the field.", "zh": "点击输入框空白处即聚焦文本框。" } },
+        { "name": "sendLabel", "type": "string", "default": "\"Send\"", "description": { "en": "Accessible name of the send button.", "zh": "发送按钮的无障碍名称。" } },
+        { "name": "files", "type": "File[]", "description": { "en": "Controlled attachment list. Native targets use the library file type (name, size, modified time, MIME type, optional preview image).", "zh": "受控的附件列表。原生目标使用库内的文件类型(名称、大小、修改时间、MIME 类型、可选预览图)。" } },
+        { "name": "defaultFiles", "type": "File[]", "description": { "en": "Initial attachments when uncontrolled; also turns attachments on.", "zh": "非受控时的初始附件,同时启用附件功能。" } },
+        { "name": "onFilesChange", "type": "(files: File[]) => void", "description": { "en": "Fires when attachments are added or removed. Providing it turns attachments on.", "zh": "附件增删时触发。提供它即启用附件功能。" } },
+        { "name": "accept", "type": "string", "default": "\"image/png,image/jpeg,application/pdf\"", "description": { "en": "Comma-separated MIME types or extensions for the picker and file drop. Empty accepts anything.", "zh": "选择器与拖放接受的 MIME 类型或扩展名,逗号分隔;空串表示不限。" } },
+        { "name": "maxFiles", "type": "number", "description": { "en": "Maximum number of attachments; extras are discarded.", "zh": "附件数量上限,超出的丢弃。" } },
+        { "name": "filePreviewSize", "type": "number", "default": "80", "description": { "en": "Edge length of each attachment tile in pixels.", "zh": "附件缩略图边长(像素)。" } },
+        { "name": "status", "type": "\"idle\" | \"streaming\" | \"submitted\" | \"ready\" | \"error\"", "description": { "en": "State of the reply. While streaming or submitted the button stops or queues; the next queued message goes out when the reply ends. An error holds the queue.", "zh": "回复状态。streaming 或 submitted 时按钮变为停止或排队;回复结束后自动发出下一条排队消息;error 时队列暂停。" } },
+        { "name": "onStop", "type": "() => void", "description": { "en": "Fires when Stop is pressed.", "zh": "点停止时触发。" } },
+        { "name": "queue", "type": "QueuedMessage[]", "description": { "en": "Controlled list of waiting messages, next one first. Each is { id, text, files }.", "zh": "受控的排队消息,队首在前。每项为 { id, text, files }。" } },
+        { "name": "defaultQueue", "type": "QueuedMessage[]", "description": { "en": "Initial queue when uncontrolled.", "zh": "非受控时的初始队列。" } },
+        { "name": "onQueueChange", "type": "(queue: QueuedMessage[]) => void", "description": { "en": "Fires on enqueue, edit, remove, reorder and dispatch.", "zh": "入队、编辑、移除、重排和出队时触发。" } },
+        { "name": "showQueue", "type": "boolean", "default": "true", "description": { "en": "Show the built-in queue rows above the field. Turn off to render a QueuedStack or your own list.", "zh": "在文本框上方显示内置队列行。关闭后可改用 QueuedStack 或自绘列表。" } },
+        { "name": "history", "type": "string[]", "default": "[]", "description": { "en": "Sent messages, oldest first, recalled with the up and down arrows.", "zh": "已发送消息(旧到新),用上下方向键回溯。" } },
+        { "name": "placeholderSuggestion", "type": "string", "description": { "en": "A suggested prompt shown as the placeholder with a Tab keycap; Tab fills it in.", "zh": "以占位形式显示的建议提示,带 Tab 键帽,按 Tab 填入。" } },
+        { "name": "suggestions", "type": "string[]", "description": { "en": "Prompts listed below the action row while the draft is empty.", "zh": "草稿为空时列在操作行下方的建议提示。" } }
+      ]
+    },
+    {
+      "name": "InputMessageAttach",
+      "props": [
+        { "name": "accept", "type": "string", "description": { "en": "Narrows the accepted types for this picker only.", "zh": "仅收窄这次选择器接受的类型。" } },
+        { "name": "label", "type": "string", "default": "\"Attach files\"", "description": { "en": "Accessible name and tooltip.", "zh": "无障碍名称与提示文字。" } },
+        { "name": "children", "type": "node", "description": { "en": "Icon of the ghost button; a plus by default.", "zh": "幽灵按钮内的图标,默认加号。" } }
+      ]
+    },
+    {
+      "name": "FileThumbnail",
+      "props": [
+        { "name": "file", "type": "File | { url: string, mediaType: string, filename?: string }", "description": { "en": "A local file or a remote one.", "zh": "本地文件或远程文件。" } },
+        { "name": "size", "type": "number", "description": { "en": "Edge length in pixels.", "zh": "边长(像素)。" } },
+        { "name": "radius", "type": "number", "description": { "en": "Corner radius for a known nested inset.", "zh": "嵌套场景下指定圆角。" } }
+      ]
+    },
+    {
+      "name": "QueuedStack",
+      "props": [
+        { "name": "queue", "type": "QueuedMessage[]", "description": { "en": "Waiting messages, next one first.", "zh": "排队消息,队首在前。" } },
+        { "name": "onQueueChange", "type": "(queue: QueuedMessage[]) => void", "description": { "en": "Fires while cards are reordered.", "zh": "重排卡片时触发。" } },
+        { "name": "onEdit", "type": "(item: QueuedMessage) => void", "description": { "en": "Move a card back into the composer.", "zh": "把卡片放回输入框编辑。" } },
+        { "name": "onRemove", "type": "(item: QueuedMessage) => void", "description": { "en": "Discard a card.", "zh": "丢弃卡片。" } },
+        { "name": "bottom", "type": "number", "default": "0", "description": { "en": "Offset from the container bottom, usually composer height plus 8.", "zh": "距容器底部的偏移,一般为输入框高度加 8。" } },
+        { "name": "morphToMessage", "type": "boolean", "default": "false", "description": { "en": "A dispatched text-only card turns into its sent bubble.", "zh": "出队的纯文字卡片过渡成对应的已发气泡。" } }
+      ]
+    },
+    {
+      "name": "MessageScroller",
+      "props": [
+        { "name": "autoScroll", "type": "boolean", "default": "true", "description": { "en": "Keep the end in view while the reader is there.", "zh": "读者停在末尾时持续跟随新内容。" } },
+        { "name": "peek", "type": "number", "default": "16", "description": { "en": "Pixels of the previous message left visible above an anchored row.", "zh": "锚点行上方保留的上一条消息像素数。" } },
+        { "name": "label", "type": "string", "default": "\"Conversation\"", "description": { "en": "Accessible name of the scrolling region.", "zh": "滚动区域的无障碍名称。" } },
+        { "name": "onAtEndChange", "type": "(atEnd: boolean) => void", "description": { "en": "Reports whether the view is within 24px of the end. The instance also exposes scrollToEnd().", "zh": "报告视图是否在距末尾 24px 以内。组件实例另提供 scrollToEnd()。" } },
+        { "name": "children", "type": "node", "description": { "en": "A content column and optionally the back-to-end button.", "zh": "内容列,可再加回到底部按钮。" } }
+      ]
+    },
+    {
+      "name": "MessageScrollerContent",
+      "props": [
+        { "name": "busy", "type": "boolean", "default": "false", "description": { "en": "Marks the log busy while a reply streams so it is read once complete.", "zh": "回复流式到达时标记忙碌,读屏在完成后整条朗读。" } },
+        { "name": "children", "type": "node", "description": { "en": "Transcript rows.", "zh": "对话行。" } }
+      ]
+    },
+    {
+      "name": "MessageScrollerItem",
+      "props": [
+        { "name": "anchor", "type": "boolean", "default": "false", "description": { "en": "Marks a turn start; a newly added one glides to the top.", "zh": "标记一轮对话的开头;新出现时滑到视图顶部。" } },
+        { "name": "children", "type": "node", "description": { "en": "Row content.", "zh": "行内容。" } }
+      ]
+    },
+    {
+      "name": "MessageScrollerButton",
+      "props": [
+        { "name": "label", "type": "string", "default": "\"Scroll to latest\"", "description": { "en": "Accessible name. The button exists only while away from the end.", "zh": "无障碍名称。按钮仅在离开末尾时存在。" } }
+      ]
+    }
+  ],
+  "demos": [
+    { "id": "basic", "title": { "en": "Basic", "zh": "基本用法" }, "description": { "en": "A controlled composer that reports what you send.", "zh": "受控输入框,记录发送内容。" }, "height": 280 },
+    { "id": "suggestions", "title": { "en": "Suggestions", "zh": "建议提示" }, "description": { "en": "Tab fills the placeholder prompt; arrow keys walk the list below.", "zh": "按 Tab 填入占位建议,用方向键浏览下方列表。" }, "height": 360 },
+    { "id": "attachments", "title": { "en": "Attachments", "zh": "附件" }, "description": { "en": "A photo and a PDF are attached; sending moves them into the transcript. Includes a reset.", "zh": "预置一张照片和一份 PDF,发送后进入对话区;可重置。" }, "height": 440 },
+    { "id": "queued-messages", "title": { "en": "Queued messages", "zh": "消息排队" }, "description": { "en": "Messages sent during a reply stack above the composer and go out in order. Playback can be paused and reset.", "zh": "回复期间发送的消息叠在输入框上方并依次发出;回放可暂停和重置。" }, "height": 440 },
+    { "id": "transcript", "title": { "en": "Transcript", "zh": "对话区滚动" }, "description": { "en": "Your message glides to the top, the reply grows under it, and scrolling up lets go.", "zh": "发出的消息滑到顶部,回复在下方增长,向上滚动即停止跟随。" }, "height": 500 },
+    { "id": "left-slot", "title": { "en": "Start slot", "zh": "左侧插槽" }, "description": { "en": "An attach button on the start side.", "zh": "起始侧放一个附件按钮。" }, "height": 280 },
+    { "id": "right-slot", "title": { "en": "End slot", "zh": "右侧插槽" }, "description": { "en": "A model picker button next to send.", "zh": "发送按钮旁放模型选择按钮。" }, "height": 280 },
+    { "id": "send-handler", "title": { "en": "Send handler", "zh": "发送处理" }, "description": { "en": "Sent messages appear above the composer and can be cleared.", "zh": "发出的消息显示在输入框上方,可清空。" }, "height": 280 },
+    { "id": "disabled", "title": { "en": "Disabled", "zh": "禁用" }, "description": { "en": "A composer that cannot be edited or sent.", "zh": "不可编辑、不可发送的输入框。" }, "height": 280 }
+  ],
+  "playground": [
+    { "prop": "suggestion", "label": { "en": "Tab suggestion", "zh": "Tab 建议" }, "control": "switch", "default": true },
+    { "prop": "suggestions", "label": { "en": "Suggestion list", "zh": "建议列表" }, "control": "switch", "default": true },
+    { "prop": "history", "label": { "en": "History recall", "zh": "历史回溯" }, "control": "switch", "default": true },
+    { "prop": "attachments", "label": { "en": "Attachments", "zh": "预置附件" }, "control": "switch", "default": false },
+    { "prop": "minRows", "label": { "en": "Min rows", "zh": "最少行数" }, "control": "number", "default": 1 },
+    { "prop": "maxRows", "label": { "en": "Max rows", "zh": "最多行数" }, "control": "number", "default": 8 },
+    { "prop": "placeholder", "label": { "en": "Placeholder", "zh": "占位文字" }, "control": "text", "default": "Ask anything…" },
+    { "prop": "disabled", "label": { "en": "Disabled", "zh": "禁用" }, "control": "switch", "default": false },
+    { "prop": "leftSlot", "label": { "en": "Start slot", "zh": "左侧插槽" }, "control": "switch", "default": true },
+    { "prop": "rightSlot", "label": { "en": "End slot", "zh": "右侧插槽" }, "control": "switch", "default": false },
+    { "prop": "status", "label": { "en": "Queue status", "zh": "排队状态" }, "control": "select", "options": ["off", "idle", "streaming"], "default": "off" }
+  ],
+  "showcase": { "demo": "suggestions", "span": 2 }
+}

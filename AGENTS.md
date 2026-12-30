@@ -1,6 +1,7 @@
 # Zerx UI
 
-跨框架组件库,由图标库 Zerx Icons 扩展而来。目前只有图标与特效,组件尚未建立。图标部分:一份图标源,编译到 Web、NSH(nsh.dev)、StencilKit(tern 自研)、gpui / gpui-kit。后续支持 3D 图标。
+跨框架组件库,由图标库 Zerx Icons 扩展而来,包含组件、图标与特效。组件支持 React、Vue、Svelte、Solid、gpui-kit、NSH 与 Brayer。图标部分:一份图标源,编译到 Web、NSH(nsh.dev)、StencilKit(tern 自研)、gpui / gpui-kit。后续支持 3D 图标。
+组件的目录、契约、示例与预览协议见 `docs/components.md`;改组件、示例应用或官网组件页前先读它。
 选型依据、各框架限制与路线图见 `docs/architecture.md`;改源格式、IR 或后端前先读它。
 特效(粒子、光、材质)的源格式、设计规则与各目标的限制见 `docs/effects.md`;改 `effects/` 前先读它。
 组件的交互手感、决定权边界、开发流程与验收见 `docs/component-design.md`;写组件、交互原语或动效 token 前先读它。操作流程见 `.omp/rules/component-design.md`(omp:`rule://component-design`)。
@@ -8,7 +9,7 @@
 
 ## 当前状态
 
-已有:128 个图标(文件类型、下载状态与设备,四种风格,全部带动画)、10 个状态徽标(`badges.json`)、29 个特效(`effects/`,Web、NSH、gpui 与 Brayer)、解析校验与 IR(`compiler/`)、FluxDown 图标包(`packages/fluxdown/`)、Web 包(`packages/` 下的 `core`、`react`、`vue`、`svelte`、`solid`、`svg`)、NSH(`crates/nsh/`)、gpui 与 gpui-kit(`crates/gpui/`)、Brayer(`crates/brayer/`)、示例(`examples/`)、官网(`site/`)。StencilKit 后端尚未建立,下文对应的目录和包名是约定。
+已有:129 个图标(文件类型、下载状态与设备,四种风格,全部带动画)、10 个状态徽标(`badges.json`)、29 个特效(`effects/`,Web、NSH、gpui 与 Brayer)、解析校验与 IR(`compiler/`)、FluxDown 图标包(`packages/fluxdown/`)、Web 包(`packages/` 下的 `core`、`react`、`vue`、`svelte`、`solid`、`svg`)、NSH(`crates/nsh/`)、gpui 与 gpui-kit(`crates/gpui/`)、Brayer(`crates/brayer/`)、示例(`examples/`)、官网(`site/`)、组件(规格 `components/`,Web 行为与样式 `packages/ui-core`,适配包 `packages/ui-{react,vue,svelte,solid}`,原生实现 `crates/ui-{gpui,nsh,brayer}`,示例应用 `examples/ui-*`)。各框架已有哪些组件以官网 Frameworks 页为准,它读示例的登记表生成。StencilKit 后端尚未建立,下文对应的目录和包名是约定。
 
 仓库 `github.com/zerx-lab/zerx-ui`,许可证 Apache-2.0;官网 <https://ui.zerx.dev>,旧域名 `icons.zerx.dev` 指向同一站点;Cloudflare Pages 项目仍叫 `zerx-icons`(项目名不能改)。**所有包都没有发布**,写安装说明时用本地路径(见 `site/frameworks.ts`),不写 `npm i @zerx-icons/…` 或 `cargo add zerx-icons-nsh`。
 
@@ -19,9 +20,16 @@
 |`bun run check`|类型检查、校验设计规范,并比对生成物是否与源一致|
 | `bun run pack` | 把 Web 包打成 `dist/<name>.tgz`,供其他项目从本地安装 |
 | `bun run preview` | 启动官网;图标源在启动时读入,改动后需重启 |
-| `bun run build:site` | 构建官网到 `site/dist` |
+|`bun run check:ui`|组件包与 Web 示例的类型检查|
+|`bun run build:site`|构建 4 个 Web 预览和官网到 `site/dist`;加 `--all` 时要求 3 个原生预览也已构建|
+|`bun examples/ui-<gpui\|nsh\|brayer>/build.ts`|把原生示例编译成官网嵌入用的 wasm|
 |`bun run readme`|从图标源重新生成 README 配图(`docs/assets`)与图标数量|
 |`bun run sheet <name…>`|生成评审对照图 `dist/sheet/<name>.png`:四种风格、四个尺寸、深浅色,与基准和同分类图标并排|
+
+## 官网部署
+
+- 组件预览都是真实组件:Web 目标直接挂进页面,原生目标编译成 wasm 放进 iframe。单个文件不能超过 25 MiB(Cloudflare Pages 的上限),各 `build.ts` 会检查。
+- `.github/workflows/site.yml` 构建全部 7 个目标并发布,需要仓库密钥 `CLOUDFLARE_API_TOKEN` 与 `CLOUDFLARE_ACCOUNT_ID`。Cloudflare 自己的 git 构建没有 Rust 工具链,只发布 Web 预览,原生目标显示"暂无"。
 
 ## 自动维护
 

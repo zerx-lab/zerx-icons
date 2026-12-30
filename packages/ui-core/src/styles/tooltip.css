@@ -1,0 +1,117 @@
+/* 依赖 base.css。手感记录见 components/tooltip/craft.md。 */
+@import "./kbd.css";
+
+/* 定位层。默认不接指针:组内气泡和 hoverable={false} 不能挡住下面的目标。 */
+.zx-tooltip[data-part="positioner"] {
+  z-index: var(--zx-z-tooltip);
+  width: max-content;
+  pointer-events: none;
+}
+
+.zx-tooltip[data-part="positioner"][data-hoverable][data-state="open"] {
+  pointer-events: auto;
+}
+
+/* 盖住与触发器之间的缝,指针移向气泡时不会中途离开。 */
+.zx-tooltip[data-part="positioner"][data-hoverable]::after {
+  content: "";
+  position: absolute;
+}
+.zx-tooltip[data-part="positioner"][data-hoverable][data-side="top"]::after {
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: var(--zx-tooltip-gap);
+}
+.zx-tooltip[data-part="positioner"][data-hoverable][data-side="bottom"]::after {
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: var(--zx-tooltip-gap);
+}
+.zx-tooltip[data-part="positioner"][data-hoverable][data-side="left"]::after {
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: var(--zx-tooltip-gap);
+}
+.zx-tooltip[data-part="positioner"][data-hoverable][data-side="right"]::after {
+  top: 0;
+  right: 100%;
+  bottom: 0;
+  width: var(--zx-tooltip-gap);
+}
+
+.zx-tooltip[data-part="content"] {
+  position: relative;
+  color: var(--zx-background);
+  font-family: var(--zx-font-sans);
+  font-size: var(--zx-fs-caption);
+  line-height: var(--zx-lh-caption);
+  font-weight: var(--zx-fw-normal);
+  font-variation-settings: "opsz" var(--zx-opsz-normal);
+}
+
+/* 反色底块单独一层,组内滑动时只改它的位置和尺寸。用 top/left 而不是 inset,RTL 下宽度动画才对。 */
+.zx-tooltip[data-part="content"] > [data-part="bubble"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--zx-radius-item);
+  background: var(--zx-foreground);
+}
+
+.zx-tooltip[data-part="content"] [data-part="label"] {
+  position: relative;
+  padding: 4px 8px;
+}
+
+.zx-tooltip[data-part="content"] [data-part="label"][data-shortcut] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 键帽不撑高气泡。 */
+.zx-tooltip[data-part="content"] [data-part="label"] > .zx-kbd-group {
+  margin-block: -5px;
+}
+
+@supports (text-box: trim-both cap alphabetic) {
+  .zx-tooltip[data-part="content"] [data-part="label"] {
+    padding-block: 8px;
+  }
+  .zx-tooltip[data-part="content"] [data-part="label"]:not([data-shortcut]),
+  .zx-tooltip[data-part="content"] [data-part="label"] > [data-part="text"] {
+    text-box: trim-both cap alphabetic;
+  }
+}
+
+/* 两行保持块级排版,首尾行的裁剪才能传进来。 */
+.zx-tooltip[data-part="content"] [data-part="rich"],
+.zx-tooltip[data-part="content"] [data-part="rich"] > * {
+  display: block;
+}
+.zx-tooltip[data-part="content"] [data-part="rich"] > :first-child {
+  font-weight: var(--zx-fw-semibold);
+  font-variation-settings: "opsz" var(--zx-opsz-semibold);
+}
+.zx-tooltip[data-part="content"] [data-part="rich"] > :nth-child(2) {
+  color: var(--zx-muted-foreground);
+}
+
+/* 组内交接时的旧文字:叠在中心,不占位。 */
+.zx-tooltip[data-part="content"] > [data-part="previous"] {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+.zx-tooltip[data-part="content"] > [data-part="previous"] > [data-part="label"] {
+  flex-shrink: 0;
+  width: max-content;
+}

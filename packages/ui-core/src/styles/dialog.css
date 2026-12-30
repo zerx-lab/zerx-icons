@@ -1,0 +1,305 @@
+/* 依赖 base.css。手感记录见 components/dialog/craft.md。 */
+
+/* 宽度没有对应的 token;和 token 一样按最近的 data-zx-size 继承。 */
+:root,
+[data-zx-size="default"] {
+  --zx-dialog-sm: 400px;
+  --zx-dialog-lg: 540px;
+  --zx-dialog-xl: 880px;
+}
+
+[data-zx-size="compact"] {
+  --zx-dialog-sm: 360px;
+  --zx-dialog-lg: 480px;
+  --zx-dialog-xl: 800px;
+}
+
+/* 部件的默认值用 :where 写成零特异性,使用者的类名能直接覆盖。 */
+
+/* ── 触发器与关闭(不传 asChild 时) ── */
+:where(.zx-dialog[data-part="trigger"], .zx-dialog[data-part="dismiss"]) {
+  cursor: pointer;
+}
+
+/* ── 遮罩 ── */
+:where(.zx-dialog[data-part="scrim"]) {
+  position: fixed;
+  inset: 0;
+  z-index: var(--zx-z-overlay);
+  background: light-dark(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.8));
+}
+
+/* 遮罩上的滚轮与触摸不带动背后的页面(iOS 不认根元素的 overflow)。 */
+:where(.zx-dialog[data-part="scrim"][data-modal]) {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  touch-action: none;
+}
+
+/* 内层不再压暗一次,但仍要挡住外层面板。 */
+.zx-dialog[data-part="scrim"][data-nested] {
+  z-index: var(--zx-z-modal);
+  background: transparent;
+}
+
+/* ── 面板 ── */
+:where(.zx-dialog[data-part="content"]) {
+  position: fixed;
+  inset: 0;
+  z-index: var(--zx-z-modal);
+  margin: auto;
+  width: calc(100% - 2rem);
+  max-width: var(--zx-dialog-sm);
+  height: fit-content;
+  padding: 24px;
+  border-radius: var(--zx-radius-container);
+  color: var(--zx-foreground);
+  font-family: var(--zx-font-sans);
+  outline: none;
+  overscroll-behavior: contain;
+}
+
+:where(.zx-dialog[data-part="content"][data-size="lg"]) {
+  max-width: var(--zx-dialog-lg);
+}
+:where(.zx-dialog[data-part="content"][data-size="xl"]) {
+  max-width: var(--zx-dialog-xl);
+}
+
+:where(.zx-dialog[data-part="content"][data-position="top"]) {
+  top: 12dvh;
+  bottom: auto;
+  margin-block: 0;
+}
+
+.zx-dialog[data-part][data-contained] {
+  position: absolute;
+}
+
+:where(.zx-dialog[data-part="content"][data-surface="5"]) {
+  background: var(--zx-surface-5);
+  box-shadow: var(--zx-shadow-5);
+}
+:where(.zx-dialog[data-part="content"][data-surface="6"]) {
+  background: var(--zx-surface-6);
+  box-shadow: var(--zx-shadow-6);
+}
+:where(.zx-dialog[data-part="content"][data-surface="7"]) {
+  background: var(--zx-surface-7);
+  box-shadow: var(--zx-shadow-7);
+}
+:where(.zx-dialog[data-part="content"][data-surface="8"]) {
+  background: var(--zx-surface-8);
+  box-shadow: var(--zx-shadow-8);
+}
+
+/* 关闭的那一帧起就不再接指针,退场的节点不挡下面的页面。 */
+.zx-dialog[data-part][data-state="closed"] {
+  pointer-events: none;
+}
+
+/* ── 面板里的部件 ── */
+:where(.zx-dialog[data-part="header"]) {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+:where(.zx-dialog[data-part="title"]) {
+  color: var(--zx-foreground);
+  font-size: var(--zx-fs-title);
+  line-height: var(--zx-lh-title);
+  font-weight: var(--zx-fw-semibold);
+  font-variation-settings: "opsz" var(--zx-opsz-semibold);
+  overflow-wrap: break-word;
+}
+
+:where(.zx-dialog[data-part="description"]) {
+  color: var(--zx-muted-foreground);
+  font-size: var(--zx-fs-body);
+  line-height: var(--zx-lh-body);
+  font-weight: var(--zx-fw-normal);
+  font-variation-settings: "opsz" var(--zx-opsz-normal);
+}
+
+:where(.zx-dialog[data-part="footer"]) {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.zx-dialog[data-part="content"] > .zx-dialog[data-part="close"] {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+}
+
+.zx-dialog.zx-dialog-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:where(.zx-dialog[data-part="scroll"]) {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* ── 只滚字段 ── */
+.zx-dialog.zx-dialog-scrollable {
+  display: flex;
+  flex-direction: column;
+  max-height: min(720px, 100dvh - 4rem);
+  padding: 0;
+}
+
+.zx-dialog-scrollable .zx-dialog[data-part="form"] {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* 滚动区留 2px 给焦点框;上下外边距和左右各让出这 2px,视觉间距仍是 16 / 24。 */
+.zx-dialog-scrollable .zx-dialog[data-part="header"] {
+  margin-bottom: 14px;
+  padding: 24px 24px 0;
+}
+.zx-dialog-scrollable .zx-dialog[data-part="scroll"] {
+  flex: 1 1 auto;
+  margin-inline: 22px;
+  padding: 2px;
+}
+.zx-dialog-scrollable .zx-dialog[data-part="footer"] {
+  margin-top: 22px;
+  padding: 0 24px 24px;
+}
+
+/* ── 设置对话框 ── */
+.zx-dialog.zx-dialog-settings {
+  display: flex;
+  height: min(640px, 100dvh - 4rem);
+  padding: 0;
+  overflow: hidden;
+}
+
+.zx-dialog[data-part="settings-aside"] {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 13rem;
+  min-height: 0;
+  background: rgb(var(--zx-overlay) / 0.03);
+}
+
+.zx-dialog[data-part="settings-aside-header"] {
+  padding: 20px 16px 8px;
+}
+
+/* 栏里的标题不抢导航。 */
+.zx-dialog[data-part="settings-aside-header"] > .zx-dialog[data-part="title"],
+.zx-dialog[data-part="settings-heading"],
+.zx-dialog[data-part="settings-narrow"] > h2 {
+  font-weight: var(--zx-fw-normal);
+  font-variation-settings: "opsz" var(--zx-opsz-normal);
+}
+
+.zx-dialog[data-part="settings-main"] {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* 行尾多让出一截给关闭按钮。 */
+.zx-dialog[data-part="settings-header"] {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 4px;
+  padding-block: 20px 16px;
+  padding-inline: 24px 48px;
+}
+
+.zx-dialog[data-part="settings-heading"] {
+  font-size: var(--zx-fs-title);
+  line-height: var(--zx-lh-title);
+}
+
+.zx-dialog[data-part="settings-subheading"] {
+  color: var(--zx-muted-foreground);
+  font-size: var(--zx-fs-body);
+  line-height: var(--zx-lh-body);
+}
+
+.zx-dialog-settings .zx-dialog[data-part="scroll"] {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+  padding: 0 24px 24px;
+}
+
+/* 滚动区是纵向 flex:分组保持内容高度,超出时滚动而不是被压扁。 */
+.zx-dialog-settings .zx-dialog[data-part="scroll"] > * {
+  flex-shrink: 0;
+}
+
+.zx-dialog[data-part="settings-row"] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--zx-border);
+}
+
+.zx-dialog[data-part="settings-row"]:last-child {
+  border-bottom: 0;
+}
+
+.zx-dialog[data-part="settings-row-text"] {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.zx-dialog[data-part="settings-label"] {
+  font-size: var(--zx-fs-body);
+  line-height: var(--zx-lh-body);
+}
+
+.zx-dialog[data-part="settings-description"] {
+  color: var(--zx-muted-foreground);
+  font-size: var(--zx-fs-caption);
+  line-height: var(--zx-lh-caption);
+}
+
+.zx-dialog[data-part="settings-narrow"] {
+  display: none;
+}
+
+.zx-dialog[data-part="settings-narrow"] > h2 {
+  margin: 0 0 12px;
+  font-size: var(--zx-fs-title);
+  line-height: var(--zx-lh-title);
+}
+
+@media (width < 640px) {
+  .zx-dialog[data-part="settings-aside"],
+  .zx-dialog[data-part="settings-heading"],
+  .zx-dialog[data-part="settings-subheading"] {
+    display: none;
+  }
+  .zx-dialog[data-part="settings-narrow"] {
+    display: block;
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "title": "InputCopy",
+  "group": "input",
+  "description": {
+    "en": "Shows a read-only value and copies it when the row is clicked, confirming in place.",
+    "zh": "展示只读的值,点击整行即复制,并在原地给出反馈。"
+  },
+  "parts": [
+    {
+      "name": "InputCopy",
+      "props": [
+        { "name": "value", "type": "string", "description": { "en": "The text shown and copied.", "zh": "展示并复制的文本。" } },
+        { "name": "label", "type": "string", "description": { "en": "Optional label above the row.", "zh": "行上方的可选标签。" } },
+        { "name": "variant", "type": "\"icon\" | \"button\"", "default": "\"icon\"", "description": { "en": "A copy icon with a tooltip, or an icon with a visible Copy label.", "zh": "带 tooltip 的复制图标,或图标加可见的 Copy 文字。" } },
+        { "name": "align", "type": "\"right\" | \"left\"", "default": "\"right\"", "description": { "en": "Which end of the row holds the copy action.", "zh": "复制操作放在行的哪一端。" } },
+        { "name": "onCopy", "type": "() => void", "description": { "en": "Called after the value reaches the clipboard.", "zh": "值写入剪贴板后调用。" } },
+        { "name": "disabled", "type": "boolean", "default": "false", "description": { "en": "Dims the component and blocks copying.", "zh": "变淡并禁止复制。" } },
+        { "name": "size", "type": "\"default\" | \"compact\"", "description": { "en": "Fixes the size step. Without it the surrounding size setting applies.", "zh": "固定尺寸档。不传则跟随外层设置。" } }
+      ]
+    }
+  ],
+  "demos": [
+    { "id": "basic", "title": { "en": "Basic", "zh": "基本用法" }, "description": { "en": "A long install command, truncated but copied in full.", "zh": "很长的安装命令,显示时截断,复制完整内容。" }, "height": 160 },
+    { "id": "with-label", "title": { "en": "With Label", "zh": "带标签" }, "description": { "en": "A label that also becomes part of the button's accessible name.", "zh": "标签同时进入按钮的无障碍名称。" }, "height": 180 },
+    { "id": "button-variant", "title": { "en": "Button Variant", "zh": "按钮样式" }, "description": { "en": "A visible Copy label that turns into Copied without changing width.", "zh": "可见的 Copy 文字切换为 Copied 时宽度不变。" }, "height": 160 },
+    { "id": "left-aligned", "title": { "en": "Left Aligned", "zh": "操作在左" }, "description": { "en": "Both variants with the action before the value.", "zh": "两种样式,操作放在值前面。" }, "height": 200 },
+    { "id": "disabled", "title": { "en": "Disabled", "zh": "禁用" }, "description": { "en": "A dimmed invite code that cannot be copied.", "zh": "变淡且不可复制的邀请码。" }, "height": 180 },
+    { "id": "copy-callback", "title": { "en": "Copy Callback", "zh": "复制回调" }, "description": { "en": "Counts successful copies through onCopy.", "zh": "用 onCopy 统计成功复制次数。" }, "height": 200 }
+  ],
+  "playground": [
+    { "prop": "value", "label": { "en": "Value", "zh": "值" }, "control": "text", "default": "npm install @zerx-ui/react" },
+    { "prop": "label", "label": { "en": "Label", "zh": "标签" }, "control": "text", "default": "Install command" },
+    { "prop": "variant", "label": { "en": "Variant", "zh": "样式" }, "control": "select", "options": ["icon", "button"], "default": "icon" },
+    { "prop": "align", "label": { "en": "Align", "zh": "操作位置" }, "control": "select", "options": ["right", "left"], "default": "right" },
+    { "prop": "size", "label": { "en": "Size", "zh": "尺寸" }, "control": "select", "options": ["default", "compact"], "default": "default" },
+    { "prop": "disabled", "label": { "en": "Disabled", "zh": "禁用" }, "control": "switch", "default": false }
+  ],
+  "showcase": { "demo": "with-label", "span": 1 }
+}

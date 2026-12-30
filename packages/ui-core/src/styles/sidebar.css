@@ -1,0 +1,1139 @@
+/* 依赖 base.css。手感记录见 components/sidebar/craft.md。 */
+
+/* 行高没有对应的 token。 */
+:root,
+[data-zx-size="default"] {
+  --zx-sidebar-row: 32px;
+  --zx-sidebar-sub-row: 28px;
+  --zx-sidebar-input: 32px;
+  --zx-sidebar-icon: 16px;
+}
+[data-zx-size="compact"] {
+  --zx-sidebar-row: 28px;
+  --zx-sidebar-sub-row: 24px;
+  --zx-sidebar-input: 28px;
+  --zx-sidebar-icon: 14px;
+}
+
+.zx-sidebar {
+  box-sizing: border-box;
+}
+.zx-sidebar[data-surface="2"] {
+  --zx-sidebar-surface: var(--zx-surface-2);
+}
+.zx-sidebar[data-surface="3"] {
+  --zx-sidebar-surface: var(--zx-surface-3);
+}
+.zx-sidebar[data-surface="4"] {
+  --zx-sidebar-surface: var(--zx-surface-4);
+}
+.zx-sidebar[data-surface="5"] {
+  --zx-sidebar-surface: var(--zx-surface-5);
+}
+.zx-sidebar[data-surface="6"] {
+  --zx-sidebar-surface: var(--zx-surface-6);
+}
+.zx-sidebar[data-surface="7"] {
+  --zx-sidebar-surface: var(--zx-surface-7);
+}
+.zx-sidebar[data-surface="8"] {
+  --zx-sidebar-surface: var(--zx-surface-8);
+}
+.zx-sidebar[data-part="provider"],
+.zx-sidebar[data-part="drawer"] {
+  font-family: var(--zx-font-sans);
+  font-size: var(--zx-fs-body);
+  line-height: var(--zx-lh-body);
+  color: var(--zx-foreground);
+}
+
+/* ── Provider 与主内容 ─────────────────────────────────────── */
+
+.zx-sidebar[data-part="provider"] {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: var(--sidebar-height, 100svh);
+  overflow-x: clip;
+}
+/* `side` 是物理侧。 */
+.zx-sidebar[data-part="provider"]:dir(rtl) {
+  flex-direction: row-reverse;
+}
+.zx-sidebar[data-part="inset"] {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.zx-sidebar[data-part="provider"]:has(> [data-part="root"][data-variant="inset"]) > [data-part="inset"] {
+  margin: 8px;
+  overflow: clip;
+  border-radius: var(--zx-radius-container);
+  background: var(--zx-surface-2);
+  box-shadow: var(--zx-shadow-2);
+  transition: margin var(--zx-enter-fast);
+}
+.zx-sidebar[data-part="provider"]:has(> [data-variant="inset"][data-side="left"][data-state="expanded"]) > [data-part="inset"] {
+  margin-left: 0;
+}
+.zx-sidebar[data-part="provider"]:has(> [data-variant="inset"][data-side="right"][data-state="expanded"]) > [data-part="inset"] {
+  margin-right: 0;
+}
+
+/* ── 桌面列 ────────────────────────────────────────────────── */
+
+.zx-sidebar[data-part="root"] {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  flex: none;
+  width: var(--sidebar-width);
+  height: var(--sidebar-height, 100svh);
+  z-index: var(--zx-z-sticky);
+}
+.zx-sidebar[data-part="root"][data-side="right"] {
+  order: 1;
+}
+.zx-sidebar[data-part="root"][data-state="collapsed"] {
+  width: 0;
+}
+.zx-sidebar[data-part="root"][data-collapsible="none"] {
+  position: relative;
+  align-self: stretch;
+  height: var(--sidebar-height, auto);
+  z-index: auto;
+}
+.zx-sidebar[data-part="root"] > [data-part="clip"] {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+.zx-sidebar[data-part="root"][data-peek] > [data-part="clip"] {
+  overflow: visible;
+}
+.zx-sidebar[data-part="root"] > [data-part="clip"] > [data-part="panel"] {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-width);
+  min-height: 0;
+}
+.zx-sidebar[data-part="root"][data-side="right"] > [data-part="clip"] > [data-part="panel"] {
+  right: auto;
+  left: 0;
+}
+.zx-sidebar[data-part="root"][data-collapsible="none"] > [data-part="clip"] > [data-part="panel"] {
+  right: 0;
+  left: 0;
+}
+.zx-sidebar[data-part="card"] {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.zx-sidebar[data-variant="sidebar"][data-bordered][data-side="left"] > [data-part="clip"] > [data-part="panel"] {
+  border-right: 1px solid var(--zx-border);
+}
+.zx-sidebar[data-variant="sidebar"][data-bordered][data-side="right"] > [data-part="clip"] > [data-part="panel"] {
+  border-left: 1px solid var(--zx-border);
+}
+.zx-sidebar[data-variant="floating"] > [data-part="clip"] > [data-part="panel"] {
+  padding: 8px;
+}
+.zx-sidebar[data-variant="floating"] > [data-part="clip"] > [data-part="panel"] > [data-part="card"] {
+  border-radius: var(--zx-radius-container);
+  background: var(--zx-sidebar-surface);
+  box-shadow: var(--zx-shadow-3);
+}
+.zx-sidebar[data-variant="inset"] > [data-part="clip"] > [data-part="panel"] {
+  padding: 8px 0;
+}
+
+/* 浮层:从边缘浮出;固定展开途中(pinning)只保持贴外缘、不裁切。 */
+.zx-sidebar[data-part="root"]:is([data-peek="open"], [data-peek="closing"]) {
+  z-index: var(--zx-z-modal);
+}
+.zx-sidebar[data-part="root"][data-peek][data-side="left"] > [data-part="clip"] > [data-part="panel"] {
+  right: auto;
+  left: 0;
+}
+.zx-sidebar[data-part="root"][data-peek][data-side="right"] > [data-part="clip"] > [data-part="panel"] {
+  right: 0;
+  left: auto;
+}
+.zx-sidebar[data-part="root"]:is([data-peek="open"], [data-peek="closing"]) > [data-part="clip"] > [data-part="panel"] {
+  top: 8px;
+  bottom: 8px;
+  width: calc(var(--sidebar-width) - 8px);
+  padding: 0;
+  border: 0;
+}
+.zx-sidebar[data-part="root"][data-variant="floating"]:is([data-peek="open"], [data-peek="closing"])[data-side="left"]
+  > [data-part="clip"]
+  > [data-part="panel"] {
+  left: 8px;
+  width: calc(var(--sidebar-width) - 16px);
+}
+.zx-sidebar[data-part="root"][data-variant="floating"]:is([data-peek="open"], [data-peek="closing"])[data-side="right"]
+  > [data-part="clip"]
+  > [data-part="panel"] {
+  right: 8px;
+  width: calc(var(--sidebar-width) - 16px);
+}
+.zx-sidebar[data-part="root"]:is([data-peek="open"], [data-peek="closing"])
+  > [data-part="clip"]
+  > [data-part="panel"]
+  > [data-part="card"] {
+  overflow: clip;
+  border-radius: var(--zx-radius-container);
+  background: var(--zx-sidebar-surface);
+  box-shadow: var(--zx-shadow-3);
+}
+
+/* ── 窄边条与拖动条 ────────────────────────────────────────── */
+
+.zx-sidebar[data-part="peek-edge"] {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+.zx-sidebar[data-side="right"] > [data-part="peek-edge"] {
+  right: 0;
+  left: auto;
+}
+.zx-sidebar[data-state="expanded"] > [data-part="peek-edge"] {
+  display: none;
+}
+.zx-sidebar[data-part="peek-edge"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: var(--zx-border);
+  opacity: 0;
+  transition: opacity var(--zx-enter-fast);
+}
+.zx-sidebar[data-side="right"] > [data-part="peek-edge"]::after {
+  right: 0;
+  left: auto;
+}
+.zx-sidebar[data-part="peek-edge"]:is(:hover, :focus-visible)::after {
+  opacity: 1;
+}
+
+.zx-sidebar[data-part="rail"] {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  z-index: 1;
+  width: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+.zx-sidebar[data-side="right"] [data-part="rail"] {
+  right: auto;
+  left: 0;
+}
+.zx-sidebar[data-part="root"][data-peek] [data-part="rail"] {
+  display: none;
+}
+.zx-sidebar[data-part="rail"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 1px;
+  background: color-mix(in srgb, var(--zx-foreground) 25%, transparent);
+  opacity: 0;
+  transition: opacity var(--zx-enter-fast);
+}
+.zx-sidebar[data-side="right"] [data-part="rail"]::after {
+  right: auto;
+  left: 0;
+}
+.zx-sidebar[data-part="rail"]:is(:hover, [data-lit])::after,
+.zx-sidebar[data-part="root"][data-dragging] [data-part="rail"]::after {
+  opacity: 1;
+}
+/* floating:抓取条内移 4px,骑在卡片边上。 */
+.zx-sidebar[data-variant="floating"] [data-part="rail"] {
+  right: 4px;
+}
+.zx-sidebar[data-variant="floating"][data-side="right"] [data-part="rail"] {
+  right: auto;
+  left: 4px;
+}
+.zx-sidebar[data-variant="floating"] [data-part="rail"]::after,
+.zx-sidebar[data-variant="floating"][data-side="right"] [data-part="rail"]::after {
+  right: auto;
+  left: 4px;
+}
+.zx-sidebar:is([data-variant="floating"], [data-variant="inset"]) [data-part="rail"]::after {
+  top: 8px;
+  bottom: 8px;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent var(--zx-radius-container),
+    #000 calc(var(--zx-radius-container) + 24px),
+    #000 calc(100% - var(--zx-radius-container) - 24px),
+    transparent calc(100% - var(--zx-radius-container))
+  );
+}
+.zx-sidebar-rail-tip {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  white-space: nowrap;
+}
+.zx-sidebar-rail-tip > span {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+}
+.zx-sidebar-rail-tip b {
+  font-weight: var(--zx-fw-semibold);
+  font-variation-settings: "opsz" var(--zx-opsz-semibold);
+}
+.zx-sidebar-rail-tip kbd:first-of-type {
+  margin-inline-start: calc(6px - 0.25em);
+}
+.zx-sidebar-trigger[data-side="right"] svg {
+  scale: -1 1;
+}
+
+/* ── 窄屏抽屉 ──────────────────────────────────────────────── */
+
+.zx-sidebar[data-part="scrim"] {
+  position: fixed;
+  inset: 0;
+  z-index: var(--zx-z-modal);
+  background: light-dark(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.8));
+}
+.zx-sidebar[data-part="drawer"] {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--zx-z-modal);
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-width-mobile);
+  max-width: 100vw;
+  background: var(--zx-sidebar-surface);
+  box-shadow: var(--zx-shadow-3);
+  outline: none;
+}
+.zx-sidebar[data-part="drawer"][data-side="right"] {
+  right: 0;
+  left: auto;
+}
+
+/* ── 分区 ──────────────────────────────────────────────────── */
+
+.zx-sidebar:is([data-part="header"], [data-part="footer"]) {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px;
+}
+.zx-sidebar[data-part="footer"] {
+  margin-top: auto;
+}
+.zx-sidebar[data-part="separator"] {
+  flex: none;
+  height: 1px;
+  margin: 0 8px;
+  background: var(--zx-border);
+}
+
+.zx-sidebar[data-part="input"] {
+  width: 100%;
+  height: var(--zx-sidebar-input);
+  flex: none;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--zx-radius-control);
+  background: transparent;
+  color: var(--zx-foreground);
+  font: inherit;
+  outline: none;
+  transition:
+    background-color var(--zx-enter-fast),
+    box-shadow var(--zx-enter-fast);
+}
+.zx-sidebar[data-part="input"]::placeholder {
+  color: var(--zx-muted-foreground);
+}
+.zx-sidebar[data-part="input"]:hover {
+  background: color-mix(in srgb, var(--zx-muted) 50%, transparent);
+  box-shadow: 0 0 0 1px var(--zx-border);
+}
+.zx-sidebar[data-part="input"]:focus {
+  background: var(--zx-surface-3);
+  box-shadow: 0 0 0 1px var(--zx-border);
+}
+.zx-sidebar[data-part="input"]:focus-visible {
+  box-shadow: 0 0 0 1px var(--zx-focus-ring);
+}
+
+.zx-sidebar[data-part="content"] {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.zx-sidebar[data-part="content"] > [data-part="viewport"] {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--zx-border) transparent;
+}
+.zx-sidebar[data-part="drawer"] [data-part="content"] > [data-part="viewport"] {
+  mask-image: none;
+}
+/* 桌面用覆盖式滚动条(`base.css`),藏掉原生的;抽屉里保持原生滚动。 */
+@media (pointer: fine) {
+  .zx-sidebar[data-part="content"]:not([data-part="drawer"] *) > [data-part="viewport"] {
+    scrollbar-width: none;
+  }
+  .zx-sidebar[data-part="content"]:not([data-part="drawer"] *) > [data-part="viewport"]::-webkit-scrollbar {
+    display: none;
+  }
+}
+.zx-sidebar[data-part="drawer"] [data-part="content"] > [data-part="scrollbar"] {
+  display: none;
+}
+.zx-sidebar[data-part="content"]::before,
+.zx-sidebar[data-part="content"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: 1px;
+  background: var(--zx-border);
+  opacity: 0;
+  pointer-events: none;
+}
+.zx-sidebar[data-part="content"]::before {
+  top: 0;
+}
+.zx-sidebar[data-part="content"]::after {
+  bottom: 0;
+}
+.zx-sidebar[data-part="header"] ~ [data-part="content"][data-more-above]::before,
+.zx-sidebar[data-part="content"][data-more-below]:has(~ [data-part="footer"])::after {
+  opacity: 1;
+}
+.zx-sidebar[data-variant="inset"] [data-part="content"]::before,
+.zx-sidebar[data-variant="inset"] [data-part="content"]::after,
+.zx-sidebar[data-part="drawer"] [data-part="content"]::before,
+.zx-sidebar[data-part="drawer"] [data-part="content"]::after {
+  left: 8px;
+  right: 8px;
+}
+
+/* ── 分组 ──────────────────────────────────────────────────── */
+
+.zx-sidebar[data-part="group"] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 8px;
+}
+.zx-sidebar[data-part="group-label"] {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  margin: 0;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--zx-radius-item);
+  background: none;
+  color: var(--zx-muted-foreground);
+  font: inherit;
+  font-size: var(--zx-fs-caption);
+  line-height: var(--zx-lh-caption);
+  text-align: start;
+  text-decoration: none;
+  outline: none;
+}
+.zx-sidebar[data-part="group-label"]:is(button, a) {
+  cursor: pointer;
+}
+.zx-sidebar[data-part="group-label"]:focus-visible {
+  outline: 1px solid var(--zx-focus-ring);
+  outline-offset: -1px;
+}
+.zx-sidebar [data-part="group-text"] {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.zx-sidebar [data-part="group-header"]:has(> [data-part="group-action"]) > [data-part="group-label"],
+.zx-sidebar [data-part="group-header"]:has(> [data-part="group-actions"]) > [data-part="group-label"] {
+  padding-inline-end: 34px;
+}
+.zx-sidebar [data-part="group-header"]:has(> [data-part="group-actions"] > :nth-child(2)) > [data-part="group-label"] {
+  padding-inline-end: 62px;
+}
+.zx-sidebar [data-part="group-header"]:has(> [data-part="group-actions"] > :nth-child(3)) > [data-part="group-label"] {
+  padding-inline-end: 90px;
+}
+
+/* 展开且静止时槽宽为 0,不占位;宽度不做过渡。 */
+.zx-sidebar [data-part="group-chevron"] {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 0;
+  height: 24px;
+  margin-inline-start: auto;
+  overflow: hidden;
+}
+.zx-sidebar [data-part="group-chevron"] > svg {
+  flex: none;
+  width: var(--zx-sidebar-icon);
+  height: var(--zx-sidebar-icon);
+  transition: rotate var(--zx-enter-fast);
+}
+.zx-sidebar [data-part="group-label"][aria-expanded="true"] [data-part="group-chevron"] > svg {
+  rotate: 90deg;
+}
+.zx-sidebar [data-part="group-chevron"]:dir(rtl) > svg {
+  scale: -1 1;
+}
+.zx-sidebar [data-part="group-label"][aria-expanded="true"] [data-part="group-chevron"]:dir(rtl) > svg {
+  rotate: -90deg;
+}
+.zx-sidebar [data-part="group-header"]:is(:hover, :focus-within) [data-part="group-chevron"],
+.zx-sidebar [data-part="group-header"]:has([aria-haspopup][aria-expanded="true"]) [data-part="group-chevron"],
+.zx-sidebar[data-part="group"][data-state="closed"] > [data-part="group-header"] [data-part="group-chevron"] {
+  width: 24px;
+}
+@media (pointer: coarse) {
+  .zx-sidebar [data-part="group-chevron"] {
+    width: 24px;
+  }
+}
+/* 行为挂上之前收起的内容不能露出来。 */
+.zx-sidebar:is([data-part="collapse"], [data-part="sub"])[data-open="false"]:not([data-state]) {
+  height: 0;
+  overflow: clip;
+}
+
+/* 分区与行内的 24px 动作按钮。 */
+.zx-sidebar:is([data-part="group-action"], [data-part="menu-action"]) {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--zx-radius-item);
+  background: transparent;
+  color: var(--zx-muted-foreground);
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color var(--zx-enter-fast),
+    color var(--zx-enter-fast),
+    opacity var(--zx-enter-fast);
+}
+.zx-sidebar:is([data-part="group-action"], [data-part="menu-action"]):is(:hover, [aria-expanded="true"]) {
+  background: var(--zx-hover);
+  color: var(--zx-foreground);
+}
+.zx-sidebar:is([data-part="group-action"], [data-part="menu-action"]):focus-visible {
+  outline: 1px solid var(--zx-focus-ring);
+}
+.zx-sidebar:is([data-part="group-action"], [data-part="menu-action"]) svg {
+  width: var(--zx-sidebar-icon);
+  height: var(--zx-sidebar-icon);
+  stroke-width: 1.5;
+}
+.zx-sidebar:is([data-part="group-action"], [data-part="menu-action"]):is(:hover, [aria-expanded="true"]) svg {
+  stroke-width: 2;
+}
+.zx-sidebar[data-part="group-actions"] {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+}
+.zx-sidebar [data-part="group-header"] > [data-part="group-action"] {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 14px;
+}
+.zx-sidebar [data-part="group-header"] > [data-part="group-actions"] {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 14px;
+  height: 32px;
+}
+
+/* ── 菜单 ──────────────────────────────────────────────────── */
+
+.zx-sidebar[data-part="menu"] {
+  position: relative;
+  min-width: 0;
+  user-select: none;
+}
+.zx-sidebar[data-part="menu"] ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.zx-sidebar[data-part="menu"] > [data-part="indicator"],
+.zx-sidebar[data-part="menu"] [data-part="sub-list"] > [data-part="indicator"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: var(--zx-radius-item);
+  background: var(--zx-active);
+  pointer-events: none;
+}
+.zx-sidebar[data-part="menu"] > [data-part="focus-ring"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  outline: 1px solid var(--zx-focus-ring);
+  outline-offset: 1px;
+  border-radius: calc(var(--zx-radius-focus) - 2px);
+  opacity: 0;
+  pointer-events: none;
+}
+.zx-sidebar[data-part="menu-item"] {
+  position: relative;
+  min-width: 0;
+  --row: var(--zx-sidebar-row);
+}
+.zx-sidebar[data-part="menu-item"]:has(> [data-size="sm"][data-part="menu-button"]) {
+  --row: 28px;
+}
+.zx-sidebar[data-part="menu-item"]:has(> [data-size="lg"]) {
+  --row: 48px;
+}
+.zx-sidebar[data-part="menu-item"]:has(> [data-part="sub-button"]) {
+  --row: var(--zx-sidebar-sub-row);
+}
+.zx-sidebar[data-part="menu-item"]:has(> [data-size="sm"][data-part="sub-button"]) {
+  --row: 24px;
+}
+
+.zx-sidebar:is([data-part="menu-button"], [data-part="sub-button"]) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  height: var(--row, var(--zx-sidebar-row));
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--zx-radius-item);
+  background: transparent;
+  color: var(--zx-muted-foreground);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+  transition:
+    color var(--zx-enter-fast),
+    padding var(--zx-enter-fast);
+}
+.zx-sidebar:is([data-part="menu-button"], [data-part="sub-button"])[data-size="sm"] {
+  font-size: 12px;
+  line-height: 18px;
+}
+.zx-sidebar[data-part="menu-button"][data-variant="outline"] {
+  background: var(--zx-background);
+  box-shadow: inset 0 0 0 1px var(--zx-border);
+}
+.zx-sidebar:is([data-part="menu-button"], [data-part="sub-button"]):is([data-highlighted], [aria-current]) {
+  color: var(--zx-foreground);
+}
+.zx-sidebar:is([data-part="menu-button"], [data-part="sub-button"])[data-disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+.zx-sidebar [data-sidebar-row] [data-part="icon"] {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--zx-sidebar-icon);
+  height: var(--zx-sidebar-icon);
+}
+.zx-sidebar [data-sidebar-row] svg {
+  flex: none;
+  width: var(--zx-sidebar-icon);
+  height: var(--zx-sidebar-icon);
+  stroke-width: 1.5;
+}
+.zx-sidebar [data-sidebar-row]:is([data-highlighted], [aria-current]) svg {
+  stroke-width: 2;
+}
+.zx-sidebar [data-part="dot"] {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--zx-muted-foreground) 50%, transparent);
+}
+.zx-sidebar [data-part="dot"][data-dot="ring"] {
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--zx-muted-foreground) 50%, transparent);
+}
+.zx-sidebar [data-sidebar-row]:is([data-highlighted], [aria-current]) [data-part="dot"][data-dot="filled"] {
+  background: color-mix(in srgb, var(--zx-foreground) 60%, transparent);
+}
+.zx-sidebar [data-sidebar-row]:is([data-highlighted], [aria-current]) [data-part="dot"][data-dot="ring"] {
+  border-color: color-mix(in srgb, var(--zx-foreground) 60%, transparent);
+}
+/* 文字叠一份不可见的 semibold 副本占宽;裁切盒上下放宽,不削掉字母伸出部分。 */
+.zx-sidebar [data-sidebar-row] > [data-part="label"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1;
+  min-width: 0;
+}
+.zx-sidebar [data-sidebar-row] > [data-part="label"] > span {
+  grid-area: 1 / 1;
+  margin-block: -0.25em;
+  padding-block: 0.25em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--zx-fw-normal);
+  font-variation-settings: "opsz" var(--zx-opsz-normal);
+  transition:
+    font-weight var(--zx-enter-fast),
+    font-variation-settings var(--zx-enter-fast);
+}
+.zx-sidebar [data-sidebar-row] > [data-part="label"] > [aria-hidden],
+.zx-sidebar [data-sidebar-row][aria-current] > [data-part="label"] > span {
+  font-weight: var(--zx-fw-semibold);
+  font-variation-settings: "opsz" var(--zx-opsz-semibold);
+}
+.zx-sidebar [data-sidebar-row] > [data-part="label"] > [aria-hidden] {
+  visibility: hidden;
+}
+.zx-sidebar [data-part="sr-only"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 行尾留白按实际内容算。 */
+.zx-sidebar[data-part="menu-item"]:has(> [data-part="menu-action"]:not([data-show-on-hover])) > [data-sidebar-row],
+.zx-sidebar[data-part="menu-item"]:has(> [data-part="menu-actions"]:not([data-show-on-hover])) > [data-sidebar-row] {
+  padding-inline-end: 34px;
+}
+.zx-sidebar[data-part="menu-item"]:has(> [data-part="menu-actions"]:not([data-show-on-hover]) > :nth-child(2))
+  > [data-sidebar-row] {
+  padding-inline-end: 62px;
+}
+.zx-sidebar[data-part="menu-item"]:has(> [data-part="menu-actions"]:not([data-show-on-hover]) > :nth-child(3))
+  > [data-sidebar-row] {
+  padding-inline-end: 90px;
+}
+.zx-sidebar[data-part="menu-item"]:has(> [data-part="menu-badge"]) > [data-sidebar-row] {
+  padding-inline-end: 36px;
+}
+.zx-sidebar[data-part="menu-item"]:has(> [data-part="menu-badge"]):has(
+    > :is([data-part="menu-action"], [data-part="menu-actions"]):not([data-show-on-hover])
+  )
+  > [data-sidebar-row] {
+  padding-inline-end: 64px;
+}
+.zx-sidebar[data-part="menu-item"]:has(> [data-part="menu-badge"]):has(
+    > [data-part="menu-actions"]:not([data-show-on-hover]) > :nth-child(2)
+  )
+  > [data-sidebar-row] {
+  padding-inline-end: 92px;
+}
+.zx-sidebar[data-part="menu-item"]:has(> [data-part="menu-badge"]):has(
+    > [data-part="menu-actions"]:not([data-show-on-hover]) > :nth-child(3)
+  )
+  > [data-sidebar-row] {
+  padding-inline-end: 120px;
+}
+/* 只随悬停显示的动作:行点亮、聚焦或菜单打开时才占位。 */
+.zx-sidebar[data-part="menu-item"]
+  > [data-sidebar-row]:is([data-highlighted], :focus-visible):has(~ [data-show-on-hover]),
+.zx-sidebar[data-part="menu-item"]:has(> [data-show-on-hover]:is(:focus-within, [aria-expanded="true"]))
+  > [data-sidebar-row],
+.zx-sidebar[data-part="menu-item"]:has(> [data-show-on-hover] [aria-expanded="true"]) > [data-sidebar-row] {
+  padding-inline-end: 34px;
+}
+.zx-sidebar[data-part="menu-item"]
+  > [data-sidebar-row]:is([data-highlighted], :focus-visible):has(~ [data-show-on-hover] > :nth-child(2)),
+.zx-sidebar[data-part="menu-item"]:has(> [data-show-on-hover]:focus-within > :nth-child(2)) > [data-sidebar-row] {
+  padding-inline-end: 62px;
+}
+.zx-sidebar[data-part="menu-item"]
+  > [data-sidebar-row]:is([data-highlighted], :focus-visible):has(~ [data-show-on-hover] > :nth-child(3)),
+.zx-sidebar[data-part="menu-item"]:has(> [data-show-on-hover]:focus-within > :nth-child(3)) > [data-sidebar-row] {
+  padding-inline-end: 90px;
+}
+
+.zx-sidebar[data-part="menu-item"]:has(> [data-part="menu-badge"])
+  > [data-sidebar-row]:is([data-highlighted], :focus-visible):has(~ [data-show-on-hover]) {
+  padding-inline-end: 64px;
+}
+.zx-sidebar[data-part="menu-item"]:has(> [data-part="menu-badge"])
+  > [data-sidebar-row]:is([data-highlighted], :focus-visible):has(~ [data-show-on-hover] > :nth-child(2)) {
+  padding-inline-end: 92px;
+}
+.zx-sidebar[data-part="menu-item"]:has(> [data-part="menu-badge"])
+  > [data-sidebar-row]:is([data-highlighted], :focus-visible):has(~ [data-show-on-hover] > :nth-child(3)) {
+  padding-inline-end: 120px;
+}
+
+.zx-sidebar[data-part="menu-badge"] {
+  position: absolute;
+  top: calc((var(--row) - 20px) / 2);
+  inset-inline-end: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  color: var(--zx-muted-foreground);
+  font-size: var(--zx-fs-micro);
+  line-height: var(--zx-lh-micro);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.zx-sidebar[data-part="menu-item"] > [aria-current] ~ [data-part="menu-badge"] {
+  color: var(--zx-foreground);
+  font-weight: var(--zx-fw-semibold);
+  font-variation-settings: "opsz" var(--zx-opsz-semibold);
+}
+.zx-sidebar[data-part="menu-item"] > [data-part="menu-action"],
+.zx-sidebar[data-part="menu-item"] > [data-part="menu-actions"] {
+  position: absolute;
+  top: calc((var(--row) - 24px) / 2);
+  inset-inline-end: 6px;
+}
+.zx-sidebar[data-part="menu-actions"] {
+  display: flex;
+  gap: 4px;
+}
+.zx-sidebar[data-part="menu-item"]:has(> [data-part="menu-badge"]) > :is([data-part="menu-action"], [data-part="menu-actions"]) {
+  inset-inline-end: 34px;
+}
+.zx-sidebar[data-part="menu-item"] > [data-show-on-hover] {
+  opacity: 0;
+  pointer-events: none;
+}
+.zx-sidebar[data-part="menu-item"] > [data-sidebar-row]:is([data-highlighted], :focus-visible) ~ [data-show-on-hover],
+.zx-sidebar[data-part="menu-item"] > [data-show-on-hover]:is(:hover, :focus-within, [aria-expanded="true"]),
+.zx-sidebar[data-part="menu-item"] > [data-show-on-hover]:has([aria-expanded="true"]) {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 骨架脉冲。 */
+@keyframes zx-sidebar-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+.zx-sidebar[data-part="skeleton"] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--zx-sidebar-row);
+  padding: 0 8px;
+}
+.zx-sidebar [data-part="skeleton-icon"],
+.zx-sidebar [data-part="skeleton-text"] {
+  height: 16px;
+  border-radius: 6px;
+  background: var(--zx-hover);
+  animation: zx-sidebar-pulse var(--zx-time-loop-pulse) var(--zx-curve-loop-pulse) infinite;
+}
+.zx-sidebar [data-part="skeleton-icon"] {
+  flex: none;
+  width: 16px;
+}
+.zx-sidebar [data-part="skeleton-text"] {
+  flex: 1;
+  max-width: 62%;
+}
+.zx-sidebar[data-part="menu-item"]:nth-child(5n + 2) [data-part="skeleton-text"] {
+  max-width: 74%;
+}
+.zx-sidebar[data-part="menu-item"]:nth-child(5n + 3) [data-part="skeleton-text"] {
+  max-width: 55%;
+}
+.zx-sidebar[data-part="menu-item"]:nth-child(5n + 4) [data-part="skeleton-text"] {
+  max-width: 82%;
+}
+.zx-sidebar[data-part="menu-item"]:nth-child(5n) [data-part="skeleton-text"] {
+  max-width: 68%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .zx-sidebar [data-part="skeleton-icon"],
+  .zx-sidebar [data-part="skeleton-text"] {
+    animation: none;
+  }
+}
+
+/* 子菜单:左线对齐父行图标中心,子行文字与父行文字对齐。 */
+.zx-sidebar[data-part="sub"] [data-part="sub-list"] {
+  position: relative;
+  margin-inline-start: 15px;
+  padding-block-start: 2px;
+  padding-inline-start: 8px;
+  border-inline-start: 1px solid var(--zx-border);
+}
+
+/* ── 组合用法 ──────────────────────────────────────────────── */
+
+/* 工作区行:字母方块与收起按钮原位交叉淡化。 */
+.zx-sidebar [data-part="workspace"] {
+  position: relative;
+  min-width: 0;
+  container-type: inline-size;
+}
+.zx-sidebar [data-part="workspace"] [data-sidebar-row] {
+  padding-inline-start: 32px;
+}
+.zx-sidebar [data-part="workspace"] [data-sidebar-row] > [data-part="label"] > span {
+  color: var(--zx-foreground);
+  font-weight: var(--zx-fw-semibold);
+  font-variation-settings: "opsz" var(--zx-opsz-semibold);
+}
+.zx-sidebar [data-part="workspace-mark"],
+.zx-sidebar [data-part="workspace-trigger"] {
+  position: absolute;
+  top: calc(50% - 10px);
+  inset-inline-start: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  transition: opacity var(--zx-enter-fast);
+}
+.zx-sidebar [data-part="workspace-mark"] {
+  border-radius: min(var(--zx-radius-item), 6px);
+  background: var(--zx-foreground);
+  color: var(--zx-background);
+  font-size: 10px;
+  font-weight: var(--zx-fw-semibold);
+  font-variation-settings: "opsz" var(--zx-opsz-semibold);
+  pointer-events: none;
+}
+.zx-sidebar [data-part="workspace-trigger"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.zx-sidebar [data-part="workspace-trigger"] .zx-button {
+  background: none;
+}
+.zx-sidebar [data-part="workspace-trigger"] .zx-button [data-part="surface"] {
+  display: none;
+}
+.zx-sidebar[data-peek="open"] [data-part="workspace-mark"] {
+  opacity: 0;
+}
+.zx-sidebar[data-peek="open"] [data-part="workspace-trigger"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+.zx-sidebar [data-part="workspace-chevron"] {
+  display: flex;
+  flex: none;
+}
+@container (width < 7rem) {
+  .zx-sidebar [data-part="workspace-chevron"] {
+    display: none;
+  }
+}
+
+/* 页脚用户行的头像与浅色也看得出是圆的内描边。 */
+.zx-sidebar [data-part="avatar"] {
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-inline: -2px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--zx-muted);
+  object-fit: cover;
+}
+.zx-sidebar [data-part="avatar"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.1));
+}
+
+/* 搜索框:放大镜在左,⌘K 在右,悬停或聚焦时淡入。 */
+.zx-sidebar [data-part="search"] {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.zx-sidebar [data-part="search"] > [data-part="input"] {
+  padding-inline: 32px 48px;
+}
+.zx-sidebar [data-part="search"] > svg {
+  position: absolute;
+  inset-inline-start: 8px;
+  width: var(--zx-sidebar-icon);
+  height: var(--zx-sidebar-icon);
+  color: var(--zx-muted-foreground);
+  pointer-events: none;
+}
+.zx-sidebar [data-part="search"] > kbd,
+.zx-sidebar [data-part="search"] > [data-part="search-keys"] {
+  position: absolute;
+  inset-inline-end: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--zx-enter-fast);
+}
+.zx-sidebar [data-part="search"]:is(:hover, :focus-within) > :is(kbd, [data-part="search-keys"]) {
+  opacity: 1;
+}
+
+/* 头尾里并排的 24px 图标按钮:与行内动作同一竖轴。 */
+.zx-sidebar [data-part="bar"] {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding-inline-end: 6px;
+}
+.zx-sidebar [data-part="bar"] > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 父行 chevron:展开且静止时不可见,留白固定,chevron 不横移。 */
+.zx-sidebar[data-part="menu-item"] > [data-sidebar-row]:has(> [data-part="row-chevron"]) {
+  padding-inline-end: 8px;
+}
+.zx-sidebar [data-part="row-chevron"] {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  translate: 2px 0;
+}
+.zx-sidebar [data-part="row-chevron"] > svg {
+  transition: rotate var(--zx-enter-fast);
+}
+.zx-sidebar [data-part="row-chevron"][data-open] > svg {
+  rotate: 90deg;
+}
+.zx-sidebar [data-part="row-chevron"]:dir(rtl) {
+  scale: -1 1;
+}
+.zx-sidebar [data-sidebar-row]:not([data-highlighted], :focus-visible) > [data-part="row-chevron"][data-open] {
+  opacity: 0;
+}
+
+/* 主区顶栏:浮层出现时淡出。 */
+.zx-sidebar[data-part="topbar"] {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 6px;
+  transition: opacity var(--zx-exit-slow) var(--zx-ease-exit);
+}
+.zx-sidebar[data-part="provider"][data-topbar-hidden] [data-part="topbar"] {
+  opacity: 0;
+}
+
+/* 页脚提示卡堆叠。 */
+.zx-sidebar[data-part="callouts"] {
+  position: relative;
+  flex: none;
+}
+.zx-sidebar[data-part="callouts"] > [data-part="callout"] {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  overflow: clip;
+  border-radius: var(--zx-radius-container);
+  background: var(--zx-callout-surface, var(--zx-surface-2));
+  box-shadow: var(--zx-shadow-2);
+  transform-origin: bottom center;
+}
+.zx-sidebar[data-part="callouts"] > [data-part="callout"]:hover {
+  background: var(--zx-callout-surface-hover, var(--zx-surface-3));
+  box-shadow: var(--zx-shadow-3);
+}
+
+/* 侧栏里的下拉菜单:比触发行宽 10px、左移 4px,图标与文字落在侧栏行的同两条竖线上。 */
+.zx-menu-popup.zx-sidebar-popup {
+  inline-size: var(--zx-menu-width, max(240px, calc(var(--zx-anchor-width, 0px) + 10px)));
+  margin-inline-start: -4px;
+}
+.zx-menu-popup.zx-sidebar-popup [data-part="item"] {
+  gap: 8px;
+  padding-inline: 8px 6px;
+}

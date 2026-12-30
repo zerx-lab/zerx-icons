@@ -1,0 +1,35 @@
+{
+  "name": "@zerx-ui/core",
+  "version": "0.1.0",
+  "description": "Zerx UI 与框架无关的 Web 部分:样式、属性函数、DOM 行为",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "src"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./attrs": "./src/attrs.ts",
+    "./behavior": "./src/behavior.ts",
+    "./glyphs": "./src/glyphs.ts",
+    "./live": "./src/live.ts",
+    "./motion": "./src/motion.ts",
+    "./tokens": "./src/tokens.ts",
+    "./tokens.css": "./src/tokens.css",
+    "./primitives/*": "./src/primitives/*.ts",
+    "./styles/*.css": "./src/styles/*.css",
+    "./*": "./src/components/*.ts"
+  },
+  "scripts": {
+    "check": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@floating-ui/dom": "^1.8.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}

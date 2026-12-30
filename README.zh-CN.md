@@ -9,7 +9,7 @@
 
 <p align="center">
   <b>一份源，编译到你使用的每个框架。</b><br>
-  跨框架组件库。目前提供图标与特效，组件随后推出。
+  跨框架组件库：组件、图标与特效，在 React、Vue、Svelte、Solid、GPUI Kit、NSH 与 Brayer 里外观和手感一致。
 </p>
 
 <p align="center">

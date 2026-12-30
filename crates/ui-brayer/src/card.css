@@ -1,0 +1,615 @@
+/* 手感记录见 components/card/craft.md。 */
+
+/* 卡片内的间距与图标没有对应的 token;和 token 一样按最近的 data-zx-size 继承。 */
+:root,
+[data-zx-size='default'] {
+	--zx-card-pad: 16px;
+	--zx-card-space: 12px;
+	--zx-card-row-pad: 16px;
+	--zx-card-row-header: 14px;
+	--zx-card-column-pad: 14px;
+	--zx-card-column-gap: 8px;
+	--zx-card-media-icon: 18px;
+	--zx-card-close-icon: 15px;
+	--zx-card-feature-icon: 16px;
+	--zx-card-feature-gap: 8px;
+	--zx-card-button-icon: 14px;
+}
+
+[data-zx-size='compact'] {
+	--zx-card-pad: 12px;
+	--zx-card-space: 10px;
+	--zx-card-row-pad: 12px;
+	--zx-card-row-header: 10px;
+	--zx-card-column-pad: 10px;
+	--zx-card-column-gap: 8px;
+	--zx-card-media-icon: 16px;
+	--zx-card-close-icon: 13px;
+	--zx-card-feature-icon: 14px;
+	--zx-card-feature-gap: 4px;
+	--zx-card-button-icon: 12px;
+}
+
+/* ---- 组 ---- */
+.zx-card-group {
+	position: relative;
+	display: grid;
+	width: 100%;
+}
+
+.zx-card-group[data-separated] {
+	gap: 8px;
+}
+
+.zx-card-group[data-outlined]:not([data-separated]) {
+	overflow: hidden;
+	border: 1px solid color-mix(in oklab, var(--zx-border) 60%, transparent);
+	border-radius: var(--zx-radius-container);
+}
+
+.zx-card-group > .zx-card-highlight {
+	border-radius: var(--zx-radius-container);
+}
+
+/* ---- 卡片 ---- */
+/* isolation 让选中底色和分隔线(z-index -1)压在内容之下,又盖在共用高亮之上。 */
+.zx-card {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	min-width: 0;
+	min-height: 60px;
+	padding-block-end: var(--zx-card-pad);
+	color: var(--zx-foreground);
+	text-align: start;
+}
+
+.zx-card:is([data-shape='single'], [data-shape='tile']) {
+	overflow: hidden;
+	border-radius: var(--zx-radius-container);
+}
+
+.zx-card[data-shape='tile'] {
+	border: 1px solid color-mix(in oklab, var(--zx-border) 60%, transparent);
+}
+
+/* 单独的卡自己给悬停底色;框架里触屏从不产生 :hover。 */
+.zx-card[data-shape='single'][data-hoverable] {
+	transition: background-color var(--zx-enter-fast) var(--zx-curve-color);
+}
+
+.zx-card[data-shape='single'][data-hoverable]:hover {
+	background-color: var(--zx-hover);
+}
+
+.zx-card[data-disabled] {
+	opacity: 0.5;
+	pointer-events: none;
+}
+
+.zx-card > [data-part='fill'] {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: var(--zx-radius-container);
+	background-color: var(--zx-active);
+	pointer-events: none;
+}
+
+.zx-card[data-divider-bottom]::before,
+.zx-card[data-divider-end]::after {
+	content: '';
+	position: absolute;
+	z-index: -1;
+	inset-inline-end: 0;
+	bottom: 0;
+	background-color: color-mix(in oklab, var(--zx-border) 60%, transparent);
+	pointer-events: none;
+}
+
+.zx-card[data-divider-bottom]::before {
+	inset-inline-start: 0;
+	height: 1px;
+}
+
+.zx-card[data-divider-end]::after {
+	top: 0;
+	width: 1px;
+}
+
+/* 两条半透明线叠在一起会更亮:交叉的像素只归横线。 */
+.zx-card[data-divider-bottom][data-divider-end]::after {
+	bottom: 1px;
+}
+
+.zx-card > [data-part='overlay'] {
+	position: absolute;
+	inset: 0;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--zx-radius-container);
+	background: transparent;
+	outline: none;
+	cursor: pointer;
+}
+
+/* 卡片会裁剪,环画在内侧。 */
+.zx-card > [data-part='overlay']:focus-visible {
+	outline: 1px solid var(--zx-focus-ring);
+	outline-offset: -1px;
+}
+
+/* ---- 头部、正文、底部 ---- */
+:is(.zx-card, .zx-card > [data-part='column']) > [data-part='header'] {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-content: start;
+	column-gap: var(--zx-card-space);
+	row-gap: 4px;
+	padding: var(--zx-card-pad) var(--zx-card-pad) 0;
+
+	> * {
+		grid-column: 1;
+	}
+
+	/* 有它时才出现第二列。 */
+	> [data-part='action'] {
+		position: relative;
+		z-index: 1;
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		align-self: start;
+		justify-self: end;
+		pointer-events: none;
+
+		> * {
+			pointer-events: auto;
+		}
+	}
+
+	> [data-part='media'] {
+		justify-self: start;
+		margin-bottom: 8px;
+	}
+}
+
+:is(.zx-card, .zx-card > [data-part='column']) > [data-part='content'] {
+	display: flex;
+	flex-direction: column;
+	gap: var(--zx-card-space);
+	padding: var(--zx-card-space) var(--zx-card-pad) 0;
+}
+
+:is(.zx-card, .zx-card > [data-part='column']) > [data-part='footer'] {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+	padding: var(--zx-card-space) var(--zx-card-pad) 0;
+	/* 空白处的点击落到覆盖元素上。 */
+	pointer-events: none;
+
+	> * {
+		pointer-events: auto;
+	}
+}
+
+/* ---- 文字 ---- */
+.zx-card [data-part='title'],
+.zx-card [data-part='description'] {
+	min-width: 0;
+	font-size: var(--zx-fs-subtitle);
+	line-height: var(--zx-lh-subtitle);
+}
+
+.zx-card [data-part='description'] {
+	color: var(--zx-muted-foreground);
+}
+
+.zx-card [data-part='title'] {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+
+	> span {
+		grid-row: 1;
+		grid-column: 1;
+		min-width: 0;
+		overflow-x: clip;
+	}
+
+	> [data-part='title-sizer'] {
+		visibility: hidden;
+		font-weight: var(--zx-fw-semibold);
+		font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+	}
+
+	> [data-part='title-text'] {
+		font-weight: var(--zx-fw-normal);
+		font-variation-settings: 'opsz' var(--zx-opsz-normal);
+		transition:
+			font-weight var(--zx-time-color) var(--zx-curve-color),
+			font-variation-settings var(--zx-time-color) var(--zx-curve-color);
+	}
+}
+
+.zx-card[data-selected] [data-part='title'] > [data-part='title-text'] {
+	font-weight: var(--zx-fw-semibold);
+	font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+}
+
+.zx-card[data-orientation='inline'] [data-part='title'] > span {
+	text-box: trim-both cap alphabetic;
+}
+
+/* ---- 图标与图片 ---- */
+.zx-card [data-part='media'] {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+}
+
+.zx-card [data-part='media'][data-kind='icon'] {
+	width: 32px;
+	height: 32px;
+	border-radius: var(--zx-radius-item);
+	background-color: var(--zx-hover);
+	color: var(--zx-muted-foreground);
+
+	> svg {
+		width: var(--zx-card-media-icon);
+		height: var(--zx-card-media-icon);
+		/* 16 网格的 1 即 24 网格的 1.5。 */
+		stroke-width: 1;
+	}
+}
+
+/* 有悬停底色时彩色块抢眼,保持中性。 */
+.zx-card:not([data-hoverable]) [data-part='media'][data-accent] {
+	background-color: color-mix(in oklab, var(--zx-accent) 16%, transparent);
+	color: var(--zx-accent);
+}
+
+.zx-card [data-part='media'][data-kind='logo'] {
+	gap: 6px;
+}
+
+.zx-card [data-part='media'] > [data-part='logo'] {
+	flex-shrink: 0;
+	border-radius: var(--zx-radius-item);
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: contain;
+}
+
+.zx-card [data-part='media'] > [data-part='link'] {
+	width: 8px;
+	height: 1px;
+	background-color: var(--zx-border);
+}
+
+/* 内描边:浅色图不和页面糊在一起,也不改变布局。 */
+.zx-card [data-part='media'] > [data-part='logo'],
+.zx-card > [data-part='image'] {
+	outline: 1px solid light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.1));
+	outline-offset: -1px;
+}
+
+/* 框架没有 aspect-ratio:百分比内边距按宽度算,得到 16:9。 */
+.zx-card > [data-part='image'] {
+	flex-shrink: 0;
+	width: 100%;
+	height: 0;
+	padding-bottom: 56.25%;
+	border-radius: 2px;
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+}
+
+/* ---- 特性行 ---- */
+.zx-card [data-part='feature'] {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--zx-card-feature-gap);
+
+	> [data-part='feature-icon'] {
+		display: inline-flex;
+		flex-shrink: 0;
+		margin-top: 2px;
+		color: var(--zx-muted-foreground);
+
+		> svg {
+			width: var(--zx-card-feature-icon);
+			height: var(--zx-card-feature-icon);
+			stroke-width: 1;
+		}
+	}
+
+	> [data-part='feature-text'] {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		min-width: 0;
+
+		> [data-part='feature-title'] {
+			font-size: var(--zx-fs-body);
+			line-height: var(--zx-lh-body);
+			font-weight: var(--zx-fw-semibold);
+			font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+			text-box: trim-both cap alphabetic;
+		}
+
+		> [data-part='feature-description'] {
+			color: var(--zx-muted-foreground);
+			font-size: var(--zx-fs-caption);
+			line-height: var(--zx-lh-caption);
+		}
+	}
+}
+
+/* ---- 横向 ---- */
+.zx-card[data-orientation='inline'] {
+	--zx-card-media-start: 14px;
+
+	flex-direction: row;
+	align-items: center;
+	gap: var(--zx-card-space);
+	padding-block: 0;
+	padding-inline: var(--zx-card-row-pad);
+}
+
+.zx-card[data-orientation='inline'][data-shape='tile'] {
+	--zx-card-media-start: 13px;
+}
+
+.zx-card[data-orientation='inline'] > [data-part='media'] {
+	margin-inline-start: calc(var(--zx-card-media-start) - var(--zx-card-row-pad));
+}
+
+.zx-card[data-orientation='inline'] > [data-part='header'] {
+	flex: 1;
+	min-width: 0;
+	padding: var(--zx-card-row-header) 0;
+}
+
+.zx-card[data-orientation='inline'] > [data-part='content'] {
+	padding: 0;
+}
+
+.zx-card[data-orientation='inline'] > [data-part='footer'] {
+	flex-shrink: 0;
+	flex-wrap: nowrap;
+	margin-inline-start: auto;
+	padding: 0;
+}
+
+/* 带图:图贴齐起始边,其余部件在垂直居中的一列里。 */
+.zx-card[data-orientation='inline'][data-image] {
+	padding-inline-start: 0;
+}
+
+.zx-card[data-orientation='inline'] > [data-part='image'] {
+	width: 160px;
+	height: 160px;
+	padding-bottom: 0;
+}
+
+.zx-card[data-orientation='inline'] > [data-part='column'] {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	justify-content: center;
+	gap: var(--zx-card-column-gap);
+	min-width: 0;
+	padding-block: var(--zx-card-column-pad);
+
+	> [data-part='header'],
+	> [data-part='content'],
+	> [data-part='footer'] {
+		padding: 0;
+	}
+}
+
+/* ---- 关闭按钮 ---- */
+.zx-card > [data-part='dismiss'] {
+	position: absolute;
+	top: 8px;
+	inset-inline-end: 8px;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 28px;
+	height: 28px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--zx-radius-control);
+	background: transparent;
+	color: var(--zx-muted-foreground);
+	outline: none;
+	cursor: pointer;
+	transition:
+		opacity var(--zx-enter-fast) var(--zx-curve-color),
+		color var(--zx-enter-fast) var(--zx-curve-color),
+		background-color var(--zx-enter-fast) var(--zx-curve-color);
+
+	> svg {
+		width: var(--zx-card-close-icon);
+		height: var(--zx-card-close-icon);
+	}
+}
+
+.zx-card > [data-part='dismiss']:focus-visible {
+	box-shadow: 0 0 0 1px var(--zx-focus-ring);
+}
+
+.zx-card[data-image] > [data-part='dismiss'] {
+	background-color: color-mix(in oklab, var(--zx-surface-3) 70%, transparent);
+	backdrop-filter: blur(8px);
+}
+
+.zx-card > [data-part='dismiss']:hover {
+	background-color: var(--zx-hover);
+	color: var(--zx-foreground);
+}
+
+.zx-card[data-image] > [data-part='dismiss']:hover {
+	background-color: var(--zx-surface-3);
+}
+
+/* 看不见时不吞掉本该给卡片的触摸点击;键盘仍能 Tab 到。 */
+.zx-card[data-dismissible='hover'] > [data-part='dismiss'] {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.zx-card[data-dismissible='hover']:focus-within > [data-part='dismiss'],
+.zx-card[data-dismissible='hover']:hover > [data-part='dismiss'] {
+	opacity: 1;
+}
+
+/* 触摸按下覆盖元素时焦点当场进卡;✕ 若在松手前就能命中,这次点击会落到它和覆盖元素的公共祖先上而丢失。 */
+.zx-card[data-dismissible='hover']:focus-within:not(:has(> [data-part='overlay']:active)) > [data-part='dismiss'],
+.zx-card[data-dismissible='hover']:hover > [data-part='dismiss'] {
+	pointer-events: auto;
+}
+
+/* 横向卡的头部给 ✕ 让位(距卡片末端 40px);看不见时标题占满整行。 */
+.zx-card[data-orientation='inline'][data-dismissible='always'] [data-part='header'],
+.zx-card[data-orientation='inline'][data-dismissible='hover']:focus-within [data-part='header'],
+.zx-card[data-orientation='inline'][data-dismissible='hover']:hover [data-part='header'] {
+	padding-inline-end: calc(40px - var(--zx-card-row-pad));
+}
+
+/* 行尾按钮与 ✕ 在同一角:常留出位置,悬停时按钮不移动。 */
+.zx-card[data-orientation='inline'][data-dismissible] > [data-part='footer'] {
+	margin-inline-end: calc(40px - var(--zx-card-row-pad));
+}
+
+/* ---- CardButton ---- */
+.zx-card-button {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	box-sizing: border-box;
+	height: 28px;
+	margin: 0;
+	padding: 0 10px;
+	border: 0;
+	border-radius: var(--zx-radius-control);
+	background: transparent;
+	font-family: inherit;
+	font-size: var(--zx-fs-caption);
+	line-height: var(--zx-lh-caption);
+	font-weight: var(--zx-fw-normal);
+	font-variation-settings: 'opsz' var(--zx-opsz-normal);
+	white-space: nowrap;
+	text-decoration: none;
+	outline: none;
+	cursor: pointer;
+	user-select: none;
+	transition:
+		color var(--zx-enter-fast) var(--zx-curve-color),
+		background-color var(--zx-enter-fast) var(--zx-curve-color);
+}
+
+.zx-card .zx-card-button {
+	z-index: 1;
+}
+
+.zx-card-button:focus-visible {
+	box-shadow: 0 0 0 1px var(--zx-focus-ring);
+}
+
+.zx-card-button[data-variant='primary'] {
+	background-color: var(--zx-foreground);
+	color: var(--zx-background);
+}
+
+.zx-card-button[data-variant='secondary'] {
+	background-color: var(--zx-neutral);
+	color: var(--zx-foreground);
+}
+
+.zx-card-button[data-variant='ghost'] {
+	color: var(--zx-muted-foreground);
+}
+
+.zx-card-button[data-variant='link'] {
+	height: auto;
+	padding: 0;
+	color: var(--zx-foreground);
+}
+
+.zx-card-button[data-variant='primary']:hover {
+	background-color: color-mix(in oklab, var(--zx-foreground) 90%, transparent);
+}
+
+.zx-card-button[data-variant='secondary']:hover {
+	background-color: color-mix(in oklab, var(--zx-neutral) 80%, transparent);
+}
+
+.zx-card-button[data-variant='ghost']:hover {
+	background-color: var(--zx-hover);
+	color: var(--zx-foreground);
+}
+
+.zx-card-button[data-variant='link']:hover,
+.zx-card-button[data-variant='link'][data-pressed] {
+	text-decoration: underline;
+}
+
+.zx-card-button[data-variant='primary'][data-pressed] {
+	background-color: color-mix(in oklab, var(--zx-foreground) 80%, transparent);
+}
+
+.zx-card-button[data-variant='secondary'][data-pressed] {
+	background-color: var(--zx-neutral);
+}
+
+.zx-card-button[data-variant='ghost'][data-pressed] {
+	background-color: var(--zx-active);
+	color: var(--zx-foreground);
+}
+
+.zx-card-button:disabled {
+	opacity: 0.5;
+	pointer-events: none;
+}
+
+.zx-card-button > :is([data-part='icon'], [data-part='external']) {
+	display: inline-flex;
+	flex-shrink: 0;
+
+	> svg {
+		width: var(--zx-card-button-icon);
+		height: var(--zx-card-button-icon);
+		stroke-width: 1;
+		transition: stroke-width var(--zx-enter-fast) var(--zx-curve-color);
+	}
+}
+
+.zx-card-button > [data-part='external'] > svg {
+	width: 13px;
+	height: 13px;
+	transform: rotate(-45deg);
+}
+
+[dir='rtl'] .zx-card-button > [data-part='external'] > svg {
+	transform: scaleX(-1) rotate(-45deg);
+}
+
+.zx-card-button:hover > :is([data-part='icon'], [data-part='external']) > svg {
+	stroke-width: 1.3333;
+}

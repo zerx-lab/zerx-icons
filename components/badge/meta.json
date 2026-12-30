@@ -1,0 +1,32 @@
+{
+  "title": "Badge",
+  "group": "actions",
+  "description": {
+    "en": "Short label for status, category or metadata, as a tinted fill, an outlined dot or a bare dot.",
+    "zh": "用于状态、分类或元数据的短标签,有浅色填充、带点描边和纯圆点三种样式。"
+  },
+  "parts": [
+    {
+      "name": "Badge",
+      "props": [
+        { "name": "variant", "type": "'solid' | 'dot' | 'ghost'", "default": "'solid'", "description": { "en": "solid tints the background; dot keeps a neutral outline with a colored dot; ghost drops the outline and side padding, for tables.", "zh": "solid 为浅色底;dot 为中性描边加彩色圆点;ghost 去掉描边和左右内边距,用于表格。" } },
+        { "name": "size", "type": "'default' | 'compact'", "description": { "en": "24px or 20px tall. Omitted, follows the surrounding size setting.", "zh": "高 24px 或 20px。不传时跟随外层尺寸设置。" } },
+        { "name": "color", "type": "'accent' | 'gray' | 'red' | 'orange' | 'amber' | 'yellow' | 'lime' | 'green' | 'emerald' | 'teal' | 'cyan' | 'blue' | 'indigo' | 'violet' | 'purple' | 'fuchsia' | 'pink' | 'rose'", "default": "'gray'", "description": { "en": "Color of the tint or dot. accent follows the brand color.", "zh": "底色或圆点的颜色。accent 跟随品牌色。" } },
+        { "name": "children", "type": "node", "description": { "en": "Label text; truncates when space runs out.", "zh": "标签文字,空间不足时省略。" } }
+      ]
+    }
+  ],
+  "demos": [
+    { "id": "solid", "title": { "en": "Solid", "zh": "填充" }, "description": { "en": "A light tint of the color behind plain text.", "zh": "颜色的浅色底配普通文字。" }, "height": 140 },
+    { "id": "dot", "title": { "en": "Dot", "zh": "圆点" }, "description": { "en": "Neutral outline with only the dot colored.", "zh": "中性描边,只有圆点带颜色。" }, "height": 140 },
+    { "id": "ghost", "title": { "en": "Ghost", "zh": "无框" }, "description": { "en": "No outline or side padding; the text takes the surrounding color.", "zh": "无描边无左右内边距,文字沿用所在处的颜色。" }, "height": 140 },
+    { "id": "colors", "title": { "en": "Colors", "zh": "颜色" }, "description": { "en": "Every color in the solid and dot styles.", "zh": "全部颜色的填充与圆点样式。" }, "height": 280 }
+  ],
+  "playground": [
+    { "prop": "variant", "label": { "en": "Variant", "zh": "样式" }, "control": "select", "options": ["solid", "dot", "ghost"], "default": "solid" },
+    { "prop": "size", "label": { "en": "Size", "zh": "尺寸" }, "control": "select", "options": ["default", "compact"], "default": "default" },
+    { "prop": "color", "label": { "en": "Color", "zh": "颜色" }, "control": "select", "options": ["accent", "gray", "red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose"], "default": "gray" },
+    { "prop": "label", "label": { "en": "Label", "zh": "文字" }, "control": "text", "default": "Badge" }
+  ],
+  "showcase": { "demo": "solid", "span": 1 }
+}

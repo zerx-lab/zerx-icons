@@ -1,0 +1,30 @@
+{
+  "title": "Switch",
+  "group": "selection",
+  "description": {
+    "en": "A labelled on/off row with a thumb you can click or drag; it stretches on hover and press.",
+    "zh": "带文字的开关行,滑块可点可拖,悬停和按压时会拉伸。"
+  },
+  "parts": [
+    {
+      "name": "Switch",
+      "props": [
+        { "name": "label", "type": "string", "description": { "en": "Text beside the switch, also its accessible name.", "zh": "开关旁的文字,同时是无障碍名称。" } },
+        { "name": "checked", "type": "boolean", "description": { "en": "Controlled state. Pair it with onCheckedChange.", "zh": "受控的开关状态,与 onCheckedChange 配合使用。" } },
+        { "name": "defaultChecked", "type": "boolean", "default": "false", "description": { "en": "Initial state when uncontrolled.", "zh": "非受控时的初始状态。" } },
+        { "name": "onCheckedChange", "type": "(checked: boolean) => void", "description": { "en": "Called by a click, Space, Enter, or a drag released past the midpoint.", "zh": "点击、Space、Enter,或拖过中点松手时调用。" } },
+        { "name": "disabled", "type": "boolean", "default": "false", "description": { "en": "Dims the row and ignores input.", "zh": "整行变淡且不响应输入。" } },
+        { "name": "size", "type": "\"default\" | \"compact\"", "description": { "en": "34×20 or 28×16 track. Without it, follows the surrounding size setting.", "zh": "轨道 34×20 或 28×16。不传时跟随外层尺寸设置。" } }
+      ]
+    }
+  ],
+  "demos": [
+    { "id": "basic", "title": { "en": "Basic", "zh": "基本用法" }, "description": { "en": "Click the row or drag the thumb across the track.", "zh": "点击整行,或把滑块拖到另一端。" }, "height": 160 },
+    { "id": "disabled", "title": { "en": "Disabled", "zh": "禁用" }, "description": { "en": "A switch that cannot be changed.", "zh": "不可更改的开关。" }, "height": 160 }
+  ],
+  "playground": [
+    { "prop": "label", "label": { "en": "Label", "zh": "文字" }, "control": "text", "default": "Sync in background" },
+    { "prop": "disabled", "label": { "en": "Disabled", "zh": "禁用" }, "control": "switch", "default": false }
+  ],
+  "showcase": { "demo": "basic", "span": 1 }
+}

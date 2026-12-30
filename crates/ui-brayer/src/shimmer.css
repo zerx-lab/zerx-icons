@@ -1,0 +1,29 @@
+/* 进行中文字的扫光,thinking-indicator 与 thinking-steps 共用:元素带 `data-zx-shimmer`。 */
+
+[data-zx-shimmer] {
+	background-image: linear-gradient(
+		90deg,
+		var(--zx-shimmer-base) 0%,
+		var(--zx-shimmer-base) 35%,
+		var(--zx-shimmer-highlight) 50%,
+		var(--zx-shimmer-base) 65%,
+		var(--zx-shimmer-base) 100%
+	);
+	background-size: 300% 100%;
+	background-clip: text;
+	color: transparent !important;
+	animation: zx-shimmer var(--zx-time-loop-shimmer) var(--zx-curve-loop-shimmer) infinite;
+}
+
+@keyframes zx-shimmer {
+	from { background-position: 0% 0%; }
+	to { background-position: 100% 0%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-zx-shimmer] {
+		background-image: none;
+		color: var(--zx-muted-foreground) !important;
+		animation: none;
+	}
+}

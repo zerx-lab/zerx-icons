@@ -1,0 +1,391 @@
+/* 每个组件样式之前引入一次:token、部件级 reset、焦点环、原语的几何、滚动条与 reveal。 */
+@import "../tokens.css";
+
+/* ── Reset:只作用于组件自己的元素,零特异性,组件样式直接覆盖 ── */
+:where([class^="zx-"], [class*=" zx-"], [class^="zx-"] [data-part]),
+:where([class^="zx-"], [class^="zx-"] [data-part])::before,
+:where([class^="zx-"], [class^="zx-"] [data-part])::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+
+:where([class^="zx-"], [class*=" zx-"], [class^="zx-"] [data-part]) {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 组件自己写的 `display` 不能盖掉 `hidden`。 */
+:where([class^="zx-"], [class*=" zx-"], [class^="zx-"] [data-part])[hidden] {
+  display: none !important;
+}
+
+:where([data-zx-theme]) {
+  color: var(--zx-foreground);
+}
+
+/* iOS 会放大聚焦时字号小于 16px 的输入框。 */
+@media (pointer: coarse) {
+  input[class^="zx-"],
+  textarea[class^="zx-"],
+  [class^="zx-"] input,
+  [class^="zx-"] textarea {
+    font-size: 16px;
+  }
+}
+
+/* ── 焦点环 ── */
+:where([class^="zx-"], [class*=" zx-"], [class^="zx-"] [data-part], [data-zx-item]):focus-visible {
+  outline: 1px solid var(--zx-focus-ring);
+  outline-offset: 2px;
+}
+
+/* 指针打开的弹层里,脚本聚焦的项不画环;按过导航键后才画。 */
+[data-zx-list]:not([data-zx-keyboard]) [data-zx-item]:focus-visible {
+  outline-color: transparent;
+}
+
+/* ── 字阶与字重 ── */
+.zx-type-display {
+  font-size: var(--zx-fs-display);
+  line-height: var(--zx-lh-display);
+}
+.zx-type-title {
+  font-size: var(--zx-fs-title);
+  line-height: var(--zx-lh-title);
+}
+.zx-type-subtitle {
+  font-size: var(--zx-fs-subtitle);
+  line-height: var(--zx-lh-subtitle);
+}
+.zx-type-body {
+  font-size: var(--zx-fs-body);
+  line-height: var(--zx-lh-body);
+}
+.zx-type-caption {
+  font-size: var(--zx-fs-caption);
+  line-height: var(--zx-lh-caption);
+}
+.zx-type-micro {
+  font-size: var(--zx-fs-micro);
+  line-height: var(--zx-lh-micro);
+}
+.zx-weight-normal {
+  font-weight: var(--zx-fw-normal);
+  font-variation-settings: "opsz" var(--zx-opsz-normal);
+}
+.zx-weight-semibold {
+  font-weight: var(--zx-fw-semibold);
+  font-variation-settings: "opsz" var(--zx-opsz-semibold);
+}
+.zx-weight-bold {
+  font-weight: var(--zx-fw-bold);
+  font-variation-settings: "opsz" var(--zx-opsz-bold);
+}
+
+/* ── 原语的几何。外观用 :where 给默认值,组件可覆盖 ── */
+:where([data-zx-list], [data-zx-indicator], [data-zx-merge]) {
+  position: relative;
+}
+:where([data-zx-list], [data-zx-indicator], [data-zx-merge]) :where([data-zx-item]) {
+  position: relative;
+}
+
+[data-part="highlight"],
+[data-zx-indicator] > [data-part="indicator"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+:where([data-part="highlight"]) {
+  background: var(--zx-hover);
+  border-radius: var(--zx-radius-item);
+}
+
+[data-part="merge-layer"] {
+  display: contents;
+}
+.zx-merge-block {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  background: var(--zx-active);
+  border-radius: var(--zx-radius-merged);
+}
+
+.zx-swap {
+  display: inline-grid;
+  place-items: center;
+}
+.zx-swap > [data-part="swap-item"] {
+  grid-area: 1 / 1;
+}
+
+[data-part="collapse-content"] {
+  display: flow-root;
+}
+
+/* ── 滚动渐隐:朝还能滚的方向化开,到头的一边保持实色 ── */
+@property --zx-fade-start {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+@property --zx-fade-end {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+/* 起点动画永远播不完(区间是渐隐长度的一万倍),
+   否则内容不再溢出后 Chrome 会保留最后一帧,第一项一直是淡的。 */
+@keyframes zx-fade-start {
+  from {
+    --zx-fade-start: 1;
+  }
+  0.01%,
+  to {
+    --zx-fade-start: 0;
+  }
+}
+@keyframes zx-fade-end {
+  from {
+    --zx-fade-end: 0;
+  }
+  to {
+    --zx-fade-end: 1;
+  }
+}
+
+[data-zx-scroll-fade] {
+  --zx-scroll-fade-size: 48px;
+}
+
+@supports (animation-timeline: scroll()) {
+  [data-zx-scroll-fade="y"] {
+    mask-image: linear-gradient(
+      to bottom,
+      rgb(0 0 0 / var(--zx-fade-start)),
+      #000 var(--zx-scroll-fade-size),
+      #000 calc(100% - var(--zx-scroll-fade-size)),
+      rgb(0 0 0 / var(--zx-fade-end))
+    );
+    /* 聚焦的项停在渐隐区外,焦点环不被遮淡。 */
+    scroll-padding-block: var(--zx-scroll-fade-size);
+    animation: zx-fade-start both linear, zx-fade-end both linear;
+    animation-timeline: scroll(self), scroll(self);
+    animation-range-start: 0, calc(100% - var(--zx-scroll-fade-size));
+    animation-range-end: calc(var(--zx-scroll-fade-size) * 10000), 100%;
+  }
+  [data-zx-scroll-fade="x"] {
+    mask-image: linear-gradient(
+      to right,
+      rgb(0 0 0 / var(--zx-fade-start)),
+      #000 var(--zx-scroll-fade-size),
+      #000 calc(100% - var(--zx-scroll-fade-size)),
+      rgb(0 0 0 / var(--zx-fade-end))
+    );
+    scroll-padding-inline: var(--zx-scroll-fade-size);
+    animation: zx-fade-start both linear, zx-fade-end both linear;
+    animation-timeline: scroll(self inline), scroll(self inline);
+    animation-range-start: 0, calc(100% - var(--zx-scroll-fade-size));
+    animation-range-end: calc(var(--zx-scroll-fade-size) * 10000), 100%;
+  }
+  [data-zx-scroll-fade][data-zx-scroll-fade-edges="start"] {
+    animation-name: zx-fade-start, none;
+  }
+  [data-zx-scroll-fade][data-zx-scroll-fade-edges="end"] {
+    animation-name: none, zx-fade-end;
+  }
+}
+
+/* ── 滚动条:静止 4px、8% 叠色,悬停 12%,拖动 16%。触屏用系统原生的 ── */
+@media (pointer: fine) {
+  [data-zx-scroll],
+  [data-zx-scroll-fade] {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--zx-overlay) / 0.08) transparent;
+  }
+  :is([data-zx-scroll], [data-zx-scroll-fade])::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  :is([data-zx-scroll], [data-zx-scroll-fade])::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--zx-overlay) / 0.08);
+    background-clip: content-box;
+    border: 3px solid transparent;
+    border-radius: 9999px;
+  }
+  :is([data-zx-scroll], [data-zx-scroll-fade])::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(var(--zx-overlay) / 0.12);
+    border-width: 2px;
+  }
+  :is([data-zx-scroll], [data-zx-scroll-fade])::-webkit-scrollbar-thumb:active {
+    background-color: rgb(var(--zx-overlay) / 0.16);
+  }
+}
+
+/* ── 覆盖式滚动条(`primitives/scrollbar.ts`):指针在容器上或正在滚动时出现。触屏用系统原生的 ── */
+[data-zx-scrollbar] {
+  position: absolute;
+  inset-block: 4px;
+  inset-inline-end: 0;
+  z-index: 3;
+  inline-size: 10px;
+  opacity: 0;
+  pointer-events: none;
+  touch-action: none;
+  transition: opacity var(--zx-exit-moderate) var(--zx-ease-exit);
+}
+[data-zx-scrollbar][data-overflow][data-visible] {
+  opacity: 1;
+  pointer-events: auto;
+  transition-duration: var(--zx-enter-moderate);
+}
+[data-zx-scrollbar] > [data-part="thumb"] {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 2px;
+  inline-size: 4px;
+  border-radius: 9999px;
+  background: rgb(var(--zx-overlay) / 0.08);
+  transition:
+    inline-size var(--zx-time-color) var(--zx-curve-color),
+    background-color var(--zx-time-color) var(--zx-curve-color);
+}
+[data-zx-scrollbar]:hover > [data-part="thumb"] {
+  inline-size: 6px;
+  background: rgb(var(--zx-overlay) / 0.12);
+}
+[data-zx-scrollbar] > [data-part="thumb"]:active {
+  background: rgb(var(--zx-overlay) / 0.16);
+}
+@media (pointer: coarse) {
+  [data-zx-scrollbar] {
+    display: none;
+  }
+}
+
+/* ── Reveal:给页面容器加一个类。landing 是读一次的页面,product 是常回来的应用 ── */
+.zx-reveal-landing,
+.zx-reveal-landing-subtle {
+  --zx-reveal-motion: var(--zx-enter-slow) var(--zx-ease-slow);
+  --zx-reveal-distance: 12px;
+  --zx-reveal-scale: 0.94;
+  --zx-reveal-step: 0.1s;
+  --zx-reveal-from: 12px;
+  --zx-reveal-to: 120px;
+}
+.zx-reveal-landing-subtle {
+  --zx-reveal-distance: 8px;
+  --zx-reveal-scale: 0.98;
+  --zx-reveal-step: 0.06s;
+  --zx-reveal-from: 8px;
+  --zx-reveal-to: 60px;
+}
+.zx-reveal-product,
+.zx-reveal-product-subtle {
+  --zx-reveal-motion: var(--zx-enter-moderate) var(--zx-ease-moderate);
+  --zx-reveal-step: 0.06s;
+}
+.zx-reveal-product-subtle {
+  --zx-reveal-step: 0.04s;
+}
+
+@keyframes zx-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(var(--zx-reveal-distance, 0px)) scale(var(--zx-reveal-scale, 1));
+  }
+}
+@keyframes zx-reveal-leave {
+  to {
+    opacity: 0;
+    transform: translateY(calc(var(--zx-reveal-distance, 0px) * -1)) scale(var(--zx-reveal-scale, 1));
+  }
+}
+@keyframes zx-reveal-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* 首屏:landing 的第一个子元素里的内容逐个浮起,product 的子元素逐个淡入。 */
+:is(.zx-reveal-landing, .zx-reveal-landing-subtle) > :first-child > *,
+:is(.zx-reveal-product, .zx-reveal-product-subtle) > *,
+.zx-reveal-items > *,
+.zx-reveal-swap > :last-child:not(:first-child) {
+  animation: zx-reveal var(--zx-reveal-motion, var(--zx-enter-moderate) var(--zx-ease-moderate)) both;
+}
+:is(.zx-reveal-landing, .zx-reveal-landing-subtle) > :first-child > :nth-child(2),
+:is(.zx-reveal-product, .zx-reveal-product-subtle) > :nth-child(2),
+.zx-reveal-items > :nth-child(2) {
+  animation-delay: var(--zx-reveal-step, 0.06s);
+}
+:is(.zx-reveal-landing, .zx-reveal-landing-subtle) > :first-child > :nth-child(3),
+:is(.zx-reveal-product, .zx-reveal-product-subtle) > :nth-child(3),
+.zx-reveal-items > :nth-child(3) {
+  animation-delay: calc(var(--zx-reveal-step, 0.06s) * 2);
+}
+:is(.zx-reveal-landing, .zx-reveal-landing-subtle) > :first-child > :nth-child(n + 4),
+:is(.zx-reveal-product, .zx-reveal-product-subtle) > :nth-child(n + 4),
+.zx-reveal-items > :nth-child(4) {
+  animation-delay: calc(var(--zx-reveal-step, 0.06s) * 3);
+}
+.zx-reveal-items > :nth-child(5) {
+  animation-delay: calc(var(--zx-reveal-step, 0.06s) * 4);
+}
+.zx-reveal-items > :nth-child(6) {
+  animation-delay: calc(var(--zx-reveal-step, 0.06s) * 5);
+}
+.zx-reveal-items > :nth-child(7) {
+  animation-delay: calc(var(--zx-reveal-step, 0.06s) * 6);
+}
+.zx-reveal-items > :nth-child(n + 8) {
+  animation-delay: calc(var(--zx-reveal-step, 0.06s) * 7);
+}
+/* `.zx-reveal-items` 自己不动,只让子元素依次出现。 */
+:is(.zx-reveal-product, .zx-reveal-product-subtle) > .zx-reveal-items {
+  animation: none;
+}
+
+/* 骨架与真实内容叠在一格:内容到了,骨架淡出的同时内容淡入,中间不留空白。 */
+.zx-reveal-swap {
+  display: grid;
+}
+.zx-reveal-swap > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.zx-reveal-swap > :first-child:not(:last-child) {
+  pointer-events: none;
+  animation: zx-reveal-out var(--zx-reveal-motion, var(--zx-enter-moderate) var(--zx-ease-moderate)) forwards;
+}
+
+/* 后续段落随滚动进场、从顶部离开时反向。不支持 view() 时静止显示。 */
+@supports (animation-timeline: view()) {
+  :is(.zx-reveal-landing, .zx-reveal-landing-subtle) > :not(:first-child):not(.zx-reveal-items),
+  :is(.zx-reveal-landing, .zx-reveal-landing-subtle) .zx-reveal-scroll {
+    animation: zx-reveal linear both, zx-reveal-leave linear both;
+    animation-timeline: view(), view();
+    animation-range:
+      cover var(--zx-reveal-from) cover var(--zx-reveal-to),
+      cover calc(100% - var(--zx-reveal-to)) cover calc(100% - var(--zx-reveal-from));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.zx-reveal-landing, .zx-reveal-landing-subtle, .zx-reveal-product, .zx-reveal-product-subtle) {
+    --zx-reveal-distance: 0px;
+    --zx-reveal-scale: 1;
+  }
+  :is(.zx-reveal-landing, .zx-reveal-landing-subtle) > :not(:first-child),
+  :is(.zx-reveal-landing, .zx-reveal-landing-subtle) .zx-reveal-scroll {
+    animation: none;
+  }
+}

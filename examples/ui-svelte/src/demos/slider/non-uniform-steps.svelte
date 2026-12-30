@@ -1,0 +1,13 @@
+<script lang="ts">
+  import { Slider } from "@zerx-ui/svelte";
+</script>
+
+<div style="width: 288px">
+  <Slider
+    label="Rating"
+    steps={[0.1, 0.5, 0.7, 1.1, 1.3]}
+    defaultValue={0.7}
+    showSteps
+    formatValue={(value) => `${value} A`}
+  />
+</div>

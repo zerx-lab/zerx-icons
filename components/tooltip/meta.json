@@ -1,0 +1,101 @@
+{
+  "title": "Tooltip",
+  "group": "navigation",
+  "description": {
+    "en": "A short label that appears beside a control on hover or keyboard focus. A row of triggers can share one bubble that glides between them.",
+    "zh": "悬停或键盘聚焦时出现在控件旁的简短说明。一排触发器可以共用一个气泡,在它们之间滑动。"
+  },
+  "parts": [
+    {
+      "name": "Tooltip",
+      "props": [
+        { "name": "content", "type": "node", "description": { "en": "What the bubble shows.", "zh": "气泡里显示的内容。" } },
+        { "name": "children", "type": "node", "description": { "en": "The single element that triggers the tooltip.", "zh": "触发 tooltip 的唯一元素。" } },
+        { "name": "shortcut", "type": "string | string[]", "description": { "en": "Keystroke drawn as key caps after the label, one cap per key. Use an array for keys whose name has a space.", "zh": "在标签后以 KeyCap 显示的快捷键,每键一个;键名带空格时传数组。" } },
+        { "name": "side", "type": "\"top\" | \"right\" | \"bottom\" | \"left\"", "default": "\"top\"", "description": { "en": "Preferred side of the trigger. Flips when there is no room.", "zh": "气泡优先出现在触发器的哪一侧,放不下时翻到对侧。" } },
+        { "name": "sideOffset", "type": "number", "default": "8", "description": { "en": "Gap between trigger and bubble in pixels.", "zh": "气泡与触发器的间距(px)。" } },
+        { "name": "delayDuration", "type": "number", "default": "200", "description": { "en": "Milliseconds of hover before it opens. Overrides the provider or group.", "zh": "悬停多少毫秒后打开,优先于 Provider 或分组的设置。" } },
+        { "name": "followCursor", "type": "\"x\" | \"y\"", "description": { "en": "Follows the pointer along one axis, for tall or wide triggers.", "zh": "沿一个轴跟随指针,用于很高或很宽的触发器。" } },
+        { "name": "hoverable", "type": "boolean", "default": "true", "description": { "en": "Lets the pointer move onto the bubble and keep it open. Turn off where the bubble covers something else to reach.", "zh": "指针能否移到气泡上并保持打开。气泡会挡住别的目标时关掉。" } },
+        { "name": "open", "type": "boolean", "description": { "en": "Forces the tooltip open or closed. Leave unset for hover and focus behavior.", "zh": "强制打开或关闭;不传则按悬停与焦点。" } },
+        { "name": "onOpenChange", "type": "(open: boolean) => void", "description": { "en": "Reports the state hover and focus ask for, even while open is forced.", "zh": "报告悬停与焦点想要的状态,即使 open 被强制指定。" } }
+      ]
+    },
+    {
+      "name": "TooltipGroup",
+      "props": [
+        { "name": "delayDuration", "type": "number", "default": "200", "description": { "en": "Delay before the first tooltip of the group opens.", "zh": "组内第一个气泡打开前的延迟。" } },
+        { "name": "skipDelayDuration", "type": "number", "default": "300", "description": { "en": "After one closes, others opened within this many milliseconds skip the delay.", "zh": "一个关闭后,在这段毫秒数内打开下一个不再等延迟。" } },
+        { "name": "children", "type": "node", "description": { "en": "Triggers, each in its own Tooltip and all on the same side, sharing one bubble.", "zh": "各自包在 Tooltip 里、side 一致的一组触发器,共用一个气泡。" } }
+      ]
+    },
+    {
+      "name": "TooltipProvider",
+      "props": [
+        { "name": "delayDuration", "type": "number", "default": "200", "description": { "en": "Default hover delay for the tooltips inside.", "zh": "内部 tooltip 的默认悬停延迟。" } },
+        { "name": "skipDelayDuration", "type": "number", "default": "300", "description": { "en": "Window in which a neighbor opens without the delay.", "zh": "邻居免延迟打开的时间窗口。" } },
+        { "name": "children", "type": "node", "description": { "en": "The app or section whose tooltips share the timing.", "zh": "共享这套时序的应用或区域。" } }
+      ]
+    }
+  ],
+  "demos": [
+    {
+      "id": "basic",
+      "title": { "en": "Basic", "zh": "基本用法" },
+      "description": { "en": "One button with a one-line tooltip.", "zh": "一个按钮,一行说明。" },
+      "height": 160
+    },
+    {
+      "id": "placement",
+      "title": { "en": "Placement", "zh": "位置" },
+      "description": { "en": "Four buttons, one for each side.", "zh": "四个按钮,分别出现在四个方向。" },
+      "height": 200
+    },
+    {
+      "id": "rich-content",
+      "title": { "en": "Rich content", "zh": "富内容" },
+      "description": { "en": "A heading line and a quieter second line inside one bubble.", "zh": "气泡里一行标题加一行次要说明。" },
+      "height": 200
+    },
+    {
+      "id": "keyboard-shortcut",
+      "title": { "en": "Keyboard shortcut", "zh": "快捷键" },
+      "description": { "en": "Key caps after the label, at the same bubble height as plain text.", "zh": "标签后带 KeyCap,气泡高度与纯文字一致。" },
+      "height": 160
+    },
+    {
+      "id": "group",
+      "title": { "en": "Group", "zh": "分组" },
+      "description": { "en": "A row of icon buttons sharing one bubble that glides and relabels.", "zh": "一排图标按钮共用一个气泡,滑动并换标签。" },
+      "height": 160
+    },
+    {
+      "id": "vertical-group",
+      "title": { "en": "Vertical group", "zh": "竖排分组" },
+      "description": { "en": "A column of tools with the bubble gliding down its right side.", "zh": "竖排工具栏,气泡在右侧上下滑动。" },
+      "height": 260
+    },
+    {
+      "id": "follow-cursor",
+      "title": { "en": "Follow cursor", "zh": "跟随指针" },
+      "description": { "en": "A wide area followed along x and a tall one along y.", "zh": "宽区域沿 x 跟随,高区域沿 y 跟随。" },
+      "height": 260
+    },
+    {
+      "id": "delay",
+      "title": { "en": "Delay", "zh": "延迟" },
+      "description": { "en": "One tooltip with no delay and one that waits 500ms.", "zh": "一个无延迟,一个等 500ms。" },
+      "height": 160
+    }
+  ],
+  "playground": [
+    { "prop": "content", "label": { "en": "Text", "zh": "文字" }, "control": "text", "default": "Save your changes" },
+    { "prop": "shortcut", "label": { "en": "Shortcut", "zh": "快捷键" }, "control": "text", "default": "" },
+    { "prop": "side", "label": { "en": "Side", "zh": "方向" }, "control": "select", "options": ["top", "right", "bottom", "left"], "default": "top" },
+    { "prop": "sideOffset", "label": { "en": "Offset", "zh": "间距" }, "control": "number", "default": 8 },
+    { "prop": "delayDuration", "label": { "en": "Delay (ms)", "zh": "延迟(ms)" }, "control": "number", "default": 200 },
+    { "prop": "followCursor", "label": { "en": "Follow cursor", "zh": "跟随指针" }, "control": "select", "options": ["none", "x", "y"], "default": "none" },
+    { "prop": "hoverable", "label": { "en": "Hoverable", "zh": "可悬停" }, "control": "switch", "default": true }
+  ],
+  "showcase": { "demo": "group", "span": 1 }
+}

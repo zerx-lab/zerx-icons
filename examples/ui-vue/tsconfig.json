@@ -1,0 +1,8 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "types": ["vite/client"]
+  },
+  "include": ["src", "vite.config.ts", "../../packages/ui-vue/src/env.d.ts"],
+  "exclude": ["dist"]
+}

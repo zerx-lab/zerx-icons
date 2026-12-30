@@ -1,0 +1,123 @@
+/* 依赖 base.css。手感记录见 components/select/craft.md。弹层与行的样式在 menu.css。 */
+@import "./menu.css";
+
+/* trigger 最小宽没有对应的 token;和 token 一样按最近的 data-zx-size 继承。 */
+:root,
+[data-zx-size="default"] {
+  --zx-select-min: 160px;
+}
+
+[data-zx-size="compact"] {
+  --zx-select-min: 128px;
+}
+
+/* ── 字段 ── */
+.zx-select {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  min-inline-size: var(--zx-select-min);
+  max-inline-size: 100%;
+  font-family: var(--zx-font-sans);
+  text-align: start;
+}
+
+.zx-select [data-part="trigger"] {
+  display: flex;
+  align-items: center;
+  gap: var(--zx-gap);
+  inline-size: 100%;
+  block-size: var(--zx-control);
+  padding-inline: var(--zx-pad-control);
+  border: 1px solid var(--zx-border);
+  border-radius: var(--zx-radius-control);
+  color: var(--zx-foreground);
+  font-size: var(--zx-fs-body);
+  line-height: var(--zx-lh-body);
+  text-align: start;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition-property: color, background-color, border-color, border-radius, box-shadow, opacity;
+  transition-duration: var(--zx-time-color);
+  transition-timing-function: var(--zx-curve-color);
+}
+.zx-select [data-part="trigger"][data-variant="borderless"] {
+  border-color: transparent;
+}
+@media (hover: hover) {
+  .zx-select [data-part="trigger"]:hover {
+    background: var(--zx-hover);
+  }
+  .zx-select [data-part="trigger"]:hover > [data-part="icon"],
+  .zx-select [data-part="trigger"]:hover > [data-part="chevron"] {
+    color: var(--zx-foreground);
+  }
+  .zx-select [data-part="trigger"]:hover > [data-part="icon"] svg {
+    stroke-width: 2;
+  }
+}
+.zx-select [data-part="trigger"][data-popup-open] {
+  background: var(--zx-active);
+}
+.zx-select [data-part="trigger"][data-invalid] {
+  border-color: color-mix(in oklab, var(--zx-destructive) 50%, transparent);
+}
+.zx-select [data-part="trigger"]:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.zx-select [data-part="trigger"] > [data-part="icon"],
+.zx-select [data-part="trigger"] > [data-part="chevron"] {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: var(--zx-icon);
+  block-size: var(--zx-icon);
+  color: var(--zx-muted-foreground);
+  transition: color var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-select [data-part="trigger"] svg {
+  inline-size: var(--zx-icon);
+  block-size: var(--zx-icon);
+}
+.zx-select [data-part="trigger"] > [data-part="icon"] svg {
+  stroke-width: 1.5;
+  transition: stroke-width var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-select [data-part="value"] {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding-block: 0.25em;
+  margin-block: -0.25em;
+  text-box: trim-both cap alphabetic;
+}
+.zx-select [data-part="trigger"][data-placeholder] > [data-part="value"] {
+  color: var(--zx-muted-foreground);
+}
+
+.zx-select [data-part="error"] {
+  margin-block-start: 4px;
+  padding-inline-start: 12px;
+  color: var(--zx-destructive);
+  font-size: var(--zx-fs-caption);
+  line-height: var(--zx-lh-caption);
+}
+
+/* ── 弹层 ── */
+.zx-select-popup [data-part="group"] {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* 关闭开始时高亮、焦点环、选中背景立即撤掉,由面板淡出盖住。 */
+.zx-select-popup[data-state="closed"] :is([data-part="highlight"], [data-part="indicator"], [data-part="focus-ring"]) {
+  display: none;
+}

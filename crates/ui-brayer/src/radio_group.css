@@ -1,0 +1,69 @@
+/* 依赖 choice.css。手感记录见 components/radio-group/craft.md。 */
+
+:root,
+[data-zx-size='default'] {
+	--zx-radio-circle: 16px;
+	--zx-radio-dot: 8px;
+}
+
+[data-zx-size='compact'] {
+	--zx-radio-circle: 14px;
+	--zx-radio-dot: 7px;
+}
+
+/* 首次出现与取消选中不淡入淡出,换项时滑过去。 */
+.zx-radio-group > .zx-indicator:not([data-motion='glide']),
+.zx-radio-group > .zx-indicator[data-state='off'] {
+	transition: none;
+}
+
+/* 圆圈与圆点在任何圆角档下都是正圆。 */
+.zx-radio-circle {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: var(--zx-radio-circle);
+	height: var(--zx-radio-circle);
+	border: 1.5px solid var(--zx-border);
+	border-radius: 50%;
+	pointer-events: none;
+	transition: border-color var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-radio-group [data-highlighted] > .zx-radio-circle {
+	border-color: color-mix(in oklab, var(--zx-foreground) 40%, transparent);
+}
+
+.zx-radio-group [data-selected] > .zx-radio-circle {
+	border-color: transparent;
+}
+
+/* 进入用 fast 弹簧,离开 40ms。首次渲染没有过渡起点,直接是完成态。 */
+.zx-radio-dot {
+	flex-shrink: 0;
+	width: var(--zx-radio-dot);
+	height: var(--zx-radio-dot);
+	border-radius: 50%;
+	background: var(--zx-foreground);
+	opacity: 0;
+	scale: 0.3;
+	transition:
+		opacity var(--zx-time-retract) var(--zx-curve-retract),
+		scale var(--zx-time-retract) var(--zx-curve-retract);
+}
+
+[data-selected] > .zx-radio-circle > .zx-radio-dot {
+	opacity: 1;
+	scale: 1;
+	transition:
+		opacity var(--zx-enter-fast) var(--zx-ease-fast),
+		scale var(--zx-enter-fast) var(--zx-ease-fast);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zx-radio-dot {
+		scale: 1;
+	}
+}

@@ -13,11 +13,13 @@ import { emitGpui } from "./emit/gpui.ts";
 import { emitGpuiEffects } from "./emit/gpui-effects.ts";
 import { emitNsh } from "./emit/nsh.ts";
 import { emitNshEffects } from "./emit/nsh-effects.ts";
+import { emitTokens } from "./emit/tokens.ts";
 import { emitWeb } from "./emit/web.ts";
 import { emitWebEffects } from "./emit/web-effects.ts";
 import { loadIcons, ROOT } from "./ir.ts";
 import { checkMotion } from "./motion.ts";
 import { checkPaint } from "./paint.ts";
+import { loadTokens } from "./tokens.ts";
 
 const command = process.argv[2];
 if (command !== "build" && command !== "check") {
@@ -25,7 +27,7 @@ if (command !== "build" && command !== "check") {
   process.exit(2);
 }
 
-const [icons, effects] = await Promise.all([loadIcons(), loadEffects()]);
+const [icons, effects, tokens] = await Promise.all([loadIcons(), loadEffects(), loadTokens()]);
 const problems = icons.flatMap(({ name, meta, svg, motion }) => [
   ...checkDesign(svg).map((problem) => `${name}/${problem}`),
   ...checkMotion(svg, motion).map((problem) => `${name}/${problem}`),
@@ -35,7 +37,7 @@ if (problems.length > 0) {
   console.error(`${problems.length} 处不符合设计规范(docs/icon-design.md):\n${problems.join("\n")}`);
   process.exit(1);
 }
-const files = new Map([...emitFluxdown(icons, fluxdown.version), ...emitWeb(icons, BADGES), ...emitNsh(icons), ...emitGpui(icons, BADGES), ...emitBrayer(icons, BADGES), ...emitWebEffects(effects), ...emitNshEffects(effects), ...emitGpuiEffects(effects), ...emitBrayerEffects(effects)]);
+const files = new Map([...emitFluxdown(icons, fluxdown.version), ...emitWeb(icons, BADGES), ...emitNsh(icons), ...emitGpui(icons, BADGES), ...emitBrayer(icons, BADGES), ...emitWebEffects(effects), ...emitNshEffects(effects), ...emitGpuiEffects(effects), ...emitBrayerEffects(effects), ...emitTokens(tokens)]);
 // 着色器里有改写自第三方的部分,版权声明随每个带着色器的包分发。
 const notice = await Bun.file(join(ROOT, "effects/NOTICE")).text();
 for (const directory of ["packages/core/effects", "crates/nsh/src/effect", "crates/gpui/src/effect", "crates/brayer/src/effect"]) files.set(`${directory}/NOTICE`, notice);

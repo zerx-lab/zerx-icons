@@ -1,0 +1,19 @@
+<script lang="ts">
+  import { AccordionContent, AccordionGroup, AccordionItem, AccordionTrigger } from "@zerx-ui/svelte";
+
+  const questions = [
+    ["plan", "Can I change plans later?", "Yes. Upgrades apply right away and downgrades take effect at the next billing date."],
+    ["trial", "Is there a free trial?", "Every paid plan starts with 14 days free. No card is required."],
+    ["seats", "How are seats counted?", "A seat is anyone who can edit. Viewers and guests are free."],
+    ["cancel", "How do I cancel?", "Cancel from billing settings at any time. Your data stays readable for 30 days."],
+  ] as const;
+</script>
+
+<AccordionGroup defaultValue="plan">
+  {#each questions as [value, title, answer] (value)}
+    <AccordionItem {value}>
+      <AccordionTrigger>{title}</AccordionTrigger>
+      <AccordionContent>{answer}</AccordionContent>
+    </AccordionItem>
+  {/each}
+</AccordionGroup>

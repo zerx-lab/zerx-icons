@@ -1,0 +1,5 @@
+/* 常驻面板的宽度;父容器更窄时跟着收。 */
+.zx-dropdown {
+	width: 288px;
+	max-width: 100%;
+}

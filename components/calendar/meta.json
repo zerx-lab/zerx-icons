@@ -1,0 +1,65 @@
+{
+  "title": "Calendar",
+  "group": "date-color",
+  "description": {
+    "en": "Month grid for picking a day or a range: one hover highlight across both months, a range band that follows the pointer, booked and unavailable days, and week numbers.",
+    "zh": "用来选单日或日期范围的月历:两个月共用一个悬停高亮,范围带跟随指针,支持已订与不可选日期和周数。"
+  },
+  "parts": [
+    {
+      "name": "Calendar",
+      "props": [
+        { "name": "mode", "type": "\"single\" | \"range\"", "default": "\"single\"", "description": { "en": "Pick one day, or a start and an end.", "zh": "选单日,或选起止两端。" } },
+        { "name": "value", "type": "string | { from: string; to?: string } | null", "description": { "en": "Controlled selection as YYYY-MM-DD: a string in single mode, a range in range mode, null when empty.", "zh": "受控的选中值,格式 YYYY-MM-DD:单选是字符串,范围模式是对象,空值用 null。" } },
+        { "name": "defaultValue", "type": "string | { from: string; to?: string }", "description": { "en": "Initial selection when uncontrolled.", "zh": "非受控时的初始选中值。" } },
+        { "name": "onValueChange", "type": "(value: string | { from: string; to?: string } | null) => void", "description": { "en": "Runs on every pick. The first pick of a range has no `to`.", "zh": "每次选择都触发;范围的第一下没有 `to`。" } },
+        { "name": "required", "type": "boolean", "default": "false", "description": { "en": "Picking the selected day again keeps it instead of clearing.", "zh": "再次点选中日时保持选中,不清空。" } },
+        { "name": "min", "type": "number", "description": { "en": "Range mode: fewest nights. A shorter pick starts a new range.", "zh": "范围模式最少晚数;不足时改为从所点日期重新开始。" } },
+        { "name": "max", "type": "number", "description": { "en": "Range mode: most nights. A longer pick starts a new range.", "zh": "范围模式最多晚数;超出时改为从所点日期重新开始。" } },
+        { "name": "booked", "type": "DateMatcher | DateMatcher[]", "description": { "en": "Taken days: unavailable, struck through and announced as booked. A DateMatcher is a YYYY-MM-DD string, { from, to }, { before }, { after }, { before, after }, { dayOfWeek: number[] } or (date: string) => boolean.", "zh": "已订日期:不可选、加删除线,朗读时带 booked。DateMatcher 可以是 YYYY-MM-DD 字符串、{ from, to }、{ before }、{ after }、{ before, after }、{ dayOfWeek: number[] } 或 (date: string) => boolean。" } },
+        { "name": "available", "type": "DateMatcher | DateMatcher[]", "description": { "en": "When set, every day it does not match is unavailable.", "zh": "设置后,不匹配的日期一律不可选。" } },
+        { "name": "disabled", "type": "DateMatcher | DateMatcher[]", "description": { "en": "Days that can't be picked, such as the past.", "zh": "不可选的日期,例如过去的日子。" } },
+        { "name": "dayDetail", "type": "(date: string) => string | { text: string; tone: \"muted\" | \"success\" | \"destructive\" } | null", "description": { "en": "A short line under each day number, such as a price. Needs cellSize 56 or more. Keep it a pure function of the date.", "zh": "每个日期数字下的一行短内容,例如价格;需要 cellSize ≥ 56。应只依赖传入的日期。" } },
+        { "name": "numberOfMonths", "type": "1 | 2", "default": "1", "description": { "en": "Months on screen.", "zh": "同时显示的月数。" } },
+        { "name": "orientation", "type": "\"auto\" | \"horizontal\" | \"vertical\"", "default": "\"auto\"", "description": { "en": "Two months side by side or stacked. Auto stacks when they don't fit.", "zh": "双月并排或上下堆叠;auto 在放不下时堆叠。" } },
+        { "name": "cellSize", "type": "number", "default": "36 (compact 32)", "description": { "en": "Day cell size in px. Text keeps its size.", "zh": "日期格边长(px);文字大小不变。" } },
+        { "name": "fill", "type": "boolean", "default": "false", "description": { "en": "Columns stretch to the container; rows stop at cellSize.", "zh": "列拉伸填满容器,行高上限为 cellSize。" } },
+        { "name": "showWeekNumber", "type": "boolean", "default": "false", "description": { "en": "A muted week number column (ISO 8601 with a Monday start).", "zh": "显示弱化的周数列(周一起始时按 ISO 8601)。" } },
+        { "name": "showOutsideDays", "type": "boolean", "default": "true (false with 2 months)", "description": { "en": "Show days of the neighbouring months. Always off with 2 months.", "zh": "显示相邻月份的日期;双月时固定关闭。" } },
+        { "name": "weekStartsOn", "type": "0 | 1 | 2 | 3 | 4 | 5 | 6", "description": { "en": "First day of the week, 0 is Sunday. Defaults to the locale's.", "zh": "每周起始日,0 表示周日;默认跟随 locale。" } },
+        { "name": "locale", "type": "string", "default": "\"en-US\"", "description": { "en": "BCP 47 locale for month, weekday and date names.", "zh": "月份、星期和日期名称使用的 BCP 47 locale。" } },
+        { "name": "today", "type": "string", "description": { "en": "Overrides the date marked as today (YYYY-MM-DD).", "zh": "覆盖“今天”所指的日期(YYYY-MM-DD)。" } },
+        { "name": "month", "type": "string", "description": { "en": "Controlled first visible month, as any date in it (YYYY-MM-DD).", "zh": "受控的首个显示月份,传该月任意一天(YYYY-MM-DD)。" } },
+        { "name": "defaultMonth", "type": "string", "description": { "en": "Initial month when uncontrolled. Defaults to today's.", "zh": "非受控时的初始月份,默认当月。" } },
+        { "name": "onMonthChange", "type": "(month: string) => void", "description": { "en": "Runs when the visible month changes, with its first day.", "zh": "显示月份变化时触发,参数是该月 1 日。" } },
+        { "name": "startMonth", "type": "string", "description": { "en": "Earliest month you can page to.", "zh": "可翻到的最早月份。" } },
+        { "name": "endMonth", "type": "string", "description": { "en": "Latest month you can page to.", "zh": "可翻到的最晚月份。" } },
+        { "name": "autoFocus", "type": "boolean", "default": "false", "description": { "en": "Focus the selected day, or today, on mount.", "zh": "挂载时聚焦选中日或今天。" } },
+        { "name": "hideNavigation", "type": "boolean", "default": "false", "description": { "en": "Hide the previous and next month buttons.", "zh": "隐藏前后翻月按钮。" } },
+        { "name": "size", "type": "\"default\" | \"compact\"", "description": { "en": "Pins one step of the size ladder.", "zh": "固定使用某一档尺寸。" } }
+      ]
+    }
+  ],
+  "demos": [
+    { "id": "single", "title": { "en": "Single day", "zh": "单日" }, "description": { "en": "Click a day, or arrow to it and press Enter. PageUp and PageDown change the month.", "zh": "点击日期,或用方向键移过去按 Enter;PageUp、PageDown 翻月。" }, "height": 360 },
+    { "id": "range", "title": { "en": "Range", "zh": "日期范围" }, "description": { "en": "Two months share one hover. Pick a start, then move: the band follows the pointer across the month break.", "zh": "两个月共用一个悬停高亮;选好起点后移动指针,范围带跨月跟随。" }, "height": 360 },
+    { "id": "stacked", "title": { "en": "Stacked months", "zh": "上下堆叠" }, "description": { "en": "Vertical orientation stacks the months under one weekday row that stays put while they scroll.", "zh": "纵向排列时两个月共用一行星期,滚动时星期行固定不动。" }, "height": 640 },
+    { "id": "booked", "title": { "en": "Booked days", "zh": "已订日期" }, "description": { "en": "Booked days are struck through and a range can't cross them. Past days only fade.", "zh": "已订日期加删除线,范围不能跨过;过去的日期只变淡。" }, "height": 360 },
+    { "id": "available", "title": { "en": "Available days only", "zh": "只开放部分日期" }, "description": { "en": "`available` flips the rule: every day it doesn't match is unavailable. Here only weekdays are open.", "zh": "`available` 反过来定义规则:不匹配的日期都不可选,这里只开放工作日。" }, "height": 360 },
+    { "id": "cell-size", "title": { "en": "Cell size and day detail", "zh": "格子大小与附加内容" }, "description": { "en": "Larger cells make room for a price under each number; good deals turn green.", "zh": "放大格子后可在数字下放价格,划算的价格显示为绿色。" }, "height": 500 },
+    { "id": "week-numbers", "title": { "en": "Week numbers", "zh": "周数" }, "description": { "en": "ISO week numbers in a muted column, with weeks starting on Monday.", "zh": "弱化显示的 ISO 周数列,每周从周一开始。" }, "height": 360 }
+  ],
+  "playground": [
+    { "prop": "mode", "label": { "en": "Mode", "zh": "模式" }, "control": "select", "options": ["single", "range"], "default": "range" },
+    { "prop": "numberOfMonths", "label": { "en": "Months", "zh": "月数" }, "control": "select", "options": ["1", "2"], "default": "2" },
+    { "prop": "orientation", "label": { "en": "Orientation", "zh": "排列方向" }, "control": "select", "options": ["auto", "horizontal", "vertical"], "default": "auto" },
+    { "prop": "cellSize", "label": { "en": "Cell size", "zh": "格子大小" }, "control": "select", "options": ["auto", "40", "44", "48"], "default": "auto" },
+    { "prop": "days", "label": { "en": "Days", "zh": "可选日期" }, "control": "select", "options": ["all", "booked", "weekdays"], "default": "all" },
+    { "prop": "showWeekNumber", "label": { "en": "Week numbers", "zh": "周数" }, "control": "switch", "default": false },
+    { "prop": "showOutsideDays", "label": { "en": "Outside days", "zh": "相邻月日期" }, "control": "switch", "default": true },
+    { "prop": "fill", "label": { "en": "Fill width", "zh": "填满宽度" }, "control": "switch", "default": false },
+    { "prop": "required", "label": { "en": "Required", "zh": "必选" }, "control": "switch", "default": false },
+    { "prop": "weekStartsOn", "label": { "en": "Week starts on", "zh": "周起始日" }, "control": "select", "options": ["auto", "0", "1", "6"], "default": "auto" }
+  ],
+  "showcase": { "demo": "single", "span": 1 }
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Slider",
+  "group": "selection",
+  "description": {
+    "en": "A slider with two designs: a labelled row with pips or a scrubber at the default size, and a thumb on a track with ranges, steps and value labels at compact.",
+    "zh": "两套设计的滑块:默认尺寸是带文字的步点条或拖动条;紧凑尺寸是轨道加滑块,支持范围、步点和数值显示。"
+  },
+  "parts": [
+    {
+      "name": "Slider",
+      "props": [
+        { "name": "value", "type": "number | [number, number]", "description": { "en": "Controlled value. A pair gives a range with two thumbs.", "zh": "受控值。传两个数为范围模式,有两个滑块。" } },
+        { "name": "defaultValue", "type": "number | [number, number]", "default": "min", "description": { "en": "Initial value when uncontrolled.", "zh": "非受控时的初始值。" } },
+        { "name": "onValueChange", "type": "(value: number | [number, number]) => void", "description": { "en": "Called on every change by drag, click, keyboard or typing.", "zh": "拖动、点击、键盘或输入改变值时调用。" } },
+        { "name": "min", "type": "number", "default": "0", "description": { "en": "Smallest value.", "zh": "最小值。" } },
+        { "name": "max", "type": "number", "default": "100", "description": { "en": "Largest value.", "zh": "最大值。" } },
+        { "name": "step", "type": "number", "default": "1", "description": { "en": "Increment the value snaps to.", "zh": "步长,值按它吸附。" } },
+        { "name": "steps", "type": "number[]", "description": { "en": "List of allowed values. Overrides min, max and step. Compact design only.", "zh": "允许取值的列表,覆盖 min、max 和 step。仅紧凑版。" } },
+        { "name": "size", "type": "\"default\" | \"compact\"", "description": { "en": "Picks the design. Without it, follows the surrounding size setting.", "zh": "决定用哪套设计。不传时跟随外层尺寸设置。" } },
+        { "name": "variant", "type": "\"pips\" | \"scrubber\"", "default": "\"pips\"", "description": { "en": "Layout of the default design: dots per step, or a continuous fill. Ignored by the compact design.", "zh": "默认版的样式:每步一个点,或连续填充。紧凑版忽略。" } },
+        { "name": "label", "type": "string", "description": { "en": "Accessible name, also shown beside the value.", "zh": "无障碍名称,同时显示在数值旁。" } },
+        { "name": "formatValue", "type": "(value: number) => string", "default": "String(value)", "description": { "en": "Formats the shown value, the tooltip and the announced text.", "zh": "格式化显示的数值、提示气泡和朗读文本。" } },
+        { "name": "disabled", "type": "boolean", "default": "false", "description": { "en": "Dims the slider and ignores input.", "zh": "变淡且不响应输入。" } },
+        { "name": "showSteps", "type": "boolean", "default": "false", "description": { "en": "Draws a dot at each step. Passing it selects the compact design.", "zh": "在每一步画一个点。传了就使用紧凑版。" } },
+        { "name": "showValue", "type": "boolean", "default": "true", "description": { "en": "Shows the value label or tooltip. Passing it selects the compact design.", "zh": "是否显示数值。传了就使用紧凑版。" } },
+        { "name": "valuePosition", "type": "\"left\" | \"right\" | \"top\" | \"bottom\" | \"tooltip\"", "default": "\"left\"", "description": { "en": "Where the value sits; tooltip shows it above the thumb while hovered or pressed. Passing it selects the compact design.", "zh": "数值位置;tooltip 表示悬停或按压时显示在滑块上方。传了就使用紧凑版。" } },
+        { "name": "hideFill", "type": "boolean", "default": "false", "description": { "en": "Draws no filled range. Passing it selects the compact design.", "zh": "不画已选部分的填充。传了就使用紧凑版。" } },
+        { "name": "trackBackground", "type": "string", "description": { "en": "Track background: a color or gradient. Passing it selects the compact design.", "zh": "轨道背景,颜色或渐变。传了就使用紧凑版。" } },
+        { "name": "fillBackground", "type": "string", "description": { "en": "Fill background: a color or gradient. Passing it selects the compact design.", "zh": "填充背景,颜色或渐变。传了就使用紧凑版。" } },
+        { "name": "thumbColor", "type": "string", "default": "\"white\"", "description": { "en": "Thumb color. Passing it selects the compact design.", "zh": "滑块颜色。传了就使用紧凑版。" } },
+        { "name": "thumbBorderColor", "type": "string", "description": { "en": "Adds a 1px thumb border in this color. Passing it selects the compact design.", "zh": "给滑块加一圈 1px 边框。传了就使用紧凑版。" } }
+      ]
+    }
+  ],
+  "demos": [
+    { "id": "compact", "title": { "en": "Compact", "zh": "紧凑版" }, "description": { "en": "A thumb on a track; click the number to type a value.", "zh": "轨道加滑块,点数字可以直接输入。" }, "height": 160 },
+    { "id": "range", "title": { "en": "Range", "zh": "范围" }, "description": { "en": "Two thumbs that cannot pass each other.", "zh": "两个滑块,不能互相越过。" }, "height": 160 },
+    { "id": "steps", "title": { "en": "Steps", "zh": "步点" }, "description": { "en": "Dots mark each step, here every 25 and every 10.", "zh": "每一步有一个点,示例步长为 25 和 10。" }, "height": 200 },
+    { "id": "non-uniform-steps", "title": { "en": "Uneven steps", "zh": "不等距步点" }, "description": { "en": "Only the listed values can be picked, placed by their size.", "zh": "只能取列表中的值,位置按数值大小排布。" }, "height": 160 },
+    { "id": "value-display", "title": { "en": "Value position", "zh": "数值位置" }, "description": { "en": "Value on the left, on the right, or in a bubble over the thumb.", "zh": "数值在左侧、右侧,或在滑块上方的气泡里。" }, "height": 260 },
+    { "id": "format", "title": { "en": "Formatted value", "zh": "格式化数值" }, "description": { "en": "A label and a percent sign around the number.", "zh": "带名称和百分号的数值。" }, "height": 160 },
+    { "id": "disabled", "title": { "en": "Disabled", "zh": "禁用" }, "description": { "en": "A compact slider that cannot be moved.", "zh": "不能拖动的紧凑版滑块。" }, "height": 160 },
+    { "id": "default", "title": { "en": "Pips", "zh": "步点条" }, "description": { "en": "The default size: a row with one dot per step.", "zh": "默认尺寸:一行里每一步一个点。" }, "height": 160 },
+    { "id": "scrubber", "title": { "en": "Scrubber", "zh": "拖动条" }, "description": { "en": "Drag anywhere on the row to fill it continuously.", "zh": "在整行任意位置拖动,填充连续变化。" }, "height": 160 },
+    { "id": "default-format", "title": { "en": "Named values", "zh": "文字档位" }, "description": { "en": "Steps shown as words instead of numbers.", "zh": "用文字代替数字表示各档。" }, "height": 160 },
+    { "id": "default-disabled", "title": { "en": "Disabled row", "zh": "禁用(默认版)" }, "description": { "en": "A default-size slider that cannot be moved.", "zh": "不能拖动的默认版滑块。" }, "height": 160 }
+  ],
+  "playground": [
+    { "prop": "variant", "label": { "en": "Variant", "zh": "样式" }, "control": "select", "options": ["pips", "scrubber"], "default": "pips" },
+    { "prop": "label", "label": { "en": "Label", "zh": "名称" }, "control": "text", "default": "" },
+    { "prop": "step", "label": { "en": "Step", "zh": "步长" }, "control": "number", "default": 1 },
+    { "prop": "disabled", "label": { "en": "Disabled", "zh": "禁用" }, "control": "switch", "default": false },
+    { "prop": "showSteps", "label": { "en": "Show steps", "zh": "显示步点" }, "control": "switch", "default": false },
+    { "prop": "showValue", "label": { "en": "Show value", "zh": "显示数值" }, "control": "switch", "default": true },
+    { "prop": "valuePosition", "label": { "en": "Value position", "zh": "数值位置" }, "control": "select", "options": ["left", "right", "top", "bottom", "tooltip"], "default": "left" }
+  ],
+  "showcase": { "demo": "default", "span": 1 }
+}

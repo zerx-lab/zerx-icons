@@ -1,0 +1,84 @@
+{
+  "title": "Table",
+  "group": "data",
+  "description": {
+    "en": "A semantic table with one hover highlight that glides between rows, row rules that step aside under it, merged backgrounds for selected rows, and an empty state.",
+    "zh": "语义化表格:行与行之间滑动的单一悬停高亮,高亮经过处分隔线让开,连续选中行合并背景,自带空状态。"
+  },
+  "parts": [
+    {
+      "name": "Table",
+      "props": [
+        { "name": "size", "type": "\"default\" | \"compact\"", "description": { "en": "Pins every row to 36px or 28px. Omitted, the table follows the surrounding size setting.", "zh": "把所有行固定为 36px 或 28px;不写则跟随外层尺寸设置。" } },
+        { "name": "selectedIndices", "type": "number[]", "default": "[]", "description": { "en": "Indices of the selected body rows. Contiguous rows share one merged background under the hover highlight, and the rules through and above them are hidden.", "zh": "选中的表体行序号。连续的行在悬停高亮下共用一块合并背景,块内和块上方的分隔线隐藏。" } },
+        { "name": "snapKey", "type": "string | number", "description": { "en": "Change it in the same render that adds or removes rows above others, so the selection fill and highlight jump with the rows for that commit instead of springing after them.", "zh": "在增删上方行的同一次渲染里改变它,选中背景和高亮当帧跟着行跳到位,不做弹簧追赶。" } },
+        { "name": "children", "type": "slot", "description": { "en": "TableHeader and TableBody.", "zh": "TableHeader 与 TableBody。" } }
+      ]
+    },
+    {
+      "name": "TableHeader",
+      "props": [
+        { "name": "children", "type": "slot", "description": { "en": "Header rows: TableRow without an index.", "zh": "表头行:不带 index 的 TableRow。" } }
+      ]
+    },
+    {
+      "name": "TableBody",
+      "props": [
+        { "name": "children", "type": "slot", "description": { "en": "Body rows, or one TableEmpty.", "zh": "表体行,或一个 TableEmpty。" } }
+      ]
+    },
+    {
+      "name": "TableRow",
+      "props": [
+        { "name": "index", "type": "number", "description": { "en": "Position among body rows; rows that have one join the hover highlight. Omit on header rows.", "zh": "表体行的序号;带序号的行参与悬停高亮。表头行不传。" } },
+        { "name": "keepRule", "type": "boolean", "default": "false", "description": { "en": "On a header row, keeps its bottom rule when the first body row is selected. Use for a header that stays put over scrolling rows.", "zh": "用在表头行:首个表体行被选中时仍保留底线。吸顶表头使用。" } },
+        { "name": "children", "type": "slot", "description": { "en": "TableHead or TableCell elements.", "zh": "TableHead 或 TableCell。" } }
+      ]
+    },
+    {
+      "name": "TableHead",
+      "props": [
+        { "name": "hoverIndex", "type": "number", "description": { "en": "Position among header cells that act (sort, move). Those cells share a horizontal hover highlight that turns pressed while the cell is held.", "zh": "可操作(排序、移动)的表头格的序号。这些格共用一个横向悬停高亮,按住时显示按压色。" } },
+        { "name": "align", "type": "\"start\" | \"center\" | \"end\"", "default": "\"start\"", "description": { "en": "Horizontal alignment of the content.", "zh": "内容的水平对齐。" } },
+        { "name": "width", "type": "number", "description": { "en": "Fixed column width in px. Omitted, the column sizes to its content and shares the spare room.", "zh": "固定列宽(px)。不写时按内容定宽并分享剩余空间。" } },
+        { "name": "children", "type": "slot", "description": { "en": "The column's title.", "zh": "列标题。" } }
+      ]
+    },
+    {
+      "name": "TableCell",
+      "props": [
+        { "name": "align", "type": "\"start\" | \"center\" | \"end\"", "default": "\"start\"", "description": { "en": "Horizontal alignment of the content.", "zh": "内容的水平对齐。" } },
+        { "name": "children", "type": "slot", "description": { "en": "Cell content. Text is muted at rest and turns to the foreground color on the lit row.", "zh": "单元格内容。静止时为次要色,所在行高亮时变为正文色。" } }
+      ]
+    },
+    {
+      "name": "TableEmpty",
+      "props": [
+        { "name": "columns", "type": "number", "description": { "en": "The table's column count, so the message spans the full width.", "zh": "表格列数,让提示横跨整行。" } },
+        { "name": "title", "type": "string", "description": { "en": "One short line saying what belongs here.", "zh": "一句话说明这里应该有什么。" } },
+        { "name": "description", "type": "string", "description": { "en": "One line on how rows get here.", "zh": "一句话说明数据从哪里来。" } },
+        { "name": "action", "type": "slot", "description": { "en": "The control that creates the first row, such as a Button.", "zh": "创建第一条数据的控件,例如 Button。" } },
+        { "name": "rows", "type": "number", "default": "3", "description": { "en": "Height to hold, counted in body rows, so arriving data doesn't shift what sits below.", "zh": "占位高度,按表体行数计;数据到达时下方内容不跳动。" } },
+        { "name": "children", "type": "slot", "description": { "en": "Extra content between the description and the action.", "zh": "说明与操作之间的额外内容。" } }
+      ]
+    }
+  ],
+  "demos": [
+    {
+      "id": "basic",
+      "title": { "en": "Basic", "zh": "基本用法" },
+      "description": { "en": "A header and three members with name, role and status. Move across the rows to see the highlight glide.", "zh": "表头加三名成员(姓名、角色、状态)。指针划过各行可看到高亮滑动。" },
+      "height": 240
+    },
+    {
+      "id": "empty",
+      "title": { "en": "Empty", "zh": "空状态" },
+      "description": { "en": "No members yet: a title, a line on how rows arrive and a compact invite button, holding the height of three rows.", "zh": "还没有成员:标题、一句来源说明和一个紧凑的邀请按钮,占三行高度。" },
+      "height": 260
+    }
+  ],
+  "playground": [
+    { "prop": "size", "label": { "en": "Size", "zh": "尺寸" }, "control": "select", "options": ["default", "compact"], "default": "default" }
+  ],
+  "showcase": { "demo": "basic", "span": 1 }
+}

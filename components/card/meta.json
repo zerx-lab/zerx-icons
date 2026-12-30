@@ -1,0 +1,134 @@
+{
+  "title": "Card",
+  "group": "actions",
+  "description": {
+    "en": "Composable card for stacked, inline or grid layouts. Transparent and borderless by default, with one hover highlight that shows which card a click will open.",
+    "zh": "组合式卡片,支持纵向、横向和网格布局。默认透明无框,整组共用一个悬停高亮,指明点击会打开哪一张。"
+  },
+  "parts": [
+    {
+      "name": "CardGroup",
+      "props": [
+        { "name": "orientation", "type": "'card' | 'inline'", "default": "'card'", "description": { "en": "Stacked content or a horizontal row in each card.", "zh": "卡片内纵向堆叠或横向一行。" } },
+        { "name": "columns", "type": "number", "default": "1", "description": { "en": "Grid columns.", "zh": "网格列数。" } },
+        { "name": "border", "type": "'none' | 'outlined'", "default": "'none'", "description": { "en": "outlined frames the group, or each card when separated.", "zh": "outlined 给整组加框;separated 时每张卡各自加框。" } },
+        { "name": "separated", "type": "boolean", "default": "false", "description": { "en": "Separate tiles with an 8px gap instead of one divided block.", "zh": "卡片间隔 8px 分开,而不是用分隔线连成一块。" } },
+        { "name": "fluidHover", "type": "boolean", "default": "true", "description": { "en": "Shared hover highlight that glides between clickable cards.", "zh": "在可点击卡片间滑动的共用悬停高亮。" } },
+        { "name": "children", "type": "node", "description": { "en": "Card elements.", "zh": "Card 元素。" } }
+      ]
+    },
+    {
+      "name": "Card",
+      "props": [
+        { "name": "onClick", "type": "() => void", "description": { "en": "Makes the whole card a button.", "zh": "让整张卡片成为按钮。" } },
+        { "name": "href", "type": "string", "description": { "en": "Makes the whole card a link.", "zh": "让整张卡片成为链接。" } },
+        { "name": "external", "type": "boolean", "default": "false", "description": { "en": "Opens href in a new tab.", "zh": "在新标签页打开 href。" } },
+        { "name": "label", "type": "string", "description": { "en": "Accessible name of the card link or button. Falls back to the title.", "zh": "整卡链接或按钮的可访问名称,缺省用标题。" } },
+        { "name": "selected", "type": "boolean", "default": "false", "description": { "en": "Persistent selected fill and bold title.", "zh": "常驻选中底色,标题加粗。" } },
+        { "name": "disabled", "type": "boolean", "default": "false", "description": { "en": "Dims the card and removes its click target.", "zh": "卡片变淡并移除整卡点击。" } },
+        { "name": "dismissible", "type": "boolean", "default": "false", "description": { "en": "Shows a dismiss button in the top corner.", "zh": "右上角显示关闭按钮。" } },
+        { "name": "dismissOnHover", "type": "boolean", "default": "true", "description": { "en": "Shows the dismiss button only on hover or focus.", "zh": "仅在悬停或聚焦时显示关闭按钮。" } },
+        { "name": "onDismiss", "type": "() => void", "description": { "en": "Called when the dismiss button is pressed. Removing the card is up to you.", "zh": "按下关闭按钮时调用,移除卡片由调用方完成。" } },
+        { "name": "size", "type": "'default' | 'compact'", "description": { "en": "Size of the card and its parts. Omitted, follows the surrounding size setting.", "zh": "卡片及其部件的尺寸。不传时跟随外层尺寸设置。" } },
+        { "name": "children", "type": "node", "description": { "en": "Card parts.", "zh": "卡片部件。" } }
+      ]
+    },
+    {
+      "name": "CardHeader",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "Media, title, description and action.", "zh": "图标或 logo、标题、描述和操作。" } }
+      ]
+    },
+    {
+      "name": "CardTitle",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "Title text; turns semibold when the card is selected.", "zh": "标题文字,卡片选中时变半粗。" } }
+      ]
+    },
+    {
+      "name": "CardDescription",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "Muted supporting text.", "zh": "弱化的说明文字。" } }
+      ]
+    },
+    {
+      "name": "CardAction",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "Control pinned to the header's top corner, clickable on its own.", "zh": "固定在头部右上角的控件,可单独点击。" } }
+      ]
+    },
+    {
+      "name": "CardContent",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "Body below the header.", "zh": "头部下方的正文。" } }
+      ]
+    },
+    {
+      "name": "CardFooter",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "Actions. Trails the row in inline cards; sits under the content otherwise.", "zh": "操作区。inline 卡片中位于行尾,其他情况在内容下方。" } }
+      ]
+    },
+    {
+      "name": "CardMedia",
+      "props": [
+        { "name": "icon", "type": "node", "description": { "en": "Icon in a 32px tinted tile. Ignored when logo is set.", "zh": "放在 32px 浅色方块中的图标。传了 logo 时忽略。" } },
+        { "name": "logo", "type": "string | [string, string]", "description": { "en": "Image URL, or two URLs drawn as a connected pair.", "zh": "图片地址;传两个时显示为连线的一对。" } },
+        { "name": "logoAlt", "type": "string", "default": "''", "description": { "en": "Alternative text for the logo.", "zh": "logo 的替代文字。" } },
+        { "name": "size", "type": "number", "default": "22", "description": { "en": "Logo side length in px.", "zh": "logo 边长(px)。" } },
+        { "name": "accent", "type": "boolean", "default": "false", "description": { "en": "Tints the icon tile with the accent color, only on cards without a hover fill.", "zh": "图标方块用强调色,仅在没有悬停底色的卡片上生效。" } }
+      ]
+    },
+    {
+      "name": "CardImage",
+      "props": [
+        { "name": "src", "type": "string", "description": { "en": "Image URL. 16:9 banner when stacked, 160px square when inline.", "zh": "图片地址。纵向时为 16:9 横幅,inline 时为 160px 方图。" } },
+        { "name": "alt", "type": "string", "default": "''", "description": { "en": "Alternative text.", "zh": "替代文字。" } }
+      ]
+    },
+    {
+      "name": "CardFeature",
+      "props": [
+        { "name": "icon", "type": "node", "description": { "en": "Icon before the text.", "zh": "文字前的图标。" } },
+        { "name": "title", "type": "string", "description": { "en": "Feature name.", "zh": "特性名称。" } },
+        { "name": "description", "type": "string", "description": { "en": "One or two lines under the title.", "zh": "标题下的一两行说明。" } }
+      ]
+    },
+    {
+      "name": "CardButton",
+      "props": [
+        { "name": "variant", "type": "'primary' | 'secondary' | 'ghost' | 'link'", "default": "'ghost'", "description": { "en": "Visual style.", "zh": "样式。" } },
+        { "name": "onClick", "type": "() => void", "description": { "en": "Click handler.", "zh": "点击回调。" } },
+        { "name": "href", "type": "string", "description": { "en": "Renders a link.", "zh": "渲染为链接。" } },
+        { "name": "external", "type": "boolean", "default": "false", "description": { "en": "Opens in a new tab and adds an outward arrow.", "zh": "新标签页打开并追加外链箭头。" } },
+        { "name": "icon", "type": "node", "description": { "en": "Icon beside the label.", "zh": "文字旁的图标。" } },
+        { "name": "iconPosition", "type": "'start' | 'end'", "description": { "en": "Icon side. Defaults to end when external, else start.", "zh": "图标位置。external 时默认 end,否则 start。" } },
+        { "name": "disabled", "type": "boolean", "default": "false", "description": { "en": "Disables the button (not links).", "zh": "禁用按钮(链接不适用)。" } },
+        { "name": "children", "type": "node", "description": { "en": "Label.", "zh": "按钮文字。" } }
+      ]
+    }
+  ],
+  "demos": [
+    { "id": "basic", "title": { "en": "Inline list", "zh": "横向列表" }, "description": { "en": "Borderless rows split by hairlines, each with an icon and a trailing action.", "zh": "细线分隔的无框行,带图标和行尾操作。" }, "height": 440 },
+    { "id": "grid", "title": { "en": "Grid", "zh": "网格" }, "description": { "en": "Two columns of image tiles; the highlight moves across rows and columns.", "zh": "两列带图卡片,高亮跨行跨列移动。" }, "height": 680 },
+    { "id": "outlined", "title": { "en": "Outlined group", "zh": "描边分组" }, "description": { "en": "One frame around rows with a logo and a primary action.", "zh": "一个外框包住带 logo 和主操作的多行。" }, "height": 440 },
+    { "id": "separated", "title": { "en": "Separated tiles", "zh": "分离卡片" }, "description": { "en": "Inline tiles with a full-height image and actions under the text.", "zh": "横向卡片,整高图片,操作排在文字下方。" }, "height": 740 },
+    { "id": "promo", "title": { "en": "Free composition", "zh": "自由组合" }, "description": { "en": "A dismissible announcement card built from the parts.", "zh": "用各部件拼出的可关闭公告卡片。" }, "height": 560 },
+    { "id": "selected", "title": { "en": "Selection", "zh": "选中" }, "description": { "en": "Click to select; the card keeps a fill, its title turns bold and nearby dividers hide.", "zh": "点击选中:卡片保留底色,标题加粗,相邻分隔线隐藏。" }, "height": 400 }
+  ],
+  "playground": [
+    { "prop": "media", "label": { "en": "Media", "zh": "媒体" }, "control": "select", "options": ["icon", "logo", "image", "none"], "default": "icon" },
+    { "prop": "description", "label": { "en": "Description", "zh": "描述" }, "control": "switch", "default": true },
+    { "prop": "primaryButton", "label": { "en": "Primary button", "zh": "主按钮" }, "control": "switch", "default": false },
+    { "prop": "secondaryButton", "label": { "en": "Secondary button", "zh": "次按钮" }, "control": "switch", "default": false },
+    { "prop": "ghostButton", "label": { "en": "Ghost button", "zh": "幽灵按钮" }, "control": "switch", "default": false },
+    { "prop": "orientation", "label": { "en": "Orientation", "zh": "方向" }, "control": "select", "options": ["card", "inline"], "default": "card" },
+    { "prop": "columns", "label": { "en": "Columns", "zh": "列数" }, "control": "select", "options": ["1", "2", "3"], "default": "2" },
+    { "prop": "border", "label": { "en": "Border", "zh": "边框" }, "control": "select", "options": ["none", "outlined"], "default": "none" },
+    { "prop": "separated", "label": { "en": "Separated", "zh": "分离" }, "control": "switch", "default": false },
+    { "prop": "fluidHover", "label": { "en": "Hover highlight", "zh": "悬停高亮" }, "control": "switch", "default": true },
+    { "prop": "coloredIcon", "label": { "en": "Colored icon", "zh": "彩色图标" }, "control": "switch", "default": false },
+    { "prop": "selected", "label": { "en": "Selected", "zh": "选中" }, "control": "switch", "default": false }
+  ],
+  "showcase": { "demo": "basic", "span": 2 }
+}

@@ -1,0 +1,147 @@
+/* 依赖 base.css。手感记录见 components/tabs/craft.md。 */
+
+:root,
+[data-zx-size="default"] {
+  --zx-tabs-label-inset: 8px;
+}
+[data-zx-size="compact"] {
+  --zx-tabs-label-inset: 6px;
+}
+
+/* 内外边距一正一负:给外扩 2px 的焦点环留地方,不被滚动裁掉,又不改变外部布局。 */
+.zx-tabs-list {
+  --zx-scroll-fade-size: 32px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  inline-size: fit-content;
+  max-inline-size: calc(100% + 8px);
+  margin: -4px;
+  padding: 4px;
+  overflow: auto hidden;
+  scrollbar-width: none;
+  font-family: var(--zx-font-sans);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.zx-tabs-list::-webkit-scrollbar {
+  display: none;
+}
+
+.zx-tabs-list > :is([data-part="indicator"], [data-part="highlight"], [data-part="highlight-ghost"]) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: var(--zx-radius-item);
+  pointer-events: none;
+}
+.zx-tabs-list > [data-part="indicator"] {
+  background: var(--zx-active);
+}
+.zx-tabs-list > :is([data-part="highlight"], [data-part="highlight-ghost"]) {
+  background: color-mix(in oklab, var(--zx-active) 40%, transparent);
+}
+
+.zx-tabs-list [data-part="tab"] {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--zx-gap);
+  block-size: var(--zx-control);
+  padding-inline: var(--zx-pad-control);
+  border-radius: var(--zx-radius-item);
+  outline: none;
+  color: var(--zx-muted-foreground);
+  font-size: var(--zx-fs-body);
+  line-height: var(--zx-lh-body);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-tabs-list [data-part="tab"]:is([data-highlighted], [data-selected], :focus-visible) {
+  color: var(--zx-foreground);
+}
+
+.zx-tabs-list [data-part="icon"] {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: var(--zx-icon);
+  block-size: var(--zx-icon);
+}
+.zx-tabs-list [data-part="icon"] svg {
+  inline-size: var(--zx-icon);
+  block-size: var(--zx-icon);
+  stroke-width: 1.5;
+  transition: stroke-width var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-tabs-list [data-part="tab"]:is([data-highlighted], [data-selected], :focus-visible) [data-part="icon"] svg {
+  stroke-width: 2;
+}
+
+.zx-tabs-list [data-part="label"] {
+  display: block;
+  flex-shrink: 0;
+  overflow: clip visible;
+}
+/* 两层文字叠在一格:看不见的 semibold 那层占宽,改字重时宽度不动。 */
+.zx-tabs-list [data-part="text"] {
+  display: grid;
+  inline-size: max-content;
+}
+.zx-tabs-list [data-part="text"] > span {
+  grid-area: 1 / 1;
+  font-weight: var(--zx-fw-normal);
+  font-variation-settings: "opsz" var(--zx-opsz-normal);
+  text-box: trim-both cap alphabetic;
+  transition:
+    font-weight var(--zx-time-color) var(--zx-curve-color),
+    font-variation-settings var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-tabs-list [data-part="text"] > [aria-hidden] {
+  visibility: hidden;
+}
+.zx-tabs-list [data-part="text"] > [aria-hidden],
+.zx-tabs-list [data-selected] [data-part="text"] > span {
+  font-weight: var(--zx-fw-semibold);
+  font-variation-settings: "opsz" var(--zx-opsz-semibold);
+}
+
+/* activeLabel:间距全部由文字层的起始内边距给,收起时随宽度一起裁掉。 */
+.zx-tabs-list[data-active-label] [data-part="tab"] {
+  gap: 0;
+}
+.zx-tabs-list[data-active-label] [data-part="icon"] + [data-part="label"] > [data-part="text"] {
+  padding-inline-start: var(--zx-tabs-label-inset);
+}
+/* 行为挂上之前(服务端渲染)未选中项就是收起的。 */
+.zx-tabs-list[data-active-label]:not([data-zx-list])
+  [data-part="tab"]:not([data-selected])
+  > [data-part="icon"]
+  + [data-part="label"] {
+  inline-size: 0;
+  opacity: 0;
+}
+
+.zx-tabs-list > [data-part="focus-ring"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  box-sizing: content-box;
+  margin: -2px;
+  padding: 1px;
+  border: 1px solid var(--zx-focus-ring);
+  border-radius: var(--zx-radius-focus);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.zx-tabs-panel:focus-visible {
+  outline: none;
+}

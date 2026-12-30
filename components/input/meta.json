@@ -1,0 +1,54 @@
+{
+  "title": "Input",
+  "group": "input",
+  "description": {
+    "en": "A single-line text field with a fixed hairline border that darkens to a neutral tone on focus.",
+    "zh": "单行文本框:固定的细边框,聚焦时只加深为中性色。"
+  },
+  "parts": [
+    {
+      "name": "Input",
+      "props": [
+        { "name": "value", "type": "string", "description": { "en": "The controlled value. Not used by type file.", "zh": "受控值。file 类型不用。" } },
+        { "name": "defaultValue", "type": "string", "description": { "en": "The starting value when uncontrolled.", "zh": "非受控时的初始值。" } },
+        { "name": "onValueChange", "type": "(value: string) => void", "description": { "en": "Called on every edit, including a press on a number stepper.", "zh": "每次编辑时调用,包括点按数字步进按钮。" } },
+        { "name": "type", "type": "string", "default": "\"text\"", "description": { "en": "Any native input type. number swaps the browser spinners for minus and plus buttons; file adds a file icon and stays muted until a file is picked.", "zh": "任意原生类型。number 用加减按钮替换浏览器自带的箭头;file 带文件图标,选中文件前文字是弱化色。" } },
+        { "name": "placeholder", "type": "string", "description": { "en": "Hint shown while the field is empty.", "zh": "空值时的提示文字。" } },
+        { "name": "size", "type": "\"default\" | \"compact\"", "description": { "en": "Fixes the field to 36px or 28px. Without it the surrounding size setting applies.", "zh": "固定为 36px 或 28px。不传则跟随外层尺寸设置。" } },
+        { "name": "invalid", "type": "boolean", "default": "false", "description": { "en": "Marks the value as invalid: sets aria-invalid and tints the border red while the field is not focused.", "zh": "标记为无效:写 aria-invalid,未聚焦时边框变红。" } },
+        { "name": "disabled", "type": "boolean", "default": "false", "description": { "en": "Dims the field and ignores input.", "zh": "变淡并忽略输入。" } },
+        { "name": "readOnly", "type": "boolean", "default": "false", "description": { "en": "The value can be focused and selected but not edited.", "zh": "可聚焦、可选中,不可编辑。" } },
+        { "name": "required", "type": "boolean", "default": "false", "description": { "en": "Native required constraint.", "zh": "原生必填约束。" } },
+        { "name": "id", "type": "string", "description": { "en": "Id of the input, for a label to point at.", "zh": "input 的 id,供标签指向。" } },
+        { "name": "name", "type": "string", "description": { "en": "Name used when a form is submitted.", "zh": "表单提交时的字段名。" } },
+        { "name": "ariaLabel", "type": "string", "description": { "en": "Accessible name when there is no visible label.", "zh": "没有可见标签时的无障碍名称。" } },
+        { "name": "autoFocus", "type": "boolean", "default": "false", "description": { "en": "Focuses the field when it appears.", "zh": "出现时自动聚焦。" } },
+        { "name": "autoComplete", "type": "string", "description": { "en": "Native autofill hint.", "zh": "原生自动填充提示。" } },
+        { "name": "maxLength", "type": "number", "description": { "en": "Longest text that can be typed.", "zh": "可输入的最大长度。" } },
+        { "name": "min", "type": "number", "description": { "en": "Lowest value for type number.", "zh": "number 类型的下限。" } },
+        { "name": "max", "type": "number", "description": { "en": "Highest value for type number.", "zh": "number 类型的上限。" } },
+        { "name": "step", "type": "number | \"any\"", "default": "1", "description": { "en": "Step of the number buttons. any steps by 1 without snapping to a grid.", "zh": "数字按钮的步长。any 表示按 1 步进且不对齐网格。" } },
+        { "name": "accept", "type": "string", "description": { "en": "Accepted file types for type file.", "zh": "file 类型接受的文件类型。" } },
+        { "name": "multiple", "type": "boolean", "default": "false", "description": { "en": "Allows picking several files.", "zh": "允许选多个文件。" } },
+        { "name": "onFilesChange", "type": "(files: File[] | string[]) => void", "description": { "en": "Called when the picked files change: File objects on the web, paths on native targets.", "zh": "所选文件变化时调用:Web 给 File 对象,原生目标给路径。" } }
+      ]
+    }
+  ],
+  "demos": [
+    { "id": "basic", "title": { "en": "Basic", "zh": "基本用法" }, "description": { "en": "An email field named through ariaLabel.", "zh": "用 ariaLabel 命名的邮箱输入框。" }, "height": 160 },
+    { "id": "with-field", "title": { "en": "With Field", "zh": "配合 Field" }, "description": { "en": "A visible label above and a line of help below.", "zh": "上方是标签,下方是一行说明。" }, "height": 200 },
+    { "id": "invalid", "title": { "en": "Invalid", "zh": "校验失败" }, "description": { "en": "A red label, a red hairline and an error message. Focusing the field calms the border.", "zh": "红色标签、红色边框和错误提示;聚焦后边框恢复中性色。" }, "height": 200 },
+    { "id": "disabled", "title": { "en": "Disabled", "zh": "禁用" }, "description": { "en": "A dimmed field that takes no input.", "zh": "变淡且不接收输入。" }, "height": 160 },
+    { "id": "types", "title": { "en": "Types", "zh": "输入类型" }, "description": { "en": "Password, number with minus and plus buttons, and file.", "zh": "密码、带加减按钮的数字、文件。" }, "height": 240 },
+    { "id": "with-button", "title": { "en": "With a button", "zh": "搭配按钮" }, "description": { "en": "A field and a button side by side on the same height.", "zh": "输入框与按钮同高并排。" }, "height": 160 }
+  ],
+  "playground": [
+    { "prop": "type", "label": { "en": "Type", "zh": "类型" }, "control": "select", "options": ["text", "email", "password", "number", "file"], "default": "text" },
+    { "prop": "size", "label": { "en": "Size", "zh": "尺寸" }, "control": "select", "options": ["default", "compact"], "default": "default" },
+    { "prop": "placeholder", "label": { "en": "Placeholder", "zh": "占位文字" }, "control": "text", "default": "Type something" },
+    { "prop": "invalid", "label": { "en": "Invalid", "zh": "无效" }, "control": "switch", "default": false },
+    { "prop": "disabled", "label": { "en": "Disabled", "zh": "禁用" }, "control": "switch", "default": false },
+    { "prop": "readOnly", "label": { "en": "Read only", "zh": "只读" }, "control": "switch", "default": false }
+  ],
+  "showcase": { "demo": "types", "span": 1 }
+}

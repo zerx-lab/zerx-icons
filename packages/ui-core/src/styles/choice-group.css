@@ -1,0 +1,82 @@
+/* checkbox-group 与 radio-group 共用:组容器、行、两层文字、焦点环。依赖 base.css。 */
+
+:root,
+[data-zx-size="default"] {
+  --zx-choice-pad: 12px;
+}
+[data-zx-size="compact"] {
+  --zx-choice-pad: 8px;
+}
+
+:is(.zx-checkbox-group, .zx-radio-group) {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  inline-size: 288px;
+  max-inline-size: 100%;
+  font-family: var(--zx-font-sans);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+:is(.zx-checkbox-group, .zx-radio-group) [data-part="item"] {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--zx-gap);
+  min-block-size: var(--zx-control);
+  padding: var(--zx-choice-pad) var(--zx-pad-control);
+  border-radius: var(--zx-radius-item);
+  outline: none;
+  color: var(--zx-muted-foreground);
+  font-size: var(--zx-fs-body);
+  line-height: var(--zx-lh-body);
+  cursor: pointer;
+  transition: color var(--zx-time-color) var(--zx-curve-color);
+}
+:is(.zx-checkbox-group, .zx-radio-group) [data-part="item"]:is([data-highlighted], [data-selected], :focus-visible) {
+  color: var(--zx-foreground);
+}
+
+/* 两层文字叠在一格:看不见的 semibold 那层占宽,改字重不重排。 */
+:is(.zx-checkbox-group, .zx-radio-group) [data-part="text"] {
+  display: grid;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+:is(.zx-checkbox-group, .zx-radio-group) [data-part="text"] > span {
+  grid-area: 1 / 1;
+  font-weight: var(--zx-fw-normal);
+  font-variation-settings: "opsz" var(--zx-opsz-normal);
+  text-box: trim-both cap alphabetic;
+  transition:
+    font-weight var(--zx-time-color) var(--zx-curve-color),
+    font-variation-settings var(--zx-time-color) var(--zx-curve-color);
+}
+:is(.zx-checkbox-group, .zx-radio-group) [data-part="text"] > [aria-hidden] {
+  visibility: hidden;
+}
+:is(.zx-checkbox-group, .zx-radio-group) [data-part="text"] > [aria-hidden],
+:is(.zx-checkbox-group, .zx-radio-group) [data-selected] > [data-part="text"] > span {
+  font-weight: var(--zx-fw-semibold);
+  font-variation-settings: "opsz" var(--zx-opsz-semibold);
+}
+
+/* 一个环在行间移动。尺寸由行为写成行的大小,内边距与边框让它四周各外扩 2。 */
+:is(.zx-checkbox-group, .zx-radio-group) > [data-part="focus-ring"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  box-sizing: content-box;
+  margin: -2px;
+  padding: 1px;
+  border: 1px solid var(--zx-focus-ring);
+  border-radius: var(--zx-radius-focus);
+  opacity: 0;
+  pointer-events: none;
+}

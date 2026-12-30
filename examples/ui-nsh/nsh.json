@@ -1,0 +1,21 @@
+{
+  "name": "zerx-ui-nsh-demo",
+  "id": "com.zerxlab.zerxui.demo",
+  "version": "0.1.0",
+  "build": 1,
+  "dependencies": {
+    "zerx-ui-nsh": {
+      "path": "../../crates/ui-nsh"
+    }
+  },
+  "capabilities": {
+    "host": ["zerx.*"],
+    "picker": true,
+    "clipboard": true,
+    "openUrl": true,
+    "windows": true
+  },
+  "web": {
+    "host": "./web/host.js"
+  }
+}

@@ -1,0 +1,39 @@
+/* 依赖 base.css。手感记录见 components/kbd/craft.md。 */
+
+.zx-kbd {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: 18px;
+  min-width: 18px;
+  padding-inline: 4px;
+  border-radius: var(--zx-radius-key);
+  background: color-mix(in oklab, var(--zx-foreground) 8%, transparent);
+  color: var(--zx-muted-foreground);
+  font-family: var(--zx-font-mono);
+  /* 键帽在 compact 区域里不缩小,所以不用随尺寸档变化的 --zx-fs-micro。 */
+  font-size: 11px;
+  line-height: 1;
+  font-weight: var(--zx-fw-normal);
+  font-variation-settings: "opsz" var(--zx-opsz-normal);
+  white-space: nowrap;
+}
+
+.zx-kbd[data-font="sans"] {
+  font-family: var(--zx-font-sans);
+}
+
+.zx-kbd[data-tone="inverted"] {
+  background: color-mix(in oklab, var(--zx-background) 15%, transparent);
+  color: var(--zx-background);
+}
+
+.zx-kbd-group {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+  /* 组合键的顺序不随 RTL 镜像。 */
+  direction: ltr;
+}

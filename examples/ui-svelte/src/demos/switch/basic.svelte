@@ -1,0 +1,5 @@
+<script lang="ts">
+  import { Switch } from "@zerx-ui/svelte";
+</script>
+
+<Switch label="Sync in background" />

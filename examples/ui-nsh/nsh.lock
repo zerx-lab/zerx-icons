@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "packages": [
+    {
+      "name": "zerx-ui-nsh",
+      "version": "0.1.0",
+      "path": "../../crates/ui-nsh",
+      "module": "zerx-ui-nsh"
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+/* CommandMenu;行、高亮与滚动条来自 menu.css,手感记录见 components/command-menu/craft.md。 */
+
+:root,
+[data-zx-size='default'] {
+	--zx-command-input: 48px;
+	--zx-command-input-pad: 16px;
+	--zx-command-input-gap: 10px;
+	--zx-command-line: 24px;
+	--zx-command-row-pad: 10px;
+	--zx-command-row-end: 8px;
+	--zx-command-tabs-gap: 8px;
+	--zx-command-heading: 28px;
+	--zx-command-footer: 40px;
+	--zx-command-footer-pad: 16px;
+	--zx-command-footer-gap: 16px;
+}
+
+[data-zx-size='compact'] {
+	--zx-command-input: 40px;
+	--zx-command-input-pad: 12px;
+	--zx-command-input-gap: 8px;
+	--zx-command-line: 20px;
+	--zx-command-row-pad: 8px;
+	--zx-command-row-end: 6px;
+	--zx-command-tabs-gap: 4px;
+	--zx-command-heading: 24px;
+	--zx-command-footer: 32px;
+	--zx-command-footer-pad: 12px;
+	--zx-command-footer-gap: 12px;
+}
+
+/* 表面、阴影、圆角、最大高由外层给。 */
+.zx-command-menu {
+	--zx-menu-radius: min(var(--zx-radius-item), 8px);
+
+	display: flex;
+	flex: 0 1 auto;
+	flex-direction: column;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 0;
+	overflow: hidden;
+	border-radius: inherit;
+	color: var(--zx-foreground);
+	font-family: var(--zx-font-sans);
+	text-align: start;
+}
+
+/* ---- 输入行 ---- */
+
+.zx-command-menu > [data-part='input-row'] {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: var(--zx-command-input-gap);
+	box-sizing: border-box;
+	height: var(--zx-command-input);
+	padding: 0 var(--zx-command-input-pad);
+	cursor: text;
+}
+
+.zx-command-menu [data-part='input-row'] > [data-part='icon'] {
+	display: grid;
+	color: var(--zx-muted-foreground);
+}
+
+.zx-command-menu [data-part='input-row'] > [data-part='icon'] svg {
+	width: var(--zx-icon);
+	height: var(--zx-icon);
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1;
+}
+
+.zx-command-menu [data-part='input-row']:focus-within > [data-part='icon'] {
+	color: var(--zx-foreground);
+}
+
+.zx-command-menu [data-part='input-row']:focus-within > [data-part='icon'] svg {
+	stroke-width: 1.3333;
+}
+
+.zx-command-menu [data-part='input-row'] > input[data-part='input'] {
+	flex: 1 1 0;
+	box-sizing: border-box;
+	min-width: 0;
+	width: auto;
+	height: var(--zx-command-line);
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	outline: none;
+	background: transparent;
+	box-shadow: none;
+	color: var(--zx-foreground);
+	font-family: inherit;
+	font-size: var(--zx-fs-subtitle);
+	line-height: var(--zx-command-line);
+}
+
+.zx-command-menu input[data-part='input']::placeholder {
+	color: var(--zx-muted-foreground);
+}
+
+/* ---- 页签行与筛选条 ---- */
+
+.zx-command-menu > [data-part='tabs'] {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--zx-command-tabs-gap);
+	padding: 0 var(--zx-command-row-pad) var(--zx-command-row-end);
+}
+
+.zx-command-menu > [data-part='filters'] {
+	display: flex;
+	flex-shrink: 0;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+	padding: 0 var(--zx-command-row-pad) var(--zx-command-row-end);
+}
+
+.zx-command-menu [data-part='tabs'] > [data-part='filters'] {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: 4px;
+	margin-inline-start: auto;
+}
+
+/* 筛选条里的 Select 宽度随内容。 */
+.zx-command-menu [data-part='filters'] .zx-select {
+	min-width: 0;
+
+	[data-part='value'] {
+		flex: 0 1 auto;
+	}
+}
+
+/* ---- 列表与两条分隔线 ---- */
+
+.zx-command-menu > [data-part='frame'] {
+	position: relative;
+	display: flex;
+	flex: 0 1 auto;
+	flex-direction: column;
+	min-height: 0;
+}
+
+.zx-command-menu [data-part='frame'] > .zx-menu {
+	flex: 0 1 auto;
+	min-height: 0;
+	border-radius: 0;
+}
+
+.zx-command-menu [data-part='divider-top'],
+.zx-command-menu [data-part='divider-bottom'] {
+	position: absolute;
+	left: 0;
+	right: 0;
+	z-index: 2;
+	height: 1px;
+	background-color: var(--zx-border);
+	pointer-events: none;
+}
+
+.zx-command-menu [data-part='divider-top'] {
+	top: 0;
+	opacity: 0.6;
+}
+
+.zx-command-menu [data-part='divider-bottom'] {
+	bottom: 0;
+	opacity: 0;
+}
+
+.zx-command-menu .zx-menu-rows {
+	gap: 4px;
+}
+
+.zx-command-menu .zx-menu-label {
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	height: var(--zx-command-heading);
+	padding: 0 var(--zx-pad-row);
+}
+
+/* ---- 行 ---- */
+
+.zx-command-menu [data-part='body'] {
+	display: flex;
+	flex: 1 1 0;
+	align-items: baseline;
+	gap: 8px;
+	min-width: 0;
+	white-space: nowrap;
+}
+
+.zx-command-menu [data-part='label'],
+.zx-command-menu [data-part='description'] {
+	margin: -0.25em 0;
+	padding: 0.25em 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	text-box: trim-both cap alphabetic;
+}
+
+.zx-command-menu [data-part='label'] {
+	flex: 0 1 auto;
+}
+
+.zx-command-menu [data-part='description'] {
+	flex: 0 1000 auto;
+	color: var(--zx-muted-foreground);
+}
+
+/* ---- 无结果 ---- */
+
+.zx-command-menu .zx-menu-empty {
+	margin: auto 0;
+	padding: 24px 12px;
+}
+
+.zx-command-menu .zx-menu-list:has(> .zx-menu-rows > .zx-menu-empty) {
+	padding: 0;
+}
+
+/* ---- 页脚 ---- */
+
+.zx-command-menu > [data-part='footer'] {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: var(--zx-command-footer-gap);
+	box-sizing: border-box;
+	height: var(--zx-command-footer);
+	padding: 0 var(--zx-command-footer-pad);
+	overflow: hidden;
+	color: var(--zx-muted-foreground);
+	font-size: var(--zx-fs-caption);
+	line-height: var(--zx-lh-caption);
+	white-space: nowrap;
+}
+
+.zx-command-menu [data-part='hint'],
+.zx-command-menu [data-part='action'] {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: 6px;
+}
+
+/* 动作名在最右,宽度变化不推动其他提示。 */
+.zx-command-menu [data-part='action'] {
+	flex: 0 1 auto;
+	min-width: 0;
+	margin-inline-start: auto;
+	color: var(--zx-foreground);
+}
+
+.zx-command-menu [data-part='action-label'] {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* ---- 对话框:顶边固定,过滤时输入框不动 ---- */
+
+.zx-dialog-panel.zx-command-dialog:not([hidden]) {
+	display: flex;
+	flex-direction: column;
+	align-self: flex-start;
+	max-height: min(440px, 76vh);
+	margin-top: max(12vh, calc(50vh - 220px));
+	padding: 0;
+	overflow: hidden;
+}

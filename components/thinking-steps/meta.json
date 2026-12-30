@@ -1,0 +1,97 @@
+{
+  "title": "ThinkingSteps",
+  "group": "chat",
+  "description": {
+    "en": "A collapsible trace of an agent's reasoning, tool calls, sources and plan, with steps that arrive one by one.",
+    "zh": "可折叠的执行过程:推理、工具调用、来源和计划,步骤逐条出现。"
+  },
+  "parts": [
+    {
+      "name": "ThinkingSteps",
+      "props": [
+        { "name": "open", "type": "boolean", "description": { "en": "Controlled open state.", "zh": "受控的展开状态。" } },
+        { "name": "defaultOpen", "type": "boolean", "default": "true", "description": { "en": "Initial open state when uncontrolled.", "zh": "非受控时的初始展开状态。" } },
+        { "name": "onOpenChange", "type": "(open: boolean) => void", "description": { "en": "Fires when the reader opens or closes the list.", "zh": "读者展开或收起时触发。" } },
+        { "name": "running", "type": "boolean", "description": { "en": "Work is in progress: the header shimmers, the list is open and closes when it ends, unless the reader has toggled it.", "zh": "任务进行中:标题扫光、列表展开,结束后自动收起;读者手动操作过则以其选择为准。" } },
+        { "name": "size", "type": "\"default\" | \"compact\"", "default": "inherited", "description": { "en": "Size step for every part inside.", "zh": "内部所有部件的尺寸档。" } },
+        { "name": "children", "type": "node", "description": { "en": "A header and a content part.", "zh": "标题部件和内容部件。" } }
+      ]
+    },
+    {
+      "name": "ThinkingStepsHeader",
+      "props": [
+        { "name": "children", "type": "node", "default": "\"Thinking\"", "description": { "en": "Header label.", "zh": "标题文字。" } },
+        { "name": "meta", "type": "node", "description": { "en": "Muted text after the label, such as a duration or a count.", "zh": "标题后的次要文字,如时长或数量。" } }
+      ]
+    },
+    {
+      "name": "ThinkingStepsContent",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "Steps, or plain reasoning text.", "zh": "步骤,或纯文本的推理过程。" } }
+      ]
+    },
+    {
+      "name": "ThinkingStep",
+      "props": [
+        { "name": "label", "type": "string", "description": { "en": "What this step does.", "zh": "这一步在做什么。" } },
+        { "name": "icon", "type": "node", "description": { "en": "Icon in the rail; a dot when omitted.", "zh": "左侧图标;省略时显示圆点。" } },
+        { "name": "showIcon", "type": "boolean", "default": "true", "description": { "en": "Turn off to show a dot.", "zh": "关闭后显示圆点。" } },
+        { "name": "description", "type": "string", "description": { "en": "Secondary text under the label.", "zh": "标签下的说明文字。" } },
+        { "name": "meta", "type": "node", "description": { "en": "Muted text after the label.", "zh": "标签后的次要文字。" } },
+        { "name": "href", "type": "string", "description": { "en": "Links the label in a new tab. Only http(s) addresses and site paths become links.", "zh": "把标签做成新窗口链接;仅 http(s) 地址和站内路径生效。" } },
+        { "name": "status", "type": "\"complete\" | \"active\" | \"pending\" | \"upcoming\" | \"error\"", "default": "\"complete\"", "description": { "en": "Pending is hidden, upcoming is muted, active shimmers, error turns red.", "zh": "pending 不显示,upcoming 弱化,active 扫光,error 标红。" } },
+        { "name": "delay", "type": "number", "default": "0.08", "description": { "en": "Seconds before the content fades in.", "zh": "内容淡入前的延迟(秒)。" } },
+        { "name": "isLast", "type": "boolean", "default": "false", "description": { "en": "Hides the connector below this step.", "zh": "隐藏本步下方的连接线。" } },
+        { "name": "children", "type": "node", "description": { "en": "Details, sources or an image.", "zh": "详情、来源或图片。" } }
+      ]
+    },
+    {
+      "name": "ThinkingStepDetails",
+      "props": [
+        { "name": "summary", "type": "string", "description": { "en": "Label of the nested disclosure.", "zh": "二级折叠的标题。" } },
+        { "name": "details", "type": "string[]", "description": { "en": "Lines shown when expanded.", "zh": "展开后显示的逐行内容。" } },
+        { "name": "defaultOpen", "type": "boolean", "default": "false", "description": { "en": "Start expanded.", "zh": "初始展开。" } },
+        { "name": "children", "type": "node", "description": { "en": "Extra content after the lines.", "zh": "跟在各行之后的自定义内容。" } }
+      ]
+    },
+    {
+      "name": "ThinkingStepSources",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "Source badges.", "zh": "来源徽章。" } }
+      ]
+    },
+    {
+      "name": "ThinkingStepSource",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "Source name.", "zh": "来源名称。" } },
+        { "name": "color", "type": "BadgeColor", "default": "\"gray\"", "description": { "en": "Badge color.", "zh": "徽章颜色。" } },
+        { "name": "delay", "type": "number", "default": "0", "description": { "en": "Entrance delay in seconds.", "zh": "进场延迟(秒)。" } }
+      ]
+    },
+    {
+      "name": "ThinkingStepImage",
+      "props": [
+        { "name": "src", "type": "string", "description": { "en": "Image address.", "zh": "图片地址。" } },
+        { "name": "alt", "type": "string", "default": "\"\"", "description": { "en": "Alternative text.", "zh": "替代文本。" } },
+        { "name": "caption", "type": "string", "description": { "en": "Line under the image.", "zh": "图片下方的说明。" } },
+        { "name": "delay", "type": "number", "default": "0", "description": { "en": "Entrance delay in seconds.", "zh": "进场延迟(秒)。" } }
+      ]
+    }
+  ],
+  "demos": [
+    { "id": "basic", "title": { "en": "Basic", "zh": "基本用法" }, "description": { "en": "Three steps, one with nested details.", "zh": "三个步骤,其中一个带二级详情。" }, "height": 380 },
+    { "id": "minimal", "title": { "en": "Minimal", "zh": "最简形式" }, "description": { "en": "Dot markers and labels only.", "zh": "只有圆点和标签。" }, "height": 200 },
+    { "id": "streaming", "title": { "en": "Streaming", "zh": "流式追加" }, "description": { "en": "Steps arrive in turn with sources; playback can be paused and reset.", "zh": "步骤依次出现并带来源,回放可暂停和重置。" }, "height": 320 },
+    { "id": "streaming-text", "title": { "en": "Streaming text", "zh": "流式长文本" }, "description": { "en": "Long descriptions typed out character by character.", "zh": "长说明逐字出现。" }, "height": 1100 },
+    { "id": "with-images", "title": { "en": "With images", "zh": "带图片" }, "description": { "en": "A step that shows a screenshot with a caption.", "zh": "步骤内展示带说明的截图。" }, "height": 440 },
+    { "id": "full-example", "title": { "en": "Full example", "zh": "完整示例" }, "description": { "en": "A research run combining every part.", "zh": "组合全部部件的调研过程。" }, "height": 640 },
+    { "id": "trace", "title": { "en": "Reasoning, tools and plans", "zh": "推理、工具与计划" }, "description": { "en": "A run that collapses when done, a tool log with a failure, and a plan with upcoming steps.", "zh": "完成后自动收起的推理、含失败项的工具记录、带未开始步骤的计划。" }, "height": 520 }
+  ],
+  "playground": [
+    { "prop": "running", "label": { "en": "Running", "zh": "进行中" }, "control": "switch", "default": false },
+    { "prop": "meta", "label": { "en": "Header meta", "zh": "标题附注" }, "control": "text", "default": "12s" },
+    { "prop": "showIcon", "label": { "en": "Icons", "zh": "图标" }, "control": "switch", "default": true },
+    { "prop": "status", "label": { "en": "Last step status", "zh": "末步状态" }, "control": "select", "options": ["complete", "active", "pending", "upcoming", "error"], "default": "complete" }
+  ],
+  "showcase": { "demo": "basic", "span": 1 }
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Table of Contents",
+  "group": "navigation",
+  "description": {
+    "en": "A rail of short bars in the page margin, one per heading, that opens into a list of links and marks the section being read.",
+    "zh": "页边距里的一列短线,每个标题一根;悬停展开成链接列表,并标出正在阅读的章节。"
+  },
+  "parts": [
+    {
+      "name": "TableOfContents",
+      "props": [
+        { "name": "items", "type": "{ id: string; label: node; level?: 1 | 2 | 3 }[]", "description": { "en": "Sections in page order: heading id, its text, and its depth.", "zh": "按页面顺序的章节:标题 id、文字与层级。" } },
+        { "name": "side", "type": "\"left\" | \"right\"", "default": "\"left\"", "description": { "en": "Which margin the rail sits in. The list opens toward the text.", "zh": "轨道位于哪一侧页边距,列表向正文展开。" } },
+        { "name": "activeId", "type": "string | null", "description": { "en": "Current section when you track it yourself. Omit to follow the scroll; null marks none.", "zh": "自行追踪时的当前章节;不传则跟随滚动,null 不标任何项。" } },
+        { "name": "onActiveChange", "type": "(id: string | null) => void", "description": { "en": "Called when the current section changes through scrolling or a click.", "zh": "滚动或点击导致当前章节变化时调用。" } },
+        { "name": "label", "type": "string", "default": "\"Table of contents\"", "description": { "en": "Accessible name of the navigation landmark.", "zh": "导航地标的可访问名称。" } }
+      ]
+    },
+    {
+      "name": "TableOfContentsAnchor",
+      "props": [
+        { "name": "id", "type": "string", "description": { "en": "Matches an item id. Marks where a section starts, for targets that have no heading elements to read.", "zh": "与条目 id 对应,标记章节起点;用于没有标题元素可读的目标。" } },
+        { "name": "children", "type": "node", "description": { "en": "The heading.", "zh": "标题内容。" } }
+      ]
+    },
+    {
+      "name": "useHeadings",
+      "props": [
+        { "name": "container", "type": "element reference", "description": { "en": "Web only. The element holding the headings.", "zh": "仅 Web。包含标题的元素。" } },
+        { "name": "selector", "type": "string", "default": "\"h2, h3\"", "description": { "en": "Which headings to list. Only ones with an id and text are included.", "zh": "列出哪些标题,只包含有 id 且有文字的。" } }
+      ]
+    }
+  ],
+  "demos": [
+    {
+      "id": "basic",
+      "title": { "en": "Basic", "zh": "基本用法" },
+      "description": { "en": "A scrolling article with the rail on the left: hover to open, click to jump, scroll to watch the mark follow.", "zh": "可滚动的文章,左侧轨道:悬停展开、点击跳转,滚动时标记跟随。" },
+      "height": 420
+    },
+    {
+      "id": "headings",
+      "title": { "en": "Read from headings", "zh": "从标题读取" },
+      "description": { "en": "Two heading levels read from the article, shown on the right with shorter bars for subsections and one long title.", "zh": "从文章读出两级标题,轨道在右;子节短线更短,含一个超长标题。" },
+      "height": 420
+    }
+  ],
+  "playground": [
+    { "prop": "side", "label": { "en": "Side", "zh": "位置" }, "control": "select", "options": ["left", "right"], "default": "left" },
+    { "prop": "levels", "label": { "en": "Levels", "zh": "层级数" }, "control": "select", "options": ["2", "3"], "default": "3" }
+  ],
+  "showcase": { "demo": "basic", "span": 2 }
+}

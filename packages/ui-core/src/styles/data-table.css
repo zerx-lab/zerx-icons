@@ -1,0 +1,1408 @@
+/* 依赖 base.css、table.css。手感记录见 components/data-table/craft.md。 */
+@import "./table.css";
+
+:root,
+[data-zx-size="default"] {
+  --zx-dt-check: 16px;
+  --zx-dt-actions: 36px;
+  --zx-dt-line: 18px;
+}
+[data-zx-size="compact"] {
+  --zx-dt-check: 14px;
+  --zx-dt-actions: 32px;
+}
+
+.zx-data-table {
+  --zx-dt-bg: var(--zx-background);
+  --zx-dt-edge: color-mix(in oklab, var(--zx-foreground) 8%, transparent);
+  position: relative;
+  isolation: isolate;
+  min-inline-size: 0;
+}
+.zx-data-table[data-fill] {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-block-size: 0;
+}
+.zx-data-table > [data-part="viewport"] {
+  /* 单列 `minmax(0, 1fr)`:表再宽也不计入祖先的最小宽度,放不下在这里横向滚,而不是把版面撑开。 */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  overflow: auto hidden;
+  overscroll-behavior-x: none;
+}
+.zx-data-table[data-fill] > [data-part="viewport"] {
+  flex: 1;
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: none;
+}
+/* 浮起的编辑框打开时锁住横向滚动。 */
+.zx-data-table[data-editing-raised] > [data-part="viewport"] {
+  overflow-x: hidden;
+}
+
+/* ── 表格 ── */
+.zx-data-table .zx-table > [data-part="table"] {
+  table-layout: fixed;
+}
+.zx-data-table[data-measuring] .zx-table > [data-part="table"] {
+  table-layout: auto;
+  inline-size: max-content;
+}
+.zx-data-table[data-measuring] :is([data-part="cell-content"], [data-part="head-content"]),
+.zx-data-table[data-measuring] :is([data-part="cell-content"], [data-part="head-content"]) * {
+  max-inline-size: none;
+  white-space: nowrap;
+}
+.zx-data-table[data-measuring] [data-part="head-content"] {
+  inline-size: max-content;
+}
+
+.zx-data-table .zx-table :is([data-part="head"], [data-part="cell"]) {
+  position: relative;
+}
+.zx-data-table .zx-table [data-part="cell"] {
+  color: var(--zx-foreground);
+}
+.zx-data-table[data-align="top"] .zx-table [data-part="cell"] {
+  vertical-align: top;
+}
+.zx-data-table [data-part="cell-content"] {
+  display: block;
+  overflow: hidden;
+  min-block-size: var(--zx-lh-body);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.zx-data-table [data-align="center"] > [data-part="cell-content"] {
+  text-align: center;
+}
+.zx-data-table [data-align="end"] > [data-part="cell-content"] {
+  text-align: end;
+}
+.zx-data-table [data-part="cell-content"][data-lines="2"] {
+  display: -webkit-box;
+  overflow: hidden;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.zx-data-table [data-part="cell-content"][data-lines="wrap"] {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.zx-data-table [data-part="cell"][data-numeric] {
+  font-variant-numeric: tabular-nums;
+}
+/* 复选框、badge、⋯ 放在一行高的盒子里上下等量溢出,不把行撑高。 */
+.zx-data-table [data-part="line-box"] {
+  display: inline-flex;
+  align-items: center;
+  block-size: var(--zx-lh-body);
+  max-inline-size: 100%;
+  vertical-align: top;
+}
+
+/* ── 表头 ── */
+.zx-data-table .zx-table [data-part="head"] {
+  color: var(--zx-muted-foreground);
+}
+.zx-data-table .zx-table [data-part="head"]:is([data-sorted], [data-popup-open]) {
+  color: var(--zx-foreground);
+}
+/* 触屏点过的格会一直匹配 `:hover`。 */
+@media (hover: hover) {
+  .zx-data-table .zx-table [data-part="head"][data-hoverable]:hover {
+    color: var(--zx-foreground);
+  }
+}
+.zx-data-table [data-part="head-content"] {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  inline-size: 100%;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-variation-settings: inherit;
+  text-align: start;
+}
+.zx-data-table [data-part="head"][data-align="end"] > [data-part="head-content"] {
+  justify-content: flex-end;
+}
+.zx-data-table [data-part="head"][data-align="center"] > [data-part="head-content"] {
+  justify-content: center;
+}
+.zx-data-table button[data-part="head-content"] {
+  cursor: pointer;
+  outline: none;
+}
+.zx-data-table [data-part="head"][data-movable] {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* 键盘焦点环住整个表头格,与悬停底色同一区域。 */
+.zx-data-table [data-part="head"]:has(> button[data-part="head-content"]:focus-visible)::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 1px;
+  border: 1px solid var(--zx-focus-ring);
+  border-radius: var(--zx-radius-item);
+  pointer-events: none;
+}
+.zx-data-table [data-part="head-icon"] {
+  display: inline-flex;
+  flex: none;
+}
+.zx-data-table [data-part="head-icon"] svg {
+  inline-size: 14px;
+  block-size: 14px;
+}
+.zx-data-table [data-part="head-label"] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.zx-data-table [data-part="sort"] {
+  display: inline-flex;
+  flex: none;
+  inline-size: 14px;
+  block-size: 14px;
+  color: var(--zx-foreground);
+}
+.zx-data-table [data-part="sort"] svg {
+  inline-size: 14px;
+  block-size: 14px;
+  opacity: 0;
+  scale: 0.6;
+  filter: blur(4px);
+  transition:
+    opacity var(--zx-exit-fast) var(--zx-ease-exit),
+    scale var(--zx-exit-fast) var(--zx-ease-exit),
+    filter var(--zx-exit-fast) var(--zx-ease-exit),
+    rotate var(--zx-enter-moderate) var(--zx-ease-moderate);
+}
+.zx-data-table [data-part="sort"][data-direction] svg {
+  opacity: 1;
+  scale: 1;
+  filter: none;
+  transition:
+    opacity var(--zx-enter-fast) var(--zx-ease-exit),
+    scale var(--zx-enter-fast) var(--zx-ease-exit),
+    filter var(--zx-enter-fast) var(--zx-ease-exit),
+    rotate var(--zx-enter-moderate) var(--zx-ease-moderate);
+}
+.zx-data-table [data-part="sort"][data-direction="desc"] svg {
+  rotate: 180deg;
+}
+
+/* 吸顶或固定的表头不透明,滑动高亮被盖住,改为每格自画。 */
+.zx-data-table[data-fill] thead [data-part="head"] {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 3;
+  background-color: var(--zx-dt-bg);
+}
+.zx-data-table :is([data-part="head"], [data-part="cell"])[data-pinned] {
+  position: sticky;
+  z-index: 2;
+  background-color: var(--zx-dt-bg);
+}
+.zx-data-table[data-fill] thead [data-part="head"][data-pinned] {
+  z-index: 4;
+}
+@media (hover: hover) {
+  .zx-data-table thead [data-part="head"][data-pinned][data-hoverable]:hover,
+  .zx-data-table[data-fill] thead [data-part="head"][data-hoverable]:hover {
+    background-image: linear-gradient(var(--zx-hover), var(--zx-hover));
+    background-repeat: no-repeat;
+    background-size: 100% calc(100% - 1px);
+  }
+}
+.zx-data-table thead [data-part="head"][data-pinned][data-hoverable]:active,
+.zx-data-table[data-fill] thead [data-part="head"][data-hoverable]:active,
+.zx-data-table thead [data-part="head"][data-popup-open]:is([data-pinned], :where([data-fill] *)) {
+  background-image: linear-gradient(var(--zx-active), var(--zx-active));
+  background-repeat: no-repeat;
+  background-size: 100% calc(100% - 1px);
+}
+.zx-data-table[data-scrolled-top] thead [data-part="head"] {
+  box-shadow: 0 1px 0 var(--zx-dt-edge);
+}
+
+/* ── 列宽抓取条 ── */
+.zx-data-table [data-part="resizer"] {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: -4px;
+  z-index: 5;
+  inline-size: 8px;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+.zx-data-table [data-part="head"]:last-child > [data-part="resizer"] {
+  inset-inline-end: 0;
+}
+.zx-data-table [data-part="resizer"]::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 3.5px;
+  inline-size: 1px;
+  background: transparent;
+  transition: background-color var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-data-table [data-part="resizer"]:is(:hover, [data-resizing])::after {
+  background: var(--zx-accent);
+}
+.zx-data-table [data-part="resizer"]:focus-visible::after {
+  background: var(--zx-focus-ring);
+}
+
+/* ── 功能列与复选框 ── */
+.zx-data-table .zx-table [data-helper="select"] {
+  inline-size: 28px;
+  padding-inline: 8px 4px;
+  border-block-end-color: transparent;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.zx-data-table .zx-table [data-helper="select"] + [data-part] {
+  padding-inline-start: 8px;
+}
+.zx-data-table .zx-table [data-helper="handle"] {
+  inline-size: 20px;
+  padding-inline: 4px 0;
+  border-block-end-color: transparent;
+  touch-action: none;
+}
+.zx-data-table .zx-table [data-helper="actions"] {
+  inline-size: var(--zx-dt-actions);
+  padding-inline: 4px;
+  text-align: end;
+}
+.zx-data-table [data-helper] > [data-part="line-box"] {
+  display: flex;
+  justify-content: center;
+}
+.zx-data-table [data-helper="select"] > [data-part="line-box"] {
+  justify-content: flex-start;
+}
+.zx-data-table [data-helper="actions"] > [data-part="line-box"] {
+  justify-content: flex-end;
+}
+.zx-data-table [data-part="row-actions"] {
+  inline-size: 28px;
+  block-size: 28px;
+}
+
+/* 行内框只在指针或键盘所在行、已勾选、触屏时可见;不过渡批量变化。 */
+.zx-data-table tbody [data-helper="select"] .zx-checkbox[data-state="unchecked"] {
+  opacity: 0;
+}
+.zx-data-table tbody [data-helper="select"]:hover .zx-checkbox,
+/* 指针停在别的行上时聚焦行的空框让位,任何时刻不会同时出现两个空框。 */
+.zx-data-table tbody:not(:has(tr[data-highlighted]:not(:focus-within))) tr:is(:focus-visible, :focus-within) [data-helper="select"] .zx-checkbox,
+.zx-data-table tbody tr[data-highlighted] [data-helper="select"][data-pinned] .zx-checkbox {
+  opacity: 1;
+}
+.zx-data-table tbody tr:hover [data-helper="select"] .zx-checkbox {
+  transition: opacity var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-data-table tbody [data-helper="select"]:hover .zx-checkbox[data-state="unchecked"] {
+  border-color: color-mix(in oklab, var(--zx-foreground) 40%, transparent);
+}
+.zx-data-table tbody tr:focus-visible [data-helper="select"] .zx-checkbox[data-state="unchecked"] {
+  border-color: color-mix(in oklab, var(--zx-foreground) 40%, transparent);
+}
+.zx-data-table thead [data-helper="select"] .zx-checkbox[data-state="unchecked"] {
+  opacity: 0;
+  transition: opacity var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-data-table thead:is(:hover, :focus-within) [data-helper="select"] .zx-checkbox {
+  opacity: 1;
+}
+
+.zx-data-table [data-part="handle"] {
+  display: flex;
+  justify-content: center;
+  inline-size: 16px;
+  color: var(--zx-muted-foreground);
+  border: 0;
+  background: none;
+  cursor: grab;
+  opacity: 0;
+}
+.zx-data-table tbody [data-helper="handle"]:hover [data-part="handle"],
+.zx-data-table tbody tr:is(:focus-visible, :focus-within) [data-part="handle"],
+.zx-data-table tbody tr[data-highlighted] [data-helper="handle"][data-pinned] [data-part="handle"] {
+  opacity: 1;
+}
+.zx-data-table [data-helper="handle"]:hover [data-part="handle"] {
+  color: var(--zx-foreground);
+}
+.zx-data-table :is([data-part="handle"], [data-part="marker-grip"]) svg {
+  inline-size: var(--zx-dt-check);
+  block-size: var(--zx-dt-check);
+}
+
+/* 随行标记:跟着行高亮滑动的空框与手柄,只在对应列没固定时用。 */
+.zx-data-table [data-part="marker-box"],
+.zx-data-table [data-part="marker-grip"] {
+  position: absolute;
+  inset-block-start: calc(var(--zx-table-cell-py) + (var(--zx-lh-body) - var(--zx-dt-check)) / 2);
+}
+.zx-data-table [data-part="marker-box"] {
+  inset-inline-start: 8px;
+  inline-size: var(--zx-dt-check);
+  block-size: var(--zx-dt-check);
+  border: 1.5px solid var(--zx-border);
+  border-radius: 5px;
+}
+.zx-data-table [data-part="marker-box"] ~ [data-part="marker-box"] {
+  display: none;
+}
+.zx-data-table[data-has-handle] [data-part="marker-box"] {
+  inset-inline-start: 28px;
+}
+.zx-data-table [data-part="marker-grip"] {
+  inset-inline-start: 4px;
+  color: var(--zx-muted-foreground);
+}
+.zx-data-table .zx-table:has(tr[data-highlighted]:is([data-selected], :not([data-selectable]))) [data-part="marker-box"],
+.zx-data-table .zx-table:has(tr[data-highlighted] [data-helper="select"]:hover) [data-part="marker-box"],
+.zx-data-table .zx-table:has(tr:focus-visible) [data-part="marker-box"],
+.zx-data-table .zx-table:has(tr[data-highlighted] [data-helper="handle"]:hover) [data-part="marker-grip"] {
+  visibility: hidden;
+}
+
+@media (hover: none) {
+  .zx-data-table tbody [data-helper="select"] .zx-checkbox[data-state],
+  .zx-data-table tbody [data-part="handle"],
+  .zx-data-table thead [data-helper="select"] .zx-checkbox[data-state] {
+    opacity: 1;
+  }
+  .zx-data-table [data-part="marker-box"],
+  .zx-data-table [data-part="marker-grip"] {
+    display: none;
+  }
+}
+
+.zx-data-table[data-row-hover="off"] .zx-table > [data-part="highlight"],
+.zx-data-table[data-row-hover="off"] .zx-data-table-pin-highlight {
+  background: transparent;
+}
+.zx-data-table[data-row-click] tbody tr[data-row-id] {
+  cursor: pointer;
+}
+/* 用 background-image 叠色:固定列不透明的底色要留着。 */
+.zx-data-table tbody tr[data-menu-open] > [data-part="cell"] {
+  background-image: linear-gradient(var(--zx-hover), var(--zx-hover));
+}
+.zx-data-table tbody tr[data-menu-open] > [data-part="cell"]:first-child {
+  border-start-start-radius: var(--zx-radius-item);
+  border-end-start-radius: var(--zx-radius-item);
+}
+.zx-data-table tbody tr[data-menu-open] > [data-part="cell"]:last-child {
+  border-start-end-radius: var(--zx-radius-item);
+  border-end-end-radius: var(--zx-radius-item);
+}
+
+/* ── 固定区上的底色、边线、边缘渐隐 ── */
+.zx-data-table > [data-part="pin-overlay"] {
+  position: absolute;
+  inset-block: 0;
+  z-index: 11;
+  overflow: hidden;
+  pointer-events: none;
+}
+.zx-data-table > [data-part="pin-overlay"][data-side="start"] {
+  inset-inline-start: 0;
+  inline-size: var(--zx-pin-start, 0);
+}
+.zx-data-table > [data-part="pin-overlay"][data-side="end"] {
+  inset-inline-end: 0;
+  inline-size: var(--zx-pin-end, 0);
+}
+.zx-data-table[data-fill] > [data-part="pin-overlay"] {
+  clip-path: inset(var(--zx-head-height, 0) 0 0 0);
+}
+.zx-data-table > [data-part="pin-overlay"][hidden] {
+  display: none;
+}
+.zx-data-table [data-part="pin-inner"] {
+  position: absolute;
+  inset: 0;
+}
+.zx-data-table-pin-highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--zx-hover);
+  border-radius: var(--zx-radius-item);
+}
+.zx-data-table > [data-part="pin-overlay"]::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inline-size: 1px;
+  background: var(--zx-dt-edge);
+}
+.zx-data-table > [data-part="pin-overlay"][data-side="start"]::after {
+  inset-inline-end: 0;
+  opacity: var(--zx-edge-start, 0);
+}
+.zx-data-table > [data-part="pin-overlay"][data-side="end"]::after {
+  inset-inline-start: 0;
+  opacity: var(--zx-edge-end, 0);
+}
+
+.zx-data-table > [data-part="fade"] {
+  position: absolute;
+  z-index: 11;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-data-table > [data-part="fade"]:is([data-side="start"], [data-side="end"]) {
+  inset-block: 0;
+  inline-size: 48px;
+}
+.zx-data-table > [data-part="fade"][data-side="start"] {
+  inset-inline-start: var(--zx-pin-start, 0);
+  background: linear-gradient(to right, var(--zx-dt-bg), transparent);
+}
+.zx-data-table > [data-part="fade"][data-side="end"] {
+  inset-inline-end: var(--zx-pin-end, 0);
+  background: linear-gradient(to left, var(--zx-dt-bg), transparent);
+}
+[dir="rtl"] .zx-data-table > [data-part="fade"][data-side="start"] {
+  background: linear-gradient(to left, var(--zx-dt-bg), transparent);
+}
+[dir="rtl"] .zx-data-table > [data-part="fade"][data-side="end"] {
+  background: linear-gradient(to right, var(--zx-dt-bg), transparent);
+}
+.zx-data-table > [data-part="fade"][data-side="bottom"] {
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 48px;
+  border-block-end: 1px solid var(--zx-dt-edge);
+  background: linear-gradient(to top, var(--zx-dt-bg), transparent);
+}
+.zx-data-table[data-fade-start] > [data-part="fade"][data-side="start"],
+.zx-data-table[data-fade-end] > [data-part="fade"][data-side="end"],
+.zx-data-table[data-fade-bottom] > [data-part="fade"][data-side="bottom"] {
+  opacity: 1;
+}
+
+/* ── 拖动 ── */
+.zx-data-table > :is([data-part="drop-line"], [data-part="row-line"]) {
+  position: absolute;
+  z-index: 20;
+  background: var(--zx-accent);
+  pointer-events: none;
+  visibility: hidden;
+}
+.zx-data-table > [data-part="drop-line"] {
+  inline-size: 1px;
+}
+.zx-data-table > [data-part="row-line"] {
+  inset-inline: 0;
+  block-size: 1px;
+}
+.zx-data-table > :is([data-part="drop-line"], [data-part="row-line"])[data-shown] {
+  visibility: visible;
+}
+[data-column-dragging]:not([data-pinned]),
+[data-column-dragging][data-pinned] > *,
+tr[data-dragging] > * {
+  opacity: 0.4;
+}
+/* 子行展开:自上而下依次揭开,总长一个退场时长。 */
+.zx-data-table tr[data-reveal] > td {
+  animation: zx-data-table-reveal calc(var(--zx-exit-moderate) * var(--zx-dt-reveal-share)) var(--zx-ease-exit)
+    calc(var(--zx-exit-moderate) * var(--zx-dt-reveal-from)) both;
+}
+@keyframes zx-data-table-reveal {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+/* 收起时被移除行的静态副本。 */
+.zx-data-table .zx-table > [data-part="collapse"] {
+  position: absolute;
+  inset-inline-start: 0;
+  pointer-events: none;
+  animation: zx-data-table-collapse var(--zx-exit-moderate) var(--zx-ease-exit) forwards;
+}
+.zx-data-table .zx-table > [data-part="collapse"] > table {
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+@keyframes zx-data-table-collapse {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+  }
+}
+.zx-data-table-cover {
+  position: fixed;
+  inset: 0;
+  z-index: var(--zx-z-popover);
+  cursor: grabbing;
+}
+.zx-data-table-ghost {
+  position: fixed;
+  z-index: calc(var(--zx-z-popover) + 1);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-radius: var(--zx-radius-item);
+  background: linear-gradient(var(--zx-active), var(--zx-active)), var(--zx-background);
+  opacity: 0.8;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.zx-data-table-row-ghost {
+  display: block;
+}
+.zx-data-table-row-ghost table {
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.zx-data-table-row-ghost td {
+  padding: var(--zx-table-cell-py) var(--zx-table-cell-px);
+}
+.zx-data-table-row-ghost :is(.zx-checkbox, [data-part="handle"]) {
+  opacity: 1 !important;
+}
+.zx-data-table-row-ghost [data-part="ghost-count"] {
+  position: absolute;
+  inset-inline-end: 8px;
+  inset-block-end: 8px;
+  padding: 0 8px;
+  border-radius: 9999px;
+  background: var(--zx-foreground);
+  color: var(--zx-background);
+  font-size: var(--zx-fs-caption);
+  line-height: var(--zx-lh-caption);
+}
+[data-reorder-source] {
+  opacity: 0.4;
+}
+
+/* ── 子行 ── */
+.zx-data-table [data-part="tree"] {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  min-inline-size: 0;
+}
+.zx-data-table [data-part="tree"] > [data-part="cell-content"] {
+  flex: 1;
+  min-inline-size: 0;
+}
+.zx-data-table [data-part="expander-slot"] {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 24px;
+  block-size: var(--zx-lh-body);
+}
+.zx-data-table [data-part="expander"] {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 24px;
+  block-size: 24px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--zx-muted-foreground);
+  cursor: pointer;
+  transition:
+    color var(--zx-time-color) var(--zx-curve-color),
+    background-color var(--zx-time-color) var(--zx-curve-color);
+}
+[data-zx-radius="sharp"] .zx-data-table [data-part="expander"] {
+  border-radius: 1px;
+}
+.zx-data-table [data-part="expander"]:hover {
+  background: var(--zx-hover);
+  color: var(--zx-foreground);
+}
+.zx-data-table [data-part="expander"] svg {
+  inline-size: 14px;
+  block-size: 14px;
+  stroke-width: 1.5;
+  transition: rotate var(--zx-enter-moderate) var(--zx-ease-moderate);
+}
+[dir="rtl"] .zx-data-table [data-part="expander"] svg {
+  rotate: 180deg;
+}
+.zx-data-table [data-part="expander"][aria-expanded="true"] svg {
+  rotate: 90deg;
+}
+/* 引导线:穿过所有后代行,最后一个子行离底 8px 收住。 */
+.zx-data-table [data-part="cell"][data-guide]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--zx-table-cell-px) + 11.5px);
+  inline-size: 1px;
+  background: var(--zx-border);
+  pointer-events: none;
+}
+.zx-data-table [data-part="cell"][data-guide="start"]::before {
+  inset-block-start: calc(var(--zx-table-cell-py) + var(--zx-lh-body) / 2 + 18px);
+}
+.zx-data-table [data-part="cell"][data-guide="end"]::before {
+  inset-block-end: 8px;
+}
+.zx-data-table [data-helper="select"] + [data-part="cell"][data-guide]::before {
+  inset-inline-start: calc(8px + 11.5px);
+}
+.zx-data-table tbody tr[data-group-inner] > [data-part="cell"] {
+  border-block-end-color: transparent;
+}
+
+/* ── 编辑器 ── */
+.zx-data-table [data-part="editor"] {
+  display: block;
+  min-inline-size: 0;
+  cursor: pointer;
+}
+.zx-data-table [data-part="cell"][data-editable] {
+  cursor: pointer;
+}
+.zx-data-table :is([data-part="cell"][data-editor="text"], [data-part="cell"][data-editor="link"]) {
+  cursor: text;
+}
+.zx-data-table [data-part="editor"] textarea {
+  display: block;
+  inline-size: 100%;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  resize: none;
+  field-sizing: content;
+}
+.zx-data-table [data-part="editor"] textarea[rows="1"] {
+  white-space: nowrap;
+  field-sizing: fixed;
+}
+.zx-data-table [data-part="editor"] textarea[data-resting] {
+  position: absolute;
+  inline-size: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.zx-data-table [data-part="editor"][data-lines="2"] textarea {
+  max-block-size: calc(2 * var(--zx-lh-body));
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.zx-data-table [data-part="editor"][data-raised] {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: calc(var(--zx-table-cell-px) - 9px);
+  z-index: 15;
+  padding: calc(var(--zx-table-cell-py) - 1px) 8px;
+  border: 1px solid var(--zx-border);
+  border-radius: var(--zx-radius-control);
+  background: var(--zx-surface-3);
+}
+/* 固定单元格自成层叠上下文,浮起的编辑器要连单元格一起抬高。 */
+.zx-data-table [data-part="cell"]:has([data-part="editor"][data-raised]) {
+  z-index: 16;
+}
+.zx-data-table [data-part="editor"][data-raised] textarea {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  field-sizing: content;
+}
+.zx-data-table:has([data-part="editor"][data-raised]) .zx-table > [data-part="highlight"],
+.zx-data-table:has([data-part="editor"][data-raised]) [data-part="handle"],
+.zx-data-table:has([data-part="editor"][data-raised]) .zx-checkbox[data-state="unchecked"] {
+  visibility: hidden;
+}
+/* 控件的边框与底色去掉,向内边距伸出的量让文字起点对齐本列。 */
+.zx-data-table [data-part="editor"] :is(input, [data-part="trigger"]) {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+/* 组合框与日期控件当编辑器:去掉外框、填充和下箭头,跟着单元格的宽。 */
+.zx-data-table [data-part="editor"] .zx-combobox {
+  --zx-combobox-min: 0px;
+  --zx-combobox-pad: 10px;
+  flex: 1;
+  min-inline-size: 0;
+}
+:is([data-zx-size="compact"] .zx-data-table, .zx-data-table[data-zx-size="compact"]) [data-part="editor"] .zx-combobox {
+  --zx-combobox-pad: 8px;
+}
+.zx-data-table [data-part="editor"] .zx-combobox[data-variant] [data-part="control"] {
+  --zx-combobox-ring: transparent;
+  background: transparent;
+}
+.zx-data-table [data-part="editor"] .zx-combobox [data-part="toggle"],
+.zx-data-table [data-part="editor"] .zx-date-picker [data-part="highlight"] {
+  display: none;
+}
+/* 首个标签起点对齐本列文字。 */
+.zx-data-table [data-part="editor"] .zx-combobox[data-multiple][data-variant] [data-part="control"] {
+  padding-inline: calc(var(--zx-combobox-pad) - 4px);
+}
+.zx-data-table [data-part="editor"][data-kind="tags"] [data-part="chip"] {
+  flex: none;
+}
+.zx-data-table [data-part="editor"][data-kind="tags"]:not([data-lines="wrap"]) [data-part="chips"] {
+  flex-wrap: nowrap;
+  overflow: auto hidden;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent);
+}
+.zx-data-table:dir(rtl) [data-part="editor"][data-kind="tags"]:not([data-lines="wrap"]) [data-part="chips"] {
+  mask-image: linear-gradient(to left, #000 calc(100% - 16px), transparent);
+}
+.zx-data-table [data-part="editor"][data-kind="number"] {
+  margin-inline: -10px;
+  font-variant-numeric: tabular-nums;
+}
+.zx-data-table [data-part="editor"][data-kind="date"] {
+  margin-inline: -8px;
+}
+.zx-data-table [data-part="editor"][data-kind="tags"] {
+  margin-inline: -6px;
+}
+:is([data-zx-size="compact"] .zx-data-table, .zx-data-table[data-zx-size="compact"]) [data-part="editor"][data-kind="number"] {
+  margin-inline: -8px;
+}
+:is([data-zx-size="compact"] .zx-data-table, .zx-data-table[data-zx-size="compact"]) [data-part="editor"][data-kind="date"] {
+  margin-inline: -6px;
+}
+:is([data-zx-size="compact"] .zx-data-table, .zx-data-table[data-zx-size="compact"]) [data-part="editor"][data-kind="tags"] {
+  margin-inline: -4px;
+}
+.zx-data-table [data-part="editor"]:not([data-kind="text"], [data-kind="link"]) {
+  block-size: var(--zx-lh-body);
+  display: flex;
+  align-items: center;
+}
+.zx-data-table [data-part="editor"][data-kind="tags"][data-lines="wrap"] {
+  block-size: auto;
+  /* 控件照样伸进单元格内边距,行高和其他单元格一致。 */
+  margin-block: calc((var(--zx-lh-body) - var(--zx-control)) / 2);
+}
+.zx-data-table [data-part="select-trigger"] {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  inline-size: 100%;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.zx-data-table [data-part="placeholder"] {
+  color: var(--zx-muted-foreground);
+}
+.zx-data-table [data-part="link"] {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--zx-foreground) 30%, transparent);
+  text-underline-offset: 2px;
+  transition: text-decoration-color var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-data-table [data-part="link"]:hover {
+  text-decoration-color: currentColor;
+}
+.zx-data-table [data-part="tags"] {
+  display: flex;
+  gap: 4px;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent);
+}
+.zx-data-table [data-part="tags"][data-lines="wrap"] {
+  flex-wrap: wrap;
+  mask-image: none;
+}
+.zx-data-table [data-part="cell"] *:focus-visible {
+  outline-offset: -1px;
+}
+
+/* ── 骨架 ── */
+@keyframes zx-data-table-appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes zx-data-table-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+.zx-data-table [data-part="skeleton"] {
+  display: block;
+  block-size: 10px;
+  margin-block: calc((var(--zx-lh-body) - 10px) / 2);
+  border-radius: var(--zx-radius-item);
+  background: var(--zx-hover);
+  animation:
+    zx-data-table-appear var(--zx-enter-slow) var(--zx-curve-color) var(--zx-exit-slow) both,
+    zx-data-table-pulse var(--zx-time-loop-shimmer) var(--zx-curve-loop-shimmer)
+      calc(var(--zx-exit-slow) + var(--zx-enter-slow)) infinite;
+}
+[data-zx-radius="sharp"] .zx-data-table [data-part="skeleton"] {
+  border-radius: 1px;
+}
+.zx-data-table [data-part="skeleton"][data-box] {
+  inline-size: var(--zx-dt-check);
+  block-size: var(--zx-dt-check);
+  margin-block: calc((var(--zx-lh-body) - var(--zx-dt-check)) / 2);
+  border-radius: 5px;
+}
+/* 数据落地后内容淡入一次。 */
+.zx-data-table[data-loaded] tbody [data-part="cell"] > * {
+  animation: zx-data-table-appear var(--zx-enter-moderate) var(--zx-ease-exit);
+}
+/* 换成数据时盖在新单元格上的那份骨架:立即可见、不脉动。 */
+.zx-data-table .zx-table > [data-part="uncover"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 12;
+  pointer-events: none;
+  animation: zx-data-table-uncover var(--zx-exit-moderate) var(--zx-ease-exit) forwards;
+}
+.zx-data-table [data-part="uncover"] > span {
+  position: absolute;
+}
+.zx-data-table [data-part="uncover"] [data-part="skeleton"] {
+  animation: none;
+}
+@keyframes zx-data-table-uncover {
+  to {
+    opacity: 0;
+  }
+}
+.zx-data-table [data-part="spacer"] > td {
+  padding: 0;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zx-data-table [data-part="sort"] svg {
+    scale: 1;
+    filter: none;
+  }
+  .zx-data-table [data-part="sort"][data-direction] svg,
+  .zx-data-table [data-part="sort"] svg,
+  .zx-data-table [data-part="expander"] svg {
+    transition-property: opacity;
+  }
+}
+
+/* ── 顶栏、标题、搜索 ── */
+.zx-data-table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-block-end: 4px;
+}
+.zx-data-table-toolbar > .zx-data-table-title {
+  margin-inline-end: auto;
+}
+.zx-data-table-actions {
+  display: flex;
+  flex: 1 1 288px;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  min-inline-size: 0;
+}
+.zx-data-table-title {
+  font-size: var(--zx-fs-display);
+  line-height: var(--zx-lh-display);
+  font-weight: var(--zx-fw-semibold);
+  font-variation-settings: "opsz" var(--zx-opsz-semibold);
+  color: var(--zx-foreground);
+  padding-inline-start: var(--zx-dt-gutter, 0);
+}
+
+.zx-data-table-search {
+  display: flex;
+  min-inline-size: 0;
+}
+.zx-data-table-search [data-part="field"] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  block-size: var(--zx-control);
+  max-inline-size: 100%;
+}
+.zx-data-table-search [data-part="field"] > svg {
+  position: absolute;
+  inset-inline-start: 10px;
+  inline-size: 16px;
+  block-size: 16px;
+  color: var(--zx-muted-foreground);
+  pointer-events: none;
+}
+:is([data-zx-size="compact"] .zx-data-table-search, .zx-data-table-search[data-zx-size="compact"]) [data-part="field"] > svg {
+  inset-inline-start: 7px;
+  inline-size: 14px;
+  block-size: 14px;
+}
+.zx-data-table-search input {
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+  outline: none;
+  border-radius: var(--zx-radius-control);
+  padding-inline: var(--zx-control) var(--zx-pad-control);
+  background: transparent;
+  color: var(--zx-foreground);
+  font: inherit;
+  font-size: var(--zx-fs-body);
+  transition: background-color var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-data-table-search input:is(:hover, :focus) {
+  background: var(--zx-hover);
+}
+.zx-data-table-search input::-webkit-search-cancel-button {
+  display: none;
+}
+.zx-data-table-search [data-part="field"] > button {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.zx-data-table-search [data-part="field"]:has(> button:focus-visible) {
+  outline: 1px solid var(--zx-focus-ring);
+  border-radius: var(--zx-radius-control);
+}
+
+/* 圆点相对整个按钮定位,内容层不能当它的参照;层叠顺序改由 z-index 保持。 */
+.zx-data-table-filter-button > [data-part="content"] {
+  position: static;
+  z-index: 1;
+}
+.zx-data-table-filter-button [data-part="dot"] {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-end: 6px;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 9999px;
+  background: var(--zx-accent);
+}
+
+/* ── 筛选 chip ── */
+.zx-data-table-chips {
+  padding-inline-start: var(--zx-dt-gutter, 0);
+  transition: margin var(--zx-exit-moderate) var(--zx-ease-exit);
+}
+/* 收起后抵掉外层堆叠的 8px 间距。 */
+.zx-data-table-chips[data-state="closed"] {
+  margin-block-start: -8px;
+}
+.zx-data-table-chips [data-part="list"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding-block: 1px;
+}
+.zx-data-table-chip {
+  display: flex;
+  align-items: center;
+  max-inline-size: 100%;
+  block-size: var(--zx-control);
+  padding: 2px;
+  border: 1px solid var(--zx-border);
+  border-radius: var(--zx-radius-control);
+  font-size: var(--zx-fs-body);
+  line-height: var(--zx-lh-body);
+  transform-origin: left center;
+}
+.zx-data-table-chip:dir(rtl) {
+  transform-origin: right center;
+}
+.zx-data-table-chip {
+  overflow: clip;
+  overflow-clip-margin: 2px;
+}
+.zx-data-table-chip > [data-part="content"] {
+  display: flex;
+  flex: none;
+  align-items: center;
+  block-size: 100%;
+  inline-size: max-content;
+}
+/* `.zx-reveal-product-subtle` 只用来取错开步长 `--zx-reveal-step`。 */
+.zx-data-table-chips [data-part="list"] > * {
+  animation: none;
+}
+/* 随整行到来:先等 exit-fast,再按步长依次进场,最多两步;+ 按钮比最后一个 chip 晚一步。 */
+.zx-data-table-chips [data-part="list"] > [data-arriving] {
+  --zx-dt-stagger: min(var(--zx-dt-chip-index) * var(--zx-reveal-step), 2 * var(--zx-reveal-step));
+  animation: zx-data-table-chip var(--zx-enter-moderate) var(--zx-ease-moderate)
+    calc(var(--zx-exit-fast) + var(--zx-dt-stagger)) backwards;
+}
+.zx-data-table-chips [data-part="list"] > button[data-arriving] {
+  animation-delay: calc(var(--zx-exit-fast) + var(--zx-dt-stagger) + var(--zx-reveal-step));
+}
+@keyframes zx-data-table-chip {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    scale: 0.96;
+  }
+}
+.zx-data-table-chips[data-closing] [data-part="list"] > * {
+  opacity: 0 !important;
+  filter: blur(4px) !important;
+  transition:
+    opacity var(--zx-exit-fast) var(--zx-ease-exit),
+    filter var(--zx-exit-fast) var(--zx-ease-exit);
+}
+.zx-data-table-chip:has(input:focus) {
+  border-color: color-mix(in oklab, var(--zx-foreground) 40%, transparent);
+}
+.zx-data-table-chip [data-part="name"] {
+  padding-inline-start: 8px;
+  white-space: nowrap;
+}
+[data-zx-size="compact"] .zx-data-table-chip [data-part="name"] {
+  padding-inline-start: 6px;
+}
+.zx-data-table-chip [data-part="word"] {
+  padding-inline: 4px;
+  border: 0;
+  background: none;
+  color: var(--zx-muted-foreground);
+  font: inherit;
+  white-space: nowrap;
+}
+.zx-data-table-chip :is(button[data-part="word"], [data-part="value"], [data-part="remove"]) {
+  align-self: stretch;
+  border: 0;
+  border-radius: calc(var(--zx-radius-control) - 3px);
+  background: none;
+  cursor: pointer;
+  transition:
+    color var(--zx-time-color) var(--zx-curve-color),
+    background-color var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-data-table-chip :is(button[data-part="word"], [data-part="value"], [data-part="remove"]):hover {
+  background: var(--zx-hover);
+  color: var(--zx-foreground);
+}
+.zx-data-table-chip :is(button[data-part="word"], [data-part="value"])[aria-expanded="true"] {
+  background: var(--zx-active);
+}
+.zx-data-table-chip :focus-visible {
+  outline-offset: -1px;
+}
+.zx-data-table-chip [data-part="value"] {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  max-inline-size: 224px;
+  padding-inline: 4px;
+  color: var(--zx-foreground);
+  font: inherit;
+  white-space: nowrap;
+}
+.zx-data-table-chip [data-part="value"][data-empty] {
+  color: var(--zx-muted-foreground);
+}
+.zx-data-table-chip input[data-part="input"] {
+  field-sizing: content;
+  min-inline-size: 24px;
+  max-inline-size: 192px;
+  border: 0;
+  outline: none;
+  padding-inline: 4px;
+  background: transparent;
+  color: var(--zx-foreground);
+  font: inherit;
+}
+.zx-data-table-chip input[data-part="input"][inputmode="decimal"] {
+  min-inline-size: 16px;
+  max-inline-size: 96px;
+}
+.zx-data-table-chip [data-part="remove"] {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 28px;
+  color: var(--zx-muted-foreground);
+}
+[data-zx-size="compact"] .zx-data-table-chip [data-part="remove"] {
+  inline-size: 24px;
+}
+.zx-data-table-chip [data-part="remove"] svg {
+  inline-size: 14px;
+  block-size: 14px;
+}
+.zx-data-table-dot {
+  display: inline-block;
+  flex: none;
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 9999px;
+  background: var(--zx-dt-dot, var(--zx-muted-foreground));
+}
+.zx-data-table-dot + .zx-data-table-dot {
+  margin-inline-start: -2px;
+}
+
+/* ── 保存的视图 ── */
+.zx-data-table-views-collapse {
+  min-inline-size: 0;
+  transition: margin var(--zx-exit-moderate) var(--zx-ease-exit);
+}
+/* 没有视图时不占堆叠间距。 */
+.zx-data-table-views-collapse[data-state="closed"] {
+  margin-block-start: -8px;
+}
+.zx-data-table-views {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  min-inline-size: 0;
+  padding-inline-start: var(--zx-dt-gutter, 0);
+  scrollbar-width: none;
+}
+.zx-data-table-views [data-reorder-id] {
+  max-inline-size: 216px;
+}
+/* 改名中:标签只占位(文字就是草稿,随输入变宽),右端给删除按钮留位置。 */
+.zx-data-table-views .zx-tabs-list [data-part="tab"][data-renaming] {
+  max-inline-size: none;
+  padding-inline-end: 28px;
+}
+.zx-data-table-views .zx-tabs-list [data-renaming] [data-part="label"] {
+  max-inline-size: 192px;
+  white-space: pre;
+}
+/* 不用透明色:标签的颜色有过渡,改完名会闪一下。 */
+.zx-data-table-views .zx-tabs-list [data-renaming] [data-part="text"] {
+  visibility: hidden;
+}
+.zx-data-table-views [data-part="rename"] {
+  position: absolute;
+  left: var(--zx-dt-rename-x);
+  /* 标签的行框裁到大写字高,照抄这个高度会切掉 g、y 的下半截。 */
+  top: calc(var(--zx-dt-rename-y) + var(--zx-dt-rename-h) / 2 - var(--zx-control) / 2);
+  width: var(--zx-dt-rename-w);
+  height: var(--zx-control);
+  z-index: 1;
+  border: 0;
+  outline: none;
+  padding: 0;
+  background: transparent;
+  color: var(--zx-foreground);
+  font: inherit;
+  font-size: var(--zx-fs-body);
+  font-weight: var(--zx-fw-semibold);
+  font-variation-settings: "opsz" var(--zx-opsz-semibold);
+}
+.zx-data-table-views [data-part="delete"] {
+  position: absolute;
+  left: calc(var(--zx-dt-rename-x) + var(--zx-dt-rename-w) + 4px);
+  top: calc(var(--zx-dt-rename-y) + var(--zx-dt-rename-h) / 2 - 12px);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 24px;
+  block-size: 24px;
+  border: 0;
+  background: none;
+  color: var(--zx-muted-foreground);
+  cursor: pointer;
+  animation: zx-data-table-appear var(--zx-enter-fast) var(--zx-ease-fast);
+}
+.zx-data-table-views [data-part="delete"]:hover {
+  color: var(--zx-destructive);
+}
+[dir="rtl"] .zx-data-table-views [data-part="delete"] {
+  left: calc(var(--zx-dt-rename-x) - 28px);
+}
+.zx-data-table-grip {
+  display: inline-flex;
+  cursor: grab;
+}
+.zx-data-table-views [data-part="delete"] svg {
+  inline-size: 14px;
+  block-size: 14px;
+}
+.zx-data-table-views [data-part="drop-line"] {
+  position: absolute;
+  inset-block: 4px;
+  inline-size: 2px;
+  background: var(--zx-accent);
+  visibility: hidden;
+}
+.zx-data-table-views [data-part="drop-line"][data-shown] {
+  visibility: visible;
+}
+
+/* ── 分页 ── */
+.zx-data-table-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  color: var(--zx-muted-foreground);
+  font-size: var(--zx-fs-body);
+  line-height: var(--zx-lh-body);
+  font-variant-numeric: tabular-nums;
+}
+.zx-data-table-pagination > [data-part="count"] {
+  padding-inline-start: 8px;
+}
+.zx-data-table-pagination > [data-part="controls"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-inline-start: auto;
+}
+.zx-data-table-pagination [data-part="group"] {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+[dir="rtl"] .zx-data-table-pagination [data-part="nav"] svg {
+  scale: -1 1;
+}
+
+/* ── 选择栏 ── */
+.zx-data-table-selection {
+  position: fixed;
+  z-index: var(--zx-z-sticky);
+  translate: -50% 0;
+  pointer-events: none;
+}
+.zx-data-table-selection > [data-part="bar"] {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  padding-inline-start: 20px;
+  border-radius: 12px;
+  background: var(--zx-surface-3);
+  box-shadow: var(--zx-shadow-3);
+  color: var(--zx-foreground);
+  font-size: var(--zx-fs-body);
+  line-height: var(--zx-lh-body);
+  white-space: nowrap;
+  pointer-events: auto;
+  transform-origin: bottom center;
+}
+:is([data-zx-size="compact"] .zx-data-table-selection, .zx-data-table-selection[data-zx-size="compact"]) > [data-part="bar"] {
+  padding-inline-start: 18px;
+}
+[data-zx-radius="sharp"] .zx-data-table-selection > [data-part="bar"] {
+  border-radius: 1px;
+}
+[data-zx-radius="pill"] .zx-data-table-selection > [data-part="bar"] {
+  border-radius: 9999px;
+}
+.zx-data-table-selection [data-part="count"] {
+  margin-inline-end: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.zx-data-table-selection [data-part="digit"] {
+  display: inline-block;
+}
+.zx-data-table-selection [data-part="sr"] {
+  position: absolute;
+  overflow: hidden;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+}
+
+/* 拖动排序时其余项让位。 */
+[data-reorder-id][data-shifting] {
+  transition: translate var(--zx-enter-fast) var(--zx-ease-fast);
+}
+
+/* 触屏输入框用 16px,避免 iOS 聚焦时放大页面。 */
+@media (hover: none) {
+  .zx-data-table [data-part="editor"] :is(textarea, input),
+  .zx-data-table-search input,
+  .zx-data-table-views [data-part="rename"],
+  .zx-data-table-views .zx-tabs [data-renaming] [data-part="label"],
+  .zx-data-table-chip input {
+    font-size: 16px;
+  }
+}
+
+/* 渐隐带上补回的底色:越靠边渐隐越实,底色也按同样的比例加回去。 */
+.zx-data-table > [data-part="fade"] {
+  overflow: clip;
+}
+.zx-data-table > [data-part="fade"] > [data-part="tint"] {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(var(--zx-dt-fade-to), transparent, #000);
+  mask-image: linear-gradient(var(--zx-dt-fade-to), transparent, #000);
+}
+.zx-data-table > [data-part="fade"] > [data-part="tint"] > div {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.zx-data-table > [data-part="fade"][data-side="start"],
+.zx-data-table:dir(rtl) > [data-part="fade"][data-side="end"] {
+  --zx-dt-fade-to: to left;
+}
+.zx-data-table > [data-part="fade"][data-side="end"],
+.zx-data-table:dir(rtl) > [data-part="fade"][data-side="start"] {
+  --zx-dt-fade-to: to right;
+}
+.zx-data-table > [data-part="fade"][data-side="bottom"] {
+  --zx-dt-fade-to: to bottom;
+}

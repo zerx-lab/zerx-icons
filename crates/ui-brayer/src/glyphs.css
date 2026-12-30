@@ -1,0 +1,9 @@
+/* 内部图标的默认画法。特异性为 0,组件按需覆盖尺寸与线宽。 */
+:where(svg.zx-glyph) {
+	flex-shrink: 0;
+	width: var(--zx-icon);
+	height: var(--zx-icon);
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1;
+}

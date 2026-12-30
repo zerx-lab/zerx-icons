@@ -1,0 +1,126 @@
+/* 手感记录见 components/checkbox/craft.md。checkbox-group 行里的方框用同一份样式。 */
+
+/* 尺寸与圆角没有对应的 token;和 token 一样按最近的 data-zx-size / data-zx-radius 继承。 */
+:root,
+[data-zx-size='default'] {
+	--zx-check-box: 16px;
+	--zx-check-radius: 5px;
+}
+
+[data-zx-size='compact'] {
+	--zx-check-box: 14px;
+	--zx-check-radius: 4px;
+}
+
+:root,
+[data-zx-radius='rounded'],
+[data-zx-radius='pill'] {
+	--zx-check-round: 1;
+}
+
+[data-zx-radius='sharp'] {
+	--zx-check-round: 0;
+}
+
+.zx-checkbox {
+	position: relative;
+	display: block;
+	flex-shrink: 0;
+	box-sizing: border-box;
+	width: var(--zx-check-box);
+	height: var(--zx-check-box);
+	border: 1.5px solid var(--zx-border);
+	border-radius: calc(var(--zx-check-radius) * var(--zx-check-round));
+	background: transparent;
+	color: var(--zx-foreground);
+	outline: none;
+	cursor: pointer;
+	transition: border-color var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-checkbox:not([data-state='unchecked']) {
+	border-color: transparent;
+}
+
+/* 悬停方框、所在的 Field 行或包着它的 label。 */
+.zx-checkbox:not(:disabled):hover,
+[data-part='field']:hover > .zx-checkbox:not(:disabled),
+label:hover > .zx-checkbox:not(:disabled) {
+	border-color: color-mix(in oklab, var(--zx-foreground) 40%, transparent);
+}
+
+/* 多带一个 `[data-state]` 是为了盖过上面的悬停规则。 */
+.zx-checkbox[data-invalid][data-state]:not([data-state='checked']) {
+	border-color: color-mix(in oklab, var(--zx-destructive) 50%, transparent);
+}
+
+.zx-checkbox:focus-visible {
+	box-shadow: 0 0 0 1px var(--zx-focus-ring);
+}
+
+.zx-checkbox:disabled {
+	opacity: 0.5;
+	pointer-events: none;
+}
+
+/* 单个复选框里指示器铺满边框内侧;checkbox-group 里指示器本身就是方框。 */
+.zx-checkbox > [part='indicator'] {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+/* 图形比方框大 2px,居中后四周各露 1px。 */
+.zx-checkbox svg {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: calc(var(--zx-check-box) + 2px);
+	height: calc(var(--zx-check-box) + 2px);
+	translate: -50% -50%;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	pointer-events: none;
+}
+
+/* 画出 80ms,收回 40ms,收回完才隐藏。首次渲染没有过渡起点,直接是完成态。 */
+.zx-checkbox path {
+	visibility: hidden;
+	stroke-dasharray: 1;
+	stroke-dashoffset: 1;
+	transition:
+		stroke-dashoffset var(--zx-time-retract) var(--zx-curve-retract),
+		visibility 0s var(--zx-time-retract);
+}
+
+.zx-checkbox[data-state='checked'] [data-part='check'],
+.zx-checkbox[data-state='indeterminate'] [data-part='dash'] {
+	visibility: visible;
+	stroke-dashoffset: 0;
+	transition: stroke-dashoffset var(--zx-enter-fast) var(--zx-ease-exit);
+}
+
+/* 勾与横线互换:旧图形立即移除。 */
+.zx-checkbox[data-state='indeterminate'] [data-part='check'],
+.zx-checkbox[data-state='checked'] [data-part='dash'] {
+	transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zx-checkbox path {
+		opacity: 0;
+		stroke-dashoffset: 0;
+		transition:
+			opacity var(--zx-exit-fast) var(--zx-ease-exit),
+			visibility 0s var(--zx-exit-fast);
+	}
+
+	.zx-checkbox[data-state='checked'] [data-part='check'],
+	.zx-checkbox[data-state='indeterminate'] [data-part='dash'] {
+		opacity: 1;
+		transition: opacity var(--zx-enter-fast) var(--zx-ease-exit);
+	}
+}

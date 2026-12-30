@@ -1,0 +1,167 @@
+/* 手感记录见 components/breadcrumb/craft.md。 */
+
+/* 尺寸没有对应的 token;和 token 一样按最近的 data-zx-size 继承。 */
+:root,
+[data-zx-size='default'] {
+	--zx-breadcrumb-height: 28px;
+	--zx-breadcrumb-pad: 8px;
+	--zx-breadcrumb-tail: 6px;
+	--zx-breadcrumb-gap: 6px;
+	--zx-breadcrumb-max: 192px;
+	--zx-breadcrumb-chevron: 14px;
+}
+
+[data-zx-size='compact'] {
+	--zx-breadcrumb-height: 24px;
+	--zx-breadcrumb-pad: 6px;
+	--zx-breadcrumb-tail: 4px;
+	--zx-breadcrumb-gap: 4px;
+	--zx-breadcrumb-max: 160px;
+	--zx-breadcrumb-chevron: 12px;
+}
+
+.zx-breadcrumb {
+	position: relative;
+	min-width: 0;
+	font-family: var(--zx-font-sans);
+	font-size: var(--zx-fs-body);
+	line-height: var(--zx-lh-body);
+	font-weight: var(--zx-fw-normal);
+	font-variation-settings: 'opsz' var(--zx-opsz-normal);
+	user-select: none;
+}
+
+.zx-breadcrumb-list {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zx-breadcrumb-item {
+	display: flex;
+	flex: none;
+	min-width: 0;
+
+	/* 只有当前页收缩,在原地截断。 */
+	&.zx-breadcrumb-current {
+		flex: 0 1 auto;
+	}
+}
+
+.zx-crumb {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--zx-breadcrumb-gap);
+	box-sizing: border-box;
+	min-width: 0;
+	height: var(--zx-breadcrumb-height);
+	margin: 0;
+	padding: 0 var(--zx-breadcrumb-pad);
+	border: 0;
+	border-radius: var(--zx-radius-item);
+	background: none;
+	color: var(--zx-muted-foreground);
+	font: inherit;
+	white-space: nowrap;
+	text-decoration: none;
+	outline: none;
+	transition: color var(--zx-enter-fast) var(--zx-curve-color);
+
+	&:focus-visible {
+		outline: 1px solid var(--zx-focus-ring);
+		outline-offset: 0;
+	}
+}
+
+/* 零特异性:使用者的类能改上限。 */
+:where(a.zx-crumb, button.zx-crumb) {
+	max-width: var(--zx-breadcrumb-max);
+	cursor: pointer;
+}
+
+/* chevron 字形自带边距,带它的步骤尾部收窄。 */
+.zx-breadcrumb:not([data-separator='none']) .zx-breadcrumb-item:not(:last-child) .zx-crumb {
+	padding-inline-end: var(--zx-breadcrumb-tail);
+}
+
+.zx-crumb:is([data-highlighted], :focus-visible),
+.zx-crumb[aria-haspopup][aria-expanded='true'],
+.zx-crumb-page {
+	color: var(--zx-foreground);
+}
+
+.zx-crumb:disabled {
+	opacity: 0.5;
+	pointer-events: none;
+}
+
+.zx-crumb-label {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.zx-crumb-icon,
+.zx-crumb-ellipsis {
+	display: flex;
+	flex: none;
+
+	svg {
+		width: var(--zx-icon);
+		height: var(--zx-icon);
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1;
+	}
+}
+
+.zx-crumb-sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* 分隔符在 crumb 里面,高亮盖住它,crumb 之间没有死区。 */
+.zx-crumb-separator {
+	display: flex;
+	flex: none;
+	color: var(--zx-muted-foreground);
+
+	> svg {
+		width: var(--zx-breadcrumb-chevron);
+		height: var(--zx-breadcrumb-chevron);
+		transition: rotate var(--zx-exit-slow) var(--zx-ease-exit);
+	}
+}
+
+.zx-breadcrumb-item:last-child .zx-crumb-separator {
+	display: none;
+}
+
+[dir='rtl'] .zx-crumb-separator[data-chevron] {
+	scale: -1 1;
+}
+
+/* 开菜单的步骤:chevron 转向下,不需要第二个箭头。 */
+.zx-crumb[aria-haspopup]:is([data-highlighted], :focus-visible, [aria-expanded='true']) > .zx-crumb-separator[data-chevron] > svg {
+	rotate: 90deg;
+}
+
+/* 步骤菜单按内容定宽;菜单的默认宽度写在行内样式上,要盖过它。 */
+.zx-menu-popup.zx-breadcrumb-menu {
+	width: max-content !important;
+	min-width: max(128px, var(--zx-crumb-anchor, 0px)) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zx-crumb-separator > svg {
+		transition: none;
+	}
+}

@@ -1,0 +1,385 @@
+/* 依赖 base.css。手感记录见 components/color-picker/craft.md。 */
+@import "./popover.css";
+
+:root,
+[data-zx-size="default"] {
+  --zx-color-pad: 12px;
+  --zx-color-item-gap: 8px;
+  --zx-color-item-pad: 8px 12px;
+  --zx-color-tile: 20px;
+  --zx-color-trigger-pad: 8px;
+  --zx-color-trigger-gap: 8px;
+  --zx-color-x: 28px;
+}
+[data-zx-size="compact"] {
+  --zx-color-pad: 10px;
+  --zx-color-item-gap: 4px;
+  --zx-color-item-pad: 6px 10px;
+  --zx-color-tile: 16px;
+  --zx-color-trigger-pad: 6px;
+  --zx-color-trigger-gap: 4px;
+  --zx-color-x: 24px;
+}
+
+.zx-color-picker {
+  --zx-color-radius: var(--zx-radius-control);
+  --zx-color-hue-track: linear-gradient(to right, hsl(0 100% 50%), hsl(60 100% 50%), hsl(120 100% 50%), hsl(180 100% 50%), hsl(240 100% 50%), hsl(300 100% 50%), hsl(360 100% 50%));
+  --zx-color-alpha-track:
+    linear-gradient(to right, rgb(var(--zx-color-rgb) / 0), rgb(var(--zx-color-rgb)) 98%),
+    conic-gradient(var(--zx-checker-a) 25%, var(--zx-checker-b) 0 50%, var(--zx-checker-a) 0 75%, var(--zx-checker-b) 0) 0 0 / 8px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 280px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--zx-surface-3);
+  box-shadow: var(--zx-shadow-1);
+  color: var(--zx-foreground);
+  font-family: var(--zx-font-sans);
+  font-size: var(--zx-fs-body);
+  line-height: var(--zx-lh-body);
+  font-variant-numeric: tabular-nums;
+}
+.zx-color-picker:dir(rtl) {
+  --zx-color-hue-track: linear-gradient(to left, hsl(0 100% 50%), hsl(60 100% 50%), hsl(120 100% 50%), hsl(180 100% 50%), hsl(240 100% 50%), hsl(300 100% 50%), hsl(360 100% 50%));
+  --zx-color-alpha-track:
+    linear-gradient(to left, rgb(var(--zx-color-rgb) / 0), rgb(var(--zx-color-rgb)) 98%),
+    conic-gradient(var(--zx-checker-a) 25%, var(--zx-checker-b) 0 50%, var(--zx-checker-a) 0 75%, var(--zx-checker-b) 0) 0 0 / 8px 8px;
+}
+.zx-color-picker[data-surface="4"] { background: var(--zx-surface-4); }
+.zx-color-picker[data-surface="5"] { background: var(--zx-surface-5); }
+.zx-color-picker[data-surface="6"] { background: var(--zx-surface-6); }
+.zx-color-picker[data-surface="7"] { background: var(--zx-surface-7); }
+.zx-color-picker[data-surface="8"] { background: var(--zx-surface-8); }
+.zx-color-picker[data-popover] {
+  background: transparent;
+  box-shadow: none;
+}
+[data-zx-radius="pill"] .zx-color-picker { border-radius: 24px; }
+[data-zx-radius="sharp"] .zx-color-picker { border-radius: 1px; }
+.zx-color-popover,
+[data-zx-radius="pill"] .zx-color-popover { border-radius: 12px; }
+[data-zx-radius="pill"] .zx-color-popover { border-radius: 24px; }
+
+/* ── 色彩方块 ── */
+.zx-color-picker [data-part="square"] {
+  position: relative;
+  height: 156px;
+  border-radius: 0;
+  background:
+    linear-gradient(to top, #000, transparent),
+    linear-gradient(to right, #fff, hsl(var(--zx-color-hue) 100% 50%));
+  cursor: none;
+  touch-action: none;
+}
+[data-zx-radius="pill"] .zx-color-picker [data-part="square"] { border-radius: 12px; }
+.zx-color-picker [data-part="square"]:focus-visible {
+  outline: 2px solid var(--zx-focus-ring);
+  outline-offset: 0;
+}
+/* 只认方块自己的两个圆:滑轨里的拇指同样叫 thumb。 */
+.zx-color-picker [data-part="square"] > :is([data-part="thumb"], [data-part="ghost"]) {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.zx-color-picker [data-part="square"] > [data-part="thumb"] {
+  left: calc(var(--zx-color-s) * 100%);
+  top: calc((1 - var(--zx-color-v)) * 100%);
+  border: 1px solid #fff;
+  background: rgb(var(--zx-color-rgb));
+  box-shadow: 0 0 0 1px #000;
+}
+.zx-color-picker [data-part="ghost"] {
+  display: none;
+  border: 2px solid rgb(255 255 255 / 0.55);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.2);
+}
+.zx-color-picker [data-part="ghost"][data-shown] { display: block; }
+[data-zx-radius="sharp"] .zx-color-picker [data-part="square"] > * { border-radius: 0; }
+/*
+ * 滑轨只要轨道和悬停气泡:气泡跟着指针所在的步值走,要用滑条的默认数值位置,
+ * 这里把旁边那个数值和它带来的外距去掉。两条滑轨不隔面板间距,第二条再上移 1px。
+ */
+.zx-color-picker .zx-slider[data-design][data-value-position] { margin-block-end: 0; }
+.zx-color-picker .zx-slider[data-design] > [data-part="value"] { display: none; }
+/* 色相轨边框透明,透明度轨没有边框(有边框时棋盘格在左端露出一条深边)。 */
+.zx-color-picker .zx-slider [data-part="track"] { border-color: transparent; }
+.zx-color-picker .zx-slider[data-part="alpha"] [data-part="track"] { border-width: 0; }
+.zx-color-picker [data-part="alpha"] { margin-top: -9px; }
+
+/* ── 格式与取色器 ── */
+.zx-color-picker [data-part="row"] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.zx-color-picker [data-part="format"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--zx-color-item-gap);
+  height: var(--zx-control);
+  padding-inline: var(--zx-color-pad);
+  border-radius: var(--zx-color-radius);
+  color: var(--zx-muted-foreground);
+  cursor: pointer;
+  transition: color var(--zx-time-color) var(--zx-curve-color), background-color var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-color-picker [data-part="format"] svg {
+  width: 14px;
+  height: 14px;
+  transition: rotate var(--zx-enter-moderate) var(--zx-ease-moderate);
+}
+.zx-color-picker [data-part="format"][aria-expanded="true"] svg { rotate: 180deg; }
+@media (hover: hover) and (pointer: fine) {
+  .zx-color-picker [data-part="format"]:hover,
+  .zx-color-picker [data-part="eyedropper"]:hover {
+    background: var(--zx-hover);
+    color: var(--zx-foreground);
+  }
+  .zx-color-picker :is([data-part="hex"], [data-part="channel"]):hover { background: var(--zx-hover); }
+  .zx-color-picker [data-part="swatch"][data-active]:hover::before { opacity: 0.8; }
+  .zx-color-swatch:hover {
+    box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.25), 0 0 0 2px var(--zx-background), 0 0 0 4px rgb(127 127 127 / 0.4);
+  }
+  .zx-color-trigger:hover { background: var(--zx-hover); }
+  .zx-color-field [data-part="remove"]:hover { color: var(--zx-foreground); }
+}
+.zx-color-picker [data-part="format"]:active,
+.zx-color-picker [data-part="format"][aria-expanded="true"],
+.zx-color-picker [data-part="eyedropper"]:active {
+  background: var(--zx-active);
+  color: var(--zx-foreground);
+}
+.zx-color-picker [data-part="eyedropper"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--zx-control);
+  border-radius: var(--zx-color-radius);
+  color: var(--zx-muted-foreground);
+  cursor: pointer;
+}
+.zx-color-picker [data-part="eyedropper"] svg { width: var(--zx-icon); height: var(--zx-icon); }
+.zx-color-format-menu .zx-menu-popup,
+.zx-menu-popup.zx-color-format-menu {
+  --zx-menu-width: var(--zx-anchor-width, 124px);
+}
+/* 选中只靠常驻底色和字重,不画勾。 */
+.zx-color-format-menu [data-zx-item] > [data-part="check"] { display: none; }
+.zx-color-format-menu [data-zx-item] {
+  height: auto;
+  padding: var(--zx-color-item-pad);
+}
+
+/* ── 通道输入 ── */
+.zx-color-picker [data-part="fields"] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.zx-color-picker [data-part="fields"][data-format="hex"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.zx-color-picker [data-part="hex"],
+.zx-color-picker [data-part="channel"] {
+  display: flex;
+  align-items: center;
+  height: var(--zx-control);
+  border-radius: var(--zx-color-radius);
+  transition: background-color var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-color-picker [data-part="hex"] { padding-inline: 8px; }
+.zx-color-picker :is([data-part="hex"], [data-part="channel"]):active { background: var(--zx-active); }
+.zx-color-picker :is([data-part="hex"], [data-part="channel"]):focus-within {
+  outline: 1px solid var(--zx-focus-ring);
+  outline-offset: -1px;
+}
+.zx-color-picker [data-part="input"] {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  outline: none;
+  text-align: center;
+  cursor: ew-resize;
+  appearance: none;
+}
+/* 整个数值框都能横向拖;触屏上纵向照常滚页面。 */
+.zx-color-picker [data-part="channel"] [data-part="input"] {
+  padding-inline: 8px;
+  touch-action: pan-y;
+}
+.zx-color-picker [data-part="input"]:focus { cursor: text; }
+.zx-color-picker [data-part="input"]:focus-visible { outline: none; }
+.zx-color-picker [data-part="hex"] [data-part="input"] {
+  text-align: start;
+  cursor: text;
+  text-transform: uppercase;
+}
+.zx-color-picker [data-part="hex"] > span {
+  margin-inline-end: 4px;
+  color: var(--zx-muted-foreground);
+  font-size: var(--zx-fs-caption);
+}
+@media (pointer: coarse) {
+  .zx-color-picker [data-part="channel"] [data-part="input"] { padding-inline: 4px; }
+  .zx-color-picker [data-part="input"] { font-size: var(--zx-touch-field); }
+}
+.zx-color-cursor {
+  position: fixed;
+  top: -7px;
+  left: -12px;
+  z-index: var(--zx-z-tooltip);
+  width: 24px;
+  height: 14px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14'%3E%3Cpath d='M1 7l6-5v3h10V2l6 5-6 5V9H7v3z' fill='%23000' stroke='%23fff'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.3));
+}
+
+/* ── 色板 ── */
+.zx-color-picker [data-part="swatches"] {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  margin: -4px;
+}
+.zx-color-picker [data-part="swatches"] > [data-part="highlight"] {
+  background: transparent;
+}
+.zx-color-picker [data-part="swatches"] > [data-part="highlight"]::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 9px;
+  background: var(--zx-hover);
+  box-shadow: 0 0 0 1px var(--zx-hover);
+  transition: box-shadow var(--zx-time-press-release) var(--zx-curve-press-release);
+}
+.zx-color-picker [data-part="swatches"]:has([data-pressed]:not([data-active])) > [data-part="highlight"]::before {
+  background: var(--zx-active);
+  box-shadow: 0 0 0 0 var(--zx-active);
+}
+[data-zx-radius="pill"] .zx-color-picker [data-part="highlight"]::before { border-radius: 9999px; }
+[data-zx-radius="sharp"] .zx-color-picker [data-part="highlight"]::before { border-radius: 0; }
+.zx-color-picker [data-part="swatch"] {
+  --zx-swatch-radius: 12px;
+  --zx-swatch-inset: 2px;
+  position: relative;
+  width: 36px;
+  height: 36px;
+  padding: 4px;
+  cursor: pointer;
+}
+[data-zx-radius="pill"] .zx-color-picker [data-part="swatch"] { --zx-swatch-radius: 24px; }
+[data-zx-radius="sharp"] .zx-color-picker [data-part="swatch"] { --zx-swatch-radius: 1px; }
+.zx-color-picker [data-part="swatch"]:focus-visible { outline-offset: -1px; }
+.zx-color-picker [data-part="swatch"]::before {
+  content: "";
+  position: absolute;
+  inset: var(--zx-swatch-inset);
+  border-radius: max(0px, calc(var(--zx-swatch-radius) - var(--zx-swatch-inset)));
+  background: var(--zx-foreground);
+  opacity: 0;
+  transition: opacity var(--zx-time-color) var(--zx-curve-color), inset var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-color-picker [data-part="swatch"][data-active]::before { opacity: 1; }
+.zx-color-picker [data-part="swatch"][data-active][data-pressed] { --zx-swatch-inset: 3px; }
+.zx-color-picker [data-part="swatch"][data-active][data-pressed]::before { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  /* 按下只换颜色,不缩。 */
+  .zx-color-picker [data-part="swatch"][data-active][data-pressed] { --zx-swatch-inset: 2px; }
+  .zx-color-picker [data-part="swatches"]:has([data-pressed]:not([data-active])) > [data-part="highlight"]::before {
+    box-shadow: 0 0 0 1px var(--zx-active);
+  }
+}
+
+.zx-color-picker [data-part="chip"],
+.zx-color-tile,
+.zx-color-swatch {
+  position: relative;
+  display: block;
+  flex: none;
+  border-radius: var(--zx-radius-control);
+  background: conic-gradient(var(--zx-checker-a) 25%, var(--zx-checker-b) 0 50%, var(--zx-checker-a) 0 75%, var(--zx-checker-b) 0) 0 0 / 8px 8px;
+  box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.25);
+}
+/* 颜色单独一层,盖在内描边之上:只有半透明色才透出描边。 */
+.zx-color-picker [data-part="chip"]::after,
+.zx-color-tile::after,
+.zx-color-swatch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--zx-swatch);
+}
+.zx-color-picker [data-part="chip"] { width: 28px; height: 28px; }
+.zx-color-swatch {
+  cursor: pointer;
+  transition: box-shadow var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-color-swatch[data-selected][data-selected] {
+  box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.25), 0 0 0 2px var(--zx-background), 0 0 0 4px var(--zx-accent);
+}
+
+/* ── 触发器 ── */
+.zx-color-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--zx-color-trigger-gap);
+  height: var(--zx-control);
+  padding-inline: var(--zx-color-trigger-pad);
+  border: 1px solid var(--zx-border);
+  border-radius: var(--zx-radius-control);
+  color: var(--zx-foreground);
+  font-family: var(--zx-font-sans);
+  font-size: var(--zx-fs-body);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-color-trigger[data-open][data-open] { background: var(--zx-active); }
+.zx-color-trigger .zx-color-tile { width: var(--zx-color-tile) !important; height: var(--zx-color-tile) !important; }
+.zx-color-trigger [data-part="label"] {
+  padding-inline: 4px;
+  color: var(--zx-muted-foreground);
+}
+.zx-color-field {
+  --zx-color-segment: 5px;
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  height: var(--zx-control);
+  padding: 2px;
+  border: 1px solid var(--zx-border);
+  border-radius: var(--zx-radius-control);
+}
+[data-zx-radius="pill"] .zx-color-field { --zx-color-segment: 17px; }
+[data-zx-radius="sharp"] .zx-color-field { --zx-color-segment: 0px; }
+.zx-color-field > [data-part="highlight"] { border-radius: var(--zx-color-segment); }
+.zx-color-field .zx-color-trigger,
+.zx-color-field [data-part="remove"] {
+  position: relative;
+  height: auto;
+  border: 0;
+  border-radius: var(--zx-color-segment);
+  background: transparent;
+}
+.zx-color-field .zx-color-trigger { padding-inline: calc(var(--zx-color-trigger-pad) - 2px); }
+.zx-color-field .zx-color-trigger[data-open] { background: var(--zx-active); }
+.zx-color-field [data-part="remove"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--zx-color-x);
+  color: var(--zx-muted-foreground);
+  cursor: pointer;
+}
+.zx-color-field [data-part="remove"] svg { width: 14px; height: 14px; }

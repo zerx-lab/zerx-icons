@@ -1,0 +1,280 @@
+/* 手感记录见 components/input-message/craft.md 的 Q9–Q18。 */
+
+:root,
+[data-zx-size='default'] {
+	--zx-queued-card: 44px;
+	--zx-queued-gap: 8px;
+	--zx-queued-start: 14px;
+	--zx-queued-start-files: 8px;
+	--zx-queued-end: 6px;
+	--zx-queued-thumb: 28px;
+	--zx-queued-thumb-inset: 8px;
+}
+
+[data-zx-size='compact'] {
+	--zx-queued-card: 38px;
+	--zx-queued-gap: 6px;
+	--zx-queued-start: 12px;
+	--zx-queued-start-files: 6px;
+	--zx-queued-end: 4px;
+	--zx-queued-thumb: 24px;
+	--zx-queued-thumb-inset: 7px;
+}
+
+/* 层级高于对话区。空白处不挡点击,展开后整块接指针,卡缝里不收起。 */
+.zx-queued-stack {
+	position: absolute;
+	left: 0;
+	right: 0;
+	z-index: 10;
+	pointer-events: none;
+	transition: height var(--zx-enter-moderate) var(--zx-ease-moderate);
+
+	&[data-expanded] {
+		pointer-events: auto;
+	}
+
+	[data-part='stack'] {
+		position: absolute;
+		inset: 0;
+	}
+
+	[data-part='card'] {
+		position: absolute;
+		left: 40px;
+		right: 40px;
+		bottom: 0;
+		display: flex;
+		align-items: center;
+		gap: var(--zx-queued-gap);
+		box-sizing: border-box;
+		height: var(--zx-queued-card);
+		padding-inline-start: var(--zx-queued-start);
+		padding-inline-end: var(--zx-queued-end);
+		border-radius: var(--zx-radius-item);
+		background:
+			linear-gradient(
+				color-mix(in srgb, var(--zx-tint) 32%, transparent),
+				color-mix(in srgb, var(--zx-tint) 32%, transparent)
+			),
+			var(--zx-background);
+		box-shadow: var(--zx-shadow-3);
+		color: var(--zx-muted-foreground);
+		font-size: var(--zx-fs-subtitle);
+		line-height: var(--zx-lh-subtitle);
+		transform-origin: bottom center;
+		pointer-events: auto;
+		cursor: default;
+		user-select: none;
+		transition:
+			translate var(--zx-enter-moderate) var(--zx-ease-moderate),
+			scale var(--zx-enter-moderate) var(--zx-ease-moderate),
+			opacity var(--zx-enter-moderate) var(--zx-ease-moderate);
+
+		&:has(> [data-part='card-files']) {
+			padding-inline-start: var(--zx-queued-start-files);
+		}
+
+		&[data-dragging] {
+			cursor: grabbing;
+			transition: none;
+		}
+
+		&.closing {
+			opacity: 0 !important;
+			scale: 0.9 !important;
+			transition:
+				opacity var(--zx-exit-moderate) var(--zx-ease-exit),
+				scale var(--zx-exit-moderate) var(--zx-ease-exit);
+		}
+	}
+
+	&[data-expanded] [data-part='card']:not([data-dragging]) {
+		cursor: grab;
+		touch-action: none;
+	}
+
+	[data-part='card-files'] {
+		display: flex;
+		flex: none;
+		gap: 4px;
+	}
+
+	.zx-file-thumbnail,
+	[data-part='more'] {
+		--zx-thumb-size: var(--zx-queued-thumb);
+		--zx-thumb-radius: max(0px, calc(var(--zx-radius-item) - var(--zx-queued-thumb-inset)));
+	}
+
+	[data-part='more'] {
+		display: grid;
+		place-items: center;
+		width: var(--zx-thumb-size);
+		height: var(--zx-thumb-size);
+		border-radius: var(--zx-thumb-radius);
+		background: color-mix(in srgb, var(--zx-background) 40%, transparent);
+		color: var(--zx-foreground);
+		font-size: var(--zx-fs-micro);
+		line-height: var(--zx-lh-micro);
+		font-variant-numeric: tabular-nums;
+	}
+
+	[data-part='card-text'] {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	[data-part='card-actions'] {
+		display: none;
+		flex: none;
+		gap: 4px;
+	}
+
+	[data-part='card']:focus-within > [data-part='card-actions'],
+	[data-part='card']:hover > [data-part='card-actions'] {
+		display: flex;
+	}
+
+	button {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 28px;
+		height: 28px;
+		padding: 0;
+		border: 0;
+		border-radius: var(--zx-radius-control);
+		background: transparent;
+		color: var(--zx-muted-foreground);
+		cursor: pointer;
+
+		> svg {
+			width: var(--zx-icon);
+			height: var(--zx-icon);
+			stroke: currentColor;
+		}
+
+		&:hover {
+			background: var(--zx-hover);
+			color: var(--zx-foreground);
+		}
+
+		&[data-pressed] {
+			background: var(--zx-active);
+			color: var(--zx-foreground);
+		}
+	}
+
+	[data-part='slot'] {
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 4px;
+		box-sizing: border-box;
+		width: 40px;
+		height: var(--zx-queued-card);
+		padding-inline-end: 4px;
+		color: var(--zx-muted-foreground);
+		pointer-events: auto;
+	}
+
+	/* 空队列时槽位不占位置。 */
+	&[data-empty] [data-part='slot'] {
+		visibility: hidden;
+	}
+
+	/* 超过三条才显示总数;图标位置不动,所以它一直占位。 */
+	[data-part='total'] {
+		font-size: 10px;
+		font-weight: var(--zx-fw-semibold);
+		font-variant-numeric: tabular-nums;
+		opacity: 0;
+		scale: 0.6;
+		transition:
+			opacity var(--zx-enter-fast) var(--zx-ease-fast),
+			scale var(--zx-enter-fast) var(--zx-ease-fast);
+
+		&[data-over] {
+			opacity: 1;
+			scale: 1;
+		}
+	}
+
+	[data-part='indicator'] {
+		display: inline-flex;
+
+		/* corner-down-right:水平翻转 corner-down-left,RTL 下翻回去。 */
+		> svg {
+			width: 16px;
+			height: 16px;
+			stroke: currentColor;
+			stroke-width: 1.3333;
+			scale: -1 1;
+		}
+	}
+
+	[data-part='collapse-stack'] {
+		display: none;
+		width: 36px;
+		height: 36px;
+	}
+
+	&[data-pinned] {
+		[data-part='collapse-stack'] {
+			display: grid;
+		}
+
+		[data-part='indicator'],
+		[data-part='total'] {
+			display: none;
+		}
+	}
+
+	/* 触屏:按钮常显,36×36。 */
+	&[data-touch] {
+		[data-part='card-actions'] {
+			display: flex;
+		}
+
+		[data-part='card-actions'] > button {
+			width: 36px;
+			height: 36px;
+		}
+	}
+}
+
+[dir='rtl'] .zx-queued-stack {
+	[data-part='slot'] {
+		left: auto;
+		right: 0;
+	}
+
+	[data-part='indicator'] > svg {
+		scale: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zx-queued-stack {
+		transition: none;
+
+		[data-part='card'] {
+			transition: opacity var(--zx-enter-moderate) var(--zx-ease-moderate);
+		}
+
+		[data-part='card'].closing {
+			scale: none !important;
+			transition: opacity var(--zx-exit-moderate) var(--zx-ease-exit);
+		}
+
+		[data-part='total'] {
+			scale: none;
+		}
+	}
+}

@@ -1,0 +1,17 @@
+import { Icon, InputField, InputGroup } from "zerx-ui-nsh";
+
+const mail = "M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3.5 7.5L12 13l8.5-5.5";
+
+export default function ErrorState() {
+  return (
+    <InputGroup>
+      <InputField
+        label="Email"
+        type="email"
+        defaultValue="bad@"
+        error="Please enter a valid email address."
+        icon={<Icon d={mail} />}
+      />
+    </InputGroup>
+  );
+}

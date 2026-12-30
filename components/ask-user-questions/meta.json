@@ -1,0 +1,84 @@
+{
+  "title": "AskUserQuestions",
+  "group": "chat",
+  "description": {
+    "en": "A card that walks someone through a few questions: single or multiple choice, a write-in row or free text, answered with pointer or keyboard.",
+    "zh": "逐题向用户提问的卡片:单选、多选、自定义回答或自由输入,鼠标和键盘均可作答。"
+  },
+  "parts": [
+    {
+      "name": "AskUserQuestions",
+      "props": [
+        { "name": "questions", "type": "AskUserQuestion[]", "description": { "en": "Questions in order.", "zh": "按顺序排列的问题。" } },
+        { "name": "currentIndex", "type": "number", "description": { "en": "Controlled index of the shown question.", "zh": "受控的当前题目下标。" } },
+        { "name": "defaultCurrentIndex", "type": "number", "default": "0", "description": { "en": "Initial index when uncontrolled.", "zh": "非受控时的初始下标。" } },
+        { "name": "onCurrentIndexChange", "type": "(index: number) => void", "description": { "en": "Fires when the shown question changes.", "zh": "切换题目时触发。" } },
+        { "name": "answers", "type": "Record<string, AskUserAnswer>", "description": { "en": "Controlled answers keyed by question id.", "zh": "受控的答案,按题目 id 索引。" } },
+        { "name": "defaultAnswers", "type": "Record<string, AskUserAnswer>", "default": "{}", "description": { "en": "Initial answers when uncontrolled.", "zh": "非受控时的初始答案。" } },
+        { "name": "onAnswersChange", "type": "(answers: Record<string, AskUserAnswer>) => void", "description": { "en": "Fires when any answer changes.", "zh": "任一答案变化时触发。" } },
+        { "name": "onComplete", "type": "(answers: Record<string, AskUserAnswer>) => void", "description": { "en": "Fires after the last question is answered or skipped.", "zh": "最后一题作答或跳过后触发。" } },
+        { "name": "onSkip", "type": "(questionId: string, index: number) => void", "description": { "en": "Fires when a question is skipped.", "zh": "跳过某题时触发。" } },
+        { "name": "skipLabel", "type": "string", "default": "\"Skip\"", "description": { "en": "Text of the skip button.", "zh": "跳过按钮的文字。" } },
+        { "name": "size", "type": "\"default\" | \"compact\"", "default": "inherited", "description": { "en": "Size step for the whole card.", "zh": "整张卡片的尺寸档。" } }
+      ]
+    },
+    {
+      "name": "AskUserQuestion",
+      "props": [
+        { "name": "id", "type": "string", "description": { "en": "Key of the answer; position when omitted.", "zh": "答案的键;省略时按位置生成。" } },
+        { "name": "title", "type": "string", "description": { "en": "The question.", "zh": "问题文字。" } },
+        { "name": "options", "type": "AskUserOption[]", "description": { "en": "Choices, ideally two to five. Not used with free text.", "zh": "选项,建议 2 到 5 个;自由输入题不用。" } },
+        { "name": "multiSelect", "type": "boolean", "default": "false", "description": { "en": "Allow several choices and show a continue button.", "zh": "允许多选,并显示继续按钮。" } },
+        { "name": "allowOther", "type": "boolean", "default": "false", "description": { "en": "Add a write-in row after the options.", "zh": "在选项后追加一行自定义回答。" } },
+        { "name": "otherPlaceholder", "type": "string", "default": "\"Type your own answer…\"", "description": { "en": "Placeholder of the write-in row.", "zh": "自定义回答行的占位文字。" } },
+        { "name": "skippable", "type": "boolean", "default": "true", "description": { "en": "Offer the skip button.", "zh": "是否提供跳过按钮。" } },
+        { "name": "nextLabel", "type": "string", "description": { "en": "Text of the continue button; defaults to Continue, or Finish on the last question.", "zh": "继续按钮的文字;默认 Continue,末题为 Finish。" } },
+        { "name": "layout", "type": "\"inline\" | \"stacked\"", "default": "\"inline\"", "description": { "en": "Description beside the title or under it.", "zh": "描述与标题同行或另起一行。" } },
+        { "name": "chipPosition", "type": "\"left\" | \"right\"", "default": "\"right\"", "description": { "en": "Side of the number chip.", "zh": "序号所在的一侧。" } },
+        { "name": "freeText", "type": "boolean", "default": "false", "description": { "en": "Answer with a text field only.", "zh": "整题只用文本框作答。" } },
+        { "name": "freeTextPlaceholder", "type": "string", "default": "\"Type your answer…\"", "description": { "en": "Placeholder of the free text field.", "zh": "自由输入框的占位文字。" } },
+        { "name": "freeTextMultiline", "type": "boolean", "default": "true", "description": { "en": "Start tall; when off, one row where Enter submits.", "zh": "默认多行高度;关闭后为单行,Enter 直接提交。" } },
+        { "name": "freeTextValidate", "type": "(value: string) => string | null", "description": { "en": "Checked on submit; a returned message blocks and is shown.", "zh": "提交时校验;返回提示文字则拦下并显示。" } }
+      ]
+    },
+    {
+      "name": "AskUserOption",
+      "props": [
+        { "name": "id", "type": "string", "description": { "en": "Value stored in the answer; position when omitted.", "zh": "写入答案的值;省略时按位置生成。" } },
+        { "name": "title", "type": "string", "description": { "en": "Main label.", "zh": "主标签。" } },
+        { "name": "description", "type": "string", "description": { "en": "Muted explanation.", "zh": "次要说明。" } }
+      ]
+    },
+    {
+      "name": "AskUserAnswer",
+      "props": [
+        { "name": "questionId", "type": "string", "description": { "en": "Question this answers.", "zh": "对应的题目。" } },
+        { "name": "selectedIds", "type": "string[]", "description": { "en": "Chosen option ids.", "zh": "已选选项 id。" } },
+        { "name": "otherText", "type": "string", "description": { "en": "Write-in or free text.", "zh": "自定义或自由输入的文字。" } },
+        { "name": "skipped", "type": "boolean", "description": { "en": "True if the question was skipped.", "zh": "该题是否被跳过。" } }
+      ]
+    }
+  ],
+  "demos": [
+    { "id": "multiple-questions", "title": { "en": "Several questions", "zh": "多个问题" }, "description": { "en": "Choosing an option moves straight to the next question.", "zh": "选中即进入下一题。" }, "height": 560 },
+    { "id": "multi-select", "title": { "en": "Multiple choice", "zh": "多选" }, "description": { "en": "Neighbouring picks merge into one block; continue when done.", "zh": "相邻选中项合并成一块,选完后继续。" }, "height": 560 },
+    { "id": "with-other", "title": { "en": "Write-in answer", "zh": "自定义回答" }, "description": { "en": "Each question ends with a row you can type into.", "zh": "每题末尾有一行可自行填写。" }, "height": 560 },
+    { "id": "free-text", "title": { "en": "Free text", "zh": "自由输入" }, "description": { "en": "Single-line and multi-line fields without options.", "zh": "没有选项的单行与多行输入。" }, "height": 560 },
+    { "id": "free-text-validation", "title": { "en": "Validation", "zh": "输入校验" }, "description": { "en": "An invalid email is rejected with a message.", "zh": "邮箱格式不对时给出提示并拦下。" }, "height": 560 },
+    { "id": "skippable", "title": { "en": "Skippable", "zh": "可跳过" }, "description": { "en": "Skip with the button or the arrow key.", "zh": "用按钮或方向键跳过。" }, "height": 560 },
+    { "id": "chip-left", "title": { "en": "Numbers at the start", "zh": "序号在左" }, "description": { "en": "Numbers lead each row; the submit arrow stays at the end.", "zh": "序号排在行首,提交箭头仍在行尾。" }, "height": 600 },
+    { "id": "stacked", "title": { "en": "Stacked rows", "zh": "分行布局" }, "description": { "en": "Long descriptions sit under their titles.", "zh": "较长的描述排在标题下方。" }, "height": 640 },
+    { "id": "controlled", "title": { "en": "Controlled", "zh": "受控用法" }, "description": { "en": "Index and answers are held outside the card.", "zh": "下标和答案由外部持有。" }, "height": 560 }
+  ],
+  "playground": [
+    { "prop": "type", "label": { "en": "Type", "zh": "题型" }, "control": "select", "options": ["options", "freeText"], "default": "options" },
+    { "prop": "layout", "label": { "en": "Layout", "zh": "布局" }, "control": "select", "options": ["inline", "stacked"], "default": "inline" },
+    { "prop": "chipPosition", "label": { "en": "Number side", "zh": "序号位置" }, "control": "select", "options": ["right", "left"], "default": "right" },
+    { "prop": "multiSelect", "label": { "en": "Multi-select", "zh": "多选" }, "control": "switch", "default": false },
+    { "prop": "allowOther", "label": { "en": "Write-in row", "zh": "自定义行" }, "control": "switch", "default": false },
+    { "prop": "freeTextMultiline", "label": { "en": "Multiline", "zh": "多行输入" }, "control": "switch", "default": true },
+    { "prop": "count", "label": { "en": "Questions", "zh": "题数" }, "control": "select", "options": ["1", "2", "3"], "default": "3" },
+    { "prop": "skippable", "label": { "en": "Skippable", "zh": "可跳过" }, "control": "switch", "default": true }
+  ],
+  "showcase": { "demo": "multiple-questions", "span": 1 }
+}

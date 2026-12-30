@@ -1,0 +1,636 @@
+{
+  "title": "Combobox",
+  "group": "menu",
+  "description": {
+    "en": "Type to filter a list, then pick one value or several as chips.",
+    "zh": "打字过滤列表,单选一个值,或多选成 chip。"
+  },
+  "parts": [
+    {
+      "name": "Combobox",
+      "props": [
+        {
+          "name": "items",
+          "type": "(string | ComboboxItemData)[]",
+          "description": {
+            "en": "The options. A string is both value and label.",
+            "zh": "选项数据。字符串同时作为值和标签。"
+          }
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Pick several values, shown as chips.",
+            "zh": "多选,用 chip 显示。"
+          }
+        },
+        {
+          "name": "value",
+          "type": "string | string[]",
+          "description": {
+            "en": "Controlled selection; an array when multiple.",
+            "zh": "受控的选中值;多选时为数组。"
+          }
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | string[]",
+          "description": {
+            "en": "Initial selection when uncontrolled.",
+            "zh": "非受控时的初始选中值。"
+          }
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string | string[]) => void",
+          "description": {
+            "en": "Called when the selection changes.",
+            "zh": "选中值变化时调用。"
+          }
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": {
+            "en": "Controlled open state.",
+            "zh": "受控的打开状态。"
+          }
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Initial open state when uncontrolled.",
+            "zh": "非受控时的初始打开状态。"
+          }
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": {
+            "en": "Called as the popup opens and closes.",
+            "zh": "弹层打开或关闭时调用。"
+          }
+        },
+        {
+          "name": "filter",
+          "type": "(item: ComboboxItemData, query: string) => boolean",
+          "description": {
+            "en": "Replaces the case-insensitive substring match on the label.",
+            "zh": "替换默认的不区分大小写包含匹配。"
+          }
+        },
+        {
+          "name": "onCreate",
+          "type": "(query: string) => ComboboxItemData | void",
+          "description": {
+            "en": "Enables a create row when no label matches exactly. Add the item and return it to select it.",
+            "zh": "没有完全匹配时提供新建行。把新项加入数据并返回即选中它。"
+          }
+        },
+        {
+          "name": "createLabel",
+          "type": "(query: string) => string",
+          "default": "Create “query”",
+          "description": {
+            "en": "Text of the create row.",
+            "zh": "新建行的文字。"
+          }
+        },
+        {
+          "name": "hideSelected",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Multiple only: picked items leave the list.",
+            "zh": "仅多选:已选项从列表移除。"
+          }
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Disables the whole control.",
+            "zh": "禁用整个控件。"
+          }
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": {
+            "en": "Field name for form submission.",
+            "zh": "表单提交用的字段名。"
+          }
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Marks the field as required in forms.",
+            "zh": "表单中标记为必填。"
+          }
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"compact\"",
+          "default": "inherited",
+          "description": {
+            "en": "Pins rows and fields to one density step; otherwise inherited from the ancestor setting.",
+            "zh": "固定行与字段的密度档位;不传时继承祖先的设置。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "A ComboboxInput or ComboboxChips, and a ComboboxContent.",
+            "zh": "ComboboxInput 或 ComboboxChips,加一个 ComboboxContent。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ComboboxItemData",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "description": {
+            "en": "Stable, unique value.",
+            "zh": "稳定唯一的值。"
+          }
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": {
+            "en": "Shown text, used for filtering.",
+            "zh": "显示文字,用于过滤。"
+          }
+        },
+        {
+          "name": "icon",
+          "type": "node",
+          "description": {
+            "en": "Icon before the label.",
+            "zh": "文字前的图标。"
+          }
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Cannot be picked.",
+            "zh": "不可选。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ComboboxInput",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"bordered\" | \"borderless\"",
+          "default": "\"bordered\"",
+          "description": {
+            "en": "Field style.",
+            "zh": "字段样式。"
+          }
+        },
+        {
+          "name": "icon",
+          "type": "node",
+          "description": {
+            "en": "Icon at the start of the field.",
+            "zh": "字段开头的图标。"
+          }
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": "\"Search…\"",
+          "description": {
+            "en": "Placeholder text.",
+            "zh": "占位文字。"
+          }
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": {
+            "en": "Error message under the field; also tints the outline.",
+            "zh": "字段下方的错误信息,同时给描边着色。"
+          }
+        },
+        {
+          "name": "clearable",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Shows a button that clears the selection and the text.",
+            "zh": "显示清除选择与文字的按钮。"
+          }
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "description": {
+            "en": "Accessible name of the input.",
+            "zh": "输入框的可访问名称。"
+          }
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"compact\"",
+          "default": "inherited",
+          "description": {
+            "en": "Pins rows and fields to one density step; otherwise inherited from the ancestor setting.",
+            "zh": "固定行与字段的密度档位;不传时继承祖先的设置。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ComboboxChips",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"bordered\" | \"borderless\"",
+          "default": "\"bordered\"",
+          "description": {
+            "en": "Field style.",
+            "zh": "字段样式。"
+          }
+        },
+        {
+          "name": "icon",
+          "type": "node",
+          "description": {
+            "en": "Icon at the start of the field.",
+            "zh": "字段开头的图标。"
+          }
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": "\"Search…\"",
+          "description": {
+            "en": "Placeholder text.",
+            "zh": "占位文字。"
+          }
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": {
+            "en": "Error message under the field; also tints the outline.",
+            "zh": "字段下方的错误信息,同时给描边着色。"
+          }
+        },
+        {
+          "name": "clearable",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Shows a button that clears the selection and the text.",
+            "zh": "显示清除选择与文字的按钮。"
+          }
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "description": {
+            "en": "Accessible name of the input.",
+            "zh": "输入框的可访问名称。"
+          }
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"compact\"",
+          "default": "inherited",
+          "description": {
+            "en": "Pins rows and fields to one density step; otherwise inherited from the ancestor setting.",
+            "zh": "固定行与字段的密度档位;不传时继承祖先的设置。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ComboboxContent",
+      "props": [
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "A ComboboxList and a ComboboxEmpty.",
+            "zh": "一个 ComboboxList 和一个 ComboboxEmpty。"
+          }
+        },
+        {
+          "name": "side",
+          "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+          "default": "\"bottom\"",
+          "description": {
+            "en": "Preferred side of the anchor. Flips when it does not fit.",
+            "zh": "优先出现在锚点的哪一侧,放不下时翻转。"
+          }
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "default": "\"start\"",
+          "description": {
+            "en": "Alignment along that side.",
+            "zh": "沿该侧的对齐方式。"
+          }
+        },
+        {
+          "name": "sideOffset",
+          "type": "number",
+          "default": "6",
+          "description": {
+            "en": "Gap to the anchor in px.",
+            "zh": "与锚点的间距(px)。"
+          }
+        },
+        {
+          "name": "collisionBoundary",
+          "type": "Element | null",
+          "default": "null",
+          "description": {
+            "en": "Web only. Keeps the popup inside this element instead of the window.",
+            "zh": "仅 Web。把弹层限制在该元素内,而不是整个窗口。"
+          }
+        },
+        {
+          "name": "collisionPadding",
+          "type": "number",
+          "default": "0",
+          "description": {
+            "en": "Minimum distance kept from the boundary in px.",
+            "zh": "与边界保持的最小距离(px)。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ComboboxList",
+      "props": [
+        {
+          "name": "renderItem",
+          "type": "(item) => node",
+          "description": {
+            "en": "Optional custom row per match. Without it each row shows the item's icon and label.",
+            "zh": "可选的自定义行;不传时每行显示该项的图标和文字。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ComboboxItem",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "description": {
+            "en": "Value of the matched item.",
+            "zh": "对应项的值。"
+          }
+        },
+        {
+          "name": "icon",
+          "type": "node",
+          "description": {
+            "en": "Icon before the content.",
+            "zh": "内容前的图标。"
+          }
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Cannot be picked.",
+            "zh": "不可选。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Row content.",
+            "zh": "行内容。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ComboboxEmpty",
+      "props": [
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Shown when nothing matches; the popup keeps its height.",
+            "zh": "无匹配时显示;弹层保持原高度。"
+          }
+        },
+        {
+          "name": "allSelected",
+          "type": "node",
+          "description": {
+            "en": "Replaces the content when hideSelected has emptied the list.",
+            "zh": "hideSelected 使列表清空时替换显示的内容。"
+          }
+        }
+      ]
+    }
+  ],
+  "demos": [
+    {
+      "id": "basic",
+      "title": {
+        "en": "Basic",
+        "zh": "基本用法"
+      },
+      "description": {
+        "en": "Type to filter frameworks, then press Enter to pick.",
+        "zh": "打字过滤框架列表,回车选中。"
+      },
+      "height": 360
+    },
+    {
+      "id": "with-icons",
+      "title": {
+        "en": "With icons",
+        "zh": "带图标"
+      },
+      "description": {
+        "en": "A search icon on the field and an icon on every row.",
+        "zh": "字段带搜索图标,每行带图标。"
+      },
+      "height": 360
+    },
+    {
+      "id": "multiple-selection",
+      "title": {
+        "en": "Multiple selection",
+        "zh": "多选"
+      },
+      "description": {
+        "en": "One chip per pick; Backspace on an empty field drops the last one.",
+        "zh": "每个选中项一个 chip;空输入框按退格删最后一个。"
+      },
+      "height": 420
+    },
+    {
+      "id": "create-from-query",
+      "title": {
+        "en": "Create from the query",
+        "zh": "由查询新建"
+      },
+      "description": {
+        "en": "A last row adds the typed name when no label matches it.",
+        "zh": "没有同名项时,末尾一行可新建输入的名称。"
+      },
+      "height": 440
+    },
+    {
+      "id": "hide-picked",
+      "title": {
+        "en": "Hide picked rows",
+        "zh": "隐藏已选行"
+      },
+      "description": {
+        "en": "Picked items leave the list; removing a chip brings the row back.",
+        "zh": "已选项从列表消失,删掉 chip 后重新出现。"
+      },
+      "height": 440
+    },
+    {
+      "id": "variants",
+      "title": {
+        "en": "Variants",
+        "zh": "样式"
+      },
+      "description": {
+        "en": "Bordered and borderless fields.",
+        "zh": "有边框与无边框字段。"
+      },
+      "height": 360
+    },
+    {
+      "id": "long-list",
+      "title": {
+        "en": "Long list",
+        "zh": "长列表"
+      },
+      "description": {
+        "en": "String items with a globe icon, scrolling inside the popup.",
+        "zh": "字符串选项配地球图标,在弹层内滚动。"
+      },
+      "height": 420
+    },
+    {
+      "id": "error-disabled",
+      "title": {
+        "en": "Error and disabled",
+        "zh": "错误与禁用"
+      },
+      "description": {
+        "en": "A field with an error message and a disabled one.",
+        "zh": "一个带错误信息的字段和一个禁用字段。"
+      },
+      "height": 460
+    }
+  ],
+  "playground": [
+    {
+      "prop": "multiple",
+      "label": {
+        "en": "Multiple",
+        "zh": "多选"
+      },
+      "control": "switch",
+      "default": true
+    },
+    {
+      "prop": "creatable",
+      "label": {
+        "en": "Create from query",
+        "zh": "由查询新建"
+      },
+      "control": "switch",
+      "default": false
+    },
+    {
+      "prop": "hideSelected",
+      "label": {
+        "en": "Hide picked rows",
+        "zh": "隐藏已选行"
+      },
+      "control": "switch",
+      "default": false
+    },
+    {
+      "prop": "variant",
+      "label": {
+        "en": "Variant",
+        "zh": "样式"
+      },
+      "control": "select",
+      "options": [
+        "bordered",
+        "borderless"
+      ],
+      "default": "bordered"
+    },
+    {
+      "prop": "icon",
+      "label": {
+        "en": "Leading icon",
+        "zh": "前置图标"
+      },
+      "control": "switch",
+      "default": false
+    },
+    {
+      "prop": "clearable",
+      "label": {
+        "en": "Clear button",
+        "zh": "清除按钮"
+      },
+      "control": "switch",
+      "default": false
+    },
+    {
+      "prop": "error",
+      "label": {
+        "en": "Error",
+        "zh": "错误"
+      },
+      "control": "switch",
+      "default": false
+    },
+    {
+      "prop": "disabled",
+      "label": {
+        "en": "Disabled",
+        "zh": "禁用"
+      },
+      "control": "switch",
+      "default": false
+    }
+  ],
+  "showcase": {
+    "demo": "multiple-selection",
+    "span": 1
+  }
+}

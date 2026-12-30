@@ -1,0 +1,35 @@
+{
+  "title": "CheckboxGroup",
+  "group": "selection",
+  "description": {
+    "en": "A list of checkbox rows where neighbouring selections merge into one background.",
+    "zh": "一组复选行,相邻的选中项会合并成一整块底色。"
+  },
+  "parts": [
+    {
+      "name": "CheckboxGroup",
+      "props": [
+        { "name": "value", "type": "string[]", "description": { "en": "Controlled set of checked item values.", "zh": "受控的已选项 value 列表。" } },
+        { "name": "defaultValue", "type": "string[]", "default": "[]", "description": { "en": "Initially checked values when uncontrolled.", "zh": "非受控时初始选中的 value。" } },
+        { "name": "onValueChange", "type": "(value: string[]) => void", "description": { "en": "Called with the checked values, in item order, after every toggle.", "zh": "每次切换后调用,参数按选项顺序排列。" } },
+        { "name": "size", "type": "\"default\" | \"compact\"", "description": { "en": "36px or 28px rows. Without it, follows the surrounding size setting.", "zh": "行高 36px 或 28px。不传时跟随外层尺寸设置。" } },
+        { "name": "ariaLabel", "type": "string", "description": { "en": "Accessible name of the group.", "zh": "这组选项的无障碍名称。" } },
+        { "name": "children", "type": "node", "description": { "en": "CheckboxItem rows.", "zh": "CheckboxItem 行。" } }
+      ]
+    },
+    {
+      "name": "CheckboxItem",
+      "props": [
+        { "name": "value", "type": "string", "description": { "en": "Identifies the item in the group value. Must be unique.", "zh": "在组的 value 中标识该项,须唯一。" } },
+        { "name": "label", "type": "string", "description": { "en": "Row text, also the accessible name.", "zh": "行文字,同时是无障碍名称。" } }
+      ]
+    }
+  ],
+  "demos": [
+    { "id": "basic", "title": { "en": "Basic", "zh": "基本用法" }, "description": { "en": "Check two rows with one gap between them, then fill the gap to watch the backgrounds join.", "zh": "先选两个隔一行的选项,再选中间那行,底色会并成一块。" }, "height": 240 }
+  ],
+  "playground": [
+    { "prop": "size", "label": { "en": "Size", "zh": "尺寸" }, "control": "select", "options": ["default", "compact"], "default": "default" }
+  ],
+  "showcase": { "demo": "basic", "span": 1 }
+}

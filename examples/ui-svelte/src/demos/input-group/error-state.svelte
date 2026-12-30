@@ -1,0 +1,13 @@
+<script lang="ts">
+  import { InputField, InputGroup } from "@zerx-ui/svelte";
+</script>
+
+{#snippet mail()}
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3.5 7.5L12 13l8.5-5.5" />
+  </svg>
+{/snippet}
+
+<InputGroup>
+  <InputField label="Email" type="email" defaultValue="bad@" error="Please enter a valid email address." icon={mail} />
+</InputGroup>

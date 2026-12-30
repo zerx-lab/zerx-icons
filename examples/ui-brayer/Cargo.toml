@@ -1,0 +1,31 @@
+[package]
+name = "zerx-ui-brayer-demo"
+version = "0.1.0"
+edition = "2024"
+description = "Zerx UI Brayer 组件的示例应用,同一份代码跑原生和网页"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+# 必须和 crates/ui-brayer 写同一个 tag:tag 不同就是两份互不相容的 Brayer。
+brayer = { git = "https://github.com/zerx-lab/brayer", tag = "v0.1.2" }
+serde_json = "1"
+# 只为打开系统文件对话框:`brayer` 没有导出这个特性。rev 必须和 `brayer` 的 tag 用的一致,
+# 否则 `brayer::window` 和它是两份类型。
+stencil-window = { git = "https://github.com/zerx-lab/tern", rev = "b7e4574b8cd7fe9a2624286bd9b53e5aa78d2037", features = ["system"] }
+zerx-ui-brayer = { path = "../../crates/ui-brayer" }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"
+
+[profile.dev]
+opt-level = 1
+debug = false
+
+# 网页产物要放上 Cloudflare Pages(单个文件不超过 25 MiB),按体积优化。
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

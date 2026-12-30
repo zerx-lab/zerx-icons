@@ -1,0 +1,44 @@
+{
+  "title": "Textarea",
+  "group": "input",
+  "description": {
+    "en": "A multi-line text field that grows with its content from three lines to ten, then scrolls.",
+    "zh": "多行文本框:随内容从 3 行长到 10 行,之后内部滚动。"
+  },
+  "parts": [
+    {
+      "name": "Textarea",
+      "props": [
+        { "name": "value", "type": "string", "description": { "en": "The controlled value.", "zh": "受控值。" } },
+        { "name": "defaultValue", "type": "string", "description": { "en": "The starting value when uncontrolled.", "zh": "非受控时的初始值。" } },
+        { "name": "onValueChange", "type": "(value: string) => void", "description": { "en": "Called on every edit.", "zh": "每次编辑时调用。" } },
+        { "name": "placeholder", "type": "string", "description": { "en": "Hint shown while the field is empty.", "zh": "空值时的提示文字。" } },
+        { "name": "size", "type": "\"default\" | \"compact\"", "description": { "en": "Fixes text and padding to one size step. Without it the surrounding size setting applies.", "zh": "固定文字与内边距的尺寸档。不传则跟随外层设置。" } },
+        { "name": "invalid", "type": "boolean", "default": "false", "description": { "en": "Marks the value as invalid: sets aria-invalid and tints the border red while the field is not focused.", "zh": "标记为无效:写 aria-invalid,未聚焦时边框变红。" } },
+        { "name": "disabled", "type": "boolean", "default": "false", "description": { "en": "Dims the field and ignores input.", "zh": "变淡并忽略输入。" } },
+        { "name": "readOnly", "type": "boolean", "default": "false", "description": { "en": "The text can be focused and selected but not edited.", "zh": "可聚焦、可选中,不可编辑。" } },
+        { "name": "required", "type": "boolean", "default": "false", "description": { "en": "Native required constraint.", "zh": "原生必填约束。" } },
+        { "name": "id", "type": "string", "description": { "en": "Id of the textarea, for a label to point at.", "zh": "textarea 的 id,供标签指向。" } },
+        { "name": "name", "type": "string", "description": { "en": "Name used when a form is submitted.", "zh": "表单提交时的字段名。" } },
+        { "name": "ariaLabel", "type": "string", "description": { "en": "Accessible name when there is no visible label.", "zh": "没有可见标签时的无障碍名称。" } },
+        { "name": "autoFocus", "type": "boolean", "default": "false", "description": { "en": "Focuses the field when it appears.", "zh": "出现时自动聚焦。" } },
+        { "name": "maxLength", "type": "number", "description": { "en": "Longest text that can be typed.", "zh": "可输入的最大长度。" } }
+      ]
+    }
+  ],
+  "demos": [
+    { "id": "basic", "title": { "en": "Basic", "zh": "基本用法" }, "description": { "en": "An empty message box, three lines tall.", "zh": "空的留言框,3 行高。" }, "height": 280 },
+    { "id": "with-field", "title": { "en": "With Field", "zh": "配合 Field" }, "description": { "en": "Label and help text around a box that grows as you type.", "zh": "带标签和说明,框随输入增高。" }, "height": 320 },
+    { "id": "invalid", "title": { "en": "Invalid", "zh": "校验失败" }, "description": { "en": "A value that is too short, with its error message.", "zh": "内容过短,附错误提示。" }, "height": 320 },
+    { "id": "disabled", "title": { "en": "Disabled", "zh": "禁用" }, "description": { "en": "A closed comment box.", "zh": "已关闭的评论框。" }, "height": 200 },
+    { "id": "with-button", "title": { "en": "With a button", "zh": "搭配按钮" }, "description": { "en": "A send button stacked under the box.", "zh": "框下方放发送按钮。" }, "height": 320 }
+  ],
+  "playground": [
+    { "prop": "size", "label": { "en": "Size", "zh": "尺寸" }, "control": "select", "options": ["default", "compact"], "default": "default" },
+    { "prop": "placeholder", "label": { "en": "Placeholder", "zh": "占位文字" }, "control": "text", "default": "Type your message here." },
+    { "prop": "invalid", "label": { "en": "Invalid", "zh": "无效" }, "control": "switch", "default": false },
+    { "prop": "disabled", "label": { "en": "Disabled", "zh": "禁用" }, "control": "switch", "default": false },
+    { "prop": "readOnly", "label": { "en": "Read only", "zh": "只读" }, "control": "switch", "default": false }
+  ],
+  "showcase": { "demo": "basic", "span": 1 }
+}

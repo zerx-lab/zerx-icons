@@ -1,0 +1,96 @@
+{
+  "title": "Field",
+  "group": "input",
+  "description": {
+    "en": "Puts a label, a control, help text and error messages together as one accessible form field.",
+    "zh": "把标签、控件、说明和错误信息组合成一个无障碍的表单字段。"
+  },
+  "parts": [
+    {
+      "name": "Field",
+      "props": [
+        { "name": "orientation", "type": "\"vertical\" | \"horizontal\" | \"responsive\"", "default": "\"vertical\"", "description": { "en": "Label above the control, beside it, or beside it once the surrounding FieldGroup is at least 448px wide.", "zh": "标签在上、在侧,或在外层 FieldGroup 宽度达到 448px 后转到侧边。" } },
+        { "name": "invalid", "type": "boolean", "default": "false", "description": { "en": "Turns the label red. Set invalid on the control as well.", "zh": "标签变红。控件上也要设 invalid。" } },
+        { "name": "ariaLabel", "type": "string", "description": { "en": "Names the field as a group, for a field with several controls.", "zh": "给字段命名并设为分组,用于含多个控件的字段。" } },
+        { "name": "ariaLabelledby", "type": "string", "description": { "en": "Id of the element that names the group.", "zh": "给分组命名的元素 id。" } },
+        { "name": "children", "type": "node", "description": { "en": "Label, control, description and error.", "zh": "标签、控件、说明与错误。" } }
+      ]
+    },
+    {
+      "name": "FieldSet",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "A legend, optional description and the fields, 12px apart.", "zh": "图例、可选说明与各字段,间距 12px。" } }
+      ]
+    },
+    {
+      "name": "FieldLegend",
+      "props": [
+        { "name": "variant", "type": "\"legend\" | \"label\"", "default": "\"legend\"", "description": { "en": "legend titles a section; label looks like a field label, for a nested set.", "zh": "legend 是分区标题;label 与字段标签同样式,用于嵌套的分组。" } },
+        { "name": "children", "type": "node", "description": { "en": "Title of the set.", "zh": "分组标题。" } }
+      ]
+    },
+    {
+      "name": "FieldGroup",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "Fields stacked 12px apart. Responsive fields switch layout based on this group's width.", "zh": "纵向排列的字段,间距 12px。responsive 字段按本组宽度换向。" } }
+      ]
+    },
+    {
+      "name": "FieldContent",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "The column holding a label and description beside a control.", "zh": "控件旁放标签与说明的那一列。" } }
+      ]
+    },
+    {
+      "name": "FieldLabel",
+      "props": [
+        { "name": "htmlFor", "type": "string", "description": { "en": "Id of the control the label names.", "zh": "标签指向的控件 id。" } },
+        { "name": "children", "type": "node", "description": { "en": "Label text. Wrapping a whole Field turns the label into a selectable card.", "zh": "标签文字。包住整个 Field 时变成可点选的卡片。" } }
+      ]
+    },
+    {
+      "name": "FieldTitle",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "A title that reads like a label but names no control.", "zh": "长得像标签但不指向控件的标题。" } }
+      ]
+    },
+    {
+      "name": "FieldDescription",
+      "props": [
+        { "name": "id", "type": "string", "description": { "en": "Id linked into the control's description. Generated when omitted.", "zh": "写进控件描述关联的 id,不传则自动生成。" } },
+        { "name": "children", "type": "node", "description": { "en": "Help text.", "zh": "说明文字。" } }
+      ]
+    },
+    {
+      "name": "FieldSeparator",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "Optional text centered on the rule, on the page background.", "zh": "分隔线中央的可选文字,底色为页面背景。" } }
+      ]
+    },
+    {
+      "name": "FieldError",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "The message. Takes precedence over errors.", "zh": "错误文字,优先于 errors。" } },
+        { "name": "errors", "type": "Array<{ message?: string } | undefined>", "description": { "en": "Messages from a form library or schema validator. Duplicates collapse and several show as a list.", "zh": "来自表单库或校验器的消息。重复的合并,多条按列表显示。" } },
+        { "name": "id", "type": "string", "description": { "en": "Id linked into the control's description. Generated when omitted.", "zh": "写进控件描述关联的 id,不传则自动生成。" } }
+      ]
+    }
+  ],
+  "demos": [
+    { "id": "form", "title": { "en": "Form", "zh": "完整表单" }, "description": { "en": "A sign-up request with validation on submit.", "zh": "提交时校验的报名表单。" }, "height": 680 },
+    { "id": "input", "title": { "en": "Input", "zh": "输入框" }, "description": { "en": "Label, input and help text.", "zh": "标签、输入框与说明。" }, "height": 200 },
+    { "id": "textarea", "title": { "en": "Textarea", "zh": "多行文本" }, "description": { "en": "The same structure around a multi-line box.", "zh": "同样的结构包多行文本框。" }, "height": 320 },
+    { "id": "select", "title": { "en": "Select", "zh": "下拉选择" }, "description": { "en": "A labelled select.", "zh": "带标签的下拉选择。" }, "height": 360 },
+    { "id": "checkbox", "title": { "en": "Checkbox", "zh": "复选框" }, "description": { "en": "Checkboxes under a shared legend, one with a description.", "zh": "同一图例下的复选框,其中一项带说明。" }, "height": 220 },
+    { "id": "choice-card", "title": { "en": "Choice card", "zh": "选择卡片" }, "description": { "en": "Whole bordered cards that toggle their checkbox.", "zh": "整张带边框的卡片都可以切换复选框。" }, "height": 260 },
+    { "id": "fieldset", "title": { "en": "Fieldset", "zh": "字段分组" }, "description": { "en": "An address block with two fields sharing a row.", "zh": "地址分组,两个字段并排。" }, "height": 320 },
+    { "id": "validation-and-errors", "title": { "en": "Validation and errors", "zh": "校验与错误" }, "description": { "en": "A single message and a list of messages.", "zh": "单条错误与多条错误列表。" }, "height": 240 },
+    { "id": "horizontal", "title": { "en": "Horizontal", "zh": "横向布局" }, "description": { "en": "Label and description on one side, the control on the other.", "zh": "标签与说明在一侧,控件在另一侧。" }, "height": 260 },
+    { "id": "separator", "title": { "en": "Separator", "zh": "分隔线" }, "description": { "en": "A labelled rule between two ways to sign in.", "zh": "两种登录方式之间带文字的分隔线。" }, "height": 260 }
+  ],
+  "playground": [
+    { "prop": "orientation", "label": { "en": "Orientation", "zh": "方向" }, "control": "select", "options": ["vertical", "horizontal", "responsive"], "default": "vertical" },
+    { "prop": "invalid", "label": { "en": "Invalid", "zh": "无效" }, "control": "switch", "default": false }
+  ],
+  "showcase": { "demo": "choice-card", "span": 1 }
+}

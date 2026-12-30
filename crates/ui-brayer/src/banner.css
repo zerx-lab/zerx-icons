@@ -1,0 +1,314 @@
+/* 手感记录见 components/banner/craft.md。操作按钮是 compact 的 Button。 */
+
+/* 内边距、图标与间距没有对应的 token;和 token 一样按最近的 data-zx-size 继承。 */
+:root,
+[data-zx-size='default'] {
+	--zx-banner-pad: 16px;
+	--zx-banner-icon-box: 20px;
+	--zx-banner-icon: 20px;
+	--zx-banner-icon-gap: 12px;
+	--zx-banner-actions-gap: 12px;
+	--zx-banner-below-gap: 8px;
+	--zx-banner-pull: -4px;
+	--zx-banner-close-icon: 15px;
+	--zx-banner-close-gap: 8px;
+}
+
+[data-zx-size='compact'] {
+	--zx-banner-pad: 12px;
+	--zx-banner-icon-box: 18px;
+	--zx-banner-icon: 16px;
+	--zx-banner-icon-gap: 10px;
+	--zx-banner-actions-gap: 10px;
+	--zx-banner-below-gap: 6px;
+	--zx-banner-pull: -5px;
+	--zx-banner-close-icon: 13px;
+	--zx-banner-close-gap: 6px;
+}
+
+/* 单行 grid:占位高度是轨道的 fr,静止时就是内容高度,换行不用重新量。 */
+.zx-banner {
+	--zx-banner-tone: var(--zx-foreground);
+	--zx-banner-fill: var(--zx-hover);
+
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: 1fr;
+	width: 100%;
+	color: var(--zx-foreground);
+	text-align: start;
+}
+
+.zx-banner[hidden] {
+	display: none;
+}
+
+.zx-banner[data-status='info'] {
+	--zx-banner-tone: var(--zx-info);
+}
+
+.zx-banner[data-status='success'] {
+	--zx-banner-tone: var(--zx-success);
+}
+
+.zx-banner[data-status='warning'] {
+	--zx-banner-tone: var(--zx-warning);
+}
+
+.zx-banner[data-status='error'] {
+	--zx-banner-tone: var(--zx-destructive);
+}
+
+/* 状态色从不以实色铺在文字后面。 */
+.zx-banner[data-contrast='high'] {
+	--zx-banner-fill: color-mix(in oklab, var(--zx-banner-tone) 12%, transparent);
+}
+
+.zx-banner[data-contrast='high'][data-status='default'] {
+	--zx-banner-fill: color-mix(in oklab, var(--zx-banner-tone) 8%, transparent);
+}
+
+.zx-banner[data-variant='fixed'] {
+	position: sticky;
+	top: 0;
+	z-index: var(--zx-z-sticky);
+	overflow: hidden;
+}
+
+/* 收起途中裁掉超出行高的部分;inline 进场不裁,回弹的过冲要露出来。 */
+.zx-banner[data-clip] {
+	overflow: hidden;
+}
+
+.zx-banner > [data-part='track'] {
+	min-height: 0;
+
+	> [data-part='motion'] {
+		transform-origin: top;
+	}
+
+	/* 看不清时不接收点击。 */
+	> [data-part='motion'][data-faded] {
+		pointer-events: none;
+	}
+}
+
+/* ---- 横幅:间距用子元素外边距,缺部件时不留空 ---- */
+.zx-banner [data-part='motion'] > [data-part='surface'] {
+	container: zx-banner / inline-size;
+	position: relative;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto auto;
+	align-items: center;
+	padding: var(--zx-banner-pad);
+	border-radius: var(--zx-radius-container);
+	background-color: var(--zx-banner-fill);
+}
+
+.zx-banner [data-part='motion'] > [data-part='surface'][data-described] {
+	align-items: start;
+}
+
+/* 通栏先铺不透明底色,下面滚动的内容不透出来。 */
+.zx-banner[data-variant='fixed'] [data-part='motion'] > [data-part='surface'] {
+	border-radius: 0;
+	background: linear-gradient(var(--zx-banner-fill), var(--zx-banner-fill)), var(--zx-background);
+}
+
+.zx-banner [data-part='surface'] > [data-part='icon'] {
+	grid-row: 1;
+	grid-column: 1;
+	display: flex;
+	align-items: center;
+	height: var(--zx-banner-icon-box);
+	margin-inline-end: var(--zx-banner-icon-gap);
+	color: var(--zx-banner-tone);
+
+	> svg {
+		flex-shrink: 0;
+		width: var(--zx-banner-icon);
+		height: var(--zx-banner-icon);
+		/* 描边图标:16 网格的 1 即 24 网格的 1.5;状态图形的线宽写在各自的路径上。 */
+		stroke-width: 1;
+	}
+
+	[data-part='shape'] {
+		fill: currentColor;
+		stroke: none;
+	}
+
+	[data-part='shape'][data-stroked] {
+		stroke: currentColor;
+		stroke-width: 1.5;
+		stroke-linejoin: round;
+	}
+
+	[data-part='mark'] {
+		fill: none;
+		stroke: var(--zx-background);
+		stroke-width: 2.25;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+}
+
+.zx-banner [data-part='surface'] > [data-part='title'],
+.zx-banner [data-part='surface'] > [data-part='description'] {
+	grid-column: 2;
+	min-width: 0;
+	overflow-wrap: anywhere;
+	font-size: var(--zx-fs-subtitle);
+	line-height: var(--zx-lh-subtitle);
+}
+
+.zx-banner [data-part='surface'] > [data-part='title'] {
+	grid-row: 1;
+	font-weight: var(--zx-fw-semibold);
+	font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+}
+
+/* 不用弱化色:在填充上对比度不够,靠字重分层次。 */
+.zx-banner [data-part='surface'] > [data-part='description'] {
+	grid-row: 2;
+	margin-top: 2px;
+}
+
+/* ---- 操作区:负外边距收进内边距,有没有操作单行高度都一样 ---- */
+.zx-banner [data-part='surface'] > [data-part='actions'] {
+	grid-row: 1;
+	grid-column: 3;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-block: var(--zx-banner-pull);
+	margin-inline-start: var(--zx-banner-actions-gap);
+
+	/* 视觉顺序按样式定,最强的贴末端;Tab 顺序仍按书写。 */
+	> .zx-button[data-variant='ghost'] {
+		order: 1;
+		color: var(--zx-foreground);
+	}
+
+	> .zx-button[data-variant='secondary'] {
+		order: 2;
+	}
+
+	> .zx-button[data-variant='primary'] {
+		order: 3;
+	}
+}
+
+/* 有描述时操作换到文字下方。 */
+.zx-banner [data-part='surface'][data-described] > [data-part='actions'] {
+	grid-row: 3;
+	grid-column: 2;
+	margin: var(--zx-banner-below-gap) 0 0;
+
+	> .zx-button[data-variant='primary'] {
+		order: 1;
+	}
+
+	> .zx-button[data-variant='secondary'] {
+		order: 2;
+	}
+
+	> .zx-button[data-variant='ghost'] {
+		order: 3;
+	}
+}
+
+/* 窄容器同样换到下方。 */
+@container zx-banner (width < 384px) {
+	.zx-banner [data-part='surface'] > [data-part='actions'] {
+		grid-row: 3;
+		grid-column: 2;
+		margin: var(--zx-banner-below-gap) 0 0;
+
+		> .zx-button[data-variant='primary'] {
+			order: 1;
+		}
+
+		> .zx-button[data-variant='secondary'] {
+			order: 2;
+		}
+
+		> .zx-button[data-variant='ghost'] {
+			order: 3;
+		}
+	}
+}
+
+/* ---- 关闭按钮 ---- */
+.zx-banner [data-part='surface'] > [data-part='dismiss'] {
+	grid-row: 1;
+	grid-column: 4;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 28px;
+	height: 28px;
+	margin-block: var(--zx-banner-pull);
+	margin-inline: var(--zx-banner-close-gap) -6px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--zx-radius-control);
+	background: transparent;
+	color: var(--zx-muted-foreground);
+	outline: none;
+	cursor: pointer;
+	transition:
+		color var(--zx-enter-fast) var(--zx-curve-color),
+		background-color var(--zx-enter-fast) var(--zx-curve-color);
+
+	> svg {
+		width: var(--zx-banner-close-icon);
+		height: var(--zx-banner-close-icon);
+	}
+}
+
+.zx-banner [data-part='surface'] > [data-part='dismiss']:focus-visible {
+	box-shadow: 0 0 0 1px var(--zx-focus-ring);
+}
+
+.zx-banner [data-part='surface'] > [data-part='dismiss']:hover {
+	background-color: var(--zx-hover);
+	color: var(--zx-foreground);
+}
+
+/* ---- Confirmation 结果:高度与按钮相同,横幅高度不变 ---- */
+.zx-banner [data-part='actions'] > [data-part='result'] {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 28px;
+	font-size: var(--zx-fs-body);
+	line-height: var(--zx-lh-body);
+
+	> svg {
+		width: 14px;
+		height: 14px;
+	}
+}
+
+.zx-banner [data-part='actions'] > [data-part='result'][data-appear] {
+	transition:
+		opacity var(--zx-enter-fast) var(--zx-ease-fast),
+		scale var(--zx-enter-fast) var(--zx-ease-fast);
+}
+
+@starting-style {
+	.zx-banner [data-part='actions'] > [data-part='result'][data-appear] {
+		opacity: 0;
+		scale: 0.96;
+	}
+}
+
+.zx-banner [data-part='surface'] > [data-part='announce'] {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}

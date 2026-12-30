@@ -1,0 +1,231 @@
+/* 依赖 base.css。手感记录见 components/code-block/craft.md。 */
+@import "./button.css";
+@import "./tooltip.css";
+
+:root,
+[data-zx-size="default"] {
+  --zx-code-block-header: 36px;
+}
+
+[data-zx-size="compact"] {
+  --zx-code-block-header: 32px;
+}
+
+.zx-code-block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  min-inline-size: 0;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--zx-foreground) 7%, transparent);
+  border-radius: var(--zx-radius-item);
+  color: var(--zx-foreground);
+  font-size: var(--zx-fs-caption);
+  line-height: var(--zx-lh-caption);
+}
+
+.zx-code-block [data-part="header"] {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  block-size: var(--zx-code-block-header);
+  padding-inline: 1em 6px;
+}
+
+.zx-code-block [data-part="title"] {
+  overflow: hidden;
+  color: var(--zx-muted-foreground);
+  font-weight: var(--zx-fw-normal);
+  font-variation-settings: "opsz" var(--zx-opsz-normal);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── 复制按钮 ── */
+.zx-code-block .zx-button[data-part="copy"] {
+  flex-shrink: 0;
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+.zx-code-block[data-headerless] > .zx-button[data-part="copy"] {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 1;
+}
+
+.zx-code-block [data-part="copy-icon"] {
+  inline-size: 14px;
+  block-size: 14px;
+}
+
+.zx-code-block [data-part="copy-icon"] > [data-part="swap-item"] {
+  display: grid;
+  place-items: center;
+  inline-size: 14px;
+  block-size: 14px;
+}
+
+.zx-code-block [data-part="copy-icon"] svg {
+  inline-size: 14px;
+  block-size: 14px;
+  stroke-width: 1.5;
+  transition: stroke-width var(--zx-enter-fast) var(--zx-curve-color);
+}
+
+@media (hover: hover) {
+  .zx-code-block [data-part="copy"]:hover [data-part="copy-icon"] > [data-part="swap-item"]:first-child svg {
+    stroke-width: 2;
+  }
+}
+
+.zx-code-block [data-result] svg {
+  block-size: 11.2px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.zx-code-block [data-result="failed"] {
+  color: var(--zx-destructive);
+}
+
+.zx-code-block [data-result] path {
+  stroke-dasharray: 1 1;
+}
+
+.zx-code-block [data-result][data-active] path {
+  animation: zx-code-draw var(--zx-enter-fast) var(--zx-ease-exit);
+}
+
+@keyframes zx-code-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.zx-code-block [data-part="sr"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── 代码区 ── */
+.zx-code-block [data-part="body"] {
+  overflow: auto;
+  overscroll-behavior-x: contain;
+  padding-block: 0.75em;
+  font-family: var(--zx-font-mono);
+  font-weight: 400;
+}
+
+.zx-code-block [data-part="header"] ~ [data-part="body"] {
+  padding-block-start: 0;
+}
+
+.zx-code-block [data-part="body"]:focus-visible {
+  outline: 1px solid var(--zx-focus-ring);
+  outline-offset: -1px;
+}
+
+.zx-code-block [data-part="body"] pre {
+  margin: 0;
+  padding: 0 1em;
+  inline-size: max-content;
+  min-inline-size: 100%;
+  box-sizing: border-box;
+  background: transparent;
+  font: inherit;
+  white-space: pre;
+}
+
+.zx-code-block [data-part="body"] code {
+  font: inherit;
+}
+
+.zx-code-block[data-headerless] [data-part="body"] pre {
+  padding-right: 40px;
+}
+
+/* 使用者自己高亮的内容:沿用本块的字体与换行。 */
+.zx-code-block [data-part="body"] > :not([data-part="pre"]) pre,
+.zx-code-block [data-part="body"] > pre:not([data-part="pre"]) {
+  padding-block: 0;
+  background: transparent !important;
+}
+
+.zx-code-block[data-wrap] [data-part="body"] pre {
+  inline-size: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.zx-code-block [data-part="line"] {
+  display: flex;
+  min-block-size: var(--zx-lh-caption);
+}
+
+.zx-code-block [data-part="number"] {
+  flex-shrink: 0;
+  box-sizing: content-box;
+  margin-inline-end: 16px;
+  color: var(--zx-muted-foreground);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.zx-code-block [data-part="text"] {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.zx-code-block [data-token="keyword"] {
+  color: var(--zx-code-keyword);
+}
+.zx-code-block [data-token="string"] {
+  color: var(--zx-code-string);
+}
+.zx-code-block [data-token="comment"] {
+  color: var(--zx-code-comment);
+}
+.zx-code-block [data-token="number"] {
+  color: var(--zx-code-number);
+}
+.zx-code-block [data-token="constant"] {
+  color: var(--zx-code-constant);
+}
+.zx-code-block [data-token="property"] {
+  color: var(--zx-code-property);
+}
+.zx-code-block [data-token="function"] {
+  color: var(--zx-code-function);
+}
+.zx-code-block [data-token="type"] {
+  color: var(--zx-code-type);
+}
+.zx-code-block [data-token="attribute"] {
+  color: var(--zx-code-attribute);
+}
+.zx-code-block [data-token="tag"] {
+  color: var(--zx-code-tag);
+}
+.zx-code-block [data-token="variable"] {
+  color: var(--zx-code-variable);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zx-code-block [data-result][data-active] path {
+    animation: none;
+  }
+}

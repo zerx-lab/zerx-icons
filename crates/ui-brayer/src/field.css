@@ -1,0 +1,233 @@
+/* 手感记录见 components/field/craft.md。 */
+
+/* ---- 分组 ---- */
+
+:where(.zx-field[data-part='field-set'], .zx-field[data-part='field-group']) {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-width: 0;
+}
+
+:where(.zx-field[data-part='field-group']) {
+	width: 100%;
+	container: zx-field-group / inline-size;
+}
+
+.zx-field[data-part='field-legend'] {
+	font-size: var(--zx-fs-subtitle);
+	line-height: var(--zx-lh-subtitle);
+	font-weight: var(--zx-fw-semibold);
+	font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+	color: var(--zx-foreground);
+}
+
+.zx-field[data-part='field-legend'][data-variant='label'] {
+	font-size: var(--zx-fs-body);
+	line-height: var(--zx-lh-body);
+	font-weight: var(--zx-fw-normal);
+	font-variation-settings: 'opsz' var(--zx-opsz-normal);
+	color: var(--zx-muted-foreground);
+}
+
+/* 标题下方固定 4px:抵掉分组的 12px 间距。 */
+.zx-field[data-part='field-legend']:not(:last-child) {
+	margin-bottom: -8px;
+}
+
+/* ---- 字段 ---- */
+
+:where(.zx-field[data-part='field']) {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	width: 100%;
+	min-width: 0;
+}
+
+:where(.zx-field[data-part='field-content']) {
+	display: flex;
+	flex: 1 1 0%;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+:where(.zx-field[data-part='field-label'], .zx-field[data-part='field-title']) {
+	display: block;
+	width: max-content;
+	max-width: 100%;
+	margin: 0;
+	font-size: var(--zx-fs-body);
+	line-height: var(--zx-lh-body);
+	font-weight: var(--zx-fw-normal);
+	font-variation-settings: 'opsz' var(--zx-opsz-normal);
+}
+
+.zx-field[data-part='field-label'] {
+	color: var(--zx-muted-foreground);
+}
+
+.zx-field[data-part='field-title'] {
+	color: var(--zx-foreground);
+}
+
+/* 横向时标签读起来就是控件本身的文字。 */
+.zx-field[data-orientation='horizontal'] > .zx-field[data-part='field-label'],
+.zx-field[data-orientation='horizontal'] > [data-part='field-content'] > .zx-field[data-part='field-label'] {
+	color: var(--zx-foreground);
+}
+
+.zx-field[data-part='field'][data-invalid] > .zx-field[data-part='field-label'],
+.zx-field[data-part='field'][data-invalid] > [data-part='field-content'] > .zx-field[data-part='field-label'] {
+	color: var(--zx-destructive);
+}
+
+:where(.zx-field[data-part='field-description'], .zx-field[data-part='field-error']) {
+	margin: 0;
+	font-size: var(--zx-fs-caption);
+	line-height: var(--zx-lh-caption);
+	font-weight: var(--zx-fw-normal);
+	font-variation-settings: 'opsz' var(--zx-opsz-normal);
+}
+
+.zx-field[data-part='field-description'] {
+	color: var(--zx-muted-foreground);
+	text-wrap: pretty;
+}
+
+/* ---- 错误 ---- */
+
+.zx-field[data-part='field-error']:not([hidden]) {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--zx-gap);
+	color: var(--zx-destructive);
+}
+
+/* 下移 1px,在第一行里居中;换行或多条时仍对着第一行。 */
+.zx-field [data-part='field-error-icon'] {
+	flex: none;
+	display: flex;
+	margin-top: 1px;
+
+	> svg {
+		width: calc(var(--zx-icon) - 2px);
+		height: calc(var(--zx-icon) - 2px);
+		stroke-width: 1.3333;
+	}
+}
+
+.zx-field [data-part='field-error-text'] {
+	min-width: 0;
+}
+
+.zx-field [data-part='field-error-list'] {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* ---- 分隔线 ---- */
+
+:where(.zx-field[data-part='field-separator']) {
+	position: relative;
+	display: flex;
+	align-items: center;
+	width: 100%;
+	height: 20px;
+}
+
+.zx-field [data-part='field-separator-line'] {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 50%;
+	height: 1px;
+	background: var(--zx-border);
+}
+
+.zx-field [data-part='field-separator-content'] {
+	position: relative;
+	margin-left: auto;
+	margin-right: auto;
+	padding: 0 8px;
+	background: var(--zx-background);
+	color: var(--zx-muted-foreground);
+	font-size: var(--zx-fs-caption);
+	line-height: var(--zx-lh-caption);
+}
+
+/* ---- 排列方向 ---- */
+
+.zx-field[data-part='field'][data-orientation='horizontal'] {
+	flex-direction: row;
+	align-items: center;
+	gap: var(--zx-gap);
+}
+
+.zx-field[data-part='field'][data-orientation='horizontal']:has(> [data-part='field-content']) {
+	align-items: flex-start;
+}
+
+/* 方框对齐第一行文字。 */
+.zx-field[data-part='field'][data-orientation='horizontal']:has(> [data-part='field-content']) > [role='checkbox'] {
+	margin-top: 2px;
+}
+
+/* 看的是外层 FieldGroup 的宽度,不是视口。 */
+@container zx-field-group (min-width: 448px) {
+	.zx-field[data-part='field'][data-orientation='responsive'] {
+		flex-direction: row;
+		align-items: center;
+		gap: var(--zx-gap);
+
+		> * { width: auto; }
+
+		&:has(> [data-part='field-content']) {
+			align-items: flex-start;
+
+			> [role='checkbox'] { margin-top: 2px; }
+		}
+	}
+}
+
+/* ---- 选择卡片:FieldLabel 直接包住整个 Field ---- */
+
+.zx-field[data-part='field-label']:has(> [data-part='field']) {
+	box-sizing: border-box;
+	width: 100%;
+	padding: var(--zx-pad-control);
+	border: 1px solid var(--zx-border);
+	border-radius: var(--zx-radius-container);
+	color: var(--zx-foreground);
+	transition:
+		background-color var(--zx-time-color) var(--zx-curve-color),
+		border-color var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-field[data-part='field-label']:has(> [data-part='field']):hover {
+	background-color: var(--zx-hover);
+}
+
+.zx-field[data-part='field-label']:has(> [data-part='field']):hover [role='checkbox']:not(:disabled, [aria-disabled='true'], [aria-invalid='true']) {
+	border-color: color-mix(in oklab, var(--zx-foreground) 40%, transparent);
+}
+
+.zx-field[data-part='field-label']:has(> [data-part='field']):has([aria-checked='true'], [aria-checked='mixed']) {
+	border-color: color-mix(in oklab, var(--zx-foreground) 40%, transparent);
+}
+
+/* 焦点标记与点击目标一致:环画在整张卡片上。 */
+.zx-field[data-part='field-label']:has(> [data-part='field']):has(:focus-visible) {
+	outline: 1px solid var(--zx-focus-ring);
+	outline-offset: 0;
+}
+
+.zx-field[data-part='field-label']:has(> [data-part='field']) :focus-visible {
+	outline: none;
+	box-shadow: none;
+}

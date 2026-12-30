@@ -1,0 +1,116 @@
+/* 依赖 base.css。手感记录见 components/switch/craft.md。 */
+
+:root,
+[data-zx-size="default"] {
+  --zx-switch-width: 34px;
+  --zx-switch-height: 20px;
+  --zx-switch-pad: 8px;
+}
+[data-zx-size="compact"] {
+  --zx-switch-width: 28px;
+  --zx-switch-height: 16px;
+  --zx-switch-pad: 4px;
+}
+:root,
+[data-zx-radius="rounded"],
+[data-zx-radius="pill"] {
+  --zx-switch-radius: 9999px;
+}
+[data-zx-radius="sharp"] {
+  --zx-switch-radius: 0px;
+}
+
+.zx-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--zx-gap);
+  max-inline-size: 100%;
+  padding: var(--zx-switch-pad) var(--zx-pad-control);
+  font-family: var(--zx-font-sans);
+  font-size: var(--zx-fs-body);
+  line-height: var(--zx-lh-body);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  /* 否则浏览器把横向拖动当滚动,手势被取消。 */
+  touch-action: none;
+}
+
+.zx-switch [data-part="track"] {
+  position: relative;
+  flex-shrink: 0;
+  inline-size: var(--zx-switch-width);
+  block-size: var(--zx-switch-height);
+  border-radius: var(--zx-switch-radius);
+  background: var(--zx-neutral);
+  cursor: pointer;
+  transition: background-color var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-switch[data-hovered] [data-part="track"] {
+  background: color-mix(in oklab, var(--zx-neutral), rgb(var(--zx-overlay)) 10%);
+}
+.zx-switch[data-state="checked"] [data-part="track"] {
+  background: var(--zx-accent);
+}
+.zx-switch[data-state="checked"][data-hovered] [data-part="track"] {
+  background: color-mix(in oklab, var(--zx-accent), black 8%);
+}
+.zx-switch [data-part="track"]:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--zx-background),
+    0 0 0 3px var(--zx-focus-ring);
+}
+
+/* 静止位置:挂载后由行为写 translate 与尺寸。 */
+.zx-switch [data-part="thumb"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  inline-size: calc(var(--zx-switch-height) - 4px);
+  block-size: calc(var(--zx-switch-height) - 4px);
+  translate: 2px 2px;
+  border-radius: var(--zx-switch-radius);
+  background: #fff;
+  box-shadow:
+    0 1px 3px 0 rgb(0 0 0 / 0.1),
+    0 1px 2px -1px rgb(0 0 0 / 0.1);
+  pointer-events: none;
+}
+.zx-switch[data-state="checked"] [data-part="thumb"],
+.zx-switch[data-state="unchecked"]:dir(rtl) [data-part="thumb"] {
+  translate: calc(var(--zx-switch-width) - var(--zx-switch-height) + 2px) 2px;
+}
+.zx-switch[data-state="checked"]:dir(rtl) [data-part="thumb"] {
+  translate: 2px 2px;
+}
+
+.zx-switch [data-part="label"] {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  color: var(--zx-muted-foreground);
+  text-box: trim-both cap alphabetic;
+  transition: color var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-switch[data-state="checked"] [data-part="label"] {
+  color: var(--zx-foreground);
+}
+
+.zx-switch[data-disabled] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+@media (forced-colors: active) {
+  .zx-switch [data-part="track"] {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+  .zx-switch [data-part="track"]:focus-visible {
+    outline: 1px solid Highlight;
+    outline-offset: 2px;
+  }
+  .zx-switch [data-part="thumb"] {
+    background: CanvasText;
+  }
+}

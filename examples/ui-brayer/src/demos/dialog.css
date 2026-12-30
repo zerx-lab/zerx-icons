@@ -1,0 +1,45 @@
+/* 行标签已经说明用途,开关不显示文字,也不需要自己的内边距。 */
+.zx-switch.demo-switch {
+	flex: none;
+	gap: 0;
+	padding: 0;
+
+	> [data-part='label'] { display: none; }
+}
+
+/* 设置对话框示例里的临时控件样式:Select 组件做好后换掉。 */
+
+.demo-select > [part='trigger'] {
+	width: 100%;
+	height: var(--zx-control);
+	padding: 0 12px;
+	border: 1px solid var(--zx-border);
+	border-radius: var(--zx-radius-control);
+	background: none;
+	color: var(--zx-foreground);
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+
+	&:focus-visible { border-color: var(--zx-focus-ring); }
+}
+
+.demo-select > [part='list'] {
+	min-width: 200px;
+	padding: 4px;
+	border-radius: var(--zx-radius-container);
+	background-color: var(--zx-surface-7);
+	box-shadow: var(--zx-shadow-3);
+	color: var(--zx-foreground);
+	font-family: var(--zx-font-sans);
+	font-size: var(--zx-fs-body);
+
+	> [part='option'] {
+		padding: 6px 8px;
+		border-radius: var(--zx-radius-item);
+		outline: none;
+		cursor: pointer;
+	}
+
+	> [part='option']:focus { background-color: var(--zx-hover); }
+}

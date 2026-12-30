@@ -1,0 +1,396 @@
+/* 依赖 base.css。菜单类组件共用:弹层面板、行、分组、分隔线、搜索框、滚动条。
+   手感记录见 components/dropdown/craft.md。 */
+@import "./kbd.css";
+
+.zx-menu {
+  /* 全局 pill 时弹层和行仍按 rounded 取值,sharp 时跟着变直角。 */
+  --zx-menu-radius: min(var(--zx-radius-container), 12px);
+  --zx-menu-radius-item: min(var(--zx-radius-item), 8px);
+  --zx-menu-radius-focus: min(var(--zx-radius-focus), 10px);
+  --zx-radius-merged: var(--zx-menu-radius-item);
+  --zx-menu-surface: var(--zx-surface-3);
+  border-radius: var(--zx-menu-radius);
+  background: var(--zx-menu-surface);
+  box-shadow: var(--zx-shadow-3);
+  color: var(--zx-foreground);
+  font-family: var(--zx-font-sans);
+  text-align: start;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.zx-menu[data-surface="4"] {
+  --zx-menu-surface: var(--zx-surface-4);
+}
+.zx-menu[data-surface="5"] {
+  --zx-menu-surface: var(--zx-surface-5);
+}
+.zx-menu[data-surface="6"] {
+  --zx-menu-surface: var(--zx-surface-6);
+}
+.zx-menu[data-surface="7"] {
+  --zx-menu-surface: var(--zx-surface-7);
+}
+.zx-menu[data-surface="8"] {
+  --zx-menu-surface: var(--zx-surface-8);
+}
+
+/* 一个环在行间移动(常驻面板、select 弹层)。尺寸由行为写成行的大小,内边距与边框让它四周各外扩 2。 */
+.zx-menu [data-part="focus-ring"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  box-sizing: content-box;
+  margin: -2px;
+  padding: 1px;
+  border: 1px solid var(--zx-focus-ring);
+  border-radius: var(--zx-menu-radius-focus);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── 弹层 ── */
+.zx-menu-positioner {
+  width: max-content;
+  z-index: var(--zx-z-popover);
+}
+
+.zx-menu-shield {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--zx-z-popover) - 1);
+  pointer-events: none;
+}
+.zx-menu-shield[data-active] {
+  pointer-events: auto;
+}
+body[data-zx-safe-area] .zx-menu-shield {
+  pointer-events: none;
+}
+
+.zx-menu-popup {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  inline-size: var(--zx-menu-width, max(288px, var(--zx-anchor-width, 0px)));
+  max-inline-size: var(--zx-available-width, none);
+  max-block-size: min(480px, var(--zx-available-height, 480px));
+  overflow: hidden;
+}
+.zx-menu-popup[data-sub] {
+  inline-size: var(--zx-menu-width, 224px);
+}
+/* 宽随内容、不窄于锚点,最高 300:select、combobox、autocomplete。 */
+.zx-menu-popup[data-fit] {
+  inline-size: max-content;
+  min-inline-size: var(--zx-anchor-width, 0px);
+  max-block-size: min(300px, var(--zx-available-height, 300px));
+}
+
+/* 弹层里高亮就是焦点。 */
+.zx-menu-popup:focus-visible,
+.zx-menu-popup [data-zx-item]:focus-visible {
+  outline: none;
+}
+
+.zx-menu [data-part="viewport"] {
+  --zx-scroll-fade-size: 32px;
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+/* 键盘移动到的行停在粘住的搜索框下面。 */
+.zx-menu [data-part="viewport"][data-search] {
+  scroll-padding-block-start: calc(var(--zx-control) + 13px);
+}
+
+.zx-menu-popup [data-part="list"] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  outline: none;
+}
+
+/* ── 共用的底层 ── */
+.zx-menu [data-part="highlight"] {
+  border-radius: var(--zx-menu-radius-item);
+}
+.zx-menu [data-part="indicator"] {
+  /* 行为挂上之前(服务端渲染)它也不能占一行。 */
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  background: var(--zx-active);
+  border-radius: var(--zx-menu-radius-item);
+}
+
+/* ── 行 ── */
+.zx-menu [data-part="item"] {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--zx-gap);
+  block-size: var(--zx-control);
+  padding-inline: var(--zx-pad-row);
+  border-radius: var(--zx-menu-radius-item);
+  color: var(--zx-muted-foreground);
+  font-size: var(--zx-fs-body);
+  line-height: var(--zx-lh-body);
+  font-weight: var(--zx-fw-normal);
+  font-variation-settings: "opsz" var(--zx-opsz-normal);
+  cursor: pointer;
+  transition: color var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-menu [data-part="item"]:is([data-highlighted], [data-selected]) {
+  color: var(--zx-foreground);
+}
+.zx-menu [data-part="item"][data-destructive] {
+  color: color-mix(in oklab, var(--zx-destructive) 80%, transparent);
+}
+.zx-menu [data-part="item"][data-destructive][data-highlighted] {
+  color: var(--zx-destructive);
+}
+.zx-menu [data-part="item"][data-disabled] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.zx-menu [data-part="leading"] {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.zx-menu [data-part="icon"],
+.zx-menu [data-part="chevron"] {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: var(--zx-icon);
+  block-size: var(--zx-icon);
+}
+.zx-menu [data-part="icon"] svg,
+.zx-menu [data-part="chevron"] svg {
+  inline-size: var(--zx-icon);
+  block-size: var(--zx-icon);
+  stroke-width: 1.5;
+  transition: stroke-width var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-menu [data-part="item"]:is([data-highlighted], [data-selected]) :is([data-part="icon"], [data-part="chevron"]) svg {
+  stroke-width: 2;
+}
+.zx-menu [data-part="chevron"]:dir(rtl) {
+  scale: -1 1;
+}
+
+/* 两份文字叠在一格:看不见的 semibold 那份占宽,改字重时行宽和勾都不动。 */
+.zx-menu [data-part="text"] {
+  display: grid;
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+.zx-menu [data-part="text"] > span {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  /* 裁剪框比按大写字高裁过的文字盒上下各多一点,否则 g、Å 被切。 */
+  padding-block: 0.25em;
+  margin-block: -0.25em;
+  text-box: trim-both cap alphabetic;
+  transition:
+    font-weight var(--zx-time-color) var(--zx-curve-color),
+    font-variation-settings var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-menu [data-part="text"] > [aria-hidden] {
+  visibility: hidden;
+}
+.zx-menu [data-part="text"] > [aria-hidden],
+.zx-menu [data-part="item"][data-selected] > [data-part="text"] > span {
+  font-weight: var(--zx-fw-semibold);
+  font-variation-settings: "opsz" var(--zx-opsz-semibold);
+}
+
+/* 勾:描画 80ms,擦除 40ms,擦完才让出位置。首次渲染没有过渡起点,直接是完成态。 */
+.zx-menu [data-part="check"] {
+  display: flex;
+  flex-shrink: 0;
+  inline-size: 0;
+  block-size: var(--zx-icon);
+  margin-inline-start: calc(var(--zx-gap) * -1);
+  overflow: hidden;
+  visibility: hidden;
+  color: var(--zx-foreground);
+  transition:
+    inline-size 0s var(--zx-time-retract),
+    margin-inline-start 0s var(--zx-time-retract),
+    visibility 0s var(--zx-time-retract);
+}
+.zx-menu [data-part="check"] svg {
+  flex-shrink: 0;
+  inline-size: var(--zx-icon);
+  block-size: var(--zx-icon);
+}
+.zx-menu [data-part="check"] path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--zx-time-retract) var(--zx-curve-retract);
+}
+.zx-menu [data-part="item"][data-selected] > [data-part="check"] {
+  inline-size: var(--zx-icon);
+  margin-inline-start: 0;
+  visibility: visible;
+  transition: none;
+}
+.zx-menu [data-part="item"][data-selected] > [data-part="check"] path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--zx-enter-fast) var(--zx-ease-exit);
+}
+
+/* ── option 行:字重不随选中变,行尾勾槽常在 ── */
+.zx-menu [data-part="item"][role="option"] > [data-part="text"] {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding-block: 0.25em;
+  margin-block: -0.25em;
+  text-box: trim-both cap alphabetic;
+}
+.zx-menu [data-part="item"][role="option"] > [data-part="check"] {
+  inline-size: var(--zx-icon);
+  margin-inline-start: 0;
+  visibility: visible;
+  transition: none;
+}
+
+/* 隐藏的原生控件:留在布局里,校验气泡指得到位置。 */
+.zx-menu-native {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 50%;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 标签占满剩余宽度,键帽因此靠行尾。 */
+.zx-menu [data-part="shortcut"] {
+  flex-shrink: 0;
+}
+
+/* ── 分组标题、分隔线、无结果 ── */
+.zx-menu [data-part="group-label"] {
+  flex-shrink: 0;
+  padding: 6px 8px;
+  color: var(--zx-muted-foreground);
+  font-size: var(--zx-fs-caption);
+  line-height: var(--zx-lh-caption);
+}
+.zx-menu [data-part="separator"] {
+  flex-shrink: 0;
+  block-size: 1px;
+  margin-block: 4px;
+  margin-inline: -4px;
+  background: color-mix(in oklab, var(--zx-border) 60%, transparent);
+}
+.zx-menu [data-part="empty"] {
+  margin-block: auto;
+  padding: 24px 8px;
+  color: var(--zx-muted-foreground);
+  font-size: var(--zx-fs-body);
+  line-height: var(--zx-lh-body);
+  text-align: center;
+}
+
+/* ── 搜索框:粘在顶部,行从下面滚过 ── */
+.zx-menu [data-part="search"] {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--zx-gap);
+  box-sizing: content-box;
+  block-size: var(--zx-control);
+  margin: -4px -4px 4px;
+  padding-block: 4px;
+  padding-inline: var(--zx-pad-control);
+  border-block-end: 1px solid color-mix(in oklab, var(--zx-border) 60%, transparent);
+  border-start-start-radius: var(--zx-menu-radius);
+  border-start-end-radius: var(--zx-menu-radius);
+  background: var(--zx-menu-surface);
+  cursor: text;
+}
+.zx-menu [data-part="search"]::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  z-index: -1;
+  border-radius: var(--zx-menu-radius-item);
+  transition: background-color var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-menu [data-part="search"] > svg {
+  flex-shrink: 0;
+  inline-size: var(--zx-icon);
+  block-size: var(--zx-icon);
+  color: var(--zx-muted-foreground);
+  stroke-width: 1.5;
+  transition:
+    color var(--zx-time-color) var(--zx-curve-color),
+    stroke-width var(--zx-time-color) var(--zx-curve-color);
+}
+@media (hover: hover) {
+  .zx-menu [data-part="search"]:hover::before {
+    background: var(--zx-hover);
+  }
+  .zx-menu [data-part="search"]:hover > svg {
+    color: var(--zx-foreground);
+  }
+}
+.zx-menu [data-part="search"]:focus-within::before {
+  background: transparent;
+}
+.zx-menu [data-part="search"]:focus-within > svg {
+  color: var(--zx-foreground);
+  stroke-width: 2;
+}
+.zx-menu [data-part="input"] {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  /* 行高 24,紧凑 20。 */
+  block-size: calc(var(--zx-lh-body) + var(--zx-gap) / 2);
+  line-height: calc(var(--zx-lh-body) + var(--zx-gap) / 2);
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--zx-foreground);
+  font-family: inherit;
+  font-size: var(--zx-fs-body);
+}
+.zx-menu [data-part="input"]::placeholder {
+  color: var(--zx-muted-foreground);
+}
+/* iOS 会放大聚焦时字号小于 16px 的输入框。 */
+@media (pointer: coarse) {
+  .zx-menu [data-part="input"] {
+    font-size: var(--zx-touch-field);
+  }
+}
+
+/* ── 滚动条由 `base.css` 的 `[data-zx-scrollbar]` 画;这里只藏原生的 ── */
+@media (pointer: fine) {
+  .zx-menu [data-part="viewport"] {
+    scrollbar-width: none;
+  }
+  .zx-menu [data-part="viewport"]::-webkit-scrollbar {
+    display: none;
+  }
+}

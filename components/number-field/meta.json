@@ -1,0 +1,89 @@
+{
+  "title": "NumberField",
+  "group": "input",
+  "description": {
+    "en": "A numeric field with stepper buttons, a draggable label and locale-aware formatting.",
+    "zh": "数字输入框:带步进按钮、可拖动改值的标签和按 locale 的格式化。"
+  },
+  "parts": [
+    {
+      "name": "NumberField",
+      "props": [
+        { "name": "value", "type": "number | null", "description": { "en": "The controlled value. null means empty.", "zh": "受控值,null 表示空。" } },
+        { "name": "defaultValue", "type": "number | null", "default": "null", "description": { "en": "The starting value when uncontrolled.", "zh": "非受控时的初始值。" } },
+        { "name": "onValueChange", "type": "(value: number | null) => void", "description": { "en": "Called after a step, a scrub, or a typed value committed by blur or Enter.", "zh": "步进、拖动,或失焦 / Enter 提交输入后调用。" } },
+        { "name": "min", "type": "number", "description": { "en": "Lower bound. Values clamp to it, the minus button disables there and Home jumps to it.", "zh": "下限:值夹紧到它,到达时减按钮禁用,Home 跳到它。" } },
+        { "name": "max", "type": "number", "description": { "en": "Upper bound. Values clamp to it, the plus button disables there and End jumps to it.", "zh": "上限:值夹紧到它,到达时加按钮禁用,End 跳到它。" } },
+        { "name": "step", "type": "number", "default": "1", "description": { "en": "Amount of one arrow key or button press; 0.01 for percent formats. Steps land on the grid of this amount.", "zh": "一次方向键或按钮的步长;百分比格式默认 0.01。结果落在步长网格上。" } },
+        { "name": "largeStep", "type": "number", "default": "step * 10", "description": { "en": "Step while Shift is held, and on PageUp and PageDown.", "zh": "按住 Shift 以及 PageUp / PageDown 的步长。" } },
+        { "name": "smallStep", "type": "number", "default": "step / 10", "description": { "en": "Step while Alt is held.", "zh": "按住 Alt 的步长。" } },
+        { "name": "format", "type": "{ style?: \"decimal\" | \"currency\" | \"percent\" | \"unit\"; currency?: string; unit?: string; unitDisplay?: \"short\" | \"narrow\" | \"long\"; minimumFractionDigits?: number; maximumFractionDigits?: number; useGrouping?: boolean }", "description": { "en": "How the value is displayed, following Intl.NumberFormat options. Typed text is read back the same way.", "zh": "数值的显示方式,字段同 Intl.NumberFormat 选项;输入的文字按同样规则读回。" } },
+        { "name": "locale", "type": "string", "default": "\"en-US\"", "description": { "en": "Locale for formatting and parsing.", "zh": "格式化与解析使用的 locale。" } },
+        { "name": "size", "type": "\"default\" | \"compact\"", "description": { "en": "Fixes the size step. Without it the surrounding size setting applies.", "zh": "固定尺寸档。不传则跟随外层设置。" } },
+        { "name": "steppers", "type": "boolean", "default": "true", "description": { "en": "Shows the minus and plus buttons.", "zh": "是否显示加减按钮。" } },
+        { "name": "disabled", "type": "boolean", "default": "false", "description": { "en": "Dims the field and blocks every way of changing it.", "zh": "变淡并禁止一切改值方式。" } },
+        { "name": "readOnly", "type": "boolean", "default": "false", "description": { "en": "Shows the value but allows no typing, stepping or scrubbing.", "zh": "只显示,不能输入、步进或拖动。" } },
+        { "name": "invalid", "type": "boolean", "default": "false", "description": { "en": "Sets aria-invalid on the input and tints its border red.", "zh": "给输入框写 aria-invalid,边框变红。" } },
+        { "name": "required", "type": "boolean", "default": "false", "description": { "en": "Native required constraint on the input.", "zh": "输入框的原生必填约束。" } },
+        { "name": "placeholder", "type": "string", "description": { "en": "Hint shown while empty.", "zh": "空值时的提示文字。" } },
+        { "name": "id", "type": "string", "description": { "en": "Id of the input, for a label to point at.", "zh": "输入框的 id,供标签指向。" } },
+        { "name": "name", "type": "string", "description": { "en": "Submits the raw number with a form under this name.", "zh": "以此名称随表单提交原始数字。" } },
+        { "name": "autoFocus", "type": "boolean", "default": "false", "description": { "en": "Focuses the input when it appears.", "zh": "出现时自动聚焦。" } },
+        { "name": "ariaLabel", "type": "string", "description": { "en": "Accessible name of the input when there is no visible label.", "zh": "没有可见标签时输入框的无障碍名称。" } },
+        { "name": "ariaLabelledby", "type": "string", "description": { "en": "Id of the element that names the input.", "zh": "给输入框命名的元素 id。" } },
+        { "name": "ariaDescribedby", "type": "string", "description": { "en": "Id of extra text describing the input.", "zh": "描述输入框的文字元素 id。" } },
+        { "name": "children", "type": "node", "description": { "en": "Parts to compose. When omitted, a NumberFieldGroup is rendered.", "zh": "自定义组合的部件;不传则渲染 NumberFieldGroup。" } }
+      ]
+    },
+    {
+      "name": "NumberFieldScrubArea",
+      "props": [
+        { "name": "pixelsPerStep", "type": "number", "default": "4", "description": { "en": "Horizontal drag distance for one step.", "zh": "横向拖动多少像素走一步。" } },
+        { "name": "children", "type": "node", "description": { "en": "Label text. A click without dragging focuses the input.", "zh": "标签文字;不拖动的单击会聚焦输入框。" } }
+      ]
+    },
+    {
+      "name": "NumberFieldGroup",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "Replaces the default input and buttons for a custom layout.", "zh": "替换默认的输入框与按钮,用于自定义布局。" } }
+      ]
+    },
+    {
+      "name": "NumberFieldInput",
+      "props": [
+        { "name": "onKeyDown", "type": "(event: KeyboardEvent) => void", "description": { "en": "Runs before the built-in keys. Preventing default skips them.", "zh": "先于内置按键处理执行;阻止默认行为即跳过内置处理。" } }
+      ]
+    },
+    {
+      "name": "NumberFieldDecrement",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "Replaces the minus icon.", "zh": "替换减号图标。" } }
+      ]
+    },
+    {
+      "name": "NumberFieldIncrement",
+      "props": [
+        { "name": "children", "type": "node", "description": { "en": "Replaces the plus icon.", "zh": "替换加号图标。" } }
+      ]
+    }
+  ],
+  "demos": [
+    { "id": "basic", "title": { "en": "Basic", "zh": "基本用法" }, "description": { "en": "A seat count with a lower bound.", "zh": "带下限的席位数。" }, "height": 160 },
+    { "id": "with-field", "title": { "en": "With Field", "zh": "配合 Field" }, "description": { "en": "Label, bounds and help text.", "zh": "标签、上下限与说明。" }, "height": 200 },
+    { "id": "scrub-label", "title": { "en": "Scrub label", "zh": "拖动标签改值" }, "description": { "en": "Drag the label sideways, one step every 4px. Shift takes ten steps at once, Alt a tenth.", "zh": "左右拖动标签,每 4px 走一步;Shift 为 10 倍步长,Alt 为十分之一。" }, "height": 200 },
+    { "id": "format", "title": { "en": "Format", "zh": "格式化" }, "description": { "en": "Currency, percent and a unit. Typed text such as $1,200 or 25% is understood.", "zh": "货币、百分比和单位;$1,200、25% 这样的输入可以直接解析。" }, "height": 240 },
+    { "id": "min-max-step", "title": { "en": "Min, max and step", "zh": "范围与步长" }, "description": { "en": "A controlled value snapping to steps of two, with buttons that disable at the bounds.", "zh": "受控值按 2 步进,到边界时按钮禁用。" }, "height": 180 },
+    { "id": "states", "title": { "en": "States", "zh": "状态" }, "description": { "en": "A disabled field and one without steppers.", "zh": "禁用字段与不带按钮的字段。" }, "height": 200 }
+  ],
+  "playground": [
+    { "prop": "size", "label": { "en": "Size", "zh": "尺寸" }, "control": "select", "options": ["default", "compact"], "default": "default" },
+    { "prop": "min", "label": { "en": "Min", "zh": "下限" }, "control": "number", "default": 0 },
+    { "prop": "max", "label": { "en": "Max", "zh": "上限" }, "control": "number", "default": 100 },
+    { "prop": "step", "label": { "en": "Step", "zh": "步长" }, "control": "number", "default": 1 },
+    { "prop": "steppers", "label": { "en": "Steppers", "zh": "步进按钮" }, "control": "switch", "default": true },
+    { "prop": "invalid", "label": { "en": "Invalid", "zh": "无效" }, "control": "switch", "default": false },
+    { "prop": "disabled", "label": { "en": "Disabled", "zh": "禁用" }, "control": "switch", "default": false },
+    { "prop": "readOnly", "label": { "en": "Read only", "zh": "只读" }, "control": "switch", "default": false }
+  ],
+  "showcase": { "demo": "scrub-label", "span": 1 }
+}

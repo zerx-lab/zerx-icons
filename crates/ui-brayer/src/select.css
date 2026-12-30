@@ -1,0 +1,161 @@
+/* Select 的字段与 trigger;弹层和行来自 menu.css,手感记录见 components/select/craft.md。 */
+
+/* trigger 最小宽没有对应的 token,和 token 一样按最近的 data-zx-size 继承。 */
+:root,
+[data-zx-size='default'] {
+	--zx-select-min: 160px;
+}
+
+[data-zx-size='compact'] {
+	--zx-select-min: 128px;
+}
+
+.zx-select {
+	position: relative;
+	display: inline-flex;
+	flex-direction: column;
+	min-width: var(--zx-select-min);
+	max-width: 100%;
+	font-family: var(--zx-font-sans);
+	text-align: start;
+}
+
+.zx-select [data-part='trigger'] {
+	display: flex;
+	align-items: center;
+	gap: var(--zx-gap);
+	box-sizing: border-box;
+	width: 100%;
+	height: var(--zx-control);
+	margin: 0;
+	padding: 0 var(--zx-pad-control);
+	border: 1px solid var(--zx-border);
+	border-radius: var(--zx-radius-control);
+	background-color: transparent;
+	color: var(--zx-foreground);
+	font-family: inherit;
+	font-size: var(--zx-fs-body);
+	line-height: var(--zx-lh-body);
+	font-weight: var(--zx-fw-normal);
+	font-variation-settings: 'opsz' var(--zx-opsz-normal);
+	text-align: start;
+	outline: none;
+	cursor: pointer;
+	user-select: none;
+	transition:
+		color var(--zx-time-color) var(--zx-curve-color),
+		background-color var(--zx-time-color) var(--zx-curve-color),
+		border-color var(--zx-time-color) var(--zx-curve-color),
+		border-radius var(--zx-time-color) var(--zx-curve-color),
+		box-shadow var(--zx-time-color) var(--zx-curve-color),
+		opacity var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-select [data-part='trigger'][data-variant='borderless'] {
+	border-color: transparent;
+}
+
+.zx-select [data-part='trigger']:hover {
+	background-color: var(--zx-hover);
+}
+
+.zx-select [data-part='trigger']:hover > [data-part='icon'],
+.zx-select [data-part='trigger']:hover > [data-part='chevron'] {
+	color: var(--zx-foreground);
+}
+
+.zx-select [data-part='trigger']:hover > [data-part='icon'] svg {
+	stroke-width: 1.3333;
+}
+
+.zx-select [data-part='trigger'][aria-expanded='true'] {
+	background-color: var(--zx-active);
+}
+
+.zx-select [data-part='trigger']:focus-visible {
+	box-shadow: 0 0 0 1px var(--zx-focus-ring);
+}
+
+.zx-select [data-part='trigger'][data-invalid] {
+	border-color: color-mix(in oklab, var(--zx-destructive) 50%, transparent);
+}
+
+.zx-select [data-part='trigger']:disabled {
+	opacity: 0.5;
+	pointer-events: none;
+}
+
+.zx-select [data-part='icon']:not([hidden]),
+.zx-select [data-part='chevron'] {
+	display: grid;
+	flex-shrink: 0;
+	place-items: center;
+	width: var(--zx-icon);
+	height: var(--zx-icon);
+	color: var(--zx-muted-foreground);
+	transition: color var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-select [data-part='trigger'] svg {
+	width: var(--zx-icon);
+	height: var(--zx-icon);
+}
+
+/* 描边图标要在元素上写明 `stroke`,否则画不出来。 */
+.zx-select [data-part='icon'] svg {
+	fill: none;
+	stroke: currentColor;
+}
+
+.zx-select [data-part='icon'] svg {
+	stroke-width: 1;
+	transition: stroke-width var(--zx-time-color) var(--zx-curve-color);
+}
+
+/* 下箭头的线宽是 24 网格上的 2。 */
+.zx-select [data-part='chevron'] svg {
+	stroke-width: 1.3333;
+}
+
+.zx-select [data-part='value'] {
+	flex: 1 1 0;
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	padding: 0.25em 0;
+	margin: -0.25em 0;
+	text-box: trim-both cap alphabetic;
+}
+
+.zx-select [data-part='trigger'][data-placeholder] > [data-part='value'] {
+	color: var(--zx-muted-foreground);
+}
+
+.zx-select [data-part='error'] {
+	margin-top: 4px;
+	padding-inline-start: 12px;
+	color: var(--zx-destructive);
+	font-size: var(--zx-fs-caption);
+	line-height: var(--zx-lh-caption);
+}
+
+/* ---- 弹层 ---- */
+
+.zx-menu-popup.zx-select-popup {
+	max-height: 300px;
+}
+
+/* 字重不随选中变化,占宽副本也按常规字重量。 */
+.zx-select-popup .zx-menu-item[data-checked],
+.zx-select-popup .zx-menu-sizer {
+	font-weight: var(--zx-fw-normal);
+	font-variation-settings: 'opsz' var(--zx-opsz-normal);
+}
+
+/* 关闭开始时高亮、焦点环、选中背景立即撤掉,由面板淡出盖住(S9)。 */
+.zx-select-popup[data-state='closed'] .zx-highlight,
+.zx-select-popup[data-state='closed'] .zx-indicator,
+.zx-select-popup[data-state='closed'] .zx-menu-ring {
+	display: none;
+}

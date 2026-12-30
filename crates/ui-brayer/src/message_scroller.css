@@ -1,0 +1,118 @@
+/* 手感记录见 components/input-message/craft.md 的 M1–M7。 */
+
+:root,
+[data-zx-size='default'] {
+	--zx-scroller-button: 36px;
+	--zx-scroller-arrow: 16px;
+}
+
+[data-zx-size='compact'] {
+	--zx-scroller-button: 28px;
+	--zx-scroller-arrow: 14px;
+}
+
+.zx-message-scroller {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+
+	/* 滚动区保持 static:回到底部按钮以根为参照,不跟着内容滚。 */
+	> [data-part='viewport'] {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		min-height: 0;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		overflow-anchor: none;
+
+		&:focus-visible {
+			outline: 1px solid var(--zx-focus-ring);
+			outline-offset: -1px;
+		}
+
+		> * {
+			flex: none;
+		}
+
+		> [data-part='content'] {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+		}
+	}
+
+	> [data-part='to-end'] {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 12px;
+		z-index: 1;
+		display: grid;
+		place-items: center;
+		box-sizing: border-box;
+		width: var(--zx-scroller-button);
+		height: var(--zx-scroller-button);
+		margin-inline: auto;
+		padding: 0;
+		border: 1px solid var(--zx-border);
+		border-radius: 9999px;
+		background: var(--zx-background);
+		box-shadow: var(--zx-shadow-2);
+		color: var(--zx-muted-foreground);
+		cursor: pointer;
+		transition:
+			opacity var(--zx-enter-moderate) var(--zx-ease-moderate),
+			translate var(--zx-enter-moderate) var(--zx-ease-moderate),
+			scale var(--zx-enter-moderate) var(--zx-ease-moderate);
+
+		> svg {
+			width: var(--zx-scroller-arrow);
+			height: var(--zx-scroller-arrow);
+			stroke: currentColor;
+		}
+
+		&:hover {
+			color: var(--zx-foreground);
+			background: linear-gradient(var(--zx-hover), var(--zx-hover)), var(--zx-background);
+		}
+
+		&[data-pressed] {
+			color: var(--zx-foreground);
+			background: linear-gradient(var(--zx-active), var(--zx-active)), var(--zx-background);
+		}
+
+		&.closing {
+			opacity: 0;
+			translate: 0 4px;
+			scale: 0.9;
+			transition:
+				opacity var(--zx-exit-moderate) var(--zx-ease-exit),
+				translate var(--zx-exit-moderate) var(--zx-ease-exit),
+				scale var(--zx-exit-moderate) var(--zx-ease-exit);
+		}
+	}
+}
+
+@starting-style {
+	.zx-message-scroller > [data-part='to-end'] {
+		opacity: 0;
+		translate: 0 4px;
+		scale: 0.9;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	@starting-style {
+		.zx-message-scroller > [data-part='to-end'] {
+			translate: none;
+			scale: none;
+		}
+	}
+
+	.zx-message-scroller > [data-part='to-end'].closing {
+		translate: none;
+		scale: none;
+	}
+}

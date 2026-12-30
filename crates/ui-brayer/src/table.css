@@ -1,0 +1,158 @@
+/* 依赖 base.css。手感记录见 components/table/craft.md。 */
+
+:root,
+[data-zx-size='default'] {
+	--zx-table-cell-py: 8px;
+	--zx-table-cell-px: 12px;
+}
+
+[data-zx-size='compact'] {
+	--zx-table-cell-py: 5px;
+	--zx-table-cell-px: 10px;
+}
+
+.zx-table {
+	position: relative;
+	isolation: isolate;
+	width: 100%;
+	font-family: var(--zx-font-sans);
+	font-size: var(--zx-fs-body);
+	line-height: var(--zx-lh-body);
+}
+
+/* 表头格高亮装在这一层里;行高亮与选中背景装在根上,画在它下面。 */
+.zx-table > .zx-table-heads {
+	position: relative;
+	z-index: 10;
+	width: 100%;
+}
+
+.zx-table-grid {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.zx-table :is([data-part='head'], [data-part='cell']) {
+	padding: var(--zx-table-cell-py) var(--zx-table-cell-px);
+	border-bottom: 1px solid color-mix(in oklab, var(--zx-neutral) 40%, transparent);
+	text-align: start;
+	/* 表格布局不认 `vertical-align`;单元格是块容器,用 `align-content` 垂直居中。 */
+	align-content: center;
+	transition:
+		color var(--zx-time-color) var(--zx-curve-color),
+		border-color var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-table [data-part='head'] {
+	color: var(--zx-foreground);
+	font-weight: var(--zx-fw-semibold);
+	font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+}
+
+.zx-table [data-part='cell'] {
+	color: var(--zx-muted-foreground);
+	font-weight: var(--zx-fw-normal);
+	font-variation-settings: 'opsz' var(--zx-opsz-normal);
+}
+
+.zx-table [data-part='row'][data-highlighted] > [data-part='cell'] {
+	color: var(--zx-foreground);
+}
+
+/* 定宽列里放不下的内容:长串在任意处换行,`nowrap` 的出省略号。 */
+.zx-table [data-part='cell'][data-clamped] {
+	overflow: hidden;
+	overflow-wrap: anywhere;
+	text-overflow: ellipsis;
+}
+
+.zx-table :is([data-part='head'], [data-part='cell'])[data-align='center'] {
+	text-align: center;
+}
+
+.zx-table :is([data-part='head'], [data-part='cell'])[data-align='end'] {
+	text-align: end;
+}
+
+/* 行高亮就是焦点标记,行和行里的控件都不画环;没有序号的行保留焦点环。 */
+.zx-table [data-part='row'][data-index]:focus-visible,
+.zx-table [data-part='row'][data-index] :focus-visible {
+	outline: none;
+}
+
+/* ── 分隔线 ── */
+/* 选中行和它的上一行(含表头行)去掉底边,连续选中看起来是一整块。 */
+.zx-table [data-part='row']:is([data-selected], [data-before-selected]) > * {
+	border-bottom-color: transparent;
+}
+
+/* 高亮盖到的线当帧隐藏,离开后淡回。 */
+.zx-table [data-part='row'][data-rule-hidden] > * {
+	border-bottom-color: transparent;
+	transition-property: color;
+}
+
+.zx-table[data-rules-instant] :is([data-part='head'], [data-part='cell']) {
+	transition-property: color;
+}
+
+/* ── 表头高亮 ── */
+/* 底色画在子节点上:填充本身的过渡归原语,颜色过渡另给一层。 */
+.zx-table-heads > .zx-table-head-fill {
+	background-color: transparent;
+}
+
+.zx-table-head-tint {
+	position: absolute;
+	inset: 0;
+	/* 停在表头底线上方。 */
+	clip-path: inset(0 0 1px 0 round var(--zx-radius-item));
+	background-color: var(--zx-hover);
+	transition: background-color var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-table-heads:is([data-pressed], [data-open]) .zx-table-head-tint {
+	background-color: var(--zx-active);
+}
+
+.zx-table[data-head-hidden] > .zx-table-heads > .zx-highlight {
+	visibility: hidden;
+}
+
+/* ── 空状态 ── */
+.zx-table [data-part='empty'] {
+	padding: 0;
+	border-bottom: 1px solid color-mix(in oklab, var(--zx-neutral) 40%, transparent);
+	vertical-align: middle;
+}
+
+/* 按行数占位写在内容盒上:Brayer 的单元格给了 `height` 就不再随内容长高。 */
+.zx-table [data-part='empty-content'] {
+	box-sizing: border-box;
+	min-height: calc(var(--zx-table-empty-rows, 3) * (var(--zx-lh-body) + 2 * var(--zx-table-cell-py) + 1px));
+	position: sticky;
+	left: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	padding: 16px 12px;
+	text-align: center;
+}
+
+.zx-table [data-part='empty-title'] {
+	margin: 0;
+	color: var(--zx-foreground);
+	font-weight: var(--zx-fw-semibold);
+	font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+}
+
+.zx-table [data-part='empty-description'] {
+	margin: 0;
+	color: var(--zx-muted-foreground);
+}
+
+.zx-table [data-part='empty-action'] {
+	margin-top: 8px;
+}

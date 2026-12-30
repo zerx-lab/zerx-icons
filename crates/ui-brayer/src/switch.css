@@ -1,0 +1,142 @@
+/* 手感记录见 components/switch/craft.md。 */
+
+:root,
+[data-zx-size='default'] {
+	--zx-switch-width: 34px;
+	--zx-switch-height: 20px;
+	--zx-switch-pad: 8px;
+	--zx-switch-press: 4px;
+}
+
+[data-zx-size='compact'] {
+	--zx-switch-width: 28px;
+	--zx-switch-height: 16px;
+	--zx-switch-pad: 4px;
+	--zx-switch-press: 3px;
+}
+
+:root,
+[data-zx-radius='rounded'],
+[data-zx-radius='pill'] {
+	--zx-switch-radius: 9999px;
+}
+
+[data-zx-radius='sharp'] {
+	--zx-switch-radius: 0px;
+}
+
+.zx-switch {
+	/* 滑块相对静止时加宽与压扁多少。 */
+	--zx-switch-grow: 0px;
+	--zx-switch-squash: 0px;
+
+	display: inline-flex;
+	align-items: center;
+	gap: var(--zx-gap);
+	box-sizing: border-box;
+	max-width: 100%;
+	padding: var(--zx-switch-pad) var(--zx-pad-control);
+	outline: none;
+	font-family: var(--zx-font-sans);
+	font-size: var(--zx-fs-body);
+	line-height: var(--zx-lh-body);
+	text-align: start;
+	cursor: pointer;
+	user-select: none;
+	/* 否则横向拖动被当作滚动,手势被取消。 */
+	touch-action: none;
+}
+
+.zx-switch[data-hovered] {
+	--zx-switch-grow: 2px;
+}
+
+/* 按压优先于悬停。 */
+.zx-switch[data-pressed] {
+	--zx-switch-grow: var(--zx-switch-press);
+	--zx-switch-squash: var(--zx-switch-press);
+}
+
+.zx-switch:disabled {
+	opacity: 0.5;
+	pointer-events: none;
+}
+
+.zx-switch > [data-part='track'] {
+	position: relative;
+	flex-shrink: 0;
+	width: var(--zx-switch-width);
+	height: var(--zx-switch-height);
+	border-radius: var(--zx-switch-radius);
+	background-color: var(--zx-neutral);
+	transition: background-color var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-switch[data-hovered] > [data-part='track'] {
+	background-color: color-mix(in oklab, var(--zx-neutral), rgb(var(--zx-overlay)) 10%);
+}
+
+.zx-switch[data-state='checked'] > [data-part='track'] {
+	background-color: var(--zx-accent);
+}
+
+.zx-switch[data-state='checked'][data-hovered] > [data-part='track'] {
+	background-color: color-mix(in oklab, var(--zx-accent), black 8%);
+}
+
+.zx-switch:focus-visible > [data-part='track'] {
+	box-shadow:
+		0 0 0 2px var(--zx-background),
+		0 0 0 3px var(--zx-focus-ring);
+}
+
+/* 开启时多出来的宽度向左长,滑块外沿始终离轨道末端 2px。 */
+.zx-switch [part='thumb'] {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: calc(var(--zx-switch-height) - 4px + var(--zx-switch-grow));
+	height: calc(var(--zx-switch-height) - 4px - var(--zx-switch-squash));
+	translate: 2px calc(2px + var(--zx-switch-squash) / 2);
+	border-radius: var(--zx-switch-radius);
+	background-color: #fff;
+	box-shadow:
+		0 1px 3px 0 rgb(0 0 0 / 0.1),
+		0 1px 2px -1px rgb(0 0 0 / 0.1);
+	pointer-events: none;
+	transition:
+		translate var(--zx-enter-moderate) var(--zx-ease-moderate),
+		width var(--zx-enter-moderate) var(--zx-ease-moderate),
+		height var(--zx-enter-moderate) var(--zx-ease-moderate);
+}
+
+/* 拖动中横向位置 1:1 跟手。 */
+.zx-switch[data-dragging] [part='thumb'] {
+	transition:
+		width var(--zx-enter-moderate) var(--zx-ease-moderate),
+		height var(--zx-enter-moderate) var(--zx-ease-moderate);
+}
+
+/* RTL 整体镜像:关在右端、开在左端。 */
+.zx-switch[data-state='checked'] [part='thumb'],
+[dir='rtl'] .zx-switch[data-state='unchecked'] [part='thumb'] {
+	translate:
+		calc(var(--zx-switch-width) - var(--zx-switch-height) + 2px - var(--zx-switch-grow))
+		calc(2px + var(--zx-switch-squash) / 2);
+}
+
+[dir='rtl'] .zx-switch[data-state='checked'] [part='thumb'] {
+	translate: 2px calc(2px + var(--zx-switch-squash) / 2);
+}
+
+.zx-switch > [data-part='label'] {
+	min-width: 0;
+	overflow-wrap: anywhere;
+	color: var(--zx-muted-foreground);
+	text-box: trim-both cap alphabetic;
+	transition: color var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-switch[data-state='checked'] > [data-part='label'] {
+	color: var(--zx-foreground);
+}

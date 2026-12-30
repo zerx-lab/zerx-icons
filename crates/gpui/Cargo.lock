@@ -4810,6 +4810,7 @@ dependencies = [
  "image",
  "log",
  "pollster 0.4.0",
+ "web-time",
  "wgpu",
 ]
 

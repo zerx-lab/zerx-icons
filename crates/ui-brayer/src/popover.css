@@ -1,0 +1,46 @@
+/* DatePicker 与 ColorPickerPopover 共用的弹层外壳;背景与阴影来自 theme 的弹层层级。 */
+
+.zx-popover-shield {
+	position: fixed;
+	left: 0;
+	top: 0;
+	width: 100vw;
+	height: 100vh;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	pointer-events: none;
+}
+
+.zx-popover-cover {
+	position: absolute;
+	pointer-events: auto;
+}
+
+/* 转发滚轮时让命中测试穿过去。 */
+.zx-popover-shield.zx-menu-shield-pass > .zx-popover-cover {
+	pointer-events: none;
+}
+
+.zx-popover {
+	position: fixed;
+	box-sizing: border-box;
+	width: max-content;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	outline: none;
+	/* 窗口放不下时高度被收住,内容在面板里滚动。 */
+	overflow: hidden auto;
+	overscroll-behavior: contain;
+	scrollbar-width: thin;
+	border-radius: min(var(--zx-radius-container), 12px);
+	color: var(--zx-foreground);
+	font-family: var(--zx-font-sans);
+	text-align: start;
+}
+
+[data-zx-radius='sharp'] .zx-popover {
+	border-radius: 1px;
+}

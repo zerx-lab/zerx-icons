@@ -1,0 +1,142 @@
+/* 手感记录见 components/chat-message/craft.md。 */
+
+:root,
+[data-zx-size='default'] {
+	--zx-chat-message-pad-inline: 14px;
+	--zx-chat-message-pad-block: 8px;
+}
+
+[data-zx-size='compact'] {
+	--zx-chat-message-pad-inline: 12px;
+	--zx-chat-message-pad-block: 6px;
+}
+
+.zx-chat-message {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	width: max-content;
+	max-width: 80%;
+	min-width: 0;
+
+	&[data-from='user'] {
+		align-self: flex-end;
+		align-items: flex-end;
+		margin-inline-start: auto;
+		transform-origin: bottom right;
+	}
+
+	&[data-from='assistant'] {
+		align-self: flex-start;
+		align-items: flex-start;
+		margin-inline-end: auto;
+		transform-origin: bottom left;
+	}
+
+	> [data-part='attachments'] {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+
+		> .zx-file-thumbnail {
+			--zx-thumb-radius: var(--zx-radius-item);
+		}
+	}
+
+	&[data-from='user'] > [data-part='attachments'] {
+		justify-content: flex-end;
+	}
+
+	> [data-part='body'] {
+		max-width: 100%;
+		box-sizing: border-box;
+		padding-block: var(--zx-chat-message-pad-block);
+		color: var(--zx-foreground);
+		font-size: var(--zx-fs-subtitle);
+		line-height: var(--zx-lh-subtitle);
+		font-weight: var(--zx-fw-normal);
+		font-variation-settings: 'opsz' var(--zx-opsz-normal);
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+
+	&[data-from='user'] > [data-part='body'] {
+		padding-inline: var(--zx-chat-message-pad-inline);
+		border-radius: var(--zx-radius-item);
+		background: color-mix(in srgb, var(--zx-tint) 55%, transparent);
+		text-wrap: pretty;
+	}
+
+	> [data-part='meta'] {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding-inline: 4px;
+		color: var(--zx-muted-foreground);
+		font-size: var(--zx-fs-caption);
+		line-height: var(--zx-lh-caption);
+		user-select: none;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity var(--zx-enter-moderate) var(--zx-ease-moderate);
+
+		> [data-part='time'] {
+			font-variant-numeric: tabular-nums;
+		}
+
+		> [data-part='actions'] {
+			display: flex;
+			gap: 2px;
+
+			> .zx-button {
+				--zx-icon: 13px;
+
+				width: 24px;
+				height: 24px;
+				padding: 0;
+			}
+		}
+	}
+
+	&:hover > [data-part='meta'],
+	&:focus-within > [data-part='meta'],
+	&[data-touch] > [data-part='meta'] {
+		opacity: 1;
+		pointer-events: auto;
+	}
+
+	/* 进场:气泡从输入框一侧长出来。位移用 transform,translate 留给补位。 */
+	&[data-enter] {
+		transition:
+			opacity var(--zx-enter-moderate) var(--zx-ease-moderate),
+			transform var(--zx-enter-moderate) var(--zx-ease-moderate);
+	}
+
+	/* 气泡接手排队卡片:整条消息不再进场。 */
+	&[data-morph] {
+		transition-property: none;
+	}
+}
+
+[dir='rtl'] .zx-chat-message[data-from='user'] {
+	transform-origin: bottom left;
+}
+
+[dir='rtl'] .zx-chat-message[data-from='assistant'] {
+	transform-origin: bottom right;
+}
+
+@starting-style {
+	.zx-chat-message[data-enter] {
+		opacity: 0;
+		transform: translateY(8px) scale(0.96);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	@starting-style {
+		.zx-chat-message[data-enter] {
+			transform: none;
+		}
+	}
+}

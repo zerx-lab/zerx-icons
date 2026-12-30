@@ -1,0 +1,311 @@
+/* 依赖 base.css。手感记录见 components/autocomplete/craft.md。弹层与行的样式在 menu.css。 */
+@import "./menu.css";
+@import "./kbd.css";
+
+:root,
+[data-zx-size="default"] {
+  --zx-autocomplete-min: 160px;
+  --zx-autocomplete-line: 24px;
+  --zx-autocomplete-hint: 16px;
+  --zx-autocomplete-hint-icon: 13px;
+  --zx-autocomplete-button: 24px;
+  --zx-autocomplete-hit: -6px;
+  --zx-autocomplete-enter: 13px;
+  --zx-autocomplete-status-pad: 4px 14px 10px;
+}
+
+[data-zx-size="compact"] {
+  --zx-autocomplete-min: 128px;
+  --zx-autocomplete-line: 20px;
+  --zx-autocomplete-hint: 14px;
+  --zx-autocomplete-hint-icon: 12px;
+  --zx-autocomplete-button: 20px;
+  --zx-autocomplete-hit: -4px;
+  --zx-autocomplete-enter: 12px;
+  --zx-autocomplete-status-pad: 4px 12px 8px;
+}
+
+/* ── 字段 ── */
+.zx-autocomplete {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: var(--zx-autocomplete-min);
+  max-inline-size: 100%;
+  font-family: var(--zx-font-sans);
+  text-align: start;
+}
+.zx-autocomplete [data-part="control"] {
+  display: flex;
+  align-items: center;
+  gap: var(--zx-gap);
+  block-size: var(--zx-control);
+  padding-inline: var(--zx-pad-control);
+  border: 1px solid var(--zx-border);
+  border-radius: var(--zx-radius-control);
+  color: var(--zx-foreground);
+  cursor: text;
+  transition-property: background-color, border-color;
+  transition-duration: var(--zx-time-color);
+  transition-timing-function: var(--zx-curve-color);
+}
+@media (hover: hover) {
+  .zx-autocomplete [data-part="control"]:hover {
+    background: var(--zx-hover);
+  }
+}
+.zx-autocomplete[data-invalid] [data-part="control"] {
+  border-color: color-mix(in oklab, var(--zx-destructive) 50%, transparent);
+}
+/* 聚焦时换成中性色,方便安静地改。 */
+.zx-autocomplete [data-part="control"][data-part]:focus-within {
+  border-color: color-mix(in oklab, var(--zx-foreground) 40%, transparent);
+  background: transparent;
+}
+.zx-autocomplete[data-disabled] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* 图标与转圈叠在一格交叉淡化。 */
+.zx-autocomplete [data-part="leading"] {
+  display: grid;
+  flex-shrink: 0;
+  inline-size: var(--zx-icon);
+  block-size: var(--zx-icon);
+}
+.zx-autocomplete [data-part="leading"] > * {
+  grid-area: 1 / 1;
+  transition: opacity var(--zx-enter-fast) var(--zx-ease-fast);
+}
+.zx-autocomplete :is([data-part="icon"], [data-part="spinner"]) {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: var(--zx-icon);
+  block-size: var(--zx-icon);
+  color: var(--zx-muted-foreground);
+}
+.zx-autocomplete :is([data-part="icon"], [data-part="spinner"]) svg {
+  inline-size: var(--zx-icon);
+  block-size: var(--zx-icon);
+  stroke-width: 1.5;
+}
+.zx-autocomplete [data-part="control"]:focus-within [data-part="icon"] {
+  color: var(--zx-foreground);
+}
+.zx-autocomplete [data-part="control"]:focus-within [data-part="icon"] svg {
+  stroke-width: 2;
+}
+.zx-autocomplete [data-part="leading"] > [data-part="spinner"],
+.zx-autocomplete [data-part="control"][data-spinner] > [data-part="leading"] > [data-part="icon"] {
+  opacity: 0;
+}
+.zx-autocomplete [data-part="control"][data-spinner] > [data-part="leading"] > [data-part="spinner"] {
+  opacity: 1;
+}
+.zx-autocomplete [data-part="control"]:not([data-spinner]) > [data-part="spinner"] {
+  display: none;
+}
+.zx-autocomplete [data-spinner] [data-part="spinner"] svg,
+.zx-autocomplete-popup [data-part="status"] [data-part="spinner"] svg {
+  animation: zx-autocomplete-spin var(--zx-time-loop-spin) linear infinite;
+}
+@keyframes zx-autocomplete-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zx-autocomplete [data-spinner] [data-part="spinner"] svg,
+  .zx-autocomplete-popup [data-part="status"] [data-part="spinner"] svg {
+    animation: none;
+  }
+}
+
+/* ── 输入区与行内补全 ── */
+.zx-autocomplete [data-part="area"] {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+.zx-autocomplete [data-part="area"] input[role="combobox"] {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  inline-size: 100%;
+  block-size: var(--zx-autocomplete-line);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: var(--zx-foreground);
+  font-family: inherit;
+  font-size: var(--zx-fs-body);
+  font-weight: var(--zx-fw-normal);
+  font-variation-settings: "opsz" var(--zx-opsz-normal);
+  line-height: var(--zx-autocomplete-line);
+  /* 整个字段已经变淡。 */
+  opacity: 1;
+}
+.zx-autocomplete [data-part="area"] input[role="combobox"]::placeholder {
+  color: var(--zx-muted-foreground);
+}
+.zx-autocomplete [data-part="ghost"] {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: var(--zx-muted-foreground);
+  font-size: var(--zx-fs-body);
+  font-weight: var(--zx-fw-normal);
+  font-variation-settings: "opsz" var(--zx-opsz-normal);
+  line-height: var(--zx-autocomplete-line);
+  white-space: pre;
+  pointer-events: none;
+}
+.zx-autocomplete [data-part="ghost"][data-overflow] {
+  display: none;
+}
+.zx-autocomplete [data-part="ghost-typed"] {
+  visibility: hidden;
+}
+.zx-autocomplete [data-part="ghost"] > .zx-kbd {
+  flex-shrink: 0;
+  margin-inline-start: 6px;
+  translate: 0 -1px;
+}
+@media (pointer: coarse) {
+  .zx-autocomplete [data-part="area"] input[role="combobox"],
+  .zx-autocomplete [data-part="ghost"] {
+    font-size: var(--zx-touch-field);
+  }
+}
+
+/* ↓ 提示:弹层显示且没有高亮时出现,隐藏时仍占位。 */
+.zx-autocomplete [data-part="hint"] {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: var(--zx-autocomplete-hint);
+  block-size: var(--zx-autocomplete-hint);
+  color: var(--zx-muted-foreground);
+  opacity: 0;
+  transition: opacity var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-autocomplete [data-part="hint"] svg {
+  inline-size: var(--zx-autocomplete-hint-icon);
+  block-size: var(--zx-autocomplete-hint-icon);
+}
+.zx-autocomplete[data-popup-open] [data-part="control"]:not([data-active-row]) > [data-part="hint"] {
+  opacity: 1;
+}
+
+.zx-autocomplete [data-part="clear"] {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: var(--zx-autocomplete-button);
+  block-size: var(--zx-autocomplete-button);
+  border-radius: clamp(1px, calc((var(--zx-radius-item) - 8px) * 999 + 6px), 9999px);
+  color: var(--zx-muted-foreground);
+  cursor: pointer;
+  transition:
+    color var(--zx-time-color) var(--zx-curve-color),
+    background-color var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-autocomplete [data-part="clear"]::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--zx-autocomplete-hit);
+  inset-inline: -2px;
+}
+.zx-autocomplete [data-part="clear"] svg {
+  inline-size: var(--zx-icon);
+  block-size: var(--zx-icon);
+}
+.zx-autocomplete [data-part="clear"][data-empty] {
+  visibility: hidden;
+}
+@media (hover: hover) {
+  .zx-autocomplete [data-part="clear"]:hover {
+    background: var(--zx-hover);
+    color: var(--zx-foreground);
+  }
+}
+.zx-autocomplete [data-part="clear"]:active {
+  background: var(--zx-active);
+}
+
+/* ── 弹层 ── */
+/* 一行可显示的东西都没有时不露出空框。 */
+.zx-autocomplete-popup:not(:has([data-zx-item], [data-part="empty"]:not(:empty), [data-part="status"]:not(:empty))) {
+  visibility: hidden;
+}
+.zx-autocomplete-popup [data-part="options"] {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.zx-autocomplete-popup [data-part="options"]:empty {
+  display: none;
+}
+
+/* 行尾固定槽:只在高亮行露出回车图标,行宽不变。 */
+.zx-autocomplete-popup [data-part="enter"] {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: var(--zx-autocomplete-hint);
+  block-size: var(--zx-autocomplete-hint);
+  color: var(--zx-muted-foreground);
+  opacity: 0;
+  transition: opacity var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-autocomplete-popup [data-part="enter"] svg {
+  inline-size: var(--zx-autocomplete-enter);
+  block-size: var(--zx-autocomplete-enter);
+}
+.zx-autocomplete-popup [data-highlighted] > [data-part="enter"] {
+  opacity: 1;
+}
+
+/* 命中部分靠 opsz 保持宽度。 */
+.zx-autocomplete-popup [data-part="match"] {
+  color: var(--zx-foreground);
+  font-weight: var(--zx-fw-semibold);
+  font-variation-settings: "opsz" var(--zx-opsz-semibold);
+}
+
+.zx-autocomplete-popup [data-part="empty"] {
+  padding: 24px 12px;
+}
+.zx-autocomplete-popup [data-part="empty"]:empty,
+.zx-autocomplete-popup [data-part="status"]:empty {
+  position: absolute;
+  padding: 0;
+}
+.zx-autocomplete-popup [data-part="list"]:has(> [data-part="empty"]:not(:empty)) {
+  padding: 0;
+}
+.zx-autocomplete-popup [data-part="status"] {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  padding: var(--zx-autocomplete-status-pad);
+  color: var(--zx-muted-foreground);
+  font-size: var(--zx-fs-caption);
+  line-height: var(--zx-lh-caption);
+}
+/* 状态行自带内边距,抵掉列表的 4px。 */
+.zx-autocomplete-popup [data-part="status"]:not(:empty) {
+  margin: 0 -4px -4px;
+}
+.zx-autocomplete-popup [data-part="status"] [data-part="spinner"] svg {
+  inline-size: 12px;
+  block-size: 12px;
+}

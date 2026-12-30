@@ -1,0 +1,367 @@
+{
+  "title": "Select",
+  "group": "menu",
+  "description": {
+    "en": "A form field that picks one value from a popup list, with type-to-select.",
+    "zh": "从弹出列表中选一个值的表单字段,支持打字定位。"
+  },
+  "parts": [
+    {
+      "name": "Select",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "description": {
+            "en": "Controlled selected value.",
+            "zh": "受控的选中值。"
+          }
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": {
+            "en": "Initial value when uncontrolled.",
+            "zh": "非受控时的初始值。"
+          }
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": {
+            "en": "Called when the selection changes.",
+            "zh": "选中值变化时调用。"
+          }
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": {
+            "en": "Controlled open state.",
+            "zh": "受控的打开状态。"
+          }
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Initial open state when uncontrolled.",
+            "zh": "非受控时的初始打开状态。"
+          }
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": {
+            "en": "Called as the popup opens and closes.",
+            "zh": "弹层打开或关闭时调用。"
+          }
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Disables the whole control.",
+            "zh": "禁用整个控件。"
+          }
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": {
+            "en": "Field name for form submission.",
+            "zh": "表单提交用的字段名。"
+          }
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Marks the field as required in forms.",
+            "zh": "表单中标记为必填。"
+          }
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"compact\"",
+          "default": "inherited",
+          "description": {
+            "en": "Pins rows and fields to one density step; otherwise inherited from the ancestor setting.",
+            "zh": "固定行与字段的密度档位;不传时继承祖先的设置。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "A SelectTrigger and a SelectContent.",
+            "zh": "一个 SelectTrigger 和一个 SelectContent。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SelectTrigger",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"bordered\" | \"borderless\"",
+          "default": "\"bordered\"",
+          "description": {
+            "en": "Field style.",
+            "zh": "字段样式。"
+          }
+        },
+        {
+          "name": "icon",
+          "type": "node",
+          "description": {
+            "en": "Icon before the value.",
+            "zh": "值前面的图标。"
+          }
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": "\"Select…\"",
+          "description": {
+            "en": "Shown while nothing is selected.",
+            "zh": "未选中时显示。"
+          }
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": {
+            "en": "Error message under the field; also tints the border.",
+            "zh": "字段下方的错误信息,同时给边框着色。"
+          }
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "description": {
+            "en": "Accessible name of the field.",
+            "zh": "字段的可访问名称。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SelectContent",
+      "props": [
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "SelectItem, SelectGroup, SelectSeparator.",
+            "zh": "SelectItem、SelectGroup、SelectSeparator。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SelectItem",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "description": {
+            "en": "Unique value of the option.",
+            "zh": "选项的唯一值。"
+          }
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": {
+            "en": "Text of the row and of the trigger; typeahead matches it.",
+            "zh": "行与 trigger 上显示的文字,typeahead 按它匹配。"
+          }
+        },
+        {
+          "name": "icon",
+          "type": "node",
+          "description": {
+            "en": "Icon before the label.",
+            "zh": "文字前的图标。"
+          }
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Disables this option.",
+            "zh": "禁用该选项。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SelectGroup",
+      "props": [
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "A SelectLabel and its items.",
+            "zh": "一个 SelectLabel 和组内选项。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SelectLabel",
+      "props": [
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Group heading.",
+            "zh": "分组标题。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SelectSeparator",
+      "props": []
+    }
+  ],
+  "demos": [
+    {
+      "id": "basic",
+      "title": {
+        "en": "Basic",
+        "zh": "基本用法"
+      },
+      "description": {
+        "en": "Pick one fruit from a short list.",
+        "zh": "从短列表里选一种水果。"
+      },
+      "height": 280
+    },
+    {
+      "id": "variants",
+      "title": {
+        "en": "Variants",
+        "zh": "样式"
+      },
+      "description": {
+        "en": "Bordered and borderless fields side by side.",
+        "zh": "有边框与无边框两种字段并排。"
+      },
+      "height": 220
+    },
+    {
+      "id": "with-icons",
+      "title": {
+        "en": "With icons",
+        "zh": "带图标"
+      },
+      "description": {
+        "en": "Rows carry icons and the field shows the icon of the pick.",
+        "zh": "行带图标,字段显示所选项的图标。"
+      },
+      "height": 260
+    },
+    {
+      "id": "groups",
+      "title": {
+        "en": "Groups",
+        "zh": "分组"
+      },
+      "description": {
+        "en": "Two labelled groups split by a separator.",
+        "zh": "两个带标题的分组,中间有分隔线。"
+      },
+      "height": 340
+    },
+    {
+      "id": "scrollable",
+      "title": {
+        "en": "Scrollable list",
+        "zh": "长列表"
+      },
+      "description": {
+        "en": "Sixteen time zones scroll inside the popup with faded edges.",
+        "zh": "16 个时区在弹层内滚动,边缘渐隐。"
+      },
+      "height": 420
+    },
+    {
+      "id": "error",
+      "title": {
+        "en": "Error state",
+        "zh": "错误状态"
+      },
+      "description": {
+        "en": "A tinted border and a message until a role is chosen.",
+        "zh": "选定角色之前显示着色边框与错误信息。"
+      },
+      "height": 300
+    },
+    {
+      "id": "disabled",
+      "title": {
+        "en": "Disabled",
+        "zh": "禁用"
+      },
+      "description": {
+        "en": "A disabled field and a list with one disabled option.",
+        "zh": "一个禁用的字段,以及含一个禁用选项的列表。"
+      },
+      "height": 280
+    }
+  ],
+  "playground": [
+    {
+      "prop": "variant",
+      "label": {
+        "en": "Variant",
+        "zh": "样式"
+      },
+      "control": "select",
+      "options": [
+        "bordered",
+        "borderless"
+      ],
+      "default": "bordered"
+    },
+    {
+      "prop": "icon",
+      "label": {
+        "en": "Leading icon",
+        "zh": "前置图标"
+      },
+      "control": "switch",
+      "default": false
+    },
+    {
+      "prop": "error",
+      "label": {
+        "en": "Error",
+        "zh": "错误"
+      },
+      "control": "switch",
+      "default": false
+    },
+    {
+      "prop": "disabled",
+      "label": {
+        "en": "Disabled",
+        "zh": "禁用"
+      },
+      "control": "switch",
+      "default": false
+    }
+  ],
+  "showcase": {
+    "demo": "basic",
+    "span": 1
+  }
+}

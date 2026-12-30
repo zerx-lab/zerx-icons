@@ -1,0 +1,543 @@
+{
+  "title": "Autocomplete",
+  "group": "menu",
+  "description": {
+    "en": "A text field that suggests as you type and finishes the word inline with Tab.",
+    "zh": "边输入边给建议、按 Tab 行内补全的文本框。"
+  },
+  "parts": [
+    {
+      "name": "Autocomplete",
+      "props": [
+        {
+          "name": "items",
+          "type": "(string | AutocompleteItemData)[]",
+          "description": {
+            "en": "Suggestions. A string is both value and label.",
+            "zh": "建议数据。字符串同时作为值和标签。"
+          }
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "description": {
+            "en": "Controlled field text.",
+            "zh": "受控的输入文字。"
+          }
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "default": "\"\"",
+          "description": {
+            "en": "Initial text when uncontrolled.",
+            "zh": "非受控时的初始文字。"
+          }
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": {
+            "en": "Called on every keystroke and when a suggestion is taken.",
+            "zh": "每次输入和采纳建议时调用。"
+          }
+        },
+        {
+          "name": "filter",
+          "type": "((item: AutocompleteItemData, query: string) => boolean) | null",
+          "description": {
+            "en": "Replaces the built-in match and ranking; null shows items as passed, for async search.",
+            "zh": "替换内置的匹配与排序;传 null 原样显示 items(异步搜索)。"
+          }
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "description": {
+            "en": "Most rows to show after ranking.",
+            "zh": "排序后最多显示的行数。"
+          }
+        },
+        {
+          "name": "inlineComplete",
+          "type": "boolean",
+          "default": "true",
+          "description": {
+            "en": "Draws the rest of the best match after the caret; Tab takes it.",
+            "zh": "在光标后画出最佳匹配的剩余部分,按 Tab 采纳。"
+          }
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Results are on their way; the field shows a spinner.",
+            "zh": "结果尚未到达,字段显示转圈。"
+          }
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Disables the field.",
+            "zh": "禁用字段。"
+          }
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": {
+            "en": "Controlled open state.",
+            "zh": "受控的打开状态。"
+          }
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Initial open state when uncontrolled.",
+            "zh": "非受控时的初始打开状态。"
+          }
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": {
+            "en": "Called as the popup opens and closes.",
+            "zh": "弹层打开或关闭时调用。"
+          }
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"compact\"",
+          "default": "inherited",
+          "description": {
+            "en": "Pins rows and fields to one density step; otherwise inherited from the ancestor setting.",
+            "zh": "固定行与字段的密度档位;不传时继承祖先的设置。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "An AutocompleteInput and an AutocompleteContent.",
+            "zh": "一个 AutocompleteInput 和一个 AutocompleteContent。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "AutocompleteItemData",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "description": {
+            "en": "Stable, unique value.",
+            "zh": "稳定唯一的值。"
+          }
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": {
+            "en": "Text shown and filled into the field.",
+            "zh": "显示并填入输入框的文字。"
+          }
+        },
+        {
+          "name": "icon",
+          "type": "node",
+          "description": {
+            "en": "Icon before the label.",
+            "zh": "文字前的图标。"
+          }
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Cannot be picked.",
+            "zh": "不可选。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "AutocompleteInput",
+      "props": [
+        {
+          "name": "icon",
+          "type": "node",
+          "description": {
+            "en": "Icon at the start; it turns into the spinner while loading.",
+            "zh": "开头的图标,加载时换成转圈。"
+          }
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": "\"Search…\"",
+          "description": {
+            "en": "Placeholder text.",
+            "zh": "占位文字。"
+          }
+        },
+        {
+          "name": "error",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Tints the border in the destructive color.",
+            "zh": "边框用 destructive 着色。"
+          }
+        },
+        {
+          "name": "clearable",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Shows a button that empties the field.",
+            "zh": "显示清空按钮。"
+          }
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": {
+            "en": "Field name for form submission.",
+            "zh": "表单提交用的字段名。"
+          }
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "description": {
+            "en": "Accessible name of the input.",
+            "zh": "输入框的可访问名称。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "AutocompleteContent",
+      "props": [
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "AutocompleteList, AutocompleteEmpty, AutocompleteStatus.",
+            "zh": "AutocompleteList、AutocompleteEmpty、AutocompleteStatus。"
+          }
+        },
+        {
+          "name": "side",
+          "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+          "default": "\"bottom\"",
+          "description": {
+            "en": "Preferred side of the anchor. Flips when it does not fit.",
+            "zh": "优先出现在锚点的哪一侧,放不下时翻转。"
+          }
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "default": "\"start\"",
+          "description": {
+            "en": "Alignment along that side.",
+            "zh": "沿该侧的对齐方式。"
+          }
+        },
+        {
+          "name": "sideOffset",
+          "type": "number",
+          "default": "6",
+          "description": {
+            "en": "Gap to the anchor in px.",
+            "zh": "与锚点的间距(px)。"
+          }
+        },
+        {
+          "name": "collisionBoundary",
+          "type": "Element | null",
+          "default": "null",
+          "description": {
+            "en": "Web only. Keeps the popup inside this element instead of the window.",
+            "zh": "仅 Web。把弹层限制在该元素内,而不是整个窗口。"
+          }
+        },
+        {
+          "name": "collisionPadding",
+          "type": "number",
+          "default": "0",
+          "description": {
+            "en": "Minimum distance kept from the boundary in px.",
+            "zh": "与边界保持的最小距离(px)。"
+          }
+        },
+        {
+          "name": "avoidCollisions",
+          "type": "boolean",
+          "default": "true",
+          "description": {
+            "en": "Flip and shift to stay in view; false pins the popup to its side.",
+            "zh": "翻转和平移以保持可见;false 时固定在指定侧。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "AutocompleteList",
+      "props": [
+        {
+          "name": "renderItem",
+          "type": "(item) => node",
+          "description": {
+            "en": "Optional custom row per match. Without it each row shows the item's icon and label.",
+            "zh": "可选的自定义行;不传时每行显示该项的图标和文字。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "AutocompleteItem",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "description": {
+            "en": "Value of the matched item.",
+            "zh": "对应项的值。"
+          }
+        },
+        {
+          "name": "icon",
+          "type": "node",
+          "description": {
+            "en": "Icon before the content.",
+            "zh": "内容前的图标。"
+          }
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Cannot be picked.",
+            "zh": "不可选。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Row content.",
+            "zh": "行内容。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "AutocompleteEmpty",
+      "props": [
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Shown when a non-empty query matches nothing and nothing is loading.",
+            "zh": "查询非空、无匹配且不在加载时显示。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "AutocompleteStatus",
+      "props": [
+        {
+          "name": "loadingLabel",
+          "type": "node",
+          "description": {
+            "en": "Shown with a small spinner while loading.",
+            "zh": "加载时和小转圈一起显示。"
+          }
+        },
+        {
+          "name": "moreLabel",
+          "type": "(hiddenCount: number) => string",
+          "default": "\"N more\"",
+          "description": {
+            "en": "Text for the rows cut by limit.",
+            "zh": "被 limit 截掉的行的提示文字。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Replaces the built-in status text.",
+            "zh": "整体替换内置的状态文字。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "AutocompleteMatch",
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "description": {
+            "en": "The label to draw.",
+            "zh": "要绘制的标签。"
+          }
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "description": {
+            "en": "Its first occurrence is drawn heavier.",
+            "zh": "其首次出现处加粗绘制。"
+          }
+        }
+      ]
+    }
+  ],
+  "demos": [
+    {
+      "id": "basic",
+      "title": {
+        "en": "Basic",
+        "zh": "基本用法"
+      },
+      "description": {
+        "en": "The value is whatever you type; a suggestion only fills the field.",
+        "zh": "值就是输入的文字,建议只负责填入。"
+      },
+      "height": 420
+    },
+    {
+      "id": "inline-completion",
+      "title": {
+        "en": "Inline completion",
+        "zh": "行内补全"
+      },
+      "description": {
+        "en": "Fields with completion on and off: with it on, the rest of the best match trails the caret and Tab takes it.",
+        "zh": "对比开与关:开启时最佳匹配的剩余部分跟在光标后,Tab 采纳。"
+      },
+      "height": 460
+    },
+    {
+      "id": "async-search",
+      "title": {
+        "en": "Async search",
+        "zh": "异步搜索"
+      },
+      "description": {
+        "en": "You filter and pass the results; the last ones stay while the next search runs.",
+        "zh": "自行过滤后传入结果;下一次搜索期间保留上一次结果。"
+      },
+      "height": 420
+    },
+    {
+      "id": "limit",
+      "title": {
+        "en": "Limit",
+        "zh": "条数上限"
+      },
+      "description": {
+        "en": "Five rows at most, with a count of the ones left out.",
+        "zh": "最多五行,并注明还有多少条。"
+      },
+      "height": 360
+    },
+    {
+      "id": "custom-rows",
+      "title": {
+        "en": "Custom rows",
+        "zh": "自定义行"
+      },
+      "description": {
+        "en": "Each row shows the page group at its end and keeps the match drawn heavier.",
+        "zh": "每行末尾显示所属分组,匹配部分仍加粗。"
+      },
+      "height": 420
+    },
+    {
+      "id": "disabled",
+      "title": {
+        "en": "Disabled",
+        "zh": "禁用"
+      },
+      "description": {
+        "en": "A disabled field holding a value.",
+        "zh": "带值的禁用字段。"
+      },
+      "height": 160
+    }
+  ],
+  "playground": [
+    {
+      "prop": "icon",
+      "label": {
+        "en": "Leading icon",
+        "zh": "前置图标"
+      },
+      "control": "switch",
+      "default": true
+    },
+    {
+      "prop": "clearable",
+      "label": {
+        "en": "Clear button",
+        "zh": "清除按钮"
+      },
+      "control": "switch",
+      "default": false
+    },
+    {
+      "prop": "inlineComplete",
+      "label": {
+        "en": "Inline completion",
+        "zh": "行内补全"
+      },
+      "control": "switch",
+      "default": true
+    },
+    {
+      "prop": "loading",
+      "label": {
+        "en": "Loading",
+        "zh": "加载中"
+      },
+      "control": "switch",
+      "default": false
+    },
+    {
+      "prop": "error",
+      "label": {
+        "en": "Error",
+        "zh": "错误"
+      },
+      "control": "switch",
+      "default": false
+    },
+    {
+      "prop": "disabled",
+      "label": {
+        "en": "Disabled",
+        "zh": "禁用"
+      },
+      "control": "switch",
+      "default": false
+    }
+  ],
+  "showcase": {
+    "demo": "basic",
+    "span": 1
+  }
+}

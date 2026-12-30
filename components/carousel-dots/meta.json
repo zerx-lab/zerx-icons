@@ -1,0 +1,36 @@
+{
+  "title": "CarouselDots",
+  "group": "actions",
+  "description": {
+    "en": "Dot indicators for a carousel. The current dot stretches into a pill that can fill as autoplay runs.",
+    "zh": "轮播的圆点指示器。当前点拉长成胶囊,自动播放时随进度填充。"
+  },
+  "parts": [
+    {
+      "name": "CarouselDots",
+      "props": [
+        { "name": "count", "type": "number", "description": { "en": "Number of dots.", "zh": "圆点数量。" } },
+        { "name": "value", "type": "number", "description": { "en": "Index of the current dot.", "zh": "当前圆点的下标。" } },
+        { "name": "defaultValue", "type": "number", "default": "0", "description": { "en": "Initial index when uncontrolled.", "zh": "非受控时的初始下标。" } },
+        { "name": "onValueChange", "type": "(index: number) => void", "description": { "en": "Called with a clicked index, and with the next one when autoplay finishes a slide.", "zh": "点击时传该下标;自动播放完一页时传下一页下标。" } },
+        { "name": "autoplay", "type": "boolean | { duration?: number; paused?: boolean; loop?: boolean }", "default": "false", "description": { "en": "Fills the pill over duration (3000ms), then advances. paused holds the fill; loop (true) wraps to the first slide.", "zh": "胶囊在 duration(3000ms)内填满后翻页。paused 暂停填充;loop(默认 true)播完回到第一页。" } },
+        { "name": "progress", "type": "number", "description": { "en": "Fill from 0 to 1 driven by you; overrides autoplay.", "zh": "由外部控制的 0 到 1 填充进度,优先于 autoplay。" } },
+        { "name": "getLabel", "type": "(index: number) => string", "default": "'Go to slide N'", "description": { "en": "Accessible name of each dot.", "zh": "每个圆点的可访问名称。" } }
+      ]
+    }
+  ],
+  "demos": [
+    { "id": "static", "title": { "en": "Static", "zh": "静态" }, "description": { "en": "Click a dot to change slides; the hover highlight shows the click area.", "zh": "点击圆点换页,悬停高亮显示点击区域。" }, "height": 260 },
+    { "id": "autoplay", "title": { "en": "Autoplay", "zh": "自动播放" }, "description": { "en": "The pill fills, then the next slide arrives; hovering the slide pauses. Off under reduced motion.", "zh": "胶囊填满后翻到下一页,指针停在幻灯片上时暂停。开启减少动态效果时不自动播放。" }, "height": 260 }
+  ],
+  "playground": [
+    { "prop": "count", "label": { "en": "Dots", "zh": "数量" }, "control": "number", "default": 4 },
+    { "prop": "autoplay", "label": { "en": "Autoplay", "zh": "自动播放" }, "control": "switch", "default": false },
+    { "prop": "duration", "label": { "en": "Duration (ms)", "zh": "时长(毫秒)" }, "control": "number", "default": 3000 },
+    { "prop": "paused", "label": { "en": "Paused", "zh": "暂停" }, "control": "switch", "default": false },
+    { "prop": "loop", "label": { "en": "Loop", "zh": "循环" }, "control": "switch", "default": true },
+    { "prop": "manualProgress", "label": { "en": "Manual progress", "zh": "手动进度" }, "control": "switch", "default": false },
+    { "prop": "progress", "label": { "en": "Progress (0-1)", "zh": "进度(0-1)" }, "control": "number", "default": 0.5 }
+  ],
+  "showcase": { "demo": "autoplay", "span": 1 }
+}

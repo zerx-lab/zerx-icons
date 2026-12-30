@@ -1,0 +1,38 @@
+{
+  "title": "Checkbox",
+  "group": "selection",
+  "description": {
+    "en": "A single checkbox: a hairline square that darkens on hover and a check that draws itself.",
+    "zh": "单个复选框:细线方框在悬停时加深,勾选时对勾一笔画出。"
+  },
+  "parts": [
+    {
+      "name": "Checkbox",
+      "props": [
+        { "name": "checked", "type": "boolean", "description": { "en": "Controlled state. Pair it with onCheckedChange.", "zh": "受控的选中状态,与 onCheckedChange 配合使用。" } },
+        { "name": "defaultChecked", "type": "boolean", "default": "false", "description": { "en": "Initial state when uncontrolled. A box checked at mount does not animate.", "zh": "非受控时的初始状态。挂载时已选中的不播动画。" } },
+        { "name": "indeterminate", "type": "boolean", "default": "false", "description": { "en": "Shows a dash instead of the check, for a partly selected set. Clicking it reports true.", "zh": "用横线代替对勾,表示只选中了一部分。点击时回调 true。" } },
+        { "name": "onCheckedChange", "type": "(checked: boolean) => void", "description": { "en": "Called on every toggle by click, Space or the linked label.", "zh": "点击、Space 或点击关联 label 切换时调用。" } },
+        { "name": "disabled", "type": "boolean", "default": "false", "description": { "en": "Dims the box and stops it from being focused or clicked.", "zh": "变淡,且不能聚焦和点击。" } },
+        { "name": "invalid", "type": "boolean", "default": "false", "description": { "en": "Tints the unchecked border red and sets aria-invalid.", "zh": "未选中时边框变红,并写入 aria-invalid。" } },
+        { "name": "size", "type": "\"default\" | \"compact\"", "description": { "en": "16px or 14px box. Without it, follows the surrounding size setting.", "zh": "方框 16px 或 14px。不传时跟随外层尺寸设置。" } },
+        { "name": "id", "type": "string", "description": { "en": "Lets a label name and toggle the box.", "zh": "供 label 关联,作为名称并可点击切换。" } },
+        { "name": "name", "type": "string", "description": { "en": "Field name for native form submission.", "zh": "原生表单提交时的字段名。" } },
+        { "name": "value", "type": "string", "default": "\"on\"", "description": { "en": "Value submitted with the form when checked.", "zh": "选中时随表单提交的值。" } },
+        { "name": "required", "type": "boolean", "default": "false", "description": { "en": "Requires the box to be checked before the form submits.", "zh": "要求勾选后表单才能提交。" } },
+        { "name": "ariaLabel", "type": "string", "description": { "en": "Accessible name when there is no visible label.", "zh": "没有可见 label 时的无障碍名称。" } }
+      ]
+    }
+  ],
+  "demos": [
+    { "id": "basic", "title": { "en": "Basic", "zh": "基本用法" }, "description": { "en": "A box beside its label; clicking either one toggles it.", "zh": "方框配文字,点哪一个都能切换。" }, "height": 160 },
+    { "id": "with-description", "title": { "en": "With a description", "zh": "带说明" }, "description": { "en": "A title with a line of help text; the box aligns to the first line.", "zh": "标题下带一行说明,方框对齐首行。" }, "height": 180 },
+    { "id": "invalid-and-disabled", "title": { "en": "Invalid and disabled", "zh": "校验失败与禁用" }, "description": { "en": "A required box with its error message, and a checked box that cannot be changed.", "zh": "带错误提示的必选项,以及不可更改的已选项。" }, "height": 220 }
+  ],
+  "playground": [
+    { "prop": "indeterminate", "label": { "en": "Indeterminate", "zh": "半选" }, "control": "switch", "default": false },
+    { "prop": "disabled", "label": { "en": "Disabled", "zh": "禁用" }, "control": "switch", "default": false },
+    { "prop": "invalid", "label": { "en": "Invalid", "zh": "校验失败" }, "control": "switch", "default": false }
+  ],
+  "showcase": { "demo": "with-description", "span": 1 }
+}

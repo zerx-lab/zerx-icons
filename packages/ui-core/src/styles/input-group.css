@@ -1,0 +1,162 @@
+/* 依赖 base.css。手感记录见 components/input-group/craft.md。 */
+
+:where(.zx-input-group) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 288px;
+  max-width: 100%;
+  font-weight: var(--zx-fw-normal);
+  font-variation-settings: "opsz" var(--zx-opsz-normal);
+}
+
+.zx-input-group [data-part="input-field"] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  cursor: text;
+}
+
+.zx-input-group [data-part="input-field"][data-disabled] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ── 标签 ── */
+.zx-input-group [data-part="input-field-label"] {
+  display: inline-grid;
+  align-self: flex-start;
+  max-width: 100%;
+  color: var(--zx-muted-foreground);
+  font-size: var(--zx-fs-body);
+  line-height: var(--zx-lh-body);
+  cursor: text;
+}
+
+.zx-input-group [data-part="input-field-label"] > span {
+  grid-area: 1 / 1;
+}
+
+.zx-input-group [data-part="input-field-label-sizer"] {
+  visibility: hidden;
+  font-weight: var(--zx-fw-semibold);
+  font-variation-settings: "opsz" var(--zx-opsz-semibold);
+}
+
+.zx-input-group [data-invalid] > [data-part="input-field-label"] {
+  color: var(--zx-destructive);
+}
+
+.zx-input-group [data-part="input-field-label"][data-hidden] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── 框:线是内环,不占布局 ── */
+.zx-input-group [data-part="input-field-control"] {
+  display: flex;
+  align-items: center;
+  gap: var(--zx-gap);
+  height: var(--zx-control);
+  padding-inline: var(--zx-pad-control);
+  border-radius: var(--zx-radius-control);
+  box-shadow: inset 0 0 0 1px var(--zx-border);
+  font-size: var(--zx-fs-body);
+  line-height: var(--zx-lh-body);
+  transition:
+    color var(--zx-time-color) var(--zx-curve-color),
+    background-color var(--zx-time-color) var(--zx-curve-color),
+    border-radius var(--zx-time-color) var(--zx-curve-color),
+    box-shadow var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-input-group [data-part="input-field-icon"] {
+  flex: none;
+  display: grid;
+  width: var(--zx-icon);
+  height: var(--zx-icon);
+  color: var(--zx-muted-foreground);
+  transition: color var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-input-group [data-part="input-field-icon"] svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 1.5;
+  transition: stroke-width var(--zx-time-color) var(--zx-curve-color);
+}
+
+/* 字号写在框上:触屏的 16px 由 base.css 加在 input 上。 */
+.zx-input-group [data-part="input-field-input"] {
+  flex: 1;
+  align-self: stretch;
+  width: 100%;
+  min-width: 0;
+  color: var(--zx-foreground);
+  outline: none;
+}
+
+.zx-input-group [data-part="input-field-input"]::placeholder {
+  color: var(--zx-muted-foreground);
+  opacity: 1;
+}
+
+.zx-input-group [data-part="input-field-input"]::selection {
+  background: light-dark(
+    color-mix(in oklab, var(--zx-accent) 25%, transparent),
+    color-mix(in oklab, var(--zx-accent) 40%, transparent)
+  );
+}
+
+/* ── 状态:顺序决定优先级,悬停 < error < 聚焦 ── */
+@media (hover: hover) {
+  .zx-input-group [data-part="input-field"]:hover > [data-part="input-field-control"] {
+    background-color: var(--zx-hover);
+  }
+  .zx-input-group [data-part="input-field"]:hover [data-part="input-field-icon"] {
+    color: var(--zx-foreground);
+  }
+  .zx-input-group [data-part="input-field"]:hover [data-part="input-field-icon"] svg {
+    stroke-width: 2;
+  }
+}
+
+.zx-input-group [data-part="input-field"][data-invalid] > [data-part="input-field-control"] {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--zx-destructive) 50%, transparent);
+}
+
+.zx-input-group [data-part="input-field"] > [data-part="input-field-control"]:has(> input:focus) {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--zx-foreground) 40%, transparent);
+  background-color: transparent;
+}
+
+.zx-input-group [data-part="input-field-control"]:has(> input:focus) > [data-part="input-field-icon"] {
+  color: var(--zx-foreground);
+}
+
+.zx-input-group [data-part="input-field-control"]:has(> input:focus) > [data-part="input-field-icon"] svg {
+  stroke-width: 2;
+}
+
+/* ── 错误 ── */
+.zx-input-group [data-part="input-field-error"] {
+  display: flex;
+  align-items: center;
+  gap: var(--zx-gap);
+  color: var(--zx-destructive);
+  font-size: var(--zx-fs-caption);
+  line-height: var(--zx-lh-caption);
+}
+
+.zx-input-group [data-part="input-field-error"] > svg {
+  flex: none;
+  width: calc(var(--zx-icon) - 2px);
+  height: calc(var(--zx-icon) - 2px);
+}

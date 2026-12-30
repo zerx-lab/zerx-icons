@@ -1,0 +1,37 @@
+{
+  "title": "RadioGroup",
+  "group": "selection",
+  "description": {
+    "en": "A list of options where the selected background glides from the old choice to the new one.",
+    "zh": "单选列表,选中底色从旧选项滑到新选项。"
+  },
+  "parts": [
+    {
+      "name": "RadioGroup",
+      "props": [
+        { "name": "value", "type": "string", "description": { "en": "Controlled value of the selected item.", "zh": "受控的选中项 value。" } },
+        { "name": "defaultValue", "type": "string", "description": { "en": "Initially selected value when uncontrolled. Without it nothing is selected.", "zh": "非受控时的初始选中值,不传则无选中项。" } },
+        { "name": "onValueChange", "type": "(value: string) => void", "description": { "en": "Called when the selection changes by click or keyboard.", "zh": "点击或键盘改变选中项时调用。" } },
+        { "name": "size", "type": "\"default\" | \"compact\"", "description": { "en": "36px or 28px rows. Without it, follows the surrounding size setting.", "zh": "行高 36px 或 28px。不传时跟随外层尺寸设置。" } },
+        { "name": "name", "type": "string", "description": { "en": "Field name for native form submission.", "zh": "原生表单提交时的字段名。" } },
+        { "name": "required", "type": "boolean", "default": "false", "description": { "en": "Requires a choice before the form submits.", "zh": "要求选中一项后表单才能提交。" } },
+        { "name": "ariaLabel", "type": "string", "description": { "en": "Accessible name of the group.", "zh": "这组选项的无障碍名称。" } },
+        { "name": "children", "type": "node", "description": { "en": "RadioItem rows.", "zh": "RadioItem 行。" } }
+      ]
+    },
+    {
+      "name": "RadioItem",
+      "props": [
+        { "name": "value", "type": "string", "description": { "en": "Value this row selects. Must be unique in the group.", "zh": "选中该行时的值,组内唯一。" } },
+        { "name": "label", "type": "string", "description": { "en": "Row text, also the accessible name.", "zh": "行文字,同时是无障碍名称。" } }
+      ]
+    }
+  ],
+  "demos": [
+    { "id": "basic", "title": { "en": "Basic", "zh": "基本用法" }, "description": { "en": "Pick how often the digest arrives, with the pointer or the arrow keys.", "zh": "用指针或方向键选择摘要的发送频率。" }, "height": 200 }
+  ],
+  "playground": [
+    { "prop": "size", "label": { "en": "Size", "zh": "尺寸" }, "control": "select", "options": ["default", "compact"], "default": "default" }
+  ],
+  "showcase": { "demo": "basic", "span": 1 }
+}

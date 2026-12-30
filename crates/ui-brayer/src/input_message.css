@@ -1,0 +1,523 @@
+/* 手感记录见 components/input-message/craft.md。 */
+
+:root,
+[data-zx-size='default'] {
+	--zx-composer-gap: 8px;
+	--zx-composer-pad: 8px;
+	--zx-composer-row: 32px;
+	--zx-composer-row-pad: 10px;
+	--zx-composer-row-gap: 8px;
+	--zx-composer-send: 28px;
+	--zx-composer-arrow: 19px;
+}
+
+[data-zx-size='compact'] {
+	--zx-composer-gap: 6px;
+	--zx-composer-pad: 6px;
+	--zx-composer-row: 28px;
+	--zx-composer-row-pad: 8px;
+	--zx-composer-row-gap: 6px;
+	--zx-composer-send: 24px;
+	--zx-composer-arrow: 15px;
+}
+
+/* 外圈 1px 只换颜色:悬停 < 焦点 < 拖入文件,靠源码顺序(特异性相同)。 */
+.zx-input-message {
+	--zx-composer-lift: 0 1px 1px -0.5px light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.18));
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 8px;
+	border-radius: var(--zx-radius-container);
+	background: var(--zx-surface-2);
+	box-shadow: var(--zx-shadow-2);
+	transition: box-shadow var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-input-message:where([data-click-to-focus]) {
+	cursor: text;
+}
+
+.zx-input-message:where([data-click-to-focus]:hover) {
+	box-shadow: 0 0 0 1px var(--zx-border), var(--zx-composer-lift);
+}
+
+.zx-input-message:where(:has(> [data-part='field'] > [data-part='textarea']:focus-visible)) {
+	box-shadow: 0 0 0 1px color-mix(in srgb, var(--zx-foreground) 20%, transparent), var(--zx-composer-lift);
+}
+
+.zx-input-message:where([data-drag-files]) {
+	box-shadow: 0 0 0 1px var(--zx-accent), var(--zx-composer-lift);
+}
+
+.zx-input-message[data-disabled] {
+	opacity: 0.5;
+	pointer-events: none;
+}
+
+/* 折叠区域是网格,`display` 会盖过 `hidden`。 */
+.zx-input-message > [hidden] {
+	display: none;
+}
+
+/* 建议区只收高度;附件与队列区的裁切常开,高度补间时内容不外露。 */
+.zx-input-message > .zx-collapse {
+	flex: none;
+	overflow: hidden;
+}
+
+.zx-input-message [data-part='sr'] {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* ── 文本框与幽灵层 ── */
+.zx-input-message > [data-part='field'] {
+	position: relative;
+}
+
+.zx-input-message [data-part='textarea'],
+.zx-input-message [data-part='ghost'] {
+	box-sizing: border-box;
+	padding: var(--zx-composer-pad);
+	font-size: var(--zx-fs-subtitle);
+	line-height: var(--zx-lh-subtitle);
+	font-weight: var(--zx-fw-normal);
+}
+
+/* 高度随内容,下限含上下内边距,上限只按行数(与参照一致)。 */
+.zx-input-message [data-part='textarea'] {
+	display: block;
+	width: 100%;
+	height: auto;
+	min-height: calc(var(--zx-composer-min-rows) * var(--zx-lh-subtitle) + 2 * var(--zx-composer-pad));
+	max-height: calc(var(--zx-composer-max-rows) * var(--zx-lh-subtitle));
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	color: var(--zx-foreground);
+	outline: none;
+	resize: none;
+	overflow-y: auto;
+	field-sizing: content;
+}
+
+.zx-input-message [data-part='textarea']::placeholder {
+	color: var(--zx-muted-foreground);
+}
+
+.zx-input-message [data-part='ghost'] {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	color: var(--zx-muted-foreground);
+	pointer-events: none;
+}
+
+.zx-input-message [data-part='ghost-line'] {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+	height: var(--zx-lh-subtitle);
+}
+
+.zx-input-message [data-part='ghost-text'] {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zx-input-message [data-part='ghost-key'] {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 4px;
+	border-radius: 2px;
+	background: color-mix(in srgb, var(--zx-foreground) 8%, transparent);
+	font-family: var(--zx-font-mono);
+	font-size: 11px;
+	translate: 0 -1px;
+}
+
+/* ── 操作行 ── */
+.zx-input-message > [data-part='footer'] {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--zx-composer-gap);
+}
+
+.zx-input-message [data-part='left'] {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+}
+
+.zx-input-message [data-part='right'] {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: 6px;
+}
+
+/* 紧凑档把插槽里的按钮一并压到 24。 */
+[data-zx-size='compact'] .zx-input-message [data-part='footer'] .zx-button,
+.zx-input-message[data-zx-size='compact'] [data-part='footer'] .zx-button {
+	height: 24px;
+	font-size: var(--zx-fs-caption);
+	line-height: var(--zx-lh-caption);
+}
+
+[data-zx-size='compact'] .zx-input-message [data-part='footer'] .zx-button[data-icon-only],
+.zx-input-message[data-zx-size='compact'] [data-part='footer'] .zx-button[data-icon-only] {
+	width: 24px;
+}
+
+.zx-input-message [data-part='send'] {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: var(--zx-composer-send);
+	height: var(--zx-composer-send);
+	padding: 0;
+	border: 0;
+	border-radius: var(--zx-radius-control);
+	background: var(--zx-foreground);
+	color: var(--zx-background);
+	cursor: pointer;
+	transition: background-color var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-input-message [data-part='send']:hover:not([disabled]) {
+	background: var(--zx-primary-hover);
+}
+
+.zx-input-message [data-part='send'][data-pressed] {
+	background: var(--zx-primary-active);
+}
+
+.zx-input-message [data-part='send'][disabled] {
+	opacity: 0.5;
+	cursor: default;
+}
+
+.zx-input-message [data-part='send']:focus-visible {
+	outline: 1px solid var(--zx-focus-ring);
+	outline-offset: 2px;
+}
+
+.zx-input-message [data-part='send-icon'] > [data-part='swap-item'] {
+	display: flex;
+}
+
+.zx-input-message [data-part='send-icon'] svg {
+	width: var(--zx-composer-arrow);
+	height: var(--zx-composer-arrow);
+	stroke: currentColor;
+}
+
+.zx-input-message [data-part='stop'] {
+	width: 12px;
+	height: 12px;
+	border-radius: 3px;
+	background: currentColor;
+}
+
+/* ── 附件 ── */
+.zx-input-message [data-part='file-list'] {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding-bottom: 4px;
+}
+
+.zx-input-message [data-part='file'] {
+	position: relative;
+	cursor: default;
+	transition: scale var(--zx-exit-fast) var(--zx-ease-exit);
+}
+
+.zx-input-message [data-part='file'][data-enter] {
+	transition: scale var(--zx-enter-fast) var(--zx-ease-fast);
+}
+
+.zx-input-message [data-part='file'].zx-layout-leaving {
+	scale: 0.9;
+}
+
+/* 下面是任意图片,徽章不随主题。 */
+.zx-input-message [data-part='file-remove'] {
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	display: grid;
+	place-items: center;
+	width: 20px;
+	height: 20px;
+	padding: 0;
+	border: 0;
+	border-radius: 9999px;
+	background: rgb(0 0 0 / 0.9);
+	color: #fff;
+	cursor: pointer;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity var(--zx-time-color) var(--zx-curve-color);
+}
+
+[dir='rtl'] .zx-input-message [data-part='file-remove'] {
+	right: auto;
+	left: 4px;
+}
+
+.zx-input-message [data-part='file-remove']::before,
+.zx-input-message [data-part='queue-remove']::before {
+	content: '';
+	position: absolute;
+	inset: -6px;
+}
+
+.zx-input-message [data-part='file-remove'] > svg {
+	width: 12px;
+	height: 12px;
+	stroke: currentColor;
+	stroke-width: 1.3333;
+}
+
+.zx-input-message [data-part='file-remove']:focus-visible {
+	outline: 1px solid var(--zx-focus-ring);
+	outline-offset: 2px;
+}
+
+.zx-input-message [data-part='file']:hover > [data-part='file-remove'],
+.zx-input-message [data-part='file-remove']:focus-visible,
+.zx-input-message[data-touch] [data-part='file-remove'] {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+/* ── 队列行 ── */
+.zx-input-message [data-part='queue-list'] {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding-bottom: 4px;
+}
+
+.zx-input-message [data-part='queue-row'] {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: var(--zx-composer-row-gap);
+	box-sizing: border-box;
+	height: var(--zx-composer-row);
+	padding: 0 var(--zx-composer-row-pad);
+	border-radius: 8px;
+	background: var(--zx-muted);
+	color: var(--zx-foreground);
+	font-size: var(--zx-fs-body);
+	line-height: var(--zx-lh-body);
+	font-weight: var(--zx-fw-normal);
+	cursor: grab;
+	touch-action: none;
+	user-select: none;
+	transition: scale var(--zx-exit-fast) var(--zx-ease-exit);
+}
+
+.zx-input-message [data-part='queue-row'][data-enter] {
+	transition: scale var(--zx-enter-fast) var(--zx-ease-fast);
+}
+
+.zx-input-message [data-part='queue-row'].zx-layout-leaving {
+	scale: 0.97;
+}
+
+/* 区域裁切溢出,焦点环画在内侧。 */
+.zx-input-message [data-part='queue-row']:focus-visible {
+	outline: 1px solid var(--zx-focus-ring);
+	outline-offset: -1px;
+}
+
+.zx-input-message [data-part='queue-row'][data-dragging] {
+	z-index: 1;
+	cursor: grabbing;
+}
+
+.zx-input-message [data-part='queue-files'] {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: 2px;
+	color: var(--zx-muted-foreground);
+	font-variant-numeric: tabular-nums;
+}
+
+.zx-input-message [data-part='queue-files'] > svg {
+	width: 13px;
+	height: 13px;
+	stroke: currentColor;
+}
+
+.zx-input-message [data-part='queue-text'] {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zx-input-message [data-part='queue-remove'] {
+	position: relative;
+	display: grid;
+	flex-shrink: 0;
+	place-items: center;
+	width: 20px;
+	height: 20px;
+	padding: 0;
+	border: 0;
+	border-radius: 9999px;
+	background: transparent;
+	color: var(--zx-muted-foreground);
+	cursor: pointer;
+	opacity: 0;
+	transition: opacity var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-input-message [data-part='queue-remove'] > svg {
+	width: 13px;
+	height: 13px;
+	stroke: currentColor;
+	stroke-width: 1.3333;
+}
+
+.zx-input-message [data-part='queue-row']:hover > [data-part='queue-remove'],
+.zx-input-message [data-part='queue-remove']:focus-visible,
+.zx-input-message[data-touch] [data-part='queue-remove'] {
+	opacity: 1;
+}
+
+.zx-input-message [data-part='queue-remove']:hover {
+	background: var(--zx-hover);
+	color: var(--zx-foreground);
+}
+
+.zx-input-message [data-part='queue-remove'][data-pressed] {
+	background: var(--zx-active);
+	color: var(--zx-foreground);
+}
+
+.zx-input-message [data-part='queue-remove']:focus-visible {
+	outline: 1px solid var(--zx-focus-ring);
+	outline-offset: -1px;
+}
+
+/* ── 建议列表 ── */
+.zx-input-message > [data-part='suggestions'] {
+	margin: -4px -8px 0;
+}
+
+/* 收起时不淡出,只收高度。 */
+.zx-input-message > [data-part='suggestions'] > [data-part='region-content'] {
+	opacity: 1;
+}
+
+.zx-input-message [data-part='listbox'] {
+	position: relative;
+	/* 参照里这 8px 外边距不计入区域高度:末行向下伸进作曲框的内边距。 */
+	margin: 8px 0 -8px;
+	padding: 6px 6px 0;
+	border-top: 1px solid color-mix(in srgb, var(--zx-border) 60%, transparent);
+}
+
+.zx-input-message [data-part='option'] {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: var(--zx-composer-row);
+	padding: 0 var(--zx-composer-row-pad);
+	color: var(--zx-muted-foreground);
+	font-size: var(--zx-fs-subtitle);
+	line-height: var(--zx-lh-subtitle);
+	font-weight: var(--zx-fw-normal);
+	cursor: pointer;
+	user-select: none;
+	transition: color var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-input-message [data-part='option'][data-highlighted] {
+	color: var(--zx-foreground);
+}
+
+.zx-input-message [data-part='option-text'] {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.zx-input-message [data-part='hint'] {
+	display: grid;
+	flex-shrink: 0;
+	width: 13px;
+	height: 13px;
+}
+
+.zx-input-message [data-part='hint'] > svg {
+	grid-column: 1;
+	grid-row: 1;
+	width: 13px;
+	height: 13px;
+	stroke: currentColor;
+	opacity: 0;
+	transition: opacity var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-input-message [data-highlighted] [data-part='hint-enter'],
+/* 没有任何高亮时第一行提示可以用方向键进入。 */
+.zx-input-message [data-part='listbox']:not(:has([data-highlighted])) > [data-part='option'][data-first] [data-part='hint-down'] {
+	opacity: 1;
+}
+
+[dir='rtl'] .zx-input-message [data-part='hint-enter'] {
+	scale: -1 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zx-input-message [data-part='file'],
+	.zx-input-message [data-part='file'].zx-layout-leaving,
+	.zx-input-message [data-part='queue-row'],
+	.zx-input-message [data-part='queue-row'].zx-layout-leaving {
+		scale: none;
+		transition: none;
+	}
+}
+
+@starting-style {
+	.zx-input-message [data-part='file'][data-enter] {
+		scale: 0.9;
+	}
+
+	.zx-input-message [data-part='queue-row'][data-enter] {
+		scale: 0.97;
+	}
+}

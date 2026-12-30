@@ -1,0 +1,73 @@
+/* 依赖 base.css。手感记录见 components/input-message/craft.md 的 M1–M7。 */
+
+:root,
+[data-zx-size="default"] {
+  --zx-scroller-button: 36px;
+  --zx-scroller-arrow: 16px;
+}
+
+[data-zx-size="compact"] {
+  --zx-scroller-button: 28px;
+  --zx-scroller-arrow: 14px;
+}
+
+.zx-message-scroller {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+/* 滚动区保持 static:回到底部按钮以根为参照,不跟着内容滚。 */
+.zx-message-scroller > [data-part="viewport"] {
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+}
+
+.zx-message-scroller > [data-part="viewport"]:focus-visible {
+  outline-offset: -1px;
+}
+
+.zx-message-scroller [data-part="content"] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.zx-message-scroller [data-part="to-end"] {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 12px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: var(--zx-scroller-button);
+  block-size: var(--zx-scroller-button);
+  margin-inline: auto;
+  border: 1px solid var(--zx-border);
+  border-radius: 9999px;
+  background: var(--zx-background);
+  box-shadow: var(--zx-shadow-2);
+  color: var(--zx-muted-foreground);
+  cursor: pointer;
+}
+
+.zx-message-scroller [data-part="to-end"] > svg {
+  inline-size: var(--zx-scroller-arrow);
+  block-size: var(--zx-scroller-arrow);
+}
+
+@media (hover: hover) {
+  .zx-message-scroller [data-part="to-end"]:hover {
+    color: var(--zx-foreground);
+    background: linear-gradient(var(--zx-hover), var(--zx-hover)), var(--zx-background);
+  }
+}
+
+.zx-message-scroller [data-part="to-end"][data-pressed] {
+  color: var(--zx-foreground);
+  background: linear-gradient(var(--zx-active), var(--zx-active)), var(--zx-background);
+}

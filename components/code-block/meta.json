@@ -1,0 +1,41 @@
+{
+  "title": "CodeBlock",
+  "group": "chat",
+  "description": {
+    "en": "Code or command output with a copy button, built-in highlighting, line numbers and a scrolling body.",
+    "zh": "展示代码或命令输出:带复制按钮、内置语法高亮、行号和可滚动的内容区。"
+  },
+  "parts": [
+    {
+      "name": "CodeBlock",
+      "props": [
+        { "name": "code", "type": "string", "description": { "en": "Plain source. Shown when there are no children and always what gets copied.", "zh": "纯文本代码。没有子内容时显示它,复制的也总是它。" } },
+        { "name": "language", "type": "string", "description": { "en": "Header label and highlighting grammar: ts, tsx, json, bash, css, html, rust or python (with common aliases).", "zh": "头部标签,同时决定高亮语法:ts、tsx、json、bash、css、html、rust、python(含常见别名)。" } },
+        { "name": "title", "type": "node", "description": { "en": "Header text in place of the language, such as a file name.", "zh": "代替语言名的头部文字,如文件名。" } },
+        { "name": "highlight", "type": "boolean", "default": "true", "description": { "en": "Color the code with the built-in tokenizer.", "zh": "用内置分词器给代码上色。" } },
+        { "name": "children", "type": "node", "description": { "en": "Your own highlighted content in place of the built-in rendering.", "zh": "用自己高亮好的内容替换内置渲染。" } },
+        { "name": "lineNumbers", "type": "boolean", "default": "false", "description": { "en": "Number the lines. Ignored with children.", "zh": "显示行号;传了子内容时忽略。" } },
+        { "name": "wrap", "type": "boolean", "default": "false", "description": { "en": "Wrap long lines instead of scrolling sideways.", "zh": "长行换行,而不是横向滚动。" } },
+        { "name": "maxHeight", "type": "number", "description": { "en": "Height cap of the body in pixels; taller code scrolls.", "zh": "内容区高度上限(像素),超出后滚动。" } },
+        { "name": "hideHeader", "type": "boolean", "default": "false", "description": { "en": "Drop the header; the copy button floats at the top right.", "zh": "去掉头部,复制按钮浮在右上角。" } },
+        { "name": "onCopy", "type": "() => void", "description": { "en": "Fires after a successful copy.", "zh": "复制成功后触发。" } },
+        { "name": "size", "type": "\"default\" | \"compact\"", "default": "inherited", "description": { "en": "Size step; overrides the surrounding size setting.", "zh": "尺寸档,优先于外层的尺寸设置。" } }
+      ]
+    }
+  ],
+  "demos": [
+    { "id": "basic", "title": { "en": "Basic", "zh": "基本用法" }, "description": { "en": "A language label, and a file name with line numbers. Copying draws a check for two seconds.", "zh": "语言标签,以及带行号的文件名标题。复制后对勾显示两秒。" }, "height": 280 },
+    { "id": "highlighted", "title": { "en": "Highlighted", "zh": "语法高亮" }, "description": { "en": "Built-in coloring for several languages; the copied text stays plain.", "zh": "多种语言的内置上色,复制到的仍是纯文本。" }, "height": 360 },
+    { "id": "output", "title": { "en": "Output", "zh": "命令输出" }, "description": { "en": "A wrapped, height-capped log without a header.", "zh": "换行、限高且无头部的日志。" }, "height": 220 }
+  ],
+  "playground": [
+    { "prop": "language", "label": { "en": "Language", "zh": "语言" }, "control": "select", "options": ["tsx", "ts", "json", "bash", "css", "html", "rust", "python"], "default": "tsx" },
+    { "prop": "title", "label": { "en": "Title", "zh": "标题" }, "control": "text", "default": "" },
+    { "prop": "highlight", "label": { "en": "Highlight", "zh": "高亮" }, "control": "switch", "default": true },
+    { "prop": "lineNumbers", "label": { "en": "Line numbers", "zh": "行号" }, "control": "switch", "default": false },
+    { "prop": "wrap", "label": { "en": "Wrap", "zh": "自动换行" }, "control": "switch", "default": false },
+    { "prop": "hideHeader", "label": { "en": "Hide header", "zh": "隐藏头部" }, "control": "switch", "default": false },
+    { "prop": "maxHeight", "label": { "en": "Max height", "zh": "最大高度" }, "control": "number", "default": 240 }
+  ],
+  "showcase": { "demo": "basic", "span": 1 }
+}

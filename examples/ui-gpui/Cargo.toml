@@ -1,0 +1,24 @@
+[package]
+name = "zerx-ui-gpui-example"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+# wasm 需要的 cdylib 由 build.ts 用 `--crate-type` 指定:和 rlib 一起声明会让 LTO 失效。
+[dependencies]
+# 与 zerx-ui-gpui 相同的特性组合;不开 `web-threads`,页面不需要跨源隔离。
+gpui-kit = { version = "1.2.0", default-features = false, features = ["gpui-pre", "x11"] }
+serde_json = "1"
+zerx-ui-gpui = { path = "../../crates/ui-gpui" }
+
+[target.'cfg(target_family = "wasm")'.dependencies]
+console_error_panic_hook = "0.1"
+wasm-bindgen = "0.2"
+
+# 官网对单个文件有体积上限,按体积优化。
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+strip = true
+panic = "abort"

@@ -1,0 +1,714 @@
+{
+  "title": "Dropdown",
+  "group": "menu",
+  "description": {
+    "en": "A menu panel with a highlight that follows the pointer, inline or as a popup on any trigger.",
+    "zh": "高亮跟随指针的菜单面板,可常驻页面,也可从任意 trigger 弹出。"
+  },
+  "parts": [
+    {
+      "name": "Dropdown",
+      "props": [
+        {
+          "name": "aria-label",
+          "type": "string",
+          "description": {
+            "en": "Accessible name of the always-rendered panel.",
+            "zh": "常驻面板的可访问名称。"
+          }
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Checkable rows become checkboxes: the menu stays open and adjacent picks share one background.",
+            "zh": "可选行变为复选行:菜单保持打开,相邻的选中行共用一块背景。"
+          }
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"compact\"",
+          "default": "inherited",
+          "description": {
+            "en": "Pins rows and fields to one density step; otherwise inherited from the ancestor setting.",
+            "zh": "固定行与字段的密度档位;不传时继承祖先的设置。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "MenuItem, DropdownSub, DropdownSearch, DropdownLabel, DropdownSeparator.",
+            "zh": "MenuItem、DropdownSub、DropdownSearch、DropdownLabel、DropdownSeparator。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "MenuItem",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "description": {
+            "en": "Stable, unique id of the row.",
+            "zh": "行的稳定唯一标识。"
+          }
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": {
+            "en": "Row text, also used for typeahead and as the accessible name.",
+            "zh": "行文字,也用于 typeahead 和可访问名称。"
+          }
+        },
+        {
+          "name": "icon",
+          "type": "node",
+          "description": {
+            "en": "Icon before the label.",
+            "zh": "文字前的图标。"
+          }
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "description": {
+            "en": "Passing it, even false, makes the row selectable (radio, or checkbox inside a multiple panel). Leave unset for an action row.",
+            "zh": "传了它(哪怕是 false)即为可选行(单选;在 multiple 面板里是复选)。动作行不传。"
+          }
+        },
+        {
+          "name": "onSelect",
+          "type": "() => void",
+          "description": {
+            "en": "Called when the row is activated.",
+            "zh": "行被激活时调用。"
+          }
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Greys the row out; highlight, arrows and typeahead skip it.",
+            "zh": "置灰;高亮、方向键和 typeahead 跳过。"
+          }
+        },
+        {
+          "name": "destructive",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Draws the row in the destructive color.",
+            "zh": "用 destructive 颜色绘制。"
+          }
+        },
+        {
+          "name": "closeOnClick",
+          "type": "boolean",
+          "default": "true",
+          "description": {
+            "en": "Whether activating the row closes the menu. Checkbox rows default to false.",
+            "zh": "激活后是否关闭菜单。复选行默认 false。"
+          }
+        },
+        {
+          "name": "leading",
+          "type": "node",
+          "description": {
+            "en": "Control before the icon, such as a drag handle. Its clicks do not activate the row.",
+            "zh": "图标之前的控件(如拖动手柄),它的点击不触发行。"
+          }
+        },
+        {
+          "name": "shortcut",
+          "type": "string | string[]",
+          "description": {
+            "en": "Key caps at the row's end. Display only; bind the keys yourself.",
+            "zh": "行尾的按键提示。只显示,绑定由使用者完成。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DropdownMenu",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": {
+            "en": "Controlled open state.",
+            "zh": "受控的打开状态。"
+          }
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Initial open state when uncontrolled.",
+            "zh": "非受控时的初始打开状态。"
+          }
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": {
+            "en": "Called as the popup opens and closes.",
+            "zh": "弹层打开或关闭时调用。"
+          }
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "The trigger cannot open the menu.",
+            "zh": "trigger 无法打开菜单。"
+          }
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"compact\"",
+          "default": "inherited",
+          "description": {
+            "en": "Pins rows and fields to one density step; otherwise inherited from the ancestor setting.",
+            "zh": "固定行与字段的密度档位;不传时继承祖先的设置。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "A DropdownTrigger and a DropdownContent.",
+            "zh": "一个 DropdownTrigger 和一个 DropdownContent。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DropdownTrigger",
+      "props": [
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "The pressable element that opens the menu, usually a Button. It receives the trigger behavior and ARIA attributes.",
+            "zh": "打开菜单的可按元素,通常是 Button;触发行为和 ARIA 属性加在它上面。"
+          }
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Disables the trigger.",
+            "zh": "禁用 trigger。"
+          }
+        },
+        {
+          "name": "openOnHover",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Also open while the pointer rests on the trigger, as a preview that does not move focus.",
+            "zh": "指针停在 trigger 上时也打开(预览,不移动焦点)。"
+          }
+        },
+        {
+          "name": "delay",
+          "type": "number",
+          "default": "100",
+          "description": {
+            "en": "Rest time before a hover opens, in ms.",
+            "zh": "悬停打开前的静止时间(ms)。"
+          }
+        },
+        {
+          "name": "closeDelay",
+          "type": "number",
+          "default": "0",
+          "description": {
+            "en": "Delay before a hover-opened menu closes after the pointer leaves, in ms.",
+            "zh": "悬停打开的菜单在指针离开后延迟关闭的时间(ms)。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DropdownContent",
+      "props": [
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Content.",
+            "zh": "内容。"
+          }
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Checkable rows become checkboxes: the menu stays open and adjacent picks share one background.",
+            "zh": "可选行变为复选行:菜单保持打开,相邻的选中行共用一块背景。"
+          }
+        },
+        {
+          "name": "side",
+          "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+          "default": "\"bottom\"",
+          "description": {
+            "en": "Preferred side of the anchor. Flips when it does not fit.",
+            "zh": "优先出现在锚点的哪一侧,放不下时翻转。"
+          }
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "default": "\"start\"",
+          "description": {
+            "en": "Alignment along that side.",
+            "zh": "沿该侧的对齐方式。"
+          }
+        },
+        {
+          "name": "sideOffset",
+          "type": "number",
+          "default": "6",
+          "description": {
+            "en": "Gap to the anchor in px.",
+            "zh": "与锚点的间距(px)。"
+          }
+        },
+        {
+          "name": "collisionBoundary",
+          "type": "Element | null",
+          "default": "null",
+          "description": {
+            "en": "Web only. Keeps the popup inside this element instead of the window.",
+            "zh": "仅 Web。把弹层限制在该元素内,而不是整个窗口。"
+          }
+        },
+        {
+          "name": "collisionPadding",
+          "type": "number",
+          "default": "0",
+          "description": {
+            "en": "Minimum distance kept from the boundary in px.",
+            "zh": "与边界保持的最小距离(px)。"
+          }
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "description": {
+            "en": "Panel width in px. Defaults to the wider of 288 and the trigger.",
+            "zh": "面板宽度(px)。默认取 288 与 trigger 宽度中较大者。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DropdownSub",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": {
+            "en": "Controlled open state.",
+            "zh": "受控的打开状态。"
+          }
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Initial open state when uncontrolled.",
+            "zh": "非受控时的初始打开状态。"
+          }
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": {
+            "en": "Called as the popup opens and closes.",
+            "zh": "弹层打开或关闭时调用。"
+          }
+        },
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "A DropdownSubTrigger and a DropdownSubContent.",
+            "zh": "一个 DropdownSubTrigger 和一个 DropdownSubContent。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DropdownSubTrigger",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "description": {
+            "en": "Stable, unique id of the row.",
+            "zh": "行的稳定唯一标识。"
+          }
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": {
+            "en": "Row text.",
+            "zh": "行文字。"
+          }
+        },
+        {
+          "name": "icon",
+          "type": "node",
+          "description": {
+            "en": "Icon before the label.",
+            "zh": "文字前的图标。"
+          }
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "The submenu cannot open.",
+            "zh": "子菜单无法打开。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DropdownSubContent",
+      "props": [
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Content.",
+            "zh": "内容。"
+          }
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "default": "false",
+          "description": {
+            "en": "Checkable rows become checkboxes: the menu stays open and adjacent picks share one background.",
+            "zh": "可选行变为复选行:菜单保持打开,相邻的选中行共用一块背景。"
+          }
+        },
+        {
+          "name": "sideOffset",
+          "type": "number",
+          "default": "6",
+          "description": {
+            "en": "Offset from the trigger row in px; 6 leaves 2px between the panels.",
+            "zh": "相对触发行的偏移(px);6 使两个面板相隔 2px。"
+          }
+        },
+        {
+          "name": "alignOffset",
+          "type": "number",
+          "default": "-4",
+          "description": {
+            "en": "Cross-axis shift; -4 levels the first row with the trigger row.",
+            "zh": "交叉轴偏移;-4 使首行与触发行齐平。"
+          }
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "default": "224",
+          "description": {
+            "en": "Panel width in px.",
+            "zh": "面板宽度(px)。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DropdownSearch",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "description": {
+            "en": "Controlled query.",
+            "zh": "受控的查询文字。"
+          }
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "default": "\"\"",
+          "description": {
+            "en": "Initial query when uncontrolled.",
+            "zh": "非受控时的初始查询。"
+          }
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": {
+            "en": "Called as the query changes. Filter the rows you render with it.",
+            "zh": "查询变化时调用;据此过滤要渲染的行。"
+          }
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": "\"Search…\"",
+          "description": {
+            "en": "Placeholder text.",
+            "zh": "占位文字。"
+          }
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "default": "true",
+          "description": {
+            "en": "Focus the field when the menu opens.",
+            "zh": "打开菜单时聚焦输入框。"
+          }
+        },
+        {
+          "name": "clearOnClose",
+          "type": "boolean",
+          "default": "true",
+          "description": {
+            "en": "Reset the query when the menu closes.",
+            "zh": "关闭菜单时清空查询。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DropdownEmpty",
+      "props": [
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Message shown when nothing matches; the panel keeps its height.",
+            "zh": "无匹配时显示的提示;面板保持原高度。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DropdownLabel",
+      "props": [
+        {
+          "name": "children",
+          "type": "node",
+          "description": {
+            "en": "Heading of the rows that follow.",
+            "zh": "后续各行的分组标题。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DropdownSeparator",
+      "props": []
+    }
+  ],
+  "demos": [
+    {
+      "id": "basic",
+      "title": {
+        "en": "Basic",
+        "zh": "基本用法"
+      },
+      "description": {
+        "en": "An always-rendered panel with one selected row whose background glides to the next pick.",
+        "zh": "常驻面板,单选,选中背景滑到新选中的行。"
+      },
+      "height": 280
+    },
+    {
+      "id": "groups",
+      "title": {
+        "en": "Groups",
+        "zh": "分组"
+      },
+      "description": {
+        "en": "Labels and a separator split the rows into two groups.",
+        "zh": "用标题和分隔线把行分成两组。"
+      },
+      "height": 380
+    },
+    {
+      "id": "triggered-menu",
+      "title": {
+        "en": "Triggered menu",
+        "zh": "触发式菜单"
+      },
+      "description": {
+        "en": "A button opens the panel as a popup menu.",
+        "zh": "按钮把面板作为弹出菜单打开。"
+      },
+      "height": 320
+    },
+    {
+      "id": "submenus",
+      "title": {
+        "en": "Submenus",
+        "zh": "子菜单"
+      },
+      "description": {
+        "en": "Two submenus. Cut diagonally toward an open one and it stays open.",
+        "zh": "两个子菜单。斜向移向已打开的子菜单时它不会关闭。"
+      },
+      "height": 340
+    },
+    {
+      "id": "multiple-selection",
+      "title": {
+        "en": "Multiple selection",
+        "zh": "多选"
+      },
+      "description": {
+        "en": "Rows toggle without closing the menu, and adjacent picks merge into one background.",
+        "zh": "点选不关闭菜单,相邻的选中行合并成一块背景。"
+      },
+      "height": 340
+    },
+    {
+      "id": "searchable",
+      "title": {
+        "en": "Searchable menu",
+        "zh": "带搜索的菜单"
+      },
+      "description": {
+        "en": "A search field filters a long list; arrow down to a row and press Enter.",
+        "zh": "搜索框过滤长列表;按向下键走到某行后回车。"
+      },
+      "height": 580
+    },
+    {
+      "id": "searchable-multiple",
+      "title": {
+        "en": "Searchable multiple selection",
+        "zh": "可搜索的多选"
+      },
+      "description": {
+        "en": "Search and toggle labels; the menu stays open while you work.",
+        "zh": "搜索并勾选标签,菜单保持打开。"
+      },
+      "height": 480
+    },
+    {
+      "id": "create-from-query",
+      "title": {
+        "en": "Create from the query",
+        "zh": "由查询新建"
+      },
+      "description": {
+        "en": "When nothing matches exactly, one extra row creates the typed text. Press Up to reach it.",
+        "zh": "没有完全匹配时末尾多出一行用来新建,按向上键即可到达。"
+      },
+      "height": 540
+    }
+  ],
+  "playground": [
+    {
+      "prop": "mode",
+      "label": {
+        "en": "Mode",
+        "zh": "形式"
+      },
+      "control": "select",
+      "options": [
+        "menu",
+        "inline"
+      ],
+      "default": "menu"
+    },
+    {
+      "prop": "selection",
+      "label": {
+        "en": "Selection",
+        "zh": "选择方式"
+      },
+      "control": "select",
+      "options": [
+        "single",
+        "multiple",
+        "none"
+      ],
+      "default": "single"
+    },
+    {
+      "prop": "search",
+      "label": {
+        "en": "Search",
+        "zh": "搜索框"
+      },
+      "control": "switch",
+      "default": false
+    },
+    {
+      "prop": "creatable",
+      "label": {
+        "en": "Create from query",
+        "zh": "由查询新建"
+      },
+      "control": "switch",
+      "default": false
+    },
+    {
+      "prop": "icons",
+      "label": {
+        "en": "Icons",
+        "zh": "图标"
+      },
+      "control": "switch",
+      "default": true
+    },
+    {
+      "prop": "groups",
+      "label": {
+        "en": "Groups",
+        "zh": "分组"
+      },
+      "control": "switch",
+      "default": false
+    },
+    {
+      "prop": "disabledRow",
+      "label": {
+        "en": "Disabled row",
+        "zh": "禁用行"
+      },
+      "control": "switch",
+      "default": false
+    },
+    {
+      "prop": "submenu",
+      "label": {
+        "en": "Submenu",
+        "zh": "子菜单"
+      },
+      "control": "switch",
+      "default": true
+    }
+  ],
+  "showcase": {
+    "demo": "basic",
+    "span": 1
+  }
+}

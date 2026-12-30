@@ -1,0 +1,102 @@
+/* checkbox-group、radio-group 与 tabs 共用:两层文字、焦点环;后两条是两种选项列表的容器与行。 */
+
+.zx-stack {
+	display: grid;
+	min-width: 0;
+	overflow-wrap: anywhere;
+
+	> span {
+		grid-column: 1;
+		grid-row: 1;
+		font-weight: var(--zx-fw-normal);
+		font-variation-settings: 'opsz' var(--zx-opsz-normal);
+		text-box: trim-both cap alphabetic;
+		transition:
+			font-weight var(--zx-time-color) var(--zx-curve-color),
+			font-variation-settings var(--zx-time-color) var(--zx-curve-color);
+	}
+
+	> [aria-hidden] {
+		visibility: hidden;
+		font-weight: var(--zx-fw-semibold);
+		font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+	}
+}
+
+/* 一个环在项之间移动,尺寸由代码写成项的大小加 4。出现时直接到位,离开整组时淡出。 */
+.zx-ring {
+	position: absolute;
+	left: 0;
+	top: 0;
+	z-index: 1;
+	box-sizing: border-box;
+	border: 1px solid var(--zx-focus-ring);
+	border-radius: var(--zx-radius-focus);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity var(--zx-exit-fast) var(--zx-ease-exit);
+
+	&[data-state='on'] {
+		opacity: 1;
+		transition: none;
+	}
+
+	&[data-state='on'][data-motion='glide'] {
+		transition:
+			translate var(--zx-enter-fast) var(--zx-ease-fast),
+			width var(--zx-enter-fast) var(--zx-ease-fast),
+			height var(--zx-enter-fast) var(--zx-ease-fast);
+	}
+}
+
+/* ---- 选项列表 ---- */
+
+:root,
+[data-zx-size='default'] {
+	--zx-choice-pad: 12px;
+}
+
+[data-zx-size='compact'] {
+	--zx-choice-pad: 8px;
+}
+
+.zx-choice-group {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	width: 288px;
+	max-width: 100%;
+	font-family: var(--zx-font-sans);
+	user-select: none;
+}
+
+.zx-choice {
+	position: relative;
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: var(--zx-gap);
+	box-sizing: border-box;
+	min-height: var(--zx-control);
+	padding: var(--zx-choice-pad) var(--zx-pad-control);
+	border-radius: var(--zx-radius-item);
+	outline: none;
+	color: var(--zx-muted-foreground);
+	font-size: var(--zx-fs-body);
+	line-height: var(--zx-lh-body);
+	text-align: start;
+	cursor: pointer;
+	transition: color var(--zx-time-color) var(--zx-curve-color);
+
+	&[data-highlighted],
+	&[data-selected],
+	&:focus-visible {
+		color: var(--zx-foreground);
+	}
+
+	&[data-selected] > .zx-stack > span {
+		font-weight: var(--zx-fw-semibold);
+		font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+	}
+}

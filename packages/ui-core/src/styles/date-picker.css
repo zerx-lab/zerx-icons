@@ -1,0 +1,363 @@
+/* 依赖 base.css。手感记录见 components/date-picker/craft.md。 */
+@import "./popover.css";
+@import "./calendar.css";
+
+:root,
+[data-zx-size="default"] {
+  --zx-dp-pad: 8px;
+  --zx-dp-gap: 6px;
+  --zx-dp-clear: 28px;
+  --zx-dp-row: 36px;
+  --zx-dp-row-pad: 8px;
+  --zx-dp-min: 160px;
+}
+[data-zx-size="compact"] {
+  --zx-dp-pad: 6px;
+  --zx-dp-gap: 4px;
+  --zx-dp-clear: 24px;
+  --zx-dp-row: 28px;
+  --zx-dp-row-pad: 6px;
+  --zx-dp-min: 128px;
+}
+
+.zx-date-picker {
+  --zx-dp-radius: var(--zx-radius-control);
+  --zx-dp-inner: 5px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  height: var(--zx-control);
+  padding: 2px;
+  border: 1px solid var(--zx-border);
+  border-radius: var(--zx-dp-radius);
+  color: var(--zx-foreground);
+  font-family: var(--zx-font-sans);
+  font-size: var(--zx-fs-body);
+  line-height: var(--zx-lh-body);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.zx-date-picker[data-variant="outline"] {
+  min-width: var(--zx-dp-min);
+}
+.zx-date-picker[data-variant="ghost"] {
+  --zx-dp-inner: var(--zx-radius-control);
+  padding: 0;
+  border: 0;
+}
+[data-zx-radius="pill"] .zx-date-picker {
+  --zx-dp-inner: 17px;
+}
+[data-zx-radius="pill"] .zx-date-picker[data-variant="ghost"] {
+  --zx-dp-inner: 20px;
+}
+[data-zx-radius="sharp"] .zx-date-picker[data-variant="outline"] {
+  --zx-dp-inner: 0px;
+}
+.zx-date-picker[data-disabled] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.zx-date-picker > [data-part="highlight"] {
+  border-radius: var(--zx-dp-inner);
+}
+
+.zx-date-picker [data-part="segment"] {
+  display: inline-flex;
+  align-items: center;
+  align-self: stretch;
+  gap: var(--zx-dp-gap);
+  padding-inline: var(--zx-dp-pad);
+  border-radius: var(--zx-dp-inner);
+  cursor: pointer;
+  text-align: start;
+}
+.zx-date-picker [data-kind="time"] {
+  cursor: text;
+}
+.zx-date-picker button[data-part="segment"]:focus-visible,
+.zx-date-picker [data-part="segment"]:has(input[data-keyboard]:focus-visible) {
+  outline: 1px solid var(--zx-focus-ring);
+  outline-offset: -1px;
+}
+.zx-date-picker input {
+  outline: none;
+}
+.zx-date-picker [data-part="segment"] input:focus-visible {
+  outline: none;
+}
+.zx-date-picker [data-kind="date"][data-open] {
+  background: var(--zx-active);
+}
+.zx-date-picker [data-kind="date"][data-open] [data-part="value"] {
+  color: var(--zx-foreground);
+}
+.zx-date-picker [data-part="icon"] {
+  display: inline-flex;
+  color: var(--zx-muted-foreground);
+}
+.zx-date-picker [data-part="icon"] svg {
+  width: var(--zx-icon);
+  height: var(--zx-icon);
+}
+.zx-date-picker [data-field="end"] [data-part="icon"]:dir(rtl) {
+  scale: -1 1;
+}
+.zx-date-picker [data-part="sizer"] {
+  display: inline-grid;
+  /* 裁过行距的文字盒若被拉满整行,字会贴着行顶画,偏高约 4px;按自身高度居中。 */
+  align-items: center;
+  min-width: 0;
+}
+.zx-date-picker [data-part="sizer"] > * {
+  grid-area: 1 / 1;
+  text-box: trim-both cap alphabetic;
+}
+.zx-date-picker [data-part="measure"] {
+  visibility: hidden;
+  white-space: pre;
+}
+.zx-date-picker [data-part="slot"] {
+  display: inline-grid;
+}
+.zx-date-picker [data-part="slot"] > * {
+  grid-area: 1 / 1;
+}
+.zx-date-picker span[data-part="measure"]:first-child:has([data-part="slot"]) {
+  display: flex;
+}
+.zx-date-picker [data-part="value"][data-placeholder] {
+  color: var(--zx-muted-foreground);
+}
+.zx-date-picker [data-part="input"] {
+  width: 100%;
+  min-width: 0;
+  field-sizing: fixed;
+}
+.zx-date-picker input::placeholder {
+  color: var(--zx-muted-foreground);
+}
+.zx-date-picker [data-part="duration"] {
+  color: var(--zx-muted-foreground);
+  text-box: trim-both cap alphabetic;
+}
+[data-zx-size="compact"] .zx-date-picker [data-part="duration"],
+.zx-date-picker[data-zx-size="compact"] [data-part="duration"] {
+  margin-inline-start: 2px;
+}
+.zx-date-picker [data-kind="time"]:has(input[aria-expanded="true"], input[data-draft]) [data-part="duration"] {
+  visibility: hidden;
+}
+.zx-date-picker [data-part="separator"] {
+  width: 1px;
+  height: 16px;
+  margin-inline: 2px;
+  background: var(--zx-border);
+}
+.zx-date-picker [data-part="clear"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  width: var(--zx-dp-clear);
+  margin-inline-start: auto;
+  border-radius: var(--zx-dp-inner);
+  color: var(--zx-muted-foreground);
+  cursor: pointer;
+}
+.zx-date-picker [data-part="clear"]:hover {
+  color: var(--zx-foreground);
+}
+.zx-date-picker [data-part="clear"] svg {
+  width: var(--zx-icon);
+  height: var(--zx-icon);
+}
+.zx-date-picker input {
+  appearance: none;
+}
+@media (pointer: coarse) {
+  /* 占位文字与输入框同字号,宽度才撑得住。 */
+  .zx-date-picker [data-part="sizer"]:has(input) {
+    font-size: var(--zx-touch-field);
+  }
+  .zx-date-picker input {
+    font-size: var(--zx-touch-field);
+  }
+}
+
+/* ── 两行 ── */
+.zx-date-picker[data-rows] {
+  display: inline-grid;
+  grid-template-columns: auto auto 1fr auto;
+  grid-template-areas:
+    "date date date clear"
+    "line line line line"
+    "start end . .";
+  --zx-dp-pad: 6px;
+  height: auto;
+  padding: 4px;
+}
+.zx-date-picker[data-rows][data-variant="ghost"] {
+  padding: 0;
+}
+.zx-date-picker[data-rows] [data-part="segment"] {
+  height: calc(var(--zx-control) - 6px);
+}
+.zx-date-picker[data-rows][data-variant="ghost"] [data-part="segment"] {
+  height: var(--zx-control);
+}
+.zx-date-picker[data-rows] [data-kind="date"] {
+  grid-area: date;
+}
+.zx-date-picker[data-rows] [data-part="clear"] {
+  grid-area: clear;
+}
+.zx-date-picker[data-rows] [data-part="separator"] {
+  grid-area: line;
+  width: auto;
+  height: 1px;
+  margin: 4px 0;
+}
+.zx-date-picker[data-rows] [data-field="time"],
+.zx-date-picker[data-rows] [data-field="start"] {
+  grid-area: start;
+}
+.zx-date-picker[data-rows] [data-field="end"] {
+  grid-area: end;
+}
+
+/* ── 弹层 ── */
+.zx-date-picker-popover {
+  padding: 4px;
+}
+.zx-date-picker-popover[data-stacked] {
+  max-height: min(560px, var(--zx-available-height, 560px));
+  overflow-y: auto;
+}
+.zx-date-picker-popover .zx-calendar {
+  --zx-calendar-surface: inherit;
+}
+.zx-date-picker-popover [data-part="sticky-weekdays"] {
+  background: inherit;
+}
+.zx-date-picker-popover[data-stacked] .zx-calendar,
+.zx-date-picker-popover[data-stacked] [data-part="layout"],
+.zx-date-picker-popover[data-stacked] [data-part="months"] {
+  background: inherit;
+}
+.zx-date-picker-popover [data-part="layout"] {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: stretch;
+  justify-content: flex-end;
+}
+.zx-date-picker-popover[data-stacked] [data-part="layout"] {
+  flex-direction: column;
+}
+.zx-date-picker-popover [data-part="presets"] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 152px;
+  flex: none;
+  padding: 4px;
+  border-inline-end: 1px solid var(--zx-border);
+}
+.zx-date-picker-popover[data-stacked] [data-part="presets"] {
+  width: auto;
+  margin-top: 4px;
+  padding-top: 4px;
+  border-inline-end: 0;
+  border-top: 1px solid var(--zx-border);
+}
+.zx-date-picker-popover [data-part="preset"] {
+  position: relative;
+  height: var(--zx-dp-row);
+  padding-inline: var(--zx-dp-row-pad);
+  border-radius: min(var(--zx-radius-item), 8px);
+  color: var(--zx-muted-foreground);
+  font-size: var(--zx-fs-body);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    color var(--zx-time-color) var(--zx-curve-color),
+    font-weight var(--zx-time-color) var(--zx-curve-color),
+    font-variation-settings var(--zx-time-color) var(--zx-curve-color);
+}
+.zx-date-picker-popover [data-part="preset"][data-highlighted] {
+  color: var(--zx-foreground);
+}
+.zx-date-picker-popover [data-part="preset"][data-active] {
+  color: var(--zx-foreground);
+  font-weight: var(--zx-fw-semibold);
+  font-variation-settings: "opsz" var(--zx-opsz-semibold);
+}
+.zx-date-picker-popover [data-part="preset"]:focus-visible {
+  outline-offset: -1px;
+}
+
+/* ── 时间列表 ── */
+.zx-date-picker-times [data-part="viewport"] {
+  --zx-scroll-fade-size: 32px;
+  max-height: min(240px, var(--zx-available-height, 240px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.zx-date-picker-times [data-part="list"] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 112px;
+  padding: 4px;
+}
+.zx-date-picker-times [data-part="list"][data-duration] {
+  min-width: 180px;
+}
+.zx-date-picker-times [data-part="option"] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  height: var(--zx-dp-row);
+  flex: none;
+  padding-inline: var(--zx-dp-row-pad);
+  color: var(--zx-muted-foreground);
+  font-size: var(--zx-fs-body);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--zx-time-color) var(--zx-curve-color),
+    font-weight var(--zx-time-color) var(--zx-curve-color),
+    font-variation-settings var(--zx-time-color) var(--zx-curve-color);
+}
+/* 时间列同宽,时长才能对齐成一列。 */
+.zx-date-picker-times [data-part="sizer"] {
+  display: inline-grid;
+}
+.zx-date-picker-times [data-part="sizer"] > * {
+  grid-area: 1 / 1;
+}
+.zx-date-picker-times [data-part="measure"] {
+  visibility: hidden;
+}
+.zx-date-picker-times [data-part="option"][data-highlighted] {
+  color: var(--zx-foreground);
+}
+.zx-date-picker-times [data-part="option"][data-current] {
+  color: var(--zx-foreground);
+  font-weight: var(--zx-fw-semibold);
+  font-variation-settings: "opsz" var(--zx-opsz-semibold);
+}
+.zx-date-picker-times [data-part="option"] [data-part="duration"] {
+  color: color-mix(in srgb, var(--zx-muted-foreground) 60%, transparent);
+  font-weight: var(--zx-fw-normal);
+  font-variation-settings: "opsz" var(--zx-opsz-normal);
+}
+.zx-date-picker-times [data-part="highlight"] {
+  border-radius: min(var(--zx-radius-item), 8px);
+}

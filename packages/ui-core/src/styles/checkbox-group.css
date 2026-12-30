@@ -1,0 +1,11 @@
+/* 依赖 base.css。手感记录见 components/checkbox-group/craft.md。 */
+@import "./checkbox.css";
+@import "./choice-group.css";
+
+/* 方框不单独接指针:整行是点击目标,悬停态跟着行高亮走。 */
+.zx-checkbox-group [data-part="box"] {
+  pointer-events: none;
+}
+.zx-checkbox-group [data-highlighted] > .zx-checkbox[data-state="unchecked"] {
+  border-color: color-mix(in oklab, var(--zx-foreground) 40%, transparent);
+}

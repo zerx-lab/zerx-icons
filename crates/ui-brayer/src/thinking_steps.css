@@ -1,0 +1,384 @@
+/* 手感记录见 components/thinking-steps/craft.md。 */
+
+:root,
+[data-zx-size='default'] {
+	--zx-thinking-steps-pad-inline: 12px;
+	--zx-thinking-steps-pad-block: 8px;
+	--zx-thinking-steps-chevron: 16px;
+	--zx-thinking-steps-icon: 14px;
+}
+
+[data-zx-size='compact'] {
+	--zx-thinking-steps-pad-inline: 10px;
+	--zx-thinking-steps-pad-block: 6px;
+	--zx-thinking-steps-chevron: 14px;
+	--zx-thinking-steps-icon: 12px;
+}
+
+.zx-thinking-steps {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	width: 320px;
+	max-width: 100%;
+	font-family: var(--zx-font-sans);
+	font-size: var(--zx-fs-body);
+	line-height: var(--zx-lh-body);
+	font-weight: var(--zx-fw-normal);
+	font-variation-settings: 'opsz' var(--zx-opsz-normal);
+	text-align: start;
+}
+
+/* ── 标题行 ── */
+.zx-thinking-steps [data-part='header'] {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: 10px;
+	box-sizing: border-box;
+	max-width: 100%;
+	margin: 0;
+	padding: var(--zx-thinking-steps-pad-block) var(--zx-thinking-steps-pad-inline);
+	border: 0;
+	border-radius: var(--zx-radius-item);
+	background-color: transparent;
+	color: var(--zx-muted-foreground);
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+	outline: none;
+	user-select: none;
+	transition: color var(--zx-time-color) var(--zx-curve-color);
+
+	&::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		border-radius: inherit;
+		background-color: var(--zx-hover);
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity var(--zx-exit-fast) var(--zx-ease-exit);
+	}
+
+	&:hover {
+		color: var(--zx-foreground);
+	}
+
+	&:hover::before {
+		opacity: 1;
+		transition: opacity var(--zx-enter-fast) var(--zx-ease-fast);
+	}
+
+	&:focus-visible {
+		outline: 1px solid var(--zx-focus-ring);
+		outline-offset: 0;
+	}
+
+	&[aria-expanded='true'] {
+		color: var(--zx-foreground);
+	}
+}
+
+/* 看不见的 semibold 同文占宽,加粗不推动箭头。 */
+.zx-thinking-steps [data-part='label'] {
+	display: grid;
+	min-width: 0;
+	overflow-wrap: anywhere;
+
+	> span {
+		grid-column: 1;
+		grid-row: 1;
+		justify-self: start;
+		transition:
+			font-weight var(--zx-time-color) var(--zx-curve-color),
+			font-variation-settings var(--zx-time-color) var(--zx-curve-color);
+	}
+
+	> [data-part='sizer'] {
+		visibility: hidden;
+		font-weight: var(--zx-fw-semibold);
+		font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+	}
+}
+
+.zx-thinking-steps [data-part='header'][aria-expanded='true'] [data-part='title'] {
+	font-weight: var(--zx-fw-semibold);
+	font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+}
+
+.zx-thinking-steps [data-part='header'] > [data-part='meta'] {
+	flex-shrink: 0;
+	color: var(--zx-muted-foreground);
+	font-variant-numeric: tabular-nums;
+}
+
+.zx-thinking-steps [data-part='header'] > svg[data-part='chevron'] {
+	flex-shrink: 0;
+	width: var(--zx-thinking-steps-chevron);
+	height: var(--zx-thinking-steps-chevron);
+	stroke-width: 1;
+	transition:
+		rotate var(--zx-enter-fast) var(--zx-ease-fast),
+		stroke-width var(--zx-time-color) var(--zx-curve-color);
+}
+
+.zx-thinking-steps [data-part='header']:hover > svg[data-part='chevron'] {
+	stroke-width: 1.3333;
+}
+
+.zx-thinking-steps [data-part='header'][aria-expanded='true'] > svg[data-part='chevron'] {
+	rotate: 90deg;
+	stroke-width: 1.3333;
+}
+
+/* RTL:收起时指向左,展开时向下。 */
+[dir='rtl'] .zx-thinking-steps [data-part='header'] > svg[data-part='chevron'],
+.zx-thinking-steps[dir='rtl'] [data-part='header'] > svg[data-part='chevron'] {
+	rotate: 180deg;
+}
+
+[dir='rtl'] .zx-thinking-steps [data-part='header'][aria-expanded='true'] > svg[data-part='chevron'],
+.zx-thinking-steps[dir='rtl'] [data-part='header'][aria-expanded='true'] > svg[data-part='chevron'] {
+	rotate: 90deg;
+}
+
+/* ── 面板 ── */
+.zx-thinking-steps [data-part='panel'] {
+	flex-shrink: 0;
+	align-self: stretch;
+}
+
+.zx-thinking-steps [data-part='content'] {
+	display: flex;
+	flex-direction: column;
+	padding: 4px 12px 12px;
+	color: var(--zx-muted-foreground);
+	overflow-wrap: anywhere;
+}
+
+/* ── 步骤:外层撑开高度,内层延后淡入。 ── */
+.zx-thinking-steps [data-part='step'] {
+	flex-shrink: 0;
+}
+
+.zx-thinking-steps [data-part='step'][hidden] {
+	display: none;
+}
+
+.zx-thinking-steps [data-part='body'] {
+	display: flex;
+	gap: 10px;
+	padding: 6px 8px;
+	border-radius: var(--zx-radius-item);
+	transition: opacity var(--zx-enter-slow) var(--zx-ease-slow) var(--zx-step-delay, 80ms);
+}
+
+.zx-thinking-steps [data-part='rail'] {
+	display: flex;
+	flex-direction: column;
+	flex-shrink: 0;
+	align-items: center;
+	width: 14px;
+	padding-top: 2px;
+	color: var(--zx-muted-foreground);
+}
+
+.zx-thinking-steps [data-part='icon'] {
+	display: flex;
+
+	> svg {
+		width: var(--zx-thinking-steps-icon);
+		height: var(--zx-thinking-steps-icon);
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1;
+	}
+}
+
+.zx-thinking-steps [data-part='dot'] {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 14px;
+	height: 14px;
+
+	&::before {
+		content: '';
+		width: 6px;
+		height: 6px;
+		border-radius: 9999px;
+		background-color: color-mix(in srgb, var(--zx-muted-foreground) 60%, transparent);
+	}
+}
+
+.zx-thinking-steps [data-part='connector'] {
+	flex: 1;
+	width: 1px;
+	margin-top: 4px;
+	background-color: color-mix(in srgb, var(--zx-border) 60%, transparent);
+}
+
+.zx-thinking-steps [data-part='column'] {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.zx-thinking-steps [data-part='line'] {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+
+	> [data-part='meta'] {
+		flex-shrink: 0;
+		font-variant-numeric: tabular-nums;
+	}
+}
+
+.zx-thinking-steps [data-part='step-label'] {
+	min-width: 0;
+	color: var(--zx-foreground);
+	font-weight: var(--zx-fw-semibold);
+	font-variation-settings: 'opsz' var(--zx-opsz-semibold);
+	overflow-wrap: anywhere;
+}
+
+.zx-thinking-steps [data-status='upcoming'] [data-part='step-label'] {
+	color: var(--zx-muted-foreground);
+	font-weight: var(--zx-fw-normal);
+	font-variation-settings: 'opsz' var(--zx-opsz-normal);
+}
+
+.zx-thinking-steps [data-status='upcoming'] [data-part='rail'] > :not([data-part='connector']) {
+	opacity: 0.6;
+}
+
+.zx-thinking-steps [data-status='error'] :is([data-part='step-label'], [data-part='icon']) {
+	color: var(--zx-destructive);
+}
+
+.zx-thinking-steps a[data-part='link'] {
+	color: inherit;
+	border-radius: 4px;
+	cursor: pointer;
+	outline: none;
+
+	&:hover {
+		text-decoration: underline;
+	}
+
+	&:focus-visible {
+		outline: 1px solid var(--zx-focus-ring);
+		outline-offset: 0;
+	}
+}
+
+.zx-thinking-steps [data-part='description'] {
+	color: var(--zx-muted-foreground);
+	overflow-wrap: anywhere;
+}
+
+/* ── 二级折叠 ── */
+.zx-thinking-steps [data-part='details'] {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	margin-top: 4px;
+	margin-inline-start: -12px;
+
+	> [data-part='header'] {
+		gap: 6px;
+		padding: 4px 12px;
+	}
+
+	> [data-part='panel'] > * > [data-part='content'] {
+		gap: 2px;
+		padding-top: 2px;
+	}
+}
+
+.zx-thinking-steps [data-part='detail'] {
+	font-size: var(--zx-fs-caption);
+	line-height: var(--zx-lh-caption);
+}
+
+/* ── 来源与图片 ── */
+.zx-thinking-steps [data-part='sources'] {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 4px;
+}
+
+.zx-thinking-steps [data-part='source'] {
+	display: flex;
+	max-width: 100%;
+	transition:
+		opacity var(--zx-enter-moderate) var(--zx-ease-moderate) var(--zx-enter-delay, 0ms),
+		scale var(--zx-enter-moderate) var(--zx-ease-moderate) var(--zx-enter-delay, 0ms),
+		filter var(--zx-exit-moderate) var(--zx-ease-exit) var(--zx-enter-delay, 0ms);
+}
+
+.zx-thinking-steps [data-part='figure'] {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin-top: 6px;
+	transition:
+		opacity var(--zx-enter-moderate) var(--zx-ease-moderate) var(--zx-enter-delay, 0ms),
+		filter var(--zx-exit-moderate) var(--zx-ease-exit) var(--zx-enter-delay, 0ms);
+}
+
+.zx-thinking-steps [data-part='frame'] {
+	position: relative;
+	width: 100%;
+	max-width: 200px;
+	overflow: hidden;
+	border-radius: var(--zx-radius-container);
+
+	&::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		box-shadow: inset 0 0 0 1px light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.1));
+		pointer-events: none;
+	}
+}
+
+/* 高度按图片比例由 padding-top 撑出(框架没有 aspect-ratio)。 */
+.zx-thinking-steps [data-part='picture'] {
+	background-size: cover;
+	background-position: center;
+}
+
+.zx-thinking-steps [data-part='caption'] {
+	color: var(--zx-muted-foreground);
+	font-size: var(--zx-fs-caption);
+	line-height: var(--zx-lh-caption);
+}
+
+/* 进场的起始状态。收着的步骤不在这里:展开时由 collapse 从 0 撑开。 */
+@starting-style {
+	.zx-thinking-steps [data-part='step'][data-state='open'] { grid-template-rows: 0fr; }
+	.zx-thinking-steps [data-part='body'] { opacity: 0; }
+	.zx-thinking-steps [data-part='source'] { opacity: 0; scale: 0.85; filter: blur(4px); }
+	.zx-thinking-steps [data-part='figure'] { opacity: 0; filter: blur(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zx-thinking-steps [data-part='header'] > svg[data-part='chevron'] {
+		transition: none;
+	}
+
+	@starting-style {
+		.zx-thinking-steps [data-part='source'] { scale: 1; filter: none; }
+		.zx-thinking-steps [data-part='figure'] { filter: none; }
+	}
+}

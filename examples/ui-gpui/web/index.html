@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zerx UI · gpui</title>
+    <style>
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        /* 首帧之前透出父页面的底色。 */
+        background: transparent;
+      }
+    </style>
+  </head>
+  <body>
+    <script type="module">
+      // __JS__ 与 __WASM__ 由 build.ts 换成带内容哈希的文件名。
+      import init, { run, receive, wants_wheel } from "./__JS__";
+
+      const post = (type, message) => parent.postMessage({ type, message }, location.origin);
+      globalThis.zerxPost = post;
+
+      // 图形初始化失败时框架只往页面里插一段文字,这里转告父页面。
+      new MutationObserver((records) => {
+        for (const { addedNodes } of records)
+          for (const node of addedNodes) if (node.nodeName === "P") post("zerx:error", node.textContent);
+      }).observe(document.body, { childList: true });
+
+      try {
+        const response = await fetch("./__WASM__");
+        if (!response.ok) throw new Error(`${response.status} ${response.url}`);
+        const wasm = response.body.pipeThrough(new DecompressionStream("gzip"));
+        await init({ module_or_path: new Response(wasm, { headers: { "Content-Type": "application/wasm" } }) });
+
+        // 捕获阶段早于画布上的监听:应用不要的滚轮事件在这里拦下,浏览器照常滚动外层页面。
+        addEventListener(
+          "wheel",
+          (event) => {
+            if (!wants_wheel(event.clientX, event.clientY)) event.stopPropagation();
+          },
+          { capture: true, passive: true },
+        );
+        addEventListener("message", (event) => {
+          if (event.source !== parent || event.origin !== location.origin || event.data?.type !== "zerx:config") return;
+          receive(JSON.stringify(event.data));
+        });
+        run(JSON.stringify(Object.fromEntries(new URLSearchParams(location.search))));
+      } catch (error) {
+        post("zerx:error", String(error));
+      }
+    </script>
+  </body>
+</html>

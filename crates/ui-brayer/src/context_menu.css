@@ -1,0 +1,5 @@
+/* Context menu 的触发区只是一个块级容器,外观由使用者决定;打开期间带 `data-open`。弹层与行在 menu.css。 */
+
+:where(.zx-context-menu) {
+	display: block;
+}
