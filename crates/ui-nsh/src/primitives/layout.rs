@@ -74,8 +74,9 @@ pub fn reorder_index(extents: &[(f32, f32)], index: usize, offset: f32, delta: f
 
 #[derive(Default)]
 struct Shared {
-    /// 本次提交里条目的集合或顺序变了;只有这时的位移才播动画。
-    changed: Cell<bool>,
+    /// 条目的集合或顺序变了、还没提交完的次数;大于 0 时的位移才播动画。
+    /// 用计数:上一次提交的收尾可能晚于下一次变化,不能把后者的标记清掉。
+    changing: Cell<u32>,
     /// 条目绑定的执行次数,第一次创建的行不淡入。
     runs: Cell<u32>,
     items: RefCell<Vec<LayoutItem>>,
@@ -218,7 +219,7 @@ fn row(
             );
             if frozen.get_untracked().is_some() {
                 slide.shift(x, y);
-            } else if shared.changed.get() && !held.get_untracked() && !reduced_motion() {
+            } else if shared.changing.get() > 0 && !held.get_untracked() && !reduced_motion() {
                 slide.shift(x, y);
                 slide.settle(speed.get_untracked());
             }
@@ -329,13 +330,13 @@ pub fn Layout(props: LayoutProps, cx: Scope<LayoutChange>) -> impl IntoElement {
             shared.runs.set(shared.runs.get().saturating_add(1));
             if *shared.items.borrow() != next {
                 shared.items.borrow_mut().clone_from(&next);
-                shared.changed.set(true);
+                shared.changing.set(shared.changing.get() + 1);
                 let shared = shared.clone();
-                // 提交完成后清掉:之后的位移(缩放、滚动、内容变高)直接到位
+                // 提交完成后减掉:之后的位移(缩放、滚动、内容变高)直接到位
                 owner.run(|| {
                     spawn(async move {
                         root.measure().await;
-                        shared.changed.set(false);
+                        shared.changing.set(shared.changing.get() - 1);
                     })
                 });
             }

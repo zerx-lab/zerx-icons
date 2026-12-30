@@ -166,16 +166,17 @@ pub fn ChatMessage(props: ChatMessageProps) -> impl IntoElement {
             appended.update(|count| count.0 = count.0.wrapping_add(1));
         }
     });
-    let moving = Rc::new(Cell::new(false));
+    // 用计数:上一次提交的收尾可能晚于下一次追加,不能把后者的标记清掉
+    let moving = Rc::new(Cell::new(0_u32));
     effect({
         let moving = moving.clone();
         move || {
             appended.get();
-            moving.set(true);
+            moving.set(moving.get() + 1);
             let moving = moving.clone();
             spawn(async move {
                 node.measure().await;
-                moving.set(false);
+                moving.set(moving.get() - 1);
             });
         }
     });
@@ -188,7 +189,7 @@ pub fn ChatMessage(props: ChatMessageProps) -> impl IntoElement {
             let Some(previous) = last.replace(Some(top)) else {
                 return;
             };
-            if moving.get() && previous != top && !reduced_motion() {
+            if moving.get() > 0 && previous != top && !reduced_motion() {
                 offset.set(offset.get() + previous - top);
                 slide.set_offset(offset.get());
                 slide.spring(-offset.get(), Tier::Moderate.spring());
