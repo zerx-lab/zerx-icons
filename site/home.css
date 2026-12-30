@@ -93,8 +93,7 @@ a:hover > .caption > span:first-child {
   li {
     display: grid;
   }
-  a,
-  .planned {
+  a {
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
     gap: 20px;
@@ -104,7 +103,7 @@ a:hover > .caption > span:first-child {
   a:focus-visible {
     outline-offset: -3px;
   }
-  .planned {
+  .wide {
     grid-column: 1 / -1;
   }
   canvas {
@@ -238,6 +237,31 @@ a:hover > .caption > span:first-child {
   from {
     opacity: 0;
     transform: scale(0.8);
+  }
+}
+
+/* ───────── 组件名称 ───────── */
+
+/* 最后一行常常不满:底色不透出来,细线由各格自己画,空位不会变成色块。 */
+.names {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  margin: 0;
+  background: none;
+  list-style: none;
+
+  li {
+    display: grid;
+    box-shadow: 0 0 0 1px var(--rule);
+  }
+  a {
+    padding: 10px 14px;
+    text-decoration: none;
+  }
+  a:hover {
+    background: var(--tile);
+  }
+  a:focus-visible {
+    outline-offset: -3px;
   }
 }
 
@@ -480,7 +504,7 @@ footer {
   .tiles:not(.live) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .parts :is(a, .planned) {
+  .parts a {
     padding: 12px 14px 16px;
   }
   .specimen {

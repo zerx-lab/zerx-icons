@@ -1,6 +1,7 @@
 // 各页面共用:取元素、文案、页头、语言与主题。
 import { type Hue, PALETTE, STEPS } from "../compiler/paint.ts";
 import type { Style } from "../compiler/svg.ts";
+import { PAGES } from "./components/site-pages.ts";
 import { type Language, MESSAGES, type MessageKey } from "./i18n.ts";
 
 /** 风格的展示顺序,第一个是默认风格。新增风格时加在这里。 */
@@ -66,6 +67,14 @@ function translateMarkup(values: Record<string, string> = {}) {
 }
 let translate = translateMarkup;
 
+/** 静态页面用:切换语言后,`render` 更新脚本生成的部分。 */
+export function onLanguage(render: () => void) {
+  translate = () => {
+    translateMarkup();
+    render();
+  };
+}
+
 /** 填好标记里的文案,再由 `render` 更新脚本生成的部分;切换语言时重来一遍。 */
 export function start(title: MessageKey, count: () => number, render: () => void) {
   translate = () => {
@@ -78,11 +87,23 @@ export function start(title: MessageKey, count: () => number, render: () => void
 
 // ───────── 页头:各页相同,`<body data-page>` 决定当前项 ─────────
 
-const PAGES = [
-  { page: "icons", path: "icons/", label: "icons" },
-  { page: "effects", path: "effects/", label: "effects" },
-  { page: "docs", path: "docs/", label: "docs" },
-] as const satisfies { page: string; path: string; label: MessageKey }[];
+/** 按钮写的是另一种语言的名称,用那种语言标注。 */
+export function languageToggle() {
+  const other = create("button", "text-button");
+  other.type = "button";
+  const showOther = () => {
+    other.textContent = language === "zh" ? "English" : "中文";
+    other.lang = language === "zh" ? "en" : "zh-CN";
+  };
+  showOther();
+  other.addEventListener("click", () => {
+    language = language === "zh" ? "en" : "zh";
+    remember("language", language);
+    showOther();
+    translate();
+  });
+  return other;
+}
 
 function buildHeader(bar: HTMLElement) {
   const current = document.body.dataset["page"];
@@ -100,21 +121,6 @@ function buildHeader(bar: HTMLElement) {
     if (page === current) link.ariaCurrent = "page";
     navigation.append(link);
   }
-
-  // 按钮写的是另一种语言的名称,用那种语言标注。
-  const other = create("button", "text-button");
-  other.type = "button";
-  const showOther = () => {
-    other.textContent = language === "zh" ? "English" : "中文";
-    other.lang = language === "zh" ? "en" : "zh-CN";
-  };
-  showOther();
-  other.addEventListener("click", () => {
-    language = language === "zh" ? "en" : "zh";
-    remember("language", language);
-    showOther();
-    translate();
-  });
 
   const [toDark, toLight] = [caption("toDark"), caption("toLight")];
   toDark.className = "when-light";
@@ -138,9 +144,11 @@ function buildHeader(bar: HTMLElement) {
     if (event.key === "color-scheme" && scheme) scheme.content = event.newValue ?? "light dark";
   });
 
-  bar.append(wordmark, navigation, create("div", "preferences", other, theme));
+  bar.append(wordmark, navigation, create("div", "preferences", languageToggle(), theme));
 }
-buildHeader(element("header"));
+// 组件区没有页头,导航在左栏。
+const header = document.getElementById("header");
+if (header) buildHeader(header);
 translateMarkup();
 
 /** 指针拖动期间回调位移,松手后回调一次 `end`。 */

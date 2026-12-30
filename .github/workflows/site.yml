@@ -1,0 +1,83 @@
+name: Site
+# 完整官网:4 个 Web 目标加 3 个编译到 wasm 的原生目标。
+# Cloudflare 自己的 git 构建没有 Rust 工具链,只能发布 Web 预览;这里构建完再发布一次,覆盖它的结果。
+# 发布需要仓库密钥 CLOUDFLARE_API_TOKEN 与 CLOUDFLARE_ACCOUNT_ID,没配置时只构建。
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - .github/workflows/site.yml
+      - crates/ui-*/**
+      - examples/ui-*/**
+      - packages/ui-*/**
+      - site/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    name: preview (${{ matrix.target }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [gpui, nsh, brayer]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: |
+          sudo apt-get update -y
+          sudo apt-get install -y clang llvm lld
+      # Brayer 的 nightly 由它的 rust-toolchain.toml 决定,build.ts 会补 wasm target。
+      - uses: dtolnay/rust-toolchain@stable
+        if: matrix.target != 'brayer'
+        with:
+          targets: wasm32-unknown-unknown
+      - run: rustup toolchain install
+        if: matrix.target == 'brayer'
+        working-directory: examples/ui-brayer
+      # 版本与 crates/ui-nsh/Cargo.toml 里的 nsh-* 一致。
+      - uses: native-shell/setup-nsh@v1
+        if: matrix.target == 'nsh'
+        with:
+          version: v0.11.1
+          components: web
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ${{ matrix.target == 'nsh' && 'crates/ui-nsh' || format('examples/ui-{0}', matrix.target) }}
+      - run: bun install --frozen-lockfile
+      - run: bun examples/ui-${{ matrix.target }}/build.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-${{ matrix.target }}
+          path: examples/ui-${{ matrix.target }}/dist
+          if-no-files-found: error
+          retention-days: 3
+
+  site:
+    needs: preview
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with: { name: preview-gpui, path: examples/ui-gpui/dist }
+      - uses: actions/download-artifact@v4
+        with: { name: preview-nsh, path: examples/ui-nsh/dist }
+      - uses: actions/download-artifact@v4
+        with: { name: preview-brayer, path: examples/ui-brayer/dist }
+      - run: bun run build:site --all
+      - name: 发布到 Cloudflare Pages
+        if: github.ref == 'refs/heads/main' && env.CLOUDFLARE_API_TOKEN != ''
+        run: bunx wrangler@4 pages deploy site/dist --project-name zerx-icons --branch main

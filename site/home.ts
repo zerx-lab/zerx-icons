@@ -3,12 +3,13 @@ import type { Style } from "../compiler/svg.ts";
 import { type Effect, mountEffect } from "../packages/core/effect.js";
 import { Bubble, DotMorph, DotSphere, DotVortex, GlowFrame, HaloRing, MagmaOrb, Mercury, OpalOrb, SilkOrb, SpectrumOrb } from "../packages/core/effects/index.js";
 import { frameworkCode } from "./code.ts";
+import { TARGETS } from "./components/options.ts";
 import { drawing, fillStack, KEYLINES } from "./drawing.ts";
 import { home } from "./home-data.ts" with { type: "macro" };
 import { create, element, formatted, language, radio, reducedMotion, start, STYLE_ORDER, text, TINTS, tint } from "./shared.ts";
 
 // 宏在打包时执行,这里拿到的已是普通对象。
-const { count, tiles, keylines, categories, effectTitles } = await home();
+const { count, tiles, keylines, categories, effectTitles, components } = await home();
 const effectCount = Object.keys(effectTitles).length;
 
 // ───────── 首屏:图标、特效与组件各一格 ─────────
@@ -155,8 +156,21 @@ const effectLinks = showcase.map((effect) => {
   return { link, title: effectTitles[effect.name] };
 });
 
+// ───────── 组件:全部名称,各自链到文档页 ─────────
+
+element("component-links").append(
+  ...components.map(({ name, title }) => {
+    const link = create("a", "", title);
+    link.href = `components/${name}/`;
+    link.lang = "en";
+    return create("li", "", link);
+  }),
+);
+
 setStyle(style);
 start("homeTitle", () => count, () => {
+  element("component-count").textContent = formatted(components.length);
+  element("components-lede").textContent = text("componentsHomeLede", { count: formatted(components.length), targets: formatted(TARGETS.length) });
   const names = STYLE_ORDER.map((value) => text(value));
   element("icon-count").textContent = formatted(count);
   element("effect-count").textContent = formatted(effectCount);

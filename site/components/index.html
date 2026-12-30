@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN" data-framework="react" data-theme-setting="system" data-accent="blue" data-zx-radius="rounded" data-zx-size="default">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      {{boot}}
+    </script>
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <link rel="icon" type="image/svg+xml" href="{{icon}}" />
+    <link rel="stylesheet" href="{{css}}" />
+    <style>
+      {{style}}
+    </style>
+    <script type="module" src="{{js}}"></script>
+  </head>
+  <body data-page="components" data-root="{{root}}">
+    <a class="skip" href="#content">{{skip}}</a>
+    <header class="topbar">
+      <button type="button" class="icon-button" id="menu-open" aria-haspopup="dialog" {{menuLabel}}>{{menuIcon}}</button>
+      <a class="brand" href="{{root}}" translate="no">Zerx UI</a>
+      <button type="button" class="icon-button" data-search-open aria-haspopup="dialog" {{searchLabel}}>{{searchIcon}}</button>
+    </header>
+    <aside class="rail" id="rail" data-zx-scroll-fade="y" data-zx-scroll-fade-edges="end">{{rail}}</aside>
+    <main id="content" tabindex="-1">{{main}}</main>
+    <dialog class="drawer" id="drawer" closedby="any" {{menuLabel}}></dialog>
+    <dialog class="search-dialog" id="search" closedby="any" {{searchLabel}}>
+      <input type="text" id="search-input" role="combobox" aria-expanded="true" aria-controls="search-results" aria-autocomplete="list" autocomplete="off" spellcheck="false" {{searchLabel}} />
+      <ul id="search-results" role="listbox" {{searchLabel}}></ul>
+      <p id="search-empty" hidden>{{noPages}}</p>
+    </dialog>
+  </body>
+</html>

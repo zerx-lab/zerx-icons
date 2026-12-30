@@ -43,9 +43,9 @@
               <canvas id="hero-effect" aria-hidden="true"></canvas>
             </a>
           </li>
-          <li class="planned">
-            <span class="caption"><span data-i18n="components"></span><span class="quiet" data-i18n="inDevelopment"></span></span>
-            <!-- 组件还没有实现,只画线框。 -->
+          <li class="wide">
+            <a href="components/">
+            <span class="caption"><span data-i18n="components"></span><span class="quiet" id="component-count"></span></span>
             <svg class="blueprint" viewBox="0 0 640 176" aria-hidden="true">
               <path class="guides" d="M0 32H640M0 72H640M0 108H640M0 148H640M24 0V176M288 0V176M440 0V176M616 0V176" />
               <rect x="24" y="32" width="120" height="40" />
@@ -62,6 +62,7 @@
               <rect class="current" x="446" y="58" width="164" height="30" />
               <path class="bars" d="M62 52H106M206 52H250M52 128H132M458 42H530M458 73H556M458 104H514M458 135H540" />
             </svg>
+            </a>
           </li>
         </ul>
       </section>
@@ -143,12 +144,22 @@
         </div>
         <div class="cells tiles live" id="effects"></div>
       </section>
+
+      <section class="feature">
+        <div class="intro">
+          <h2 data-i18n="components"></h2>
+          <p id="components-lede"></p>
+          <a class="button" href="components/" data-i18n="browseComponents"></a>
+        </div>
+        <ul class="cells names" id="component-links"></ul>
+      </section>
     </main>
 
     <footer>
       <span class="wordmark" translate="no">Zerx UI</span>
       <a href="icons/" data-i18n="icons"></a>
       <a href="effects/" data-i18n="effects"></a>
+      <a href="components/" data-i18n="components"></a>
       <a href="docs/" data-i18n="docs"></a>
       <a href="https://github.com/zerx-lab/zerx-ui" translate="no">GitHub</a>
     </footer>

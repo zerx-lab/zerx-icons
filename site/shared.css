@@ -207,7 +207,19 @@ body {
   .bar {
     gap: 8px;
 
+    /* 放不下时导航横向滚动,留出内边距免得焦点环被裁掉。 */
+    nav {
+      min-inline-size: 0;
+      gap: 0;
+      padding-block: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    nav a {
+      padding-inline: 8px;
+    }
     .preferences {
+      flex: none;
       gap: 14px;
     }
   }

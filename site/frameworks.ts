@@ -1,10 +1,245 @@
 // 每个框架的安装命令与用法代码。首页、图标详情与文档共用。
 import { pascalCase } from "../compiler/names.ts";
+import brayerCrate from "../crates/ui-brayer/Cargo.toml";
+import gpuiCrate from "../crates/ui-gpui/Cargo.toml";
 import type { Style } from "../compiler/svg.ts";
+import brayerToolchain from "../crates/ui-brayer/rust-toolchain.toml";
+import type { Target } from "./components/options.ts";
 
 /** 软件包还没有发布,从与应用同级的本地仓库安装。发布后只需改这里的几条命令。 */
 const REPOSITORY = "../zerx-ui";
 const installPackage = (id: string) => `bun run --cwd ${REPOSITORY} pack\nnpm i ${REPOSITORY}/dist/${id}.tgz`;
+
+/**
+ * 组件库:Web 目标装打包出的两个 tgz(框架包依赖 ui-core),原生目标按本地路径添加 crate。
+ * gpui 与 Brayer 应用要直接依赖框架,而且必须与组件库同版本,所以版本从组件库的 Cargo.toml 取。
+ */
+export function componentInstall(target: Target): string {
+  const crate = `cargo add zerx-ui-${target} --path ${REPOSITORY}/crates/ui-${target}`;
+  switch (target) {
+    case "gpui": {
+      const { version, features } = gpuiCrate.dependencies["gpui-kit"];
+      return `cargo add gpui-kit@${version} --no-default-features --features ${features.join(",")}\n${crate}`;
+    }
+    case "brayer": {
+      const { git, tag } = brayerCrate.dependencies.brayer;
+      return `cargo add brayer --git ${git} --tag ${tag}\n${crate}`;
+    }
+    case "nsh":
+      return `nsh add --path ${REPOSITORY}/crates/ui-nsh`;
+    default:
+      return `${installPackage("ui-core")} ${REPOSITORY}/dist/ui-${target}.tgz`;
+  }
+}
+
+/** 取得仓库,放在应用的同级目录。打包 Web 包需要先装仓库的依赖。 */
+export function componentClone(target: Target): string {
+  const clone = "git clone https://github.com/zerx-lab/zerx-ui";
+  return target === "gpui" || target === "nsh" || target === "brayer" ? clone : `${clone}\nbun install --cwd zerx-ui`;
+}
+
+const NSH_CAPABILITIES: Record<string, string> = {
+  "input-message": "picker",
+  "code-block": "clipboard",
+  "input-copy": "clipboard",
+  breadcrumb: "openUrl",
+  card: "openUrl",
+  "data-table": "openUrl",
+  sidebar: "openUrl",
+  "thinking-steps": "openUrl",
+};
+
+/**
+ * NSH 组件用到的权限。应用没写 `capabilities` 时默认就有;写了就只剩列出的那些,
+ * 所以不能让人为了一个组件新写一份,只在已有的里面补一行。
+ */
+export function componentCapability(target: Target, component: string): string | undefined {
+  return target === "nsh" ? NSH_CAPABILITIES[component] : undefined;
+}
+
+/** 从零开始的一份接入步骤:建项目、写入这些文件、运行。安装命令在 `componentInstall`。 */
+export interface Starter {
+  create: string;
+  files: { path: string; code: string }[];
+  run: string;
+}
+
+const vite = (template: string, path: string, code: string, version = "latest"): Starter => ({
+  create: `npm create vite@${version} my-app -- --template ${template} --no-interactive\ncd my-app\nnpm i`,
+  files: [{ path, code }],
+  run: "npm run dev",
+});
+
+export function componentStarter(target: Target): Starter {
+  switch (target) {
+    case "react":
+      return vite(
+        "react-ts",
+        "src/App.tsx",
+        `import { Button } from "@zerx-ui/react";
+
+export default function App() {
+  return <Button onClick={() => console.log("clicked")}>Get started</Button>;
+}`,
+      );
+    case "vue":
+      return vite(
+        "vue-ts",
+        "src/App.vue",
+        `<script setup lang="ts">
+import { Button } from "@zerx-ui/vue";
+
+const start = () => console.log("clicked");
+</script>
+
+<template>
+  <Button @click="start">Get started</Button>
+</template>`,
+      );
+    case "svelte":
+      return vite(
+        "svelte-ts",
+        "src/App.svelte",
+        `<script lang="ts">
+  import { Button } from "@zerx-ui/svelte";
+</script>
+
+<Button onclick={() => console.log("clicked")}>Get started</Button>`,
+      );
+    case "solid":
+      return vite(
+        "solid-ts",
+        "src/App.tsx",
+        `import { Button } from "@zerx-ui/solid";
+
+export default function App() {
+  return <Button onClick={() => console.log("clicked")}>Get started</Button>;
+}`,
+        // 从 9.4.0 起模板改用 Solid 2,组件库要求 1.9。
+        "9.3.4",
+      );
+    case "nsh":
+      return {
+        create: "nsh init my-app --template ts\ncd my-app",
+        files: [
+          {
+            path: "App.tsx",
+            code: `import { mount, View } from "nsh";
+import { Window } from "nsh/desktop";
+import { Button, Page, ZxTheme } from "zerx-ui-nsh";
+
+function App() {
+  return (
+    <ZxTheme mode="system">
+      <Page>
+        <View class="flex-1 items-center justify-center">
+          <Button onClick={() => console.log("clicked")}>Get started</Button>
+        </View>
+      </Page>
+    </ZxTheme>
+  );
+}
+
+mount(() => <Window id="main">{App}</Window>);`,
+          },
+        ],
+        run: "nsh run",
+      };
+    case "gpui":
+      return {
+        create: "cargo new my-app\ncd my-app",
+        files: [
+          {
+            path: "src/main.rs",
+            code: `use gpui_kit::{prelude::*, *};
+use zerx_ui_gpui::*;
+
+struct Main;
+
+impl Render for Main {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let colors = cx.zx().colors();
+        div()
+            .size_full()
+            .flex()
+            .items_center()
+            .justify_center()
+            .bg(color(colors.background))
+            .text_color(color(colors.foreground))
+            .child(
+                Button::new("start")
+                    .text("Get started")
+                    .on_click(|_, _, _| println!("clicked")),
+            )
+    }
+}
+
+fn main() {
+    gpui_kit::application().run(|cx| {
+        zerx_ui_gpui::init(cx);
+        cx.open_window(WindowOptions::default(), |window, cx| {
+            let view = cx.new(|_| Main);
+            cx.new(|cx| gpui_kit::base::Root::new(view, window, cx).font_family(SANS))
+        })
+        .detach_and_log_err(cx);
+        cx.activate(true);
+    });
+}`,
+          },
+        ],
+        run: "cargo run",
+      };
+    case "brayer":
+      return {
+        create: "cargo new my-app\ncd my-app",
+        files: [
+          { path: "rust-toolchain.toml", code: `[toolchain]\nchannel = "${brayerToolchain.toolchain.channel}"` },
+          {
+            path: "src/main.rs",
+            code: `use brayer::{prelude::*, sheet, ui::Document};
+use zerx_ui_brayer::{button::Button, theme};
+
+struct MyApp {
+    doc: Document,
+}
+
+impl Doc for MyApp {
+    fn ui(&mut self) -> &mut Document {
+        &mut self.doc
+    }
+}
+
+fn window() -> WindowOptions {
+    WindowOptions {
+        title: "My app".into(),
+        size: Size::new(480.0, 320.0),
+        ..WindowOptions::default()
+    }
+}
+
+#[brayer::app(
+    name = "my-app",
+    id = "com.example.my-app",
+    window = window,
+    crate = brayer::window
+)]
+fn boot(_args: &[String], _mode: Mode) -> Result<MyApp, String> {
+    let mut doc = <MyApp as App>::new_ui();
+    theme::install(&mut doc);
+    doc.add_style(sheet!("app.css"));
+    let body = doc.body();
+    Button::new("Get started")
+        .on_click(|_| println!("clicked"))
+        .mount(&mut doc, body);
+    Ok(MyApp { doc })
+}`,
+          },
+          { path: "src/app.css", code: "body {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    height: 100vh;\n}" },
+        ],
+        run: "cargo run",
+      };
+  }
+}
 
 export interface Sample {
   name: string;

@@ -2,6 +2,7 @@
 import { loadEffects } from "../compiler/effects.ts";
 import { CATEGORIES, type Icon, type IconMeta, loadIcons } from "../compiler/ir.ts";
 import { STYLES, type Style } from "../compiler/svg.ts";
+import { loadComponents } from "./components/meta.ts";
 import { accents, type Category, markup, ordered } from "./data.ts";
 
 /** 图标一节的大格:轮廓各不相同,相邻的色系错开。5 列减去 2 × 2 的大格,正好四行。 */
@@ -42,6 +43,7 @@ export async function home() {
   return {
     count: icons.length,
     effectTitles: Object.fromEntries((await loadEffects()).map(({ name, meta }) => [name, meta.title])),
+    components: (await loadComponents()).map(({ name, title }) => ({ name, title })),
     tiles: TILES.map(find).map((icon): HomeIcon => {
       const [onLight, onDark] = accents(icon);
       const svg = Object.fromEntries(STYLES.map((style) => [style, drawn(icon, style)])) as Record<Style, string>;

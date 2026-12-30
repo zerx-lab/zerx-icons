@@ -7,6 +7,7 @@
     "build": "bun build.ts"
   },
   "dependencies": {
-    "@fontsource-variable/host-grotesk": "^6.0.0"
+    "@fontsource-variable/host-grotesk": "^6.0.0",
+    "@fontsource-variable/inter": "^6.0.1"
   }
 }
