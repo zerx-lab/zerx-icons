@@ -29,11 +29,11 @@
 ## 官网部署
 
 - 组件预览都是真实组件:Web 目标直接挂进页面,原生目标编译成 wasm 放进 iframe。单个文件不能超过 25 MiB(Cloudflare Pages 的上限),各 `build.ts` 会检查。
-- `.github/workflows/site.yml` 构建全部 7 个目标并发布,需要仓库密钥 `CLOUDFLARE_API_TOKEN` 与 `CLOUDFLARE_ACCOUNT_ID`。Cloudflare 自己的 git 构建没有 Rust 工具链,只发布 Web 预览,原生目标显示"暂无"。
+- `.github/workflows/site.yml` 构建全部 7 个目标并发布,是官网唯一的发布途径,需要仓库密钥 `CLOUDFLARE_API_TOKEN` 与 `CLOUDFLARE_ACCOUNT_ID`。Cloudflare 自己的 git 构建没有 Rust 工具链,`main` 的自动构建已关闭;分支预览仍由它构建,只含 Web 目标。
 
 ## 自动维护
 
-需求规范见 `CONTRIBUTING.zh-CN.md`。流程:issue 表单 → `automation/intake.ts` 检查并打 `accepted` → zero-pc 上 noop 的 `icons-build` 实现并开 PR → `icons-review` 看图评审 → 合并 → Cloudflare Pages 自动部署官网。
+需求规范见 `CONTRIBUTING.zh-CN.md`。流程:issue 表单 → `automation/intake.ts` 检查并打 `accepted` → zero-pc 上 noop 的 `icons-build` 实现并开 PR → `icons-review` 看图评审 → 合并 → `site.yml` 自动部署官网。
 
 - 队列与合并闸门在 zero-pc 的 `~/.noop/data/scripts/icons-flow.ts`,不在本仓库,PR 改不到它。停用:把同机 `~/.noop/data/icons-flow.json` 的 `mode` 改成 `off`;单个 issue 或 PR 打 `no-auto`。
 - 自动合并的 PR 只能新增一个 `icons/<name>/` 或 `effects/<name>/`,其余内容必须与 `bun run build`、`bun run readme` 的输出逐字节一致。因此这两个命令必须确定,且新增图标不得要求手改别的文件。

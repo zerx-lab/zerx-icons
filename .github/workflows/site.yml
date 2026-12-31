@@ -1,7 +1,7 @@
 name: Site
 # 完整官网:4 个 Web 目标加 3 个编译到 wasm 的原生目标。
-# Cloudflare 自己的 git 构建没有 Rust 工具链,只能发布 Web 预览;这里构建完再发布一次,覆盖它的结果。
-# 发布需要仓库密钥 CLOUDFLARE_API_TOKEN 与 CLOUDFLARE_ACCOUNT_ID,没配置时只构建。
+# 官网只由这里发布。Cloudflare 自己的 git 构建没有 Rust 工具链,生产环境的自动构建已关闭。
+# 发布需要仓库密钥 CLOUDFLARE_API_TOKEN 与 CLOUDFLARE_ACCOUNT_ID,缺了就失败。
 on:
   push:
     branches: [main]
@@ -79,5 +79,5 @@ jobs:
         with: { name: preview-brayer, path: examples/ui-brayer/dist }
       - run: bun run build:site --all
       - name: 发布到 Cloudflare Pages
-        if: github.ref == 'refs/heads/main' && env.CLOUDFLARE_API_TOKEN != ''
+        if: github.ref == 'refs/heads/main'
         run: bunx wrangler@4 pages deploy site/dist --project-name zerx-icons --branch main
