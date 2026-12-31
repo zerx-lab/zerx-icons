@@ -49,7 +49,7 @@ export interface Generated {
   code: Map<string, string>;
 }
 
-/** `directory` 会先清空。`built` 是有构建产物的目标;页面不为其余目标加载预览。 */
+/** `directory` 会先清空。`built` 是有构建产物的目标,写进 `data-previews`;页面不为其余目标加载预览。 */
 export async function generate(directory: string, built: readonly Target[] = TARGETS.map(({ id }) => id)): Promise<Generated> {
   const components = await loadComponents();
   const code = new Map<string, string>();
@@ -60,8 +60,7 @@ export async function generate(directory: string, built: readonly Target[] = TAR
     for (const { target, body } of files) code.set(`components/${name}/code/${target}.json`, body);
     support[name] = files.filter(({ supported }) => supported).map(({ target }) => target);
   }
-  const previews: Support = Object.fromEntries(Object.entries(support).map(([name, targets]) => [name, targets.filter((target) => built.includes(target))]));
-  const catalog = { components, support: previews, systems: [frameworks(components, support), ...SYSTEM_PAGES] };
+  const catalog = { components, support, systems: [frameworks(components, support), ...SYSTEM_PAGES] };
   const template = await Bun.file(join(here, "index.html")).text();
   await rm(directory, { recursive: true, force: true });
   await mkdir(directory, { recursive: true });
@@ -75,6 +74,7 @@ export async function generate(directory: string, built: readonly Target[] = TAR
       const asset = (path: string) => relative(dirname(file), path);
       const values: Record<string, string> = {
         boot: BOOT,
+        previews: built.join(" "),
         style: WHEN,
         title: escape(`${title.zh} · Zerx UI`),
         description: escape(description.zh.replaceAll("`", "")),

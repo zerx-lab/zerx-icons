@@ -24,6 +24,9 @@ export interface MountedPreview {
   setProps(props: Record<string, unknown>): void;
 }
 
+/** 这次构建包含预览的目标。静态托管会用首页应答不存在的地址,不能靠请求来判断。 */
+const built = (document.documentElement.dataset["previews"] ?? "").split(" ") as Target[];
+
 interface Running {
   update(): void;
   destroy(): void;
@@ -117,7 +120,7 @@ function status({ stage, support }: Preview) {
       clear();
       layer.append(create("p", "", reason));
       if (detail) layer.append(create("details", "", create("summary", "", both("previewDetails")), create("code", "", detail)));
-      const other = support.find((target) => target !== framework());
+      const other = support.find((target) => target !== framework() && built.includes(target));
       if (!other) return;
       const link = create("a", "button", both("tryFramework", { name: targetOf(other).name }));
       link.href = `?framework=${other}`;
@@ -134,10 +137,10 @@ function status({ stage, support }: Preview) {
   };
 }
 
-/** 所选目标还没有这个组件:直接说明,不加载目标的代码。 */
+/** 所选目标还没有这个组件,或这次构建没有它的预览:直接说明,不加载目标的代码。 */
 function runPending(preview: Preview, target: Target): Running {
   const view = status(preview);
-  view.fail(both("previewPending", { name: targetOf(target).name }));
+  view.fail(both(preview.support.includes(target) ? "previewMissing" : "previewPending", { name: targetOf(target).name }));
   return { update() {}, destroy: view.remove };
 }
 
@@ -290,8 +293,9 @@ function apply() {
   const target = framework();
   const { web } = targetOf(target);
   const visible = [...previews.values()].filter((preview) => preview.visible);
-  const pending = visible.filter(({ support }) => !support.includes(target));
-  let wanted = visible.filter(({ support }) => support.includes(target));
+  const available = ({ support }: Preview) => support.includes(target) && built.includes(target);
+  const pending = visible.filter((preview) => !available(preview));
+  let wanted = visible.filter(available);
   let waiting: Preview[] = [];
   if (!web && wanted.length > MAX_FRAMES) {
     const ranked = wanted.map((preview) => ({ preview, rank: distance(preview) })).sort((a, b) => b.preview.requested - a.preview.requested || a.rank - b.rank);
